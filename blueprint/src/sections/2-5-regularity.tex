@@ -1,0 +1,1068 @@
+\section{Regularity before focusing}
+
+Fix $0<T<1$. We first establish the existence of phase derivatives by
+estimates on differences. This lets us differentiate the signed iteration
+and prove the exact weighted estimates of the paper with constants
+independent of $\gamma$ and the small positive amplitude $\eps$.
+We first treat time derivatives for a fixed solution, then obtain common
+bounds for all mixed coordinate partials of each order.
+
+\begin{definition}[Coordinates for differentiation]
+  \label{reg:coordinates}
+\lean{BoltzmannBlowup.Regular.moving,
+    BoltzmannBlowup.Regular.shift,
+    BoltzmannBlowup.Regular.Split,
+    BoltzmannBlowup.Regular.bilinear,
+    BoltzmannBlowup.Regular.collision,
+    BoltzmannBlowup.Regular.paperWeight}
+\leanok
+\uses{def:kernel,def:datum}
+Let $z=(y,v)$, $F(t,z)=f(t,y+tv,v)$, $Y=y+v$,
+$V=(1+|v|^2)^{1/2}$ and $R=1+|v|+|Y|$.
+Write $\tau_b z=(y-tb,v+b)$. For relative velocity $r=w-v$
+and angle $\sigma$, take
+\[
+ (b_1,b_2)=(0,r)
+ \quad\text{or}\quad
+ (b_1,b_2)=\left(\frac{r+|r|\sigma}{2},\frac{r-|r|\sigma}{2}\right).
+\]
+The associated incoming and outgoing integrals are
+\[
+ \mathcal B^m(U,H)(t,z)=
+ \int_{\R^3}\int_{\mathbb S^2}m(r,\sigma)
+ U(t,\tau_{b_1}z)H(t,\tau_{b_2}z)\,\dd\bar\sigma\,\dd r .
+\]
+For $m=|r|^\gamma$, denote the outgoing integral minus the incoming
+one with both inputs $U$ by $\mathcal Q(U)$.
+The weights in (2.7), evaluated along the characteristic, are
+\[
+ Z_j(t,z)=B(V)D(V+|Y|)^j e^{-(3-t)|Y|^2/4}.
+\]
+\end{definition}
+
+\begin{lemma}[The signed iteration of \S 2.5]
+  \label{signed:iteration}
+  \lean{BoltzmannBlowup.SignedBall,
+    BoltzmannBlowup.signedMap,
+    BoltzmannBlowup.signedMap_measurable,
+    BoltzmannBlowup.SignedBall.line_integrable,
+    BoltzmannBlowup.signedMap_ball,
+    BoltzmannBlowup.signedMap_contract,
+    BoltzmannBlowup.signed_picard_ball,
+    BoltzmannBlowup.signed_picard_equation,
+    BoltzmannBlowup.IsMildFixedPoint.signedMap_eq,
+    BoltzmannBlowup.IsMildFixedPoint.signed_picard_gap,
+    BoltzmannBlowup.IsMildFixedPoint.signed_picard_uniform}
+  \leanok
+  \uses{cons:map,cons:line,prop:fixed,cons:mild}
+  On the Borel ball $\|g\|_W\leq 2\eps$ without a sign restriction put
+  \[
+     (\mathcal Sg)(t,x,v)
+     = f_{\rm free}(t,x,v)
+       +\int_0^t \bigl(Q^+(g,g)-g\nu_g\bigr)(u,X_u,v)\,\dd u.
+  \]
+  The map preserves the ball and contracts by a factor of at most
+  $1/2$.  For $g^0=0$ and $g^{n+1}=\mathcal Sg^n$ we have
+  $\|g^n-f\|_W\leq 2\eps\,2^{-n}$ throughout $[0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:line,cons:contract,cons:mild}
+  The signed gain and loss integrals along each line are separately
+  absolutely convergent, with weighted bounds $4C\eps^2$ each.
+  Here $C=4096$ as in the positive construction.  Thus
+  $\|\mathcal Sg\|_W\leq\eps+8C\eps^2\leq2\eps$.
+  Subtract the two quadratic terms by replacing one factor at a time.
+  For the loss we perform this subtraction at the partner integral
+  for almost every time, using its absolute convergence there.
+  Each of the four resulting terms costs at most
+  $2C\eps\|g-h\|_W$.  Since $8C\eps\leq1/2$ and the integrated
+  equation gives $\mathcal Sf=f$, induction gives the error bound.
+\end{proof}
+
+\begin{lemma}[Iteration along the initial lines]
+  \label{signed:moving}
+  \lean{BoltzmannBlowup.Regular.signed_moving_bound,
+    BoltzmannBlowup.Regular.signed_collision_integrable,
+    BoltzmannBlowup.Regular.signed_moving_equation,
+    BoltzmannBlowup.Regular.signed_moving_tame,
+    BoltzmannBlowup.Regular.signed_integrable_pair,
+    BoltzmannBlowup.Regular.signed_moving_continuous,
+    BoltzmannBlowup.Regular.signed_picard_continuous}
+  \leanok
+  \uses{signed:iteration}
+  In moving coordinates $G^n(t,y,v)=g^n(t,y+tv,v)$ we have
+  \[
+    \begin{aligned}
+    |G^n(t,y,v)|&\leq2\eps B(V)e^{-|y+v|^2},\\
+    G^{n+1}(t,y,v)
+       &=f_{\rm in}(y,v)+\int_0^t Q(g^n,g^n)(u,y+uv,v)\,\dd u.
+    \end{aligned}
+  \]
+  Every iterate is jointly continuous on each closed slab $[0,T]$
+  for $T<1$, in both the moving and the original coordinates.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{signed:iteration,line:gaussian}
+  Substitution gives the equation and the bound since the Gaussian
+  argument is $y+v$ on this line.  The zero iterate is continuous.
+  In relative velocity coordinates the two shifted inputs to the
+  collision integral depend continuously on the output point.
+  On compact sets of output points the product is dominated by a
+  polynomial times a Gaussian in the relative velocity, using
+  $1-u\geq1-T>0$.  Dominated convergence gives continuity of the
+  source.  Rescaling $u=tr$ to $0\leq r\leq1$ gives continuity of
+  the time integral, including at $t=0$.  Finally apply the inverse
+  shear $y=x-tv$.
+\end{proof}
+
+\begin{lemma}[The product estimate (2.7)]
+  \label{reg:product}
+\lean{BoltzmannBlowup.Regular.moving_equation,
+    BoltzmannBlowup.Regular.envelope_le_paperWeight,
+    BoltzmannBlowup.Regular.free_phase_bound_uniform,
+    BoltzmannBlowup.Regular.paper_majorant_uniform,
+    BoltzmannBlowup.Regular.integrable_paper_product,
+    BoltzmannBlowup.Regular.paper_product_uniform}
+\leanok
+\uses{reg:coordinates,def:mild}
+In moving coordinates the mild equation reads
+\[
+ F(t,z)=f_{\mathrm{in}}(z)+\int_0^t\mathcal Q(F)(u,z)\,\dd u.
+\]
+Along these lines $W\le Z_0$, and the physical phase derivatives of
+order $j$ of the free solution are bounded by $C_j\eps Z_j$
+in unit directions. For $m=|r|^\gamma$, both integrals below converge
+absolutely and
+\[
+ \mathcal B^m_{\mathrm{out}}(Z_i,Z_j)+
+ \mathcal B^m_{\mathrm{in}}(Z_i,Z_j)
+ \le C_{T,i,j}(1+|Y|)Z_{i+j}.
+\]
+These constants work for all admissible kernels.
+\end{lemma}
+\begin{proof}
+\uses{prop:initial,prop:fixed}
+\leanok
+Translate the velocity integral by $v$ to obtain the equation.
+The free shear sends a unit direction to one of norm at most two.
+Apply the initial derivative bound and monotonicity of $D$.
+For $P=|Y+(1-t)r|$, energy conservation after a common translation
+and dilation gives
+\[
+ |Y+(1-t)b_1|^2+|Y+(1-t)b_2|^2=|Y|^2+P^2.
+\]
+Also $|b_i|\le |r|\le (|Y|+P)/(1-T)$. For each input,
+its bracket plus its focusing radius is at most
+$C_T(V+|Y|)(1+P)$.
+Dilation by $A\ge1$ increases $D$ by at most $A^2$
+and decreases $B$ by at most a factor $A^5$.
+At least one input bracket is at least $V/\sqrt 2$, and the other
+profile is bounded by one. Thus the integrand is bounded by
+$C_{T,i,j}(1+|Y|)Z_{i+j}e^{-P^2/8}$, since the spare Gaussian
+absorbs the polynomial in $P$. The partner integral is bounded
+uniformly by changing variables to $Y+(1-t)r$.
+\end{proof}
+
+\begin{lemma}[Damping the Volterra integral]
+  \label{reg:damping}
+\lean{BoltzmannBlowup.Regular.paper_ratio,
+    BoltzmannBlowup.Regular.paper_kernel,
+    BoltzmannBlowup.Regular.damping_integral,
+    BoltzmannBlowup.Regular.paper_damping_integral}
+\leanok
+\uses{reg:coordinates}
+For $0\le u<t\le T$,
+\[
+ (1+|Y|)\frac{Z_j(u,z)}{Z_j(t,z)}
+ =(1+|Y|)e^{-(t-u)|Y|^2/4}\le 1+\frac{2}{\sqrt{t-u}}.
+\]
+Given $A,H,C\ge0$, set $K=2C+4C^2$. Then
+\[
+ \int_0^t C(Ae^{Ku}+H)(1+|Y|)Z_j(u,z)\,\dd u
+ \le \tfrac12(A+H)e^{Kt}Z_j(t,z).
+\]
+The integral bound also holds with $Z_j$ replaced by
+$\widetilde Z_{j,c}=R^{(a+\beta)j-3}e^{-(c-t/4)|Y|^2}$
+and the integrand multiplied by $((1+|Y|)/R)^3$.
+\end{lemma}
+
+\textbf{Lean proof (C2.5s).}
+The paper takes a weighted supremum and integrates the inverse square
+root kernel. The induction in Lean keeps $Y$ fixed and integrates the
+exponential weight directly. This gives a factor of $1/2$ for the
+highest order term.
+
+\begin{proof}
+\leanok
+\uses{reg:coordinates}
+Cancel the factors independent of time. The first inequality follows
+from $s e^{-s^2}\le1$ for $s\ge0$.
+For the integral bound, the logarithmic derivative of either weight
+times $e^{Ku}$ is $K+|Y|^2/4$.
+Completing the square gives $2C(1+|Y|)\le K+|Y|^2/4$.
+Use $Ae^{Ku}+H\le(A+H)e^{Ku}$, bound the extra factor by one
+and integrate the derivative.
+\end{proof}
+
+\begin{lemma}[Repeated phase differences]
+  \label{reg:differences}
+\lean{BoltzmannBlowup.Regular.diff_pair_le,
+    BoltzmannBlowup.Regular.product_bound,
+    BoltzmannBlowup.Regular.uniform_collision_estimate,
+    BoltzmannBlowup.Regular.good_all,
+    BoltzmannBlowup.Regular.SignedScheme.good,
+    BoltzmannBlowup.Regular.signed_differences}
+\leanok
+\uses{reg:coordinates,reg:damping,signed:iteration}
+For a list of phase increments $h=(h_1,\ldots,h_j)$ of norms at
+most one let $\Delta_h$ be the product of forward differences
+and $N_h=\prod_i\|h_i\|$. For $1/2\le c<1$ and fixed kernel
+and amplitude,
+\[
+ |\Delta_h U(t,z)|\le C N_h\widetilde Z_{j,c}(t,z)
+\]
+for $U=F$ and for the entire signed sequence $U=G^n$ in
+characteristic coordinates. The constant may depend on $T,j,c$.
+\end{lemma}
+\begin{proof}
+\uses{reg:product,reg:damping,prop:initial,prop:fixed}
+\leanok
+The envelope gives order zero. The chain estimate and repeated
+mean value inequalities bound the differences of the datum.
+At order $j>0$ assume the lower estimates for every $c<1$
+in the indicated range. In a product difference, increments divide
+between the two inputs. Translations of the first input have norm at
+most the number of increments on the second. Thus the top difference
+order always occurs at an untranslated point, and the lower orders
+admit all needed translations by choosing $c'>c$ first.
+
+For the collision estimate use
+\[
+ L_{j,c}=(1+|Y|)\left(\frac{1+|Y|}{R}\right)^3\widetilde Z_{j,c}.
+\]
+The product of two auxiliary weights of total order $j$, multiplied
+by the speed, is bounded by $C L_{j,c}e^{-P^2/8}$.
+Indeed each shifted radius is bounded by $C_T R(1+P)$,
+one radius controls $R$ up to a constant by conservation of both
+squared norms, and each controls $R/(1+|Y|)$ up to a factor
+$C_T(1+P)$ by the relative velocity bound.
+This retains both inverse cubes. The partner Gaussian absorbs all powers
+of $P$.
+
+Suppose the top bound has coefficient $A e^{Kt}$ and the factor
+$N_h+\delta$, where $\delta\ge0$. The product rule and integration
+give the collision difference bound
+$C(Ae^{Kt}+H)(N_h+\delta)L_{j,c}$ with $H,C$ fixed by lower
+orders. By Lemma~\ref{reg:damping}, after adding the datum, the new
+coefficient is at most $(A_0+(A+H)/2)e^{Kt}$, with $A_0$ the
+datum constant. For the iterates take $\delta=0$ and induct from
+zero with $A=2A_0+H$. For the fixed point, the envelope and the
+triangle inequality give an initial finite coefficient for each
+$\delta>0$. Taking the infimum over admissible coefficients gives
+a bound independent of $\delta$. Let $\delta$ decrease to zero.
+\end{proof}
+
+\begin{lemma}[Derivatives of the signed iterates]
+  \label{reg:jets}
+\lean{BoltzmannBlowup.Regular.linear_remainder,
+    BoltzmannBlowup.Regular.phase_diff_smooth,
+    BoltzmannBlowup.Regular.moving_jets,
+    BoltzmannBlowup.Regular.signed_jets,
+    BoltzmannBlowup.Regular.signed_derivatives_converge,
+    BoltzmannBlowup.Regular.signed_time_equicontinuous,
+    BoltzmannBlowup.Regular.signed_physical_derivatives_converge,
+    BoltzmannBlowup.Regular.signed_physical_time_equicontinuous}
+\leanok
+\uses{reg:coordinates,signed:iteration}
+All phase derivatives of the signed iterates and of the solution are
+jointly continuous on the slab. For each fixed list of directions,
+the iterated derivatives converge uniformly on compact cylinders,
+and are equicontinuous in time there. This holds in both moving and
+physical coordinates, for fixed kernel and amplitude.
+\end{lemma}
+
+\textbf{Lean proof (C2.5b, C2.5s).}
+The difference estimates give a quantitative approximation to each
+derivative. They give convergence of the entire sequence on compact
+sets without a separate subsequence argument.
+
+\begin{proof}
+\uses{reg:differences,lem:continuous,signed:iteration,signed:moving}
+\leanok
+The difference bounds imply a first increment estimate
+$A\|h\|$ and a second mixed increment estimate $B\|h\|\|k\|$
+for small $h,k$, with $A,B$ uniform on each compact cylinder.
+For a phase slice $G$, the slopes
+$2^m(G(z+2^{-m}h)-G(z))$ have successive differences bounded
+by $2^{-m-2}B\|h\|^2$ for $\|h\|\le1$.
+Their limit is additive by the mixed estimate, and continuous by the
+first estimate. Summation yields a linear approximation with error
+at most $B\|h\|^2/2$. In particular the derivative in direction
+$h$ is approximated by the quotient at step $s\ne0$ with error
+at most $B|s|\|h\|^2/2$ when $|s|\|h\|\le1$.
+Higher differences commute with a fixed
+quotient, so passing to the limit gives the requisite difference
+bounds for the derivative. Iterate this argument.
+Uniform convergence of each derivative follows inductively by first
+choosing a small fixed step and then using convergence of the previous
+order on a larger compact set. Together with continuity this gives
+equicontinuity in time. For the physical coordinates expand the
+transformed directions $(h_x-th_v,h_v)$ by multilinearity.
+\end{proof}
+
+\begin{lemma}[Differentiation of the collision integral]
+  \label{reg:calculus}
+\lean{BoltzmannBlowup.Regular.Tame.product,
+    BoltzmannBlowup.Regular.Tame.dominated,
+    BoltzmannBlowup.Regular.Tame.bilinear,
+    BoltzmannBlowup.Regular.Representation.differentiate,
+    BoltzmannBlowup.Regular.Cascade.phase,
+    BoltzmannBlowup.Regular.PhaseJets.bilinear_deriv,
+    BoltzmannBlowup.Regular.PhaseJets.collision_le}
+\leanok
+\uses{reg:coordinates}
+Consider continuous fields bounded by $C R^q e^{-|Y|^2/4}$ for
+some integer $q\ge0$. This class is closed under the operators
+$\mathcal B^m$ for continuous multipliers with
+$|m|\le C(1+|r|)^l$.
+If the phase derivatives of the inputs also belong to the class,
+phase differentiation of the integral satisfies the ordinary
+bilinear product rule.
+\end{lemma}
+\begin{proof}
+\uses{reg:product}
+\leanok
+The two Gaussian factors give exactly
+$e^{-|Y|^2/4}e^{-P^2/4}$. Bounds for the two shifted radii and
+for the relative velocity absorb all powers of $P$, leaving
+$C'R^{q'}e^{-|Y|^2/4}e^{-P^2/8}$. On bounded sets of $z$
+this is bounded by a constant times
+$e^{-(1-T)^2|r|^2/16}$, an integrable majorant independent of
+$t,z$. This proves continuity and, applied to derivatives, justifies
+differentiation under the integral. The two arguments are translates
+of $z$, and the multiplier is independent of $z$. There are at
+most $2^{j+1}$ terms for the order $j$ derivative of
+$\mathcal Q$, including both signs.
+\end{proof}
+
+\begin{proposition}[The phase estimates with the prescribed weights]
+  \label{reg:uniform}
+\lean{BoltzmannBlowup.Regular.signed_jet_step,
+    BoltzmannBlowup.Regular.paper_initial_bound,
+    BoltzmannBlowup.Regular.phase_product_bound,
+    BoltzmannBlowup.Regular.signed_uniform_jet,
+    BoltzmannBlowup.Regular.uniform_jet,
+    BoltzmannBlowup.Regular.signed_phase_bound_uniform,
+    BoltzmannBlowup.Regular.phase_bound_uniform}
+\leanok
+\uses{reg:coordinates,signed:iteration}
+For each $j$, the phase derivatives of $G^n$ and $F$ in
+directions $h_1,\ldots,h_j$ obey
+\[
+ |\partial_{h_1}\cdots\partial_{h_j}U(t,z)|
+ \le C_{T,j}N_h Z_j(t,z).
+\]
+This holds also in physical coordinates, at $x=y+tv$, with the
+constant enlarged by $2^j$. The constants are independent of
+$n,\gamma,\eps$ throughout the small data range.
+\end{proposition}
+\begin{proof}
+\uses{reg:jets,reg:calculus,reg:product,reg:damping}
+\leanok
+The envelope gives the assertion at order zero. Differentiate
+the signed integral equation at order $j\ge1$. The datum contributes
+at most $A_0\eps N_h Z_j$.
+Let $H$ bound all lower orders after division by the corresponding
+weights and products of direction norms. If the top coefficient of the
+previous iterate is $A e^{Ku}$, the differentiated collision term is
+bounded by
+\[
+ C(Ae^{Ku}+H)N_h(1+|Y|)Z_j(u,z).
+\]
+Indeed at most one input has top order, and $C$ may depend on $H$.
+Choose $K=2C+4C^2$ and $A=2A_0+H$.
+Lemma~\ref{reg:damping} closes the induction on the iteration index
+since $\eps\le1$ and $A_0+(A+H)/2=A$.
+Use $e^{Kt}\le e^K$ and pass to the limit by Lemma~\ref{reg:jets}.
+The inverse shear has operator norm at most two on the slab.
+\end{proof}
+
+\begin{proposition}[Smoothness up to the initial time]
+  \label{prop:smooth}
+\lean{BoltzmannBlowup.Regular.jet_equation,
+    BoltzmannBlowup.Regular.TimeMember.collide,
+    BoltzmannBlowup.Regular.Cascade.time,
+    BoltzmannBlowup.Regular.regular_family,
+    BoltzmannBlowup.Regular.moving_smooth,
+    BoltzmannBlowup.Regular.regular_solution,
+    BoltzmannBlowup.Regular.mixed_growth}
+\leanok
+\uses{def:mild,reg:coordinates}
+The solution is jointly $C^\infty$ in time, position and velocity
+on $[0,1)\times\R^3\times\R^3$, with derivatives within the domain
+at time zero. For a fixed kernel, amplitude and list of space, velocity
+and time directions, its mixed derivative on $[0,T]$ is bounded by
+\[
+ C(1+|v|+|x+(1-t)v|)^q e^{-|x+(1-t)v|^2/4}
+\]
+for some $C$ and integer $q$.
+\end{proposition}
+
+\textbf{Lean form (C2.5c).}
+The mixed derivative estimate here specifies growth for each fixed
+solution. The preceding phase estimates keep constants independent
+of the kernel and the amplitude.
+
+\begin{proof}
+\uses{reg:jets,reg:calculus,reg:differences}
+\leanok
+Start with all phase derivatives of $F$, including $F$ itself.
+Close this collection under finite linear combinations and
+$\mathcal B^m$ with polynomially bounded continuous multipliers.
+The difference estimates and Lemma~\ref{reg:calculus} give polynomial
+Gaussian bounds for every member. Phase derivatives remain in the
+collection. Differentiate the integrated equation in phase to see
+that interior time derivatives of the generators are in it as well.
+For a collision input $U(t,\tau_b z)$ the time derivative is the
+sum of the time derivative at the shifted point and the phase
+derivative there in direction $(-b,0)$. Expansion in a fixed basis
+adds continuous factors growing at most linearly in $|r|$ to
+the multiplier. The same local domination justifies this operation.
+Induction therefore provides continuous representatives up to the
+endpoints for every interior partial derivative.
+
+In finite dimensions continuous partial derivatives give a full
+derivative. Its evaluations extend continuously to the closed slab,
+which is the closure of its convex interior, giving the derivative
+within the slab. Iterating proves joint smoothness. Compose with
+$(t,x,v)\mapsto(t,x-tv,v)$ and vary $T<1$. Differentiation of
+this shear introduces only affine factors, bounded on the slab by
+a constant times $1+|v|+|x+(1-t)v|$. This proves the stated growth
+bound.
+\end{proof}
+
+\begin{corollary}[Mixed partial derivatives with common constants]
+  \label{reg:mixed}
+  \lean{BoltzmannBlowup.Regular.Uniform.Sample,
+    BoltzmannBlowup.Regular.Uniform.Family,
+    BoltzmannBlowup.Regular.Uniform.Family.growth,
+    BoltzmannBlowup.Regular.Uniform.Family.phase,
+    BoltzmannBlowup.Regular.Uniform.family_jet_equation,
+    BoltzmannBlowup.Regular.Uniform.Family.derivative,
+    BoltzmannBlowup.Regular.Uniform.Family.time,
+    BoltzmannBlowup.Regular.Uniform.PhysicalFamily.derive,
+    BoltzmannBlowup.Regular.Uniform.mixed_growth_uniform,
+    BoltzmannBlowup.Regular.spaceTimeAxis,
+    BoltzmannBlowup.Regular.mixed_growth_order}
+  \leanok
+  \uses{prop:smooth,reg:uniform}
+  Given $0<T<1$ and an order $j$, there are $C\ge0$ and an integer
+  $N\ge0$ such that, for every admissible kernel, $0<\eps\le\eps_0$
+  and every fixed point of (2.5) in the nonnegative weighted ball of
+  radius $2\eps$, all mixed coordinate partials
+  of total order $j$ on $[0,T]$ satisfy
+  \[
+    |\partial_{t,x,v}^\alpha f(t,x,v)|
+        \le C(V+|Y|)^N e^{-|Y|^2/4},\qquad Y=x+(1-t)v .
+  \]
+\end{corollary}
+
+\textbf{Lean proof (C2.5c).}
+The estimate tracks the dependence of the polynomial on the order.
+The same polynomial works for every ordering of the partial derivatives.
+
+\begin{proof}
+  \leanok
+  \uses{prop:smooth,reg:uniform,reg:calculus}
+  Keep the kernel, amplitude and fixed point as a single parameter.
+  Start with the common phase bounds and use one expression for
+  each derivative across this parameter space. Each collision has
+  a majorant obtained by inserting the two positive majorants and
+  replacing the multiplier by a common polynomial in relative speed.
+  The displacement factors from the time derivative are independent
+  of the parameter. The joint derivative formula on the interior
+  remains valid at the boundary by continuity. The inverse shear
+  contributes affine factors which have the same bound for every
+  parameter. Finally, take common upper bounds over the finitely many
+  lists of length $j$ drawn from the seven coordinate directions.
+\end{proof}
+
+\begin{lemma}[Collision bounds at large velocities]
+  \label{reg:tails}
+\lean{BoltzmannBlowup.Regular.paper_sharp,
+    BoltzmannBlowup.Regular.sharp_product_uniform,
+    BoltzmannBlowup.Regular.collision_jet_uniform,
+    BoltzmannBlowup.Regular.collision_phase_bound_uniform}
+\leanok
+\uses{reg:coordinates}
+For every order $j$, the physical phase derivatives of $Q(f,f)$
+satisfy
+\[
+ |\partial_{h_1}\cdots\partial_{h_j}Q(f,f)(t,y+tv,v)|
+ \le C_{T,j}N_h B(V)^2D(V)^j e^{-|Y|^2/4}.
+\]
+The constant is uniform in kernel and small amplitude. The same
+estimate holds for derivatives in moving coordinates.
+\end{lemma}
+\begin{proof}
+\uses{reg:uniform,reg:calculus,reg:product}
+\leanok
+Since $V+|Y|\le V(1+|Y|)$, the width at $V+|Y|$
+is at most $(1+|Y|)^2D(V)$. Absorb these powers in the
+Gaussian to bound $Z_j$ by $C_j B(V)D(V)^j e^{-3|Y|^2/8}$.
+For either input the ratio of its bracket to $V$, and the inverse
+ratio, are bounded by $2+|r|$. Thus both profiles may be kept
+at the cost of powers of $1+|Y|$ and $1+P$. The product
+Gaussian has exponent $-3(|Y|^2+P^2)/8$, enough to absorb
+these powers and the speed while retaining
+$e^{-|Y|^2/4}e^{-P^2/8}$. Apply the bilinear derivative rule,
+integrate the partner Gaussian and undo the shear.
+\end{proof}
+
+\begin{lemma}[Recovering the exact weights from differences]
+  \label{reg:sharp-differences}
+  \lean{BoltzmannBlowup.Regular.sharpWeight,
+    BoltzmannBlowup.Regular.uniform_sharp_seed,
+    BoltzmannBlowup.Regular.sharp_datum_uniform,
+    BoltzmannBlowup.Regular.sharp_shift_uniform,
+    BoltzmannBlowup.Regular.sharp_product,
+    BoltzmannBlowup.Regular.uniform_sharp_collision,
+    BoltzmannBlowup.Regular.sharp_absorb,
+    BoltzmannBlowup.Regular.PhaseFamily.sharp,
+    BoltzmannBlowup.Regular.sharp_all,
+    BoltzmannBlowup.Regular.sharp_collision_all,
+    BoltzmannBlowup.Regular.Cascade.jet_bound,
+    BoltzmannBlowup.Regular.moving_derivative,
+    BoltzmannBlowup.Regular.collision_derivative,
+    BoltzmannBlowup.Regular.solution_phase_bound,
+    BoltzmannBlowup.Regular.collision_phase_bound,
+    BoltzmannBlowup.Regular.signed_phase_bound}
+  \leanok
+  \uses{reg:coordinates,reg:differences,signed:moving}
+  Fix $\gamma,\eps$, an order $j$ and $1/4\le c<(7-T)/8$.
+  For lists of $j$ increments of norms at most one,
+  \begin{align*}
+    |\Delta_h U(t,z)|&\le C N_h B(V)D(V)^j e^{-c|Y|^2},\\
+    |\Delta_h\mathcal Q(F)(t,z)|&\le C N_h B(V)^2D(V)^j e^{-c|Y|^2}.
+  \end{align*}
+  The first bound holds for $U=F$ and $U=G^n$ with one constant
+  for the entire sequence. At rates $3/4$ and $1/4$, respectively,
+  these estimates also hold with the differences replaced by the
+  corresponding directional derivatives.
+\end{lemma}
+
+\textbf{Second Lean proof (C2.5b, C2.5s).}
+The paper differentiates the signed recursion. This additional argument
+recovers the exact velocity factors directly from finite differences.
+Its constants may depend on $\gamma$ and $\eps$.
+
+\begin{proof}
+  \leanok
+  \uses{data:chain,reg:product,reg:differences,reg:jets,reg:calculus}
+  Allow a temporary factor $V^m$ in the first bound. Start with
+  $m=j+5$ by taking the parameter $(7+T)/8$ in
+  Lemma~\ref{reg:differences}. The Gaussian rate is then at least
+  $(7-T)/8$. Since $a+\beta\le1$, the polynomial factor is at most
+  $R^j\le 2^j V^j(1+|Y|)^j$. Absorb the last factor in the spare
+  Gaussian decay and use $D(V)\ge1$ and $V^5 B(V)\ge B(1)$.
+
+  The envelope gives order zero with $m=0$. At order $j>0$
+  suppose that for every admissible rate the lower orders have no
+  extra powers and the current order has $m+1$. In the difference
+  product rule at most one input has order $j$. Choose
+  $c<c'<c''<(7-T)/8$. The rate $c''$
+  allows the bounded translations in the product rule while
+  retaining rate $c'$. Both input brackets are comparable to $V$
+  up to the factor $2+|r|$. The Gaussian with rate $c'$ absorbs
+  the resulting polynomial factors and the speed, leaving
+  $e^{-c|Y|^2}e^{-P^2/8}$. After integration in the partner
+  variables the collision difference is bounded by
+  \[
+    C N_h B(V)^2 D(V)^j V^{m+1} e^{-c|Y|^2}.
+  \]
+  Since $V B(V)\le1$, integration in time saves one power of $V$.
+  The datum needs no extra power by the chain estimate and the
+  mean value bound. Apply the integrated equation to $F$ or the
+  recursion to $G^{n+1}$, with $G^0=0$. Repeating this improvement
+  $j+5$ times removes all extra powers. Applying the product rule
+  once more gives the second bound.
+
+  Passing successively to directional derivatives preserves the
+  estimates. For $U$ take $c=3/4$, which is admissible since $T<1$,
+  and use $D(V)\le D(V+|Y|)$. For $\mathcal Q(F)$ take $c=1/4$.
+  The inverse shear then gives the corresponding physical bounds.
+\end{proof}
+
+\begin{lemma}[Square integrability of the sharp majorant]
+  \label{reg:majorant}
+  \lean{BoltzmannBlowup.collision_sobolev_powers,
+    BoltzmannBlowup.Regular.cost_sobolev,
+    BoltzmannBlowup.Regular.width_radius,
+    BoltzmannBlowup.Regular.phaseMajorant,
+    BoltzmannBlowup.Regular.phaseMajorant_square_integrable,
+    BoltzmannBlowup.Regular.sharpMajorant,
+    BoltzmannBlowup.Regular.sharpMajorant_le,
+    BoltzmannBlowup.Regular.sharpMajorant_square_integrable}
+  \leanok
+  \uses{reg:coordinates,def:datum,reg:tails}
+  For every $0\le\gamma\le1$ and integer $0\le j\le\lceil s_\gamma\rceil$,
+  the majorant in Lemma~\ref{reg:tails} satisfies
+  \[
+    M_j(z):=B(V)^2D(V)^j e^{-|Y|^2/4}
+       \le 16(e+1)^9 V^{-2}e^{-|Y|^2/8}.
+  \]
+  In particular $M_j\in L^2(\dd y\,\dd v)$.
+\end{lemma}
+
+\textbf{Lean proof (C2.5d).}
+The paper checks convergence by counting powers at infinity.
+Lean also gives a single square-integrable bound for all the indicated
+orders and kernels.
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,data:log,reg:coordinates}
+  Substituting $j<s_\gamma+1$ gives the paper's power count
+  \[
+    3-4p+2aj\le -6-2\gamma+5a<0.
+  \]
+  For the common bound, $s_\gamma\le9$ gives $j\le9$, and
+  \[
+    (a+\beta)j\le a(s_\gamma+1)+10\beta
+      =\frac{5a+3+2\gamma}{2}+10\beta\le4.
+  \]
+  The logarithmic factor in $D$ gives
+  $D(V)\le(e+1)(1+|v|)^{a+\beta}$, using
+  $L(V)\le(e+1)(1+|v|)$. Hence $D(V)^j\le(e+1)^9(2V)^4$.
+  Combine this with $B(V)\le V^{-3}$ and weaken the Gaussian
+  rate to $1/8$. After squaring, translate $y$ to $Y=y+v$.
+  The Gaussian integral and $\int_{\R^3} V^{-4}\,\dd v$ are finite.
+\end{proof}
+
+\begin{corollary}[Physical derivatives evaluated along free lines]
+  \label{reg:physical-l2}
+  \lean{BoltzmannBlowup.Regular.mixed_backward,
+    BoltzmannBlowup.Regular.pulledCollisionJet,
+    BoltzmannBlowup.Regular.pulledCollisionJet_eq,
+    BoltzmannBlowup.Regular.physical_collision_derivative_L2}
+  \leanok
+  \uses{reg:coordinates,reg:tails}
+  Write $Q_t(x,v)=Q(f,f)(t,x,v)$ and
+  $A_t(h_x,h_v)=(h_x-th_v,h_v)$. For fixed phase directions
+  $h_1,\ldots,h_j$ with $j\le\lceil s_\gamma\rceil$, put
+  \begin{align*}
+    J_h(t,z)&=(\partial_{h_1}\cdots\partial_{h_j}Q_t)(y+tv,v)\\
+            &=\partial_{A_t h_1}\cdots\partial_{A_t h_j}
+               \mathcal Q(F)(t,z).
+  \end{align*}
+  Then $J_h$ is continuous on $[0,T]$ in $L^2(\dd y\,\dd v)$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{reg:jets,reg:calculus,reg:tails,reg:majorant}
+  The inverse shear $(x,v)\mapsto(x-tv,v)$ is linear at fixed $t$,
+  giving the second formula for $J_h$. Expand each direction as
+  $A_t h=h-t(h_v,0)$. Multilinearity gives a finite sum of
+  continuous moving derivatives in fixed directions with polynomial
+  coefficients in $t$. By Lemmas~\ref{reg:tails} and~\ref{reg:majorant},
+  $|J_h(t,z)|\le C_{T,j}N_h M_j(z)$ throughout the slab. The square
+  of a time difference is therefore bounded by
+  $4 C_{T,j}^2 N_h^2 M_j(z)^2$. Dominated convergence gives the
+  assertion, including the right limit at zero.
+\end{proof}
+
+\begin{lemma}[Square bounds for the nonlinear correction]
+  \label{lem:residue}
+\lean{BoltzmannBlowup.Regular.collision_differences,
+    BoltzmannBlowup.Regular.QWeight_sobolev,
+    BoltzmannBlowup.Regular.regular_remainder,
+    BoltzmannBlowup.Regular.collision_jet_majorant,
+    BoltzmannBlowup.Regular.collision_derivative_L2}
+\leanok
+\uses{reg:coordinates,reg:differences}
+Let $j\le\lceil s_\gamma\rceil$ and $m_0=6$, $m_j=2$
+for $j>0$. For increments of norm at most one,
+\[
+ |\Delta_h(F(t,z)-f_{\mathrm{in}}(z))|
+ \le C N_h V^{-m_j} e^{-|Y|^2/8}.
+\]
+For each fixed list of $j$ directions the corresponding phase
+derivative of $\mathcal Q(F)$ belongs to $L^2(\dd y\,\dd v)$
+and depends continuously on $t$ in that norm.
+\end{lemma}
+
+\textbf{Lean route (C2.5d).}
+Corollary~\ref{reg:physical-l2} evaluates physical derivatives along
+free lines. Here the fixed directions refer to $(y,v)$ after the
+change of variables. The estimate for the integrated correction
+comes directly from differences with the auxiliary weights.
+
+\begin{proof}
+\uses{reg:product,reg:jets,reg:calculus,reg:majorant}
+\leanok
+Apply the difference product estimate with $c=1/2$ and $\delta=0$.
+After extracting $N_h$ the majorant for the collision difference is
+\[
+ C(1+|Y|)^4 R^{(a+\beta)j-6} e^{-(1/2-t/4)|Y|^2}.
+\]
+The parameter bounds give $(a+\beta)j\le4$. Use $R\ge V$
+and absorb $(1+|Y|)^4$ into the Gaussian. Integrating on
+$[0,t]$ proves the assertion about the nonlinear part. Passing
+successively to derivatives in the collision difference bound gives
+a common majorant proportional to $V^{-2}e^{-|Y|^2/8}$.
+Its square is integrable by translating $y$ to $Y$ and using
+$\int_{\R^3}V^{-4}\,\dd v<\infty$.
+Joint continuity and dominated convergence give continuity in
+the square norm.
+\end{proof}
+
+We now pass from these increments to continuity at the exact
+Sobolev exponent of the datum.  The integer order
+$\lceil s_\gamma\rceil$ will be needed only for the correction $H$.
+
+\begin{definition}[Continuity in the phase norm]
+  \label{phase:continuity}
+  \lean{BoltzmannBlowup.PhaseContinuousOn,
+    BoltzmannBlowup.phaseGapDensity,
+    BoltzmannBlowup.phase_gap_integrable,
+    BoltzmannBlowup.PhaseContinuousOn.gap_integrable}
+  \leanok
+  \uses{prop:initial}
+  Use the Fourier convention of \S 2.1.  For $\zeta=(\xi,\eta)$
+  put $W_s(\zeta)=(1+|\xi|^2+|\eta|^2)^s$ and write
+  \[
+    \mathcal D_s(A,B)=
+       \int_{\R^6} W_s(\zeta)|A(\zeta)-B(\zeta)|^2\,\dd\zeta .
+  \]
+  A family $G_t$ of phase densities on a time set $S\subset\R$
+  is continuous in the phase norm if each $G_t$ belongs to
+  $L^1\cap L^2\cap H^s$ and, for every $t\in S$,
+  \[
+    \mathcal D_s(\widehat G_u,\widehat G_t)\longrightarrow 0
+        \qquad (u\to t,\ u\in S).
+  \]
+\end{definition}
+
+\textbf{Lean form (B-Phase).}
+For measurable representatives the integral is absolutely convergent
+by the bound $|A-B|^2\le 2(|A|^2+|B|^2)$.  It equals the squared
+$H^s$ distance.  The $L^1$ condition makes the classical Fourier
+transform available on each slice.
+
+\begin{lemma}[Phase energy from repeated differences]
+  \label{phase:fourier}
+  \lean{BoltzmannBlowup.phaseWeight_eq_euclidean,
+    BoltzmannBlowup.phase_energy_iff,
+    BoltzmannBlowup.PhaseDifference.increment,
+    BoltzmannBlowup.PhaseDifference.increment_fourier,
+    BoltzmannBlowup.PhaseDifference.symbol_limit,
+    BoltzmannBlowup.PhaseDifference.mode_integral,
+    BoltzmannBlowup.PhaseDifference.direction_bound,
+    BoltzmannBlowup.PhaseDifference.euclidean_bound,
+    BoltzmannBlowup.phase_difference_bound}
+  \leanok
+  \uses{phase:continuity}
+  Write $\Delta_a g(z)=g(z+a)-g(z)$ and
+  $\|e\|_\infty=\max(|e_y|,|e_v|)$ for $e=(e_y,e_v)$.
+  Let $j\in\mathbb N$, $0\le s\le j$ and $K\ge0$.
+  Suppose a measurable $g\in L^1\cap L^2$ satisfies
+  \[
+    \int_{\R^6}|\Delta_{he}^j g(z)|^2\,\dd z
+       \le K h^{2j}
+       \quad(\|e\|_\infty\le1,\ 0<h\le1).
+  \]
+  Then $g\in H^s$ with
+  $\|g\|_{H^s}^2\le C_{j,s}(K+\|g\|_2^2)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{phase:continuity,prop:initial}
+  As in Proposition~\ref{prop:initial}, Fubini identifies the
+  iterated transform with the Euclidean transform on the
+  orthogonal sum of the two three-spaces.
+  This identification preserves volume and the weight $W_s$.
+  Each Euclidean unit vector satisfies $\|e\|_\infty\le1$.
+  Translation and Plancherel give
+  \[
+    \int_{\R^6}
+    \left|\frac{e^{2\pi i h e\cdot\zeta}-1}{h}\right|^{2j}
+    |\widehat g(\zeta)|^2\,\dd\zeta \le K .
+  \]
+  As $h\downarrow0$ the modulus tends to $2\pi|e\cdot\zeta|$.
+  Fatou's lemma and $2\pi\ge1$ give the same bound with the
+  multiplier $|e\cdot\zeta|^{2j}$.  Sum over an orthonormal basis
+  and use
+  \[
+    W_s(\zeta)\le(1+|\zeta|^2)^j
+      \le C_j\left(1+\sum_{i=1}^6|\zeta_i|^{2j}\right).
+  \]
+  Plancherel bounds the constant term.
+\end{proof}
+
+\begin{lemma}[Time increments uniform in direction and scale]
+  \label{phase:increments}
+  \lean{BoltzmannBlowup.Regular.SquareBound,
+    BoltzmannBlowup.Regular.uniform_diff_at,
+    BoltzmannBlowup.Regular.uniform_diff_integral,
+    BoltzmannBlowup.Regular.SquareBound.integrable_sq,
+    BoltzmannBlowup.Regular.SquareBound.sobolev,
+    BoltzmannBlowup.Regular.SquareBound.increment,
+    BoltzmannBlowup.realPhaseFourier_sub,
+    BoltzmannBlowup.Regular.phase_continuous_of_differences}
+  \leanok
+  \uses{phase:continuity,phase:fourier}
+  Let $j\in\mathbb N$.  Suppose each $G_t$ is smooth and
+  integrable, and every phase derivative $D^iG_t$ is jointly
+  continuous on $S\times\R^6$ in the operator norm.  For
+  $i\in\{0,j\}$ suppose there is a nonnegative $A_i\in L^1$
+  such that
+  \[
+    |\Delta_{he}^i G_t(z)|^2\le h^{2i} A_i(z)
+    \quad(t\in S,\ \|e\|_\infty\le1,\ 0<h\le1).
+  \]
+  Then $G$ is continuous in the phase norm for $0\le s\le j$.
+\end{lemma}
+
+\textbf{Lean route (C2.5e).}
+The paper uses continuity of the collision derivatives in $L^2$.
+Lean also proves this continuity.  For the Sobolev conclusion it
+uses difference bounds at orders zero and $j$ on the integrated
+correction and applies the Fourier estimate at order $j$.
+
+\begin{proof}
+  \leanok
+  \uses{phase:fourier}
+  Order zero gives $G_t\in L^2$.  Integrating the order-$j$ bound
+  and applying Lemma~\ref{phase:fourier} gives $G_t\in H^s$.
+  Fix $t$ and $z$.  On the closed ball of radius $i$ about $z$
+  in the product norm, $D^iG_u-D^iG_t$ tends uniformly to zero
+  as $u\to t$ within $S$, by compactness and joint continuity.
+  Repeated use of the mean value bound therefore gives
+  \[
+     h^{-i}|\Delta_{he}^i(G_u-G_t)(z)|\longrightarrow 0
+  \]
+  uniformly over the allowed steps.  The square is bounded by
+  $4A_i(z)$.  Dominated convergence applies with $e,h$ allowed
+  to vary arbitrarily as $u\to t$.  Thus for each $\delta>0$
+  and all sufficiently close $u\in S$,
+  \[
+    \int_{\R^6}|\Delta_{he}^i(G_u-G_t)(z)|^2\,\dd z
+        \le \delta h^{2i}
+  \]
+  simultaneously for all steps and both orders.
+  By linearity of the Fourier transform the squared distance is
+  the energy of $G_u-G_t$.  Lemma~\ref{phase:fourier} bounds this
+  energy by $2C_j\delta$.
+\end{proof}
+
+\begin{lemma}[Returning from the moving coordinates]
+  \label{phase:transport}
+  \lean{BoltzmannBlowup.phaseDrift, BoltzmannBlowup.phaseDrift_add,
+    BoltzmannBlowup.measurePreserving_phaseDrift,
+    BoltzmannBlowup.integral_phaseDrift,
+    BoltzmannBlowup.phase_fourier_transport,
+    BoltzmannBlowup.phase_fourier_continuous,
+    BoltzmannBlowup.phaseWeight_drift, BoltzmannBlowup.phaseWeight_le_drift,
+    BoltzmannBlowup.IntegrablePhaseSobolev.shear,
+    BoltzmannBlowup.PhaseTime.part, BoltzmannBlowup.PhaseTime.part_split,
+    BoltzmannBlowup.PhaseTime.errorDensity,
+    BoltzmannBlowup.PhaseTime.error_tendsto,
+    BoltzmannBlowup.PhaseTime.drift_bound,
+    BoltzmannBlowup.PhaseContinuousOn.shear}
+  \leanok
+  \uses{phase:continuity}
+  Let $s\ge0$ and let $G$ be continuous in the phase norm on $S$
+  with measurable slices.  Then $t\mapsto U_tG_t$ has the same
+  property, where $U_a g(x,v)=g(x-av,v)$.
+\end{lemma}
+
+\textbf{Lean form (C2.5f).}
+Lean treats a varying profile and a varying shear together.
+The application here uses nonnegative orders and integrable Borel
+representatives, whose transforms are continuous. The next lemma
+treats a fixed profile at arbitrary real order.
+
+\begin{proof}
+  \leanok
+  \uses{phase:continuity}
+  Inverting the physical shear gives the frequency shift
+  \[
+     \widehat{U_a g}=\widehat g\circ D_a,\qquad
+     D_a(\xi,\eta)=(\xi,\eta+a\xi).
+  \]
+  Both changes of variables preserve volume, and $D_aD_b=D_{a+b}$.
+  For $|a|\le M$ the triangle inequality gives
+  \[
+    W_s(D_a\zeta)\le (2+2M^2)^s W_s(\zeta).
+  \]
+  Applying this with $-a$ gives the reverse comparison.  These
+  estimates give $U_tG_t\in L^1\cap H^s$ for each $t\in S$.
+
+  Fix $t\in S$ and put $A=\widehat G_u$, $B=\widehat G_t$.
+  To control the change in the argument of $B$, set
+  \begin{align*}
+    P(b,c)&=\min\{|b-c|^2,4|b|^2\},\\
+    E_B(a)&=\int_{\R^6} W_s(\zeta)
+        P(B(\zeta),B(D_a\zeta))\,\dd\zeta .
+  \end{align*}
+  The integrand tends to zero as $a\to0$ by continuity of $B$,
+  and is bounded by $4W_s|B|^2$.  Thus $E_B(a)\to0$ by dominated
+  convergence.  The larger of $|b|$ and $|c|$ controls
+  $|b-c|$ up to a factor two, so
+  $|b-c|^2\le P(b,c)+P(c,b)$.  Insert $B(D_u\zeta)$ between
+  $A(D_u\zeta)$ and $B(D_t\zeta)$ and apply this split to the
+  two values of $B$.  Changing variables by $D_u$ and $D_t$
+  in the respective terms gives, for $|u|,|t|\le M$,
+  \begin{align*}
+    &\mathcal D_s(A\circ D_u,B\circ D_t)\\
+    &\qquad\le 2(2+2M^2)^s
+       \bigl(\mathcal D_s(A,B)+E_B(t-u)+E_B(u-t)\bigr).
+  \end{align*}
+  Take $M=|t|+1$.  All three terms tend to zero as $u\to t$
+  within $S$.
+\end{proof}
+
+\begin{lemma}[Strong continuity at every real Sobolev order]
+  \label{phase:strong}
+  \lean{BoltzmannBlowup.phaseWeight_le_drift_abs,
+    BoltzmannBlowup.phaseWeight_drift_abs, BoltzmannBlowup.phase_drift_change,
+    BoltzmannBlowup.phase_drift_integrable, BoltzmannBlowup.phase_drift_bound,
+    BoltzmannBlowup.phaseDriftL2, BoltzmannBlowup.continuous_phaseDriftL2,
+    BoltzmannBlowup.phaseDriftL2_dist_sq, BoltzmannBlowup.phaseDrift_gap_integrable,
+    BoltzmannBlowup.phaseDrift_strong_continuity}
+  \leanok
+  \uses{phase:transport}
+  For $s\in\R$ let $A$ be any measurable Fourier profile with
+  $\int W_s|A|^2<\infty$. Then $A\circ D_t$ has finite weighted
+  square integral for every real $t$, and
+  \[
+     \mathcal D_s(A\circ D_u,A\circ D_t)\longrightarrow 0
+       \quad\text{as }u\to t .
+  \]
+\end{lemma}
+
+\textbf{Lean form (C2.5f).}
+This is the Fourier realisation of the full Sobolev space. It makes
+sense even when the corresponding spatial data have no absolutely
+convergent Fourier integral.
+
+\begin{proof}
+  \leanok
+  \uses{phase:transport,phase:continuity}
+  Taking reciprocals in the two weight comparisons gives the same
+  estimates for $s<0$ with exponent $|s|$ in the constant. In ordinary
+  $L^2$ the map $u\mapsto (W_s\circ D_{-u})^{1/2} A$ is continuous
+  by dominated convergence, since on bounded time intervals its
+  squared modulus is bounded by a constant times $W_s|A|^2$.
+  Composition with the continuously varying volume-preserving
+  shear $D_u$ is jointly continuous on $L^2$. The resulting class
+  is represented by $W_s^{1/2}(A\circ D_u)$, whose squared distance
+  to the class at $t$ is precisely the integral in the statement.
+\end{proof}
+
+\begin{proposition}[Phase Sobolev continuity before focusing]
+  \label{prop:phase}
+  \lean{BoltzmannBlowup.Regular.phase_frechet_smooth,
+    BoltzmannBlowup.Regular.residue_frechet_smooth,
+    BoltzmannBlowup.Regular.squareBound_of_decay,
+    BoltzmannBlowup.Regular.residue_squareBound,
+    BoltzmannBlowup.realPhaseFourier_add,
+    BoltzmannBlowup.IntegrablePhaseSobolev.add,
+    BoltzmannBlowup.PhaseContinuousOn.add_const,
+    BoltzmannBlowup.IsMildFixedPoint.sobolev_slab,
+    BoltzmannBlowup.PhaseContinuousOn.of_Icc,
+    BoltzmannBlowup.IsMildFixedPoint.sobolev_before}
+  \leanok
+  \uses{prop:fixed,phase:continuity}
+  The solution satisfies the phase regularity clause of Theorem~1,
+  \[
+    f\in C([0,1),H^{s_\gamma}(\R^6)).
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:initial,prop:fixed,lem:continuous,reg:jets,lem:residue,phase:increments,phase:transport}
+  On $[0,T]$ the correction $H=F-f_{\mathrm{in}}$ has integrable
+  slices by finite mass from \S 2.3 and the volume-preserving
+  change of variables along free lines. By Lemma~\ref{reg:jets},
+  all phase derivatives of $F$ in fixed directions are jointly
+  continuous. In finite dimensions the values on tuples of basis
+  vectors determine each multilinear derivative continuously in
+  operator norm. Subtracting the analytic datum therefore gives
+  smooth slices of $H$ and joint continuity of all their phase
+  derivatives in that norm.
+
+  Take $j=\lceil s_\gamma\rceil$ and $i\in\{0,j\}$.
+  For $i$ equal steps $he$ as in Lemma~\ref{phase:increments}, the
+  product of the step norms is at most $h^i$. Since
+  $V^{-m_i}\le V^{-2}$, Lemma~\ref{lem:residue} gives
+  \[
+    |\Delta_{he}^i H(t,z)|\le C_i h^i V^{-2}e^{-|y+v|^2/8}.
+  \]
+  Squaring gives the integrable majorants required by
+  Lemma~\ref{phase:increments},
+  \[
+      A_i(z)=C_i^2 V^{-4}e^{-|y+v|^2/4}, \qquad i\in\{0,j\}.
+  \]
+  Hence $H$ is continuous in $H^{s_\gamma}$.
+  Proposition~\ref{prop:initial} gives membership of the fixed
+  datum at this exponent.  Its transform cancels in the
+  difference of two time slices of $F=H+f_{\mathrm{in}}$.
+  Apply Lemma~\ref{phase:transport} to obtain continuity of
+  $f(t)=U_tF(t)$ on $[0,T]$.  Every $t\in[0,1)$ admits a
+  choice $t<T<1$, which gives the claim on the half-open interval.
+\end{proof}
+
+\begin{lemma}[Material and spatial forms of the Boltzmann equation]
+  \label{lem:pde}
+  \lean{BoltzmannBlowup.collisionRhs,
+    BoltzmannBlowup.IsMildFixedPoint.derivWithin_line,
+    BoltzmannBlowup.IsMildFixedPoint.equation_before,
+    BoltzmannBlowup.IsMildFixedPoint.pdeWithin,
+    BoltzmannBlowup.IsMildFixedPoint.pde, BoltzmannBlowup.focused_pde}
+  \leanok
+  \uses{def:kernel,def:datum,prop:fixed}
+  On every free line and each $[0,T]$, for $t\in[0,T]\setminus\{1\}$,
+  \[
+    \frac{\dd}{\dd t}f(t,y+tv,v)=Q(f,f)(t,y+tv,v).
+  \]
+  For all $0\le t<1$ and $x,v\in\R^3$ the solution satisfies
+  (1.1) in the form
+  \[
+    \partial_t f(t,x,v)+v\cdot\nabla_x f(t,x,v)
+       =Q^+(f,f)(t,x,v)-f(t,x,v)\nu_f(t,x,v).
+  \]
+  Time derivatives at the endpoints are taken from within the
+  respective time intervals.
+\end{lemma}
+
+\textbf{Lean form (B-PDE).}
+Lean proves the equation along characteristics even after the
+focus and the classical equation throughout the pre-focus interval.
+At $t=0$ only the time derivative is one-sided.
+
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,lem:continuous,prop:smooth}
+  By \S 2.3 the gain and full loss $f\nu_f$ are integrable
+  in time on $[0,\infty)$ along every free line.  Away from $t=1$
+  the partner Gaussian gives local domination.  Joint continuity
+  of $f$ therefore gives continuity of both terms there.
+  Differentiate the integrated equation from time zero by the
+  fundamental theorem of calculus.
+
+  For $0\le t<1$, fix $(x,v)$ and take $y=x-tv$.  By
+  Proposition~\ref{prop:smooth} the joint differential of $f$
+  within the time slab exists.  Its value on the tangent
+  $(1,v,0)$ to the line is the sum of its values on $(1,0,0)$
+  and $(0,v,0)$.  The latter is $v\cdot\nabla_x f$.
+  At an interior time the derivative within the interval
+  is the ordinary derivative.
+\end{proof}

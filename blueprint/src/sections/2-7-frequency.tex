@@ -1,0 +1,331 @@
+\section{The leading term of the collision frequency}
+\label{prof:leading}
+
+\begin{definition}[Angular attenuation at the focus]
+  \label{prof:angle}
+  \lean{BoltzmannBlowup.Ray, BoltzmannBlowup.rayAttenuation,
+    BoltzmannBlowup.attenuationArea, BoltzmannBlowup.profileCoefficient}
+  \leanok
+  \uses{def:kernel,def:mild}
+  Denote the spatial density at $(t,x)$ by
+  $\rho_f(t,x)=\int_{\R^3}f(t,x,w)\,\dd w$.  For
+  $\omega\in\mathbb S^2$ define
+  \[
+    A(\omega)=
+    \begin{cases}
+      1 & \gamma<1,\\
+      \exp\left(-\displaystyle\int_0^\infty
+           \rho_f(1,-\lambda\omega)\,\dd\lambda\right) & \gamma=1 .
+    \end{cases}
+    \qquad
+    I_A=\int_{\mathbb S^2} A(\omega)\,\dd\omega .
+  \]
+  The last integral uses surface area measure, of total mass $4\pi$.
+  The common coefficient in the frequency is $\eps I_A/(1-q)$.
+\end{definition}
+
+\begin{lemma}[Attenuation on a fast incoming ray]
+  \label{prof:ray}
+  \lean{BoltzmannBlowup.GasBall.attenuation_tail,
+    BoltzmannBlowup.attenuation_fibre_rescale,
+    BoltzmannBlowup.ray_prefactor_limit,
+    BoltzmannBlowup.GasBall.ray_integrand_bound,
+    BoltzmannBlowup.lossKernel_atTop,
+    BoltzmannBlowup.attenuation_atTop_of_lt_one,
+    BoltzmannBlowup.hardFibre_eq_ray, BoltzmannBlowup.hardFibre_tendsto,
+    BoltzmannBlowup.focus_density_ray_integrable,
+    BoltzmannBlowup.ray_attenuation_limit,
+    BoltzmannBlowup.ray_attenuation_bounds,
+    BoltzmannBlowup.ray_attenuation_measurable,
+    BoltzmannBlowup.attenuation_area_pos, BoltzmannBlowup.direction_integral_lower,
+    BoltzmannBlowup.hard_density_ray, BoltzmannBlowup.attenuation_atTop_hard}
+  \leanok
+  \uses{prof:angle,prop:fixed,lem:continuous,lem:line,lem:tail}
+  Fix $\omega\in\mathbb S^2$.  Suppose $r\to\infty$, $x\to0$,
+  $0\leq t\leq1$ and $(1-t)r\to0$.  Then
+  \[
+    E_f(0,t)(x,r\omega)\longrightarrow A(\omega),
+    \qquad e^{-8192\eps}\leq A(\omega)\leq1 .
+  \]
+  The density integral in the hard-sphere case is finite. In all cases
+  $I_A\geq4\pi e^{-8192\eps}>0$.
+\end{lemma}
+
+\textbf{Lean proof (C2.7a).}
+The paper first restricts the partner bracket to $U\leq M$.  The
+formalisation proves the corresponding estimates and takes the limit
+using a separate argument for each of the two regimes of $\gamma$.
+The hard-sphere limit also holds for signed Borel inputs dominated
+in absolute value by a constant multiple of the envelope on $[0,2]$,
+provided they are continuous at every point of the time-one slice.
+
+\begin{proof}
+  \leanok
+  \uses{prof:angle,prop:fixed,lem:continuous,lem:line,lem:tail}
+  The part $U>M$ of the integrated loss is bounded by
+  $32\pi\sqrt\pi\,\eps/M$ by (2.3).  The substitution $\lambda=(1-u)r$
+  transforms the integrand at fixed $w$ into
+  \[
+    \frac{|r\omega-w|^\gamma}{r}
+    f\left(1-\lambda/r,\ x+(1-t)r\omega-\lambda\omega,\ w\right)
+  \]
+  on $(1-t)r\leq\lambda\leq r$.  For $U\leq M$, $r>2M$ and
+  $|x+(1-t)r\omega|\leq1$, this is bounded by
+  $4\eps e^{1-\lambda^2/8}$.  Indeed the speed factor is at most two
+  and the norm of the transported Gaussian argument is at least
+  $\lambda/2-1$.  The prefactor tends to zero for $\gamma<1$ and
+  to one for $\gamma=1$.
+
+  For $\gamma<1$ the full line estimate bounds the exponent by
+  a constant times $\int |r\omega-w|^{\gamma-1} B(U)\,\dd w$.
+  On the bounded partner region this tends to zero, and the tail
+  is uniform in $r$.  For $\gamma=1$ first take the limit in
+  $\lambda$ at each fixed $w$ by continuity at time one and Gaussian
+  domination.  The integrated fibre is bounded almost everywhere
+  by $2\eps\sqrt\pi B(U)$, now integrable in $w$.  A second application
+  of dominated convergence and Fubini give the stated density integral.
+  The line estimate bounds the attenuation between $e^{-8192\eps}$
+  and one before taking the limit, proving the bounds on the measurable
+  function $A$.
+\end{proof}
+
+\begin{definition}[Moving stencil for (2.9)]
+  \label{prof:stencil}
+  \lean{BoltzmannBlowup.parallelPoint, BoltzmannBlowup.radialVelocity,
+    BoltzmannBlowup.radialCut, BoltzmannBlowup.AdmissibleSamples,
+    BoltzmannBlowup.profileScale, BoltzmannBlowup.UniformFrequencyProfile}
+  \leanok
+  \uses{def:datum,prof:angle}
+  Choose $0<b<1/\ellg$ and put
+  \[
+    h=\tau^b,\quad\Lambda=\log(1/\tau),\quad
+    t_0=1-\tau,\quad t_1=1-\tau/2,\quad
+    x_j(t)=jh e_1+(t-t_0)v .
+  \]
+  We take $0\leq j\leq m$, $t_0\leq t\leq t_1$ and $|v|\leq1$.
+  The two cutoff values are
+  \[
+    c_0=\frac{1}{1+a},\qquad c_j=\frac ba\quad (j\geq1).
+  \]
+  For a fixed $z>0$ set $r=\tau^{-z}$ and $w=r\omega$.
+\end{definition}
+
+\begin{lemma}[Errors before normalisation]
+  \label{prof:errors}
+  \lean{BoltzmannBlowup.relative_speed_error, BoltzmannBlowup.relative_speed_error_le_one,
+    BoltzmannBlowup.speed_error_integral,
+    BoltzmannBlowup.GasBall.radial_frequency_error,
+    BoltzmannBlowup.slab_gaussian_bound,
+    BoltzmannBlowup.GasBall.small_radius_frequency,
+    BoltzmannBlowup.GasBall.large_radius_frequency,
+    BoltzmannBlowup.GasBall.truncated_frequency_error,
+    BoltzmannBlowup.IsMildFixedPoint.moving_sample_controls}
+  \leanok
+  \uses{prof:stencil,prop:fixed,lem:tail,lem:line,lem:continuous}
+  Uniformly for the moving stencil and small enough $\tau$,
+  \[
+    \left|\nu_f(t,x_j(t),v)
+    -\int_{1\leq |w|\leq\tau^{-2}} |w|^\gamma f(t,x_j(t),w)\,\dd w
+    \right|\leq C\eps
+  \]
+  with a numerical $C$.
+\end{lemma}
+
+\textbf{Lean proof (C2.7b).}
+The relative speed estimate holds even for $0<|w|<2$ and retains
+a factor $|v|$ for general observers. For $|v|\leq1$ the error is
+also bounded by one for every $w$, by subadditivity of the power.
+
+\begin{proof}
+  \leanok
+  \uses{prof:stencil,prop:fixed,lem:tail,lem:line,lem:continuous}
+  For $a'\geq0$ the power $(a')^\gamma$ lies between $a'$ and one.
+  For $w\ne 0$, take $a'=|v-w|/|w|$ and use the reverse triangle inequality to obtain
+  \[
+    \big||v-w|^\gamma-|w|^\gamma\big|\leq |v|\,|w|^{\gamma-1}.
+  \]
+  The omitted singleton has measure zero. At $t\ne 1$ estimate (2.3)
+  with $M=1$, $v=0$ bounds the integrated error by $32\pi\eps |v|$.  For $r<1$ the radial integrand is
+  bounded by $2\eps$.  For small $\tau$ the sample positions
+  satisfy $|x_j(t)|\leq m\tau^b+\tau\leq 1$.  Then
+  \[
+     e^{-|x_j(t)+(1-t)w|^2}\leq e^{1-\tau^2r^2/8}.
+  \]
+  When $r>\tau^{-2}$ the same exponent estimate gives
+  $U\leq9\exp(|x_j(t)+(1-t)w|^2)$.  Thus the radial integrand
+  there is at most $18\eps U^{-4}$, which is integrable.
+\end{proof}
+
+\begin{lemma}[Width and Gaussian cutoffs]
+  \label{prof:gaussian}
+  \lean{BoltzmannBlowup.profile_cutoff_gap,
+    BoltzmannBlowup.parallel_displacement, BoltzmannBlowup.central_displacement,
+    BoltzmannBlowup.width_asymptotic, BoltzmannBlowup.radial_width_limit,
+    BoltzmannBlowup.sample_gaussian_cutoff, BoltzmannBlowup.outer_ray_gaussian_limit,
+    BoltzmannBlowup.IsMildFixedPoint.sample_attenuation_limit,
+    BoltzmannBlowup.NegligibleGain.ray_limit,
+    BoltzmannBlowup.IsMildFixedPoint.sample_ray_limit}
+  \leanok
+  \uses{prof:stencil,prof:ray,prof:remainder,prop:fixed}
+  One has $0<c_1<c_0<1$.  For each fixed $z>0$,
+  $D(U)\sim\tau^{-az}(\Lambda z)^\beta$.
+  Along every admissible choice of $t$ and $v$, for each $\omega$,
+  \[
+    \frac{f(t,x_j(t),r\omega)}{\eps B(U)}
+      \longrightarrow
+    \begin{cases}
+       A(\omega) & z<c_j,\\
+       0 & z>c_j .
+    \end{cases}
+  \]
+  We exclude $z=c_j$ and, for $j>0$, the possible crossing $z=1-b$.
+  For $z>1$ the broader envelope divided by $B(U)$ also tends to zero.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prof:stencil,prof:ray,prof:remainder,prop:fixed}
+  The condition on $b$ gives $b/a<1/(1+a)$ and $b/a<1-b$.
+  Since $U/r\to1$ and $L(U)/\log r\to1$, the width has the
+  claimed equivalent.  The central displacement has size
+  $\tau^{1-z}$ up to constants.  For $j>0$ and $z\neq1-b$ the
+  larger of $\tau^b$ and $\tau^{1-z}$ dominates.  Indeed
+  $(1-t)r$ lies between $\tau^{1-z}/2$ and $\tau^{1-z}$,
+  and the extra displacement $(t-t_0)v$ is $O(\tau)$.
+  Multiplying by $D(U)$ makes the resulting length tend to zero
+  for $z<c_j$ and to infinity for $z>c_j$.  This determines the
+  Gaussian cutoff in the transported datum.  For $z<1$ we have
+  $x_j(t)\to0$ and $(1-t)r\to0$, so Lemma~\ref{prof:ray} determines
+  the attenuation.  Above the cutoff its upper bound by one is enough.
+  Finally $G/(\eps B(U))\to0$ by Lemma~\ref{prof:remainder}.
+\end{proof}
+
+\begin{lemma}[Polar density and domination]
+  \label{prof:integrand}
+  \lean{BoltzmannBlowup.velocity_polar, BoltzmannBlowup.exterior_log_integral,
+    BoltzmannBlowup.exterior_velocity_integral, BoltzmannBlowup.frequency_polar,
+    BoltzmannBlowup.rescaledWeight, BoltzmannBlowup.rescaled_weight_bound,
+    BoltzmannBlowup.rescaled_weight_limit, BoltzmannBlowup.relative_multiplier_bound,
+    BoltzmannBlowup.relative_multiplier_limit, BoltzmannBlowup.profile_gaussian_bound,
+    BoltzmannBlowup.profileRayTerm, BoltzmannBlowup.profile_ray_term_limit,
+    BoltzmannBlowup.profileMajorant, BoltzmannBlowup.profile_majorant_integrable,
+    BoltzmannBlowup.profile_ray_term_bound, BoltzmannBlowup.profile_ray_term_measurable}
+  \leanok
+  \uses{prof:stencil,prof:gaussian,prop:fixed}
+  In the variable $z>0$ the radial weight satisfies
+  \[
+    \frac{r^{2+\gamma}B(U)\,\dd r}{\Lambda^{1-q}}
+      =M_\tau(z)\,\dd z,\qquad
+    M_\tau(z)=\left(\frac rU\right)^p\left(\frac{\Lambda}{L(U)}\right)^q
+      \leq z^{-q}.
+  \]
+  For every $z>0$ we have $M_\tau(z)\to z^{-q}$.
+  The part of $\nu_f(t,x_j(t),v)/(\eps\Lambda^{1-q})$ from $r>1$
+  is the integral on $(0,\infty)\times\mathbb S^2$ of
+  \[
+    \frac{f(t,x_j(t),r\omega)}{\eps B(U)}
+    \left(\frac{|v-r\omega|}{r}\right)^\gamma M_\tau(z)
+  \]
+  against $\dd z\,\dd\omega$.  For all sufficiently small $\tau$
+  this measurable integrand is bounded by $4e^4 z^{-q} e^{-z^2}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prof:stencil,prof:gaussian,prop:fixed}
+  Use polar coordinates followed by $r=e^{\Lambda z}$.
+  The identity follows from $\dd r=\Lambda r\,\dd z$ and
+  $p=3+\gamma$.  Since $U\geq r$ and $L(U)\geq\Lambda z$,
+  we obtain the weight bound.  The limits $r/U\to1$ and
+  $L(U)/(\Lambda z)\to1$ prove its convergence.  The relative
+  speed factor is at most two and tends to one.  To control the
+  whole positive ray, take $\Lambda\geq6$ and $|x_j(t)|\leq1$.
+  For $z\geq2$ we have
+  \[
+    |x_j(t)+(1-t)r\omega|\geq\tau r/2-1\geq z
+  \]
+  since $\tau r=\exp((z-1)\Lambda)\geq1+6(z-1)$.
+  Thus the Gaussian in $W$ is bounded by $e^4e^{-z^2}$,
+  a bound also valid for $0<z<2$.  Use $f\leq2\eps W$ and
+  $q<1$ to obtain the integrable majorant.
+\end{proof}
+
+\begin{lemma}[The finite annulus in (2.9)]
+  \label{prof:window}
+  \lean{BoltzmannBlowup.radialWindow, BoltzmannBlowup.velocity_window_polar,
+    BoltzmannBlowup.integral_log_scale, BoltzmannBlowup.window_rescaling,
+    BoltzmannBlowup.rescaledIntegrand, BoltzmannBlowup.rescaled_profile_limit,
+    BoltzmannBlowup.nonlinear_rescaled_profile_limit,
+    BoltzmannBlowup.window_error_limit, BoltzmannBlowup.moving_frequency_limit_via_window}
+  \leanok
+  \uses{prof:errors,prof:gaussian,prof:integrand,prof:angle}
+  For each admissible family $t=t(\tau)$, $v=v(\tau)$, the integral
+  \[
+    \frac{1}{\eps\Lambda^{1-q}}
+    \int_{1\leq |w|\leq\tau^{-2}} |w|^\gamma f(t,x_j(t),w)\,\dd w
+  \]
+  tends to $I_A c_j^{1-q}/(1-q)$. The normalised difference from the
+  full collision frequency tends to zero.
+\end{lemma}
+
+\textbf{Lean route (C4).}
+This gives the finite-interval argument in the paper. The next lemma
+also proves the limit by integrating on the entire positive radial axis.
+
+\begin{proof}
+  \leanok
+  \uses{prof:errors,prof:gaussian,prof:integrand,prof:angle}
+  In polar coordinates substitute $r=\tau^{-z}$ and $\dd r=r\Lambda\,\dd z$.
+  The boundary spheres have zero volume. For $0<z<2$, write
+  $U=(1+r^2)^{1/2}$. The new integrand with respect to $\dd z\,\dd\omega$ is
+  \[
+     \left(\frac{r}{U}\right)^{3+\gamma}
+     \left(\frac{\Lambda}{\log(e+U)}\right)^q
+     \frac{f(t,x_j(t),r\omega)}{\eps B(U)} .
+  \]
+  The upper barrier bounds it by $2z^{-q}$, which is integrable on
+  the finite interval. The weight tends to $z^{-q}$, and the last
+  quotient tends almost everywhere to $A(\omega)\mathbf{1}_{(0,c_j)}(z)$.
+  Dominated convergence gives the claimed integral. Divide the error
+  of Lemma~\ref{prof:errors} by $\eps\Lambda^{1-q}$ to finish.
+\end{proof}
+
+\begin{lemma}[Leading frequency profile, (2.9)]
+  \label{lem:profile}
+  \lean{BoltzmannBlowup.exterior_frequency_limit,
+    BoltzmannBlowup.moving_frequency_limit, BoltzmannBlowup.uniform_frequency_profile,
+    BoltzmannBlowup.IsMildFixedPoint.uniform_frequency_profile,
+    BoltzmannBlowup.UniformFrequencyProfile.rescaled,
+    BoltzmannBlowup.profile_coefficient_pos}
+  \leanok
+  \uses{prof:angle,prof:stencil,prof:gaussian,prof:integrand,prop:fixed}
+  For fixed $b,\gamma,\eps$, as $\tau\to0^+$,
+  \[
+    \frac{\nu_f(t,x_j(t),v)}{\eps\Lambda^{1-q}}
+    \longrightarrow\frac{I_A}{1-q}c_j^{1-q}
+  \]
+  uniformly for $0\leq j\leq m$, $t_0\leq t\leq t_1$ and $|v|\leq1$.
+\end{lemma}
+
+\textbf{Lean proof (C4).}
+Lemma~\ref{prof:window} gives the paper's proof for any admissible
+family of samples. The proof of uniformity below retains the relative
+speed and applies dominated convergence on the whole region $z>0$.
+
+\begin{proof}
+  \leanok
+  \uses{prof:angle,prof:stencil,prof:gaussian,prof:integrand,prop:fixed}
+  Fix $j$ and choose any admissible functions $t=t(\tau)$,
+  $v=v(\tau)$.  Outside the null set formed by $z=c_j$ and $z=1-b$
+  the integrand in Lemma~\ref{prof:integrand} tends to
+  $A(\omega)\mathbf{1}_{(0,c_j)}(z)z^{-q}$.
+  Integrating on the product space gives the limit because
+  $\int_0^{c_j}z^{-q}\,\dd z=c_j^{1-q}/(1-q)$.
+  The contribution from $|w|\leq1$ before normalisation is
+  $O(\eps)$ since $|v-w|^\gamma\leq2$ there.  Its normalised
+  contribution vanishes.  For any fixed tolerance choose a
+  violating sample at every scale where one exists and choose
+  $(t_0,0)$ otherwise.  The limit along this family rules out
+  violations at all sufficiently small scales.  Taking the minimum
+  of finitely many such thresholds gives uniformity in $j$.
+\end{proof}

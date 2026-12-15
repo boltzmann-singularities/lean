@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism"
+  description: >-
+    This Lean 4 formalisation constructs bounded positive solutions of the Boltzmann
+    equation in three spatial dimensions for the kernels |v − w|^γ with 0 ≤ γ ≤ 1.
+    The initial data are real analytic and can have arbitrarily small kinetic energy
+    and phase Sobolev norm at the order specified in the manuscript. Particles
+    starting near x = −v focus at the origin at time one. As that time approaches,
+    the collision frequency there tends to positive infinity and the time derivative
+    of the solution tends to negative infinity. Spatial derivatives and mixed
+    Sobolev norms become unbounded. For hard spheres, arbitrarily small H⁹ data
+    produce solutions with unbounded mixed L²_v H⁶_x norm. The solution is
+    smooth and unique among nonnegative conservative mild solutions before
+    focusing, up to almost-everywhere equality. It continues for all nonnegative
+    times as a mild solution conserving mass, momentum and energy. For Schwartz
+    data below the same envelope the solution is globally smooth. A family of
+    Gaussian truncations has uniformly controlled initial Sobolev norms and
+    arbitrarily large time derivatives at the focusing point.
+  # These fields concern the Lean project alone.
+  authors: ["Open Math Common"]
+  responsible_maintainers: ["Lukas Niebel"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.AP", "math-ph"]
+  msc2020: ["35Q20", "35B44", "76P05"]
+
+sources:
+  - title: "Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism"
+    type: "paper"
+    relationship: "formalizes"
+    id: "https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex"
+    location: "manuscript/Boltzmann-singularity-focusing.tex, SHA-256 024251aff57f0c211d5713ca4295a90455dc6842b9562cfbab604a6f0f362f33"
+    note: >-
+      The source revision is preserved verbatim in the manuscript directory.
+      Its title and SHA-256 checksum identify the version formalised here.
+
+status:
+  scope: >-
+    The compared statement combines Theorem 1 and Remarks 2–3 for one solution operator
+    for each admissible kernel and amplitude. It includes the initial regularity,
+    the classical equation before focusing, conservative mild continuation,
+    finite mass, energy, spatial second moment and absolute entropy, uniqueness
+    before time one, the singularity at zero velocity and the local and global
+    Sobolev losses. It also states the two endpoint examples and the distinction
+    between divergent density at the focus for γ = 0 and bounded density for γ > 0.
+    It includes the global moment estimate (1.5), the exact criterion for
+    divergence at a spatial maximum on the focusing line, the logarithmic
+    threshold, global smoothness for admissible Schwartz data, both estimates
+    (1.6) with uniform constants and the growth of the truncated mixed norms.
+    For classical solutions remaining rapidly decreasing on compact intervals
+    before time one, a separate argument proves the critical velocity norm
+    obstruction cited in Remark 3 for the kernels of this manuscript.
+    The proof gives pointwise uniqueness of the fixed point within the
+    construction ball on the entire future half-line. Uniqueness among general mild
+    solutions after focusing is outside the claim. The manuscript's discussion
+    of earlier literature and conjectures provides context. The project extends
+    earlier Lean work in this repository. Novelty relative to other
+    formalisations has not been established.
+  # The sole intentional challenge placeholder is excluded under v0.4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BoltzmannBlowupChallenge.finite_time_focusing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Parallel coding agents worked on the Lean proofs and documentation.
+        They used Lean 4, Lake and Mathlib to check declarations and inspected
+        axiom dependencies with Lean.
+  notes: >-
+    The project builds on earlier Lean work in this repository. Codex agents
+    completed the proofs and prepared the standalone statement, its proof,
+    verification scripts and documentation. Lean and Mathlib are pinned to
+    v4.36.0. Local checks and GitHub Actions ran the Lean builds. Comparator
+    replayed the exported proof with Lean, con-ron and NanoDa.
+
+fidelity:
+  divergences: >-
+    The formalisation fixes the common amplitude threshold at 2⁻¹⁶.
+    The compared declaration expresses the classical transport equation by
+    differentiation along free lines, using a right derivative at time zero.
+    The library also proves the gradient form. The mild equation uses separate
+    time integrability of gain and loss on almost every line. The uniqueness
+    class allows nonnegativity almost everywhere on each time slice. The proof
+    derives absolute convergence of both velocity integrals for almost every
+    time on almost every line using the moment assumptions and the integrated
+    equation. Sobolev norms use the Fourier transform with 2π in the exponential.
+    The spatial obstruction is witnessed on the first coordinate axis at zero
+    velocity. The library identifies this derivative with a component of
+    the spatial Fréchet derivative. It also proves loss of the Hölder
+    seminorm of the spatial Hessian on every fixed ball about the origin
+    for the constant kernel. The local Sobolev loss holds for every admissible cutoff, while
+    the global loss is asserted only up to the initial Sobolev order.
+    The challenge uses real cutoffs. The library proves the complex version too.
+    The proof of regularity uses differences to justify the derivatives and
+    proves convergence of the full sequence of signed iterates on compact sets.
+    The suprema in (1.5) are pointwise and their integrals are extended
+    nonnegative reals. The smoothness proof for Schwartz data estimates
+    finite differences of the fixed solution using bounded truncations of
+    the polynomial weights. In (1.6) the constants and the cutoff radius
+    are uniform in the kernel and amplitude. The last limit in Remark 3
+    is stated as eventual growth beyond every finite bound.
+    CORRESPONDENCE.md maps the claims to Lean and DEVIATIONS.md describes
+    the choices of formulation and changes in the proofs.
+
+review:
+  status: "human-and-agent-reviewed"
+  reviewers:
+    - "Lukas Niebel"
+    - "Clément Mouhot"
+    - "Independent Codex agents"
+    - "Independent Claude agents"
+  notes: >-
+    GPT-6.3 Astra obtained the mathematical proofs on 14 December 2026.
+    Lukas Niebel and Clément Mouhot reviewed the Lean formalisation, as did
+    independent Codex and Claude agents. The Codex reviewers compared the
+    statements, quantifiers and proof arguments with the TeX manuscript
+    and checked the accompanying documentation.
+
+alignment:
+  statements:
+    - source: "Theorem 1 (theo:main), Remark 2 (rem:sobolev) and Remark 3 (rem:schwartz)"
+      lean: "BoltzmannBlowupChallenge.finite_time_focusing"
+      module: "Solution"
+      status: "proved"
+      note: "The statement in Challenge.lean is the Comparator target."
+    - source: "Theorem 1 (theo:main)"
+      lean: "BoltzmannBlowup.focusingStatement_holds"
+      module: "BoltzmannBlowup.MainTheorem"
+      status: "proved"
+    - source: "Equation (1.1) (eq:boltzmann)"
+      lean: "BoltzmannBlowup.focused_pde"
+      module: "BoltzmannBlowup.MainTheorem"
+      status: "proved"
+    - source: "Theorem 1 and Remark 2, including (1.4) (eq:sobolev)"
+      lean: "BoltzmannBlowup.focusingWithSobolevLoss_holds"
+      module: "BoltzmannBlowup.MainTheorem"
+      status: "proved"
+    - source: "Theorem 1 and Remark 2, with the endpoint examples and complex cutoffs"
+      lean: "BoltzmannBlowup.theorem_one_and_remark_two"
+      module: "BoltzmannBlowup.Paper"
+      status: "proved"
+    - source: "Remark 2, hard spheres"
+      lean: "BoltzmannBlowup.hard_sphere_blowup"
+      module: "BoltzmannBlowup.MainTheorem"
+      status: "proved"
+    - source: "Remark 2 and the ensuing density observation, constant kernel"
+      lean: "BoltzmannBlowup.constant_kernel_blowup"
+      module: "BoltzmannBlowup.MainTheorem"
+      status: "proved"
+    - source: "Remark 2, loss of local spatial Hölder regularity at zero velocity"
+      lean: "BoltzmannBlowup.constant_holder_seminorm_loss"
+      module: "BoltzmannBlowup.Sobolev.HolderSeminorm"
+      status: "proved"
+    - source: "Theorem 1 and Remarks 2–3 with a common solution operator"
+      lean: "BoltzmannBlowup.theorem_one_and_remarks"
+      module: "BoltzmannBlowup.RemarkThree"
+      status: "proved"
+    - source: "Theorem 1, global conservative mild continuation"
+      lean: "BoltzmannBlowup.IsMildFixedPoint.conservativeMildOn_global"
+      module: "BoltzmannBlowup.Conservation.Velocity"
+      status: "proved"
+    - source: "Remark 3 (rem:schwartz)"
+      lean: "BoltzmannBlowup.remark_three"
+      module: "BoltzmannBlowup.RemarkThree"
+      status: "proved"
+    - source: "Equation (1.5) (eq:moment)"
+      lean: "BoltzmannBlowup.AdmissibleDatum.supMoment_le"
+      module: "BoltzmannBlowup.Moment.Iteration"
+      status: "proved"
+    - source: "Remark 3, the frequency criterion at a focusing maximum"
+      lean: "BoltzmannBlowup.AdmissibleDatum.frequency_atTop_iff_supMoment"
+      module: "BoltzmannBlowup.Criterion.Consequences"
+      status: "proved"
+    - source: "Remark 3, global classical solution for Schwartz data"
+      lean: "BoltzmannBlowup.schwartz_solution"
+      module: "BoltzmannBlowup.RemarkThree"
+      status: "proved"
+    - source: "Equation (1.6) (eq:truncation)"
+      lean: "BoltzmannBlowup.truncation_estimate"
+      module: "BoltzmannBlowup.Truncation.Derivative"
+      status: "proved"
+    - source: "Remark 3, divergence of local mixed norms for the truncations"
+      lean: "BoltzmannBlowup.truncated_mixed_limit"
+      module: "BoltzmannBlowup.Truncation.Local"
+      status: "proved"
+    - source: "Remark 3, critical norm obstruction for rapidly decreasing solutions"
+      lean: "BoltzmannBlowup.critical_norm_integral_of_frequency"
+      module: "BoltzmannBlowup.Schwartz.Criterion"
+      status: "proved"
+    - source: "Section 1.1, the compression solution"
+      lean: "BoltzmannBlowup.compression_pde"
+      module: "BoltzmannBlowup.Compression.Equation"
+      status: "proved"
+    - source: "Section 1.3, comparison of initial norms"
+      lean: "BoltzmannBlowup.datum_comparison_small"
+      module: "BoltzmannBlowup.Data.ComparisonNorms"
+      status: "proved"
+    - source: "Equation (2.8) (eq:remainder), uniform in all nonnegative times"
+      lean: "BoltzmannBlowup.IsMildFixedPoint.gain_remainder"
+      module: "BoltzmannBlowup.Remainder.Decay"
+      status: "proved"

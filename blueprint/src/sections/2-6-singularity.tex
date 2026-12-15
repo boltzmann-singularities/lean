@@ -1,0 +1,224 @@
+\section{The singularity at bounded velocities}
+\label{prof:origin}
+
+Throughout \S\S 2.6--2.8 let $f$ be the positive fixed point of
+(2.5), with $0<\eps\leq 2^{-16}$.  Write $U=(1+|w|^2)^{1/2}$,
+$V=(1+|v|^2)^{1/2}$ and $r=|w|$.  The lower coefficient in (2.6)
+is at least $c_*=e^{-1/8}$, uniformly in the kernel and amplitude.
+
+\begin{lemma}[The growing shell in \S 2.6]
+  \label{prof:shell}
+  \lean{BoltzmannBlowup.barrierFactor,
+    BoltzmannBlowup.IsMildFixedPoint.lower_barrier,
+    BoltzmannBlowup.IsMildFixedPoint.shell_lower,
+    BoltzmannBlowup.originMass, BoltzmannBlowup.origin_mass_lower,
+    BoltzmannBlowup.origin_mass_integral, BoltzmannBlowup.origin_mass_tendsto,
+    BoltzmannBlowup.IsMildFixedPoint.origin_frequency_lower}
+  \leanok
+  \uses{def:datum,prop:fixed}
+  Put $R_t=(1-t)^{-1/2}$ for $0\leq t<1$.  On $2\leq r\leq R_t$,
+  \[
+    f(t,0,w)\geq c_*e^{-37}\eps B(U).
+  \]
+  Whenever $R_t\geq2$,
+  \[
+    \nu_f(t,0,0)\geq \frac{\pi c_* e^{-37}}{12}\eps
+    \int_2^{R_t}\frac{\dd r}{r(\log r)^q},
+    \qquad q=\frac9{10}.
+  \]
+  The last integral tends to infinity as $t\to1^-$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,prop:fixed}
+  For $r\geq2$ we have $U\leq 2r$ and $L(U)=\log(e+U)\leq 3U$.
+  Since $a+\beta\leq 1$, this gives $D(U)\leq 3U\leq 6r$.
+  The exponent of the transported Gaussian satisfies
+  \[
+    (1+D(U)^2)(1-t)^2 r^2\leq 37((1-t)r^2)^2\leq37 .
+  \]
+  Apply (2.6).  Also $e+U\leq r^3$, so $L(U)\leq 3\log r$.
+  With $p=3+\gamma\leq4$ this gives
+  $r^\gamma B(U)\geq 1/(48r^3(\log r)^q)$.
+  Polar integration supplies the factor $4\pi r^2$.  A primitive
+  of the radial lower density on $r>1$ is $(\log r)^{1-q}/(1-q)$.
+\end{proof}
+
+\begin{lemma}[The gain at the origin]
+  \label{prof:gain}
+  \lean{BoltzmannBlowup.frameWeight, BoltzmannBlowup.gain_integrand_le,
+    BoltzmannBlowup.frame_integrals, BoltzmannBlowup.frame_integrable,
+    BoltzmannBlowup.static_gain_integrable, BoltzmannBlowup.origin_gain_bound,
+    BoltzmannBlowup.IsMildFixedPoint.origin_gain_bound}
+  \leanok
+  \uses{def:kernel,def:datum,prop:fixed,lem:gain}
+  The gain at $x=v=0$ is bounded by $(2\eps)^2$ times the finite
+  gain of the static profile $B$ at zero velocity.  It also satisfies
+  the numerical estimate
+  \[
+     Q^+(f,f)(t,0,0)\leq 48\eps^2\int_{\R^3} U^{-4}\,\dd w .
+  \]
+\end{lemma}
+
+\textbf{Lean proof (C1).}
+The proof of the stationary limit uses a frame adapted to the fixed
+scattering direction $\sigma$.  The numerical bound follows separately
+from the general pointwise gain estimate.
+
+\begin{proof}
+  \leanok
+  \uses{def:kernel,def:datum,prop:fixed,lem:gain}
+  Write $w=u\sigma+y$ with $y\perp\sigma$.  Using $B(V)\leq V^{-3}$
+  and the outgoing bracket product at zero velocity bounds the static
+  integrand by
+  \[
+     32(1+u^2)^{-1}(1+|y|^2)^{-3/2}.
+  \]
+  The one-dimensional and two-dimensional factors are integrable.
+  Orthogonal invariance makes the integral independent of $\sigma$,
+  and the normalised angular measure is finite.  Apply
+  $0\leq f(t,0,w)\leq2\eps B(U)$ to both outgoing factors.
+  The second estimate follows by taking $V=1$ in the general gain bound.
+\end{proof}
+
+\begin{proposition}[Pointwise breakdown, (1.3)]
+  \label{prop:sing}
+  \lean{BoltzmannBlowup.PointwiseBreakdown,
+    BoltzmannBlowup.critical_tail, BoltzmannBlowup.integral_atTop_of_barrier,
+    BoltzmannBlowup.frequency_atTop, BoltzmannBlowup.pointwiseBreakdown_holds,
+    BoltzmannBlowup.singularity_of_barriers, BoltzmannBlowup.breakdown_of_barriers,
+    BoltzmannBlowup.IsMildFixedPoint.origin_lower,
+    BoltzmannBlowup.IsMildFixedPoint.stationary,
+    BoltzmannBlowup.IsMildFixedPoint.breakdown,
+    BoltzmannBlowup.exists_mild_singularity, BoltzmannBlowup.no_C1_trace,
+    BoltzmannBlowup.density, BoltzmannBlowup.constant_frequency,
+    BoltzmannBlowup.IsMildFixedPoint.nonintegrable_at_focus,
+    BoltzmannBlowup.focused_nonintegrable_at_focus,
+    BoltzmannBlowup.IsMildFixedPoint.density_atTop,
+    BoltzmannBlowup.IsMildFixedPoint.density_bound}
+  \leanok
+  \uses{prop:fixed,lem:continuous,lem:line,lem:pde,prof:shell,prof:gain}
+  At $x=v=0$ the collision frequency tends to $+\infty$ and
+  $\partial_t f$ tends to $-\infty$ as $t\to1^-$. In particular
+  $t\mapsto f(t,0,0)$ has no $C^1$ extension across one. The integrand
+  $|w|^\gamma f(1,0,w)$ is non-integrable.  For $\gamma=0$ the
+  density itself diverges along this approach.  For $\gamma>0$ it
+  stays bounded by $2\eps\int_{\R^3} B(U)\,\dd w$ everywhere on
+  $[0,\infty)$.
+\end{proposition}
+
+\textbf{Lean proof (C1).}
+Lemma~\ref{prof:shell} gives the paper's quantitative lower bound.
+The theorem on the two limits uses a second argument by Fatou's
+lemma applied to the nonnegative free lower barrier.
+
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,lem:continuous,lem:line,lem:pde,prof:shell,prof:gain}
+  The limiting free lower barrier is at least $c_*\eps B(U)$.
+  The integral of $|w|^\gamma B(U)$ diverges by comparison with
+  the harmonic series over dyadic shells.  Fatou's lemma therefore
+  gives the first limit.  On the stationary characteristic,
+  \[
+    \partial_t f(t,0,0)=Q^+(f,f)(t,0,0)-f(t,0,0)\nu_f(t,0,0).
+  \]
+  The gain is $O(\eps^2)$ and $f(t,0,0)\geq c_*\eps B(1)>0$.
+  This proves the second limit. A $C^1$ extension would have
+  bounded derivative near one, contradicting this limit.
+  At time one the same lower barrier
+  proves non-integrability.  For the density use $|w|^0=1$ or the
+  integrability of $B(U)$ when $\gamma>0$.
+\end{proof}
+
+\begin{definition}[The high-velocity remainder]
+  \label{prof:tail}
+  \lean{BoltzmannBlowup.integratedGain, BoltzmannBlowup.gainTailValues,
+    BoltzmannBlowup.gainTail, BoltzmannBlowup.GainRecursion}
+  \leanok
+  \uses{def:mild,def:datum}
+  Let $G$ be the time-integrated gain term in (2.5), including its
+  attenuation.  With $W=B(V)e^{-|x+(1-t)v|^2}$ put
+  \[
+    H(R)=\sup_{\substack{t\geq0,\ x\in\R^3\\ V\geq R}}
+          \frac{G(t,x,v)}{W(t,x,v)} .
+  \]
+\end{definition}
+
+\begin{lemma}[The recurrence for the gain tail]
+  \label{prof:recursion}
+  \lean{BoltzmannBlowup.gainTailValues_eq,
+    BoltzmannBlowup.IsMildFixedPoint.gainTail_le,
+    BoltzmannBlowup.IsMildFixedPoint.gainTail_antitone,
+    BoltzmannBlowup.exists_fastPair, BoltzmannBlowup.FastPair.geometry,
+    BoltzmannBlowup.IsMildFixedPoint.fast_factor,
+    BoltzmannBlowup.IsMildFixedPoint.outgoing_estimate,
+    BoltzmannBlowup.small_deflection, BoltzmannBlowup.deflection_profiles,
+    BoltzmannBlowup.deflected_gaussian_bound, BoltzmannBlowup.fast_fibre_estimate,
+    BoltzmannBlowup.remainder_weight_integral,
+    BoltzmannBlowup.IsMildFixedPoint.integratedGain_recursion,
+    BoltzmannBlowup.IsMildFixedPoint.gainTail_recursion,
+    BoltzmannBlowup.radial_width_shift,
+    BoltzmannBlowup.IsMildFixedPoint.gainTail_full_recursion}
+  \leanok
+  \uses{prof:tail,prop:fixed,lem:line,lem:tail,lem:gain}
+  The function $H$ is non-increasing and $0\leq H(R)\leq 2\eps$.
+  For every $0<\delta<1/4$ and all sufficiently large $R$,
+  \[
+    H(R)\leq 8192\eps H(R/\sqrt2)+2^{20}\eps^2
+    \left(\delta^2+\frac{1}{\delta R}+
+                     \frac{1}{\delta D(R)}\right).
+  \]
+\end{lemma}
+
+\textbf{Lean proof (C3).}
+The first estimate retains $D(R/\sqrt2)$ from the faster outgoing
+velocity.  The inequality $D(R)\leq4D(R/\sqrt2)$ gives the form above.
+
+\begin{proof}
+  \leanok
+  \uses{prof:tail,prop:fixed,lem:line,lem:tail,lem:gain}
+  The supremum includes zero, attained at $t=0$, and $G\leq f\leq
+  2\eps W$.  For $V\geq R$ choose the faster outgoing velocity $z$.
+  Conservation of energy gives $(1+|z|^2)^{1/2}\geq V/\sqrt2$.
+  Writing $D_z=D((1+|z|^2)^{1/2})$, equation (2.5) yields
+  \[
+    f(u,X_u,z)\leq W(u,X_u,z)
+    \left(\eps e^{-D_z^2|X_u+(1-u)z|^2}+H(R/\sqrt2)\right).
+  \]
+  For the other outgoing factor use $2\eps W$.  The line estimate
+  (2.2) with constant $4096$ controls the recursive term.
+
+  For the extra Gaussian, split into three regions.  The restriction
+  $|w|<\delta V$ costs a factor $\delta^2$ by (2.4).  When
+  $|w|\geq\delta V$ and $|v-z|<\delta|v-w|/4$, momentum conservation
+  puts the other outgoing velocity within $|w|/2$ of $w$.  The
+  product of outgoing profiles divided by $B(V)$ is at most
+  $1024B(U)$.  Apply (2.3) with $M=\delta R$.  In the remaining
+  region integrate the extra Gaussian on the line with argument
+  $Y+(1-u)(z-v)$.  Its time integral is at most
+  $4\sqrt\pi/(\delta D_z |v-w|)$ away from the null diagonal.
+  Since $D_z\geq D(R/\sqrt2)$, the angular bound (2.4) finishes
+  the estimate.  Fubini and the supremum give the recurrence.
+\end{proof}
+
+\begin{lemma}[Uniform decay of the remainder, (2.8)]
+  \label{prof:remainder}
+  \lean{BoltzmannBlowup.radialWidth_atTop, BoltzmannBlowup.remainder_tendsto,
+    BoltzmannBlowup.IsMildFixedPoint.gainTail_decay_of_small,
+    BoltzmannBlowup.IsMildFixedPoint.gainTail_tendsto,
+    BoltzmannBlowup.IsMildFixedPoint.gain_remainder}
+  \leanok
+  \uses{prof:recursion,prop:fixed}
+  We have $H(R)\to0$ as $R\to\infty$.  Equivalently,
+  $G=o(W)$ uniformly in $t\geq0$ and $x\in\R^3$ as $V\to\infty$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prof:recursion,prop:fixed}
+  Monotonicity gives a finite nonnegative limit $H_\infty$.
+  Fix $\delta$ and send $R$ to infinity.  Since $D(R)\to\infty$,
+  the last two errors vanish.  Letting $\delta\to0^+$ then gives
+  $H_\infty\leq8192\eps H_\infty$.  Here $8192\eps\leq1/8<1$.
+\end{proof}

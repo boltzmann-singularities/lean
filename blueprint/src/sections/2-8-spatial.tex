@@ -1,0 +1,678 @@
+\section{Spatial differences}
+\label{prof:spatial-section}
+
+\begin{lemma}[Sign of the difference of characteristic derivatives]
+  \label{prof:sign}
+  \lean{BoltzmannBlowup.CharacteristicEquation.moving,
+    BoltzmannBlowup.movingSamples, BoltzmannBlowup.movingSlope,
+    BoltzmannBlowup.spatialDifference, BoltzmannBlowup.axis_coefficient_difference,
+    BoltzmannBlowup.axis_coefficient_gap, BoltzmannBlowup.profile_unit_lower,
+    BoltzmannBlowup.IsMildFixedPoint.terminal_unit_lower,
+    BoltzmannBlowup.IsMildFixedPoint.unit_gain_upper,
+    BoltzmannBlowup.moving_samples_uniform, BoltzmannBlowup.terminal_lower,
+    BoltzmannBlowup.IsMildFixedPoint.uniform_slope,
+    BoltzmannBlowup.IsMildFixedPoint.stencil_derivative_sign}
+  \leanok
+  \uses{prof:stencil,lem:profile,prop:fixed,lem:continuous,lem:pde}
+  Write $\Delta_h$ for the forward spatial difference in direction
+  $e_1$ with step $h$, and $\Delta$ for the forward difference in $j$.
+  Set
+  \[
+    F_v=f(1,0,v),\qquad L_\tau=\frac{\eps I_A}{1-q}\Lambda^{1-q},
+    \qquad a_j=c_j^{1-q}.
+  \]
+  The characteristic derivatives $g_j(t)=(\dd/\dd t) f(t,x_j(t),v)$
+  satisfy
+  \[
+    g_j(t)=-F_vL_\tau a_j+o(F_vL_\tau)
+  \]
+  uniformly on the moving stencil.  For all sufficiently small $\tau$
+  the sign is fixed throughout the time slab and unit ball, with
+  \[
+    (-1)^{m+1}(\Delta^m g)_0(t)>0 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prof:stencil,lem:profile,prop:fixed,lem:continuous,lem:pde}
+  Along the lines $x_j(t)$ we have $g_j=Q^+(f,f)-f\nu_f$.
+  The gain is $O(\eps^2)$ on the observing ball.  Continuity at
+  time one and compactness give uniform convergence of the values
+  $f(t,x_j(t),v)$ to $F_v$.  By (2.6) and $B(V)\geq1/64$ on this
+  ball we have $F_v\geq c_*\eps/64$.  Thus (2.9) and $L_\tau\to\infty$
+  give the asserted uniform expansion.  Since $a_j=a_1$ for $j>0$,
+  \[
+    (\Delta^m a)_0=(-1)^m(a_0-a_1),\qquad a_0-a_1>0 .
+  \]
+  The uniform error is eventually smaller than the leading term
+  in the difference, giving the stated sign.
+\end{proof}
+
+\begin{lemma}[Logarithmic endpoint estimate, (2.10)]
+  \label{lem:difference}
+  \lean{BoltzmannBlowup.LogDifference, BoltzmannBlowup.sample_derivative_error,
+    BoltzmannBlowup.third_gap, BoltzmannBlowup.fourth_gap,
+    BoltzmannBlowup.fifth_gap, BoltzmannBlowup.endpoint_of_deriv_lower,
+    BoltzmannBlowup.stencil_endpoint_bound,
+    BoltzmannBlowup.logarithmic_stencil_bound,
+    BoltzmannBlowup.log_difference_of_profile, BoltzmannBlowup.profileScale_atTop,
+    BoltzmannBlowup.quantitative_difference_of_profile,
+    BoltzmannBlowup.quantitative_difference,
+    BoltzmannBlowup.IsMildFixedPoint.log_difference}
+  \leanok
+  \uses{prof:angle,prof:ray,prof:stencil,prof:sign,lem:profile}
+  There exists $C_{b,\gamma}>0$ independent of $\eps$ such that,
+  for all sufficiently small $\tau>0$ and every $|v|\leq1$,
+  \[
+     \max_{i=0,1}|\Delta_h^m f(t_i,(t_i-t_0)v,v)|
+       \geq C_{b,\gamma}\eps^2\tau\Lambda^{1-q}.
+  \]
+  The threshold for $\tau$ may depend on $\eps$ and the larger
+  endpoint may depend on $v$.
+\end{lemma}
+
+\textbf{Lean proof (C2.8a).}
+The scalar mean value theorem in time gives the endpoint estimate
+directly from the signed lower bound on the derivative.  For fixed
+$\eps$, compactness gives a positive minimum of $F_v$ on $|v|\leq1$.
+This yields \texttt{log\_difference} with a positive coefficient
+that may depend on $\eps$.  The proof of
+\texttt{quantitative\_difference} uses the lower barrier in (2.6)
+to exhibit the factor $\eps^2$ uniformly over admissible amplitudes.
+
+\begin{proof}
+  \leanok
+  \uses{prof:angle,prof:ray,prof:stencil,prof:sign,lem:profile}
+  Put $d_*=a_0-a_1$.  Take $\tau$ small enough that each derivative
+  error in Lemma~\ref{prof:sign} is at most $F_vL_\tau d_*/64$.
+  For $m\in\{3,4,5\}$ the absolute binomial coefficients sum to
+  $2^m\leq32$.  Thus
+  \[
+    (-1)^{m+1}(\Delta^m g)_0(t)\geq F_v L_\tau d_*/2 .
+  \]
+  The derivative on the left, up to its sign, is that of
+  $t\mapsto \Delta_h^m f(t,(t-t_0)v,v)$.  Apply the mean value
+  theorem on the interval of length $\tau/2$.  The two endpoint
+  values differ by at least $\tau F_vL_\tau d_*/4$ in absolute
+  value, so one has modulus at least $\tau F_vL_\tau d_*/8$.
+  Now use $F_v\geq c_*\eps/64$ and $I_A\geq4\pi c_*$, where
+  $c_*=e^{-1/8}$ works for all $0<\eps\leq2^{-16}$.
+\end{proof}
+
+\begin{lemma}[Spatial mean value identity]
+  \label{prof:mvt}
+  \lean{BoltzmannBlowup.axisDelta, BoltzmannBlowup.axisDelta_deriv,
+    BoltzmannBlowup.axisDelta_mvt, BoltzmannBlowup.spatial_difference_eq_axisDelta,
+    BoltzmannBlowup.spatial_bound_of_smooth}
+  \leanok
+  \uses{prof:stencil,prop:smooth}
+  For $0<t<1$ and $h>0$ there exists $r\in[0,mh]$ such that
+  \[
+    \Delta_h^m f(t,0,0)=h^m\partial_{x_1}^m f(t,r e_1,0).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prof:stencil,prop:smooth}
+  For a smooth function $u$ of one real variable write
+  $\Delta_h u(x)=u(x+h)-u(x)$.  This operation commutes with
+  differentiation.  To pass from order $n$ to order $n+1$,
+  apply the mean value theorem to $\Delta_h^n u$ on $[x,x+h]$.
+  The resulting expression is $h\Delta_h^n u'(y)$ for some
+  $y\in(x,x+h)$.  Applying the induction hypothesis at $y$
+  gives the derivative at a point of $[x,x+(n+1)h]$.
+  Take $x=0$ and $u(r)=f(t,r e_1,0)$ and expand the recursive
+  difference for each of the three possible orders.
+\end{proof}
+
+\begin{proposition}[Spatial derivative obstruction in Theorem 1]
+  \label{prop:spatial}
+  \lean{BoltzmannBlowup.SpatialBreakdown, BoltzmannBlowup.firstAxisTrace,
+    BoltzmannBlowup.exists_derivative_mesh, BoltzmannBlowup.UniformFrequencyProfile.axis,
+    BoltzmannBlowup.expansion_of_axis_profile, BoltzmannBlowup.large_spatial_differences,
+    BoltzmannBlowup.trace_derivative_unbounded, BoltzmannBlowup.spatial_unbounded_of_profile,
+    BoltzmannBlowup.spatial_obstruction_of_profile,
+    BoltzmannBlowup.IsMildFixedPoint.spatial_obstruction}
+  \leanok
+  \uses{prof:mvt,lem:difference,lem:profile,prop:smooth}
+  Put $u_t(r)=f(t,r e_1,0)$.  For every $\delta>0$ and every
+  $M\in\R$ there are
+  $t\in(0,1)\cap(1-\delta,1)$ and $|r|<\delta$ such that
+  \[
+    |u_t^{(m)}(r)|>M .
+  \]
+\end{proposition}
+
+\textbf{Lean form and proof (B2, C2.8a).}
+The witnesses lie on the first spatial axis at zero velocity.
+The stationary argument uses the specialisation of (2.9) to $v=0$
+and the same endpoint argument as in Lemma~\ref{lem:difference}.
+For this conclusion a fixed positive lower bound on the growing
+factor $F_0L_\tau$ suffices.
+
+\begin{proof}
+  \leanok
+  \uses{prof:mvt,lem:difference,lem:profile,prop:smooth}
+  Since $m=\lfloor\ellg\rfloor+1>\ellg$, take $1/m<b<1/\ellg$.
+  At $v=0$ the endpoint estimate gives a difference of modulus at
+  least a positive constant times $\tau$ for every small $\tau$.
+  Lemma~\ref{prof:mvt} gives a point of $[0,mh]$ where the
+  corresponding derivative has modulus at least a positive constant
+  times $\tau/h^m=\tau^{1-bm}$.  This tends to infinity, while
+  $mh=m\tau^b\to0$ and both times approach one from below.
+\end{proof}
+
+\begin{corollary}[Spatial derivatives on a three-dimensional ball]
+  \label{spatial:partial}
+  \lean{BoltzmannBlowup.iteratedDeriv_firstAxisTrace,
+    BoltzmannBlowup.FocusingSolution.spatial_partial_unbounded,
+    BoltzmannBlowup.FocusingSolution.spatial_tensor_unbounded}
+  \leanok
+  \uses{thm:main,prop:spatial}
+  For the solution of Theorem~\ref{thm:main}, write $g_t(x)=f(t,x,0)$.
+  For every $0\le t<1$, integer $n\ge0$ and $r\in\R$,
+  \[
+    u_t^{(n)}(r)=D^n g_t(r e_1)[e_1,\ldots,e_1].
+  \]
+  For every $\delta>0$ and $M\in\R$ there exist
+  $t\in(0,1)\cap(1-\delta,1)$ and $x\in B_\delta(0)\subset\R^3$ with
+  \[
+    M<|\partial_{x_1}^m f(t,x,0)|\le\|D^m g_t(x)\|_{\mathrm{op}} .
+  \]
+\end{corollary}
+
+\textbf{Lean form (B2).}
+The last assertion of Theorem~1 (\texttt{theo:main}, after (1.3))
+uses the repeated first partial derivative.  The same points witness
+unboundedness of the full spatial derivative in operator norm.
+
+\begin{proof}
+  \leanok
+  \uses{thm:main,prop:spatial}
+  Theorem~\ref{thm:main} gives smoothness of $g_t$.  The map
+  $A(r)=r e_1$ is linear, so the chain rule for $u_t=g_t\circ A$
+  inserts $A(1)=e_1$ in each slot of the $n$th derivative.
+  Take $t,r$ from Proposition~\ref{prop:spatial} and put $x=A(r)$.
+  Then $|x|=|r|<\delta$.  The identity with $n=m$ gives the first
+  inequality, and the second follows since $|e_1|=1$.
+\end{proof}
+
+\subsection{Mixed Sobolev norms and the constant kernel}
+\label{sob:section}
+
+We prove Remark~2 (\texttt{rem:sobolev}), following the end of
+\S 2.8.  The large difference in (2.10) can occur at either end of
+the time interval.  The choice can depend on the velocity.  Adding
+the two squared estimates before integrating in velocity gives a lower
+bound for the sum of the squared norms.  At least one of the two times
+then gives a large norm.
+
+\begin{definition}[Mixed energy and an infinite upper limit]
+  \label{sob:norm}
+  \lean{BoltzmannBlowup.spatialTransform,
+    BoltzmannBlowup.spatialEnergy, BoltzmannBlowup.velocityEnergy,
+    BoltzmannBlowup.mixedNorm, BoltzmannBlowup.MixedBlowup,
+    BoltzmannBlowup.complexSpatialEnergy,
+    BoltzmannBlowup.complexMixedNorm, BoltzmannBlowup.ComplexMixedBlowup}
+  \leanok
+  \uses{prop:phase}
+  For an integrable real or complex phase function $g$, use the
+  spatial transform on almost every velocity slice.  When the
+  weighted squared transform is integrable, write
+  \begin{align*}
+    \widehat g_x(\xi,v)
+      &=\int_{\R^3} e^{-2\pi i x\cdot\xi} g(x,v)\,\dd x,\\
+    E_s(g,v)
+      &=\int_{\R^3}(1+|\xi|^2)^s|\widehat g_x(\xi,v)|^2\,\dd\xi,\\
+    N_s(g)^2
+      &=\int_{\R^3} E_s(g,v)\,\dd v
+        =\|g\|_{L^2_v H^s_x}^2 .
+  \end{align*}
+  Put $g_t=\chi f(t)$.  The assertion
+  $\mathcal B(f,s,\chi)$ means that the weighted squared transform
+  of $g_t$ is integrable in $(\xi,v)$ at every $0\le t<1$ and that
+  \[
+    \forall\delta>0,\quad \forall M\in\R,\quad
+    \exists t\in(0,1)\cap(1-\delta,1),\qquad N_s(g_t)>M .
+  \]
+\end{definition}
+
+\textbf{Lean form (B-Sobolev).}
+This is the neighbourhood formulation of the infinite upper limit in
+(1.4).  Lean defines $N_s$ by the square root of a product integral.
+The separate integrability clause ensures that every norm used in the
+comparison is finite.  Fubini gives the iterated formula above.
+
+\begin{lemma}[Upper limit in the extended nonnegative reals]
+  \label{sob:limsup}
+  \lean{BoltzmannBlowup.MixedBlowup.limsup_eq_top,
+    BoltzmannBlowup.ComplexMixedBlowup.limsup_eq_top}
+  \leanok
+  \uses{sob:norm}
+  For real or complex $\chi$, including $\chi=1$, the assertion
+  $\mathcal B(f,s,\chi)$ implies
+  \[
+    \limsup_{t\to1^-}N_s(\chi f(t))=+\infty
+    \quad\text{in }[0,+\infty].
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sob:norm}
+  Given $0\leq y<+\infty$, choose $y<z<+\infty$.  For each $a<1$,
+  take $\delta=1-a$ and $M=z$ in Definition~\ref{sob:norm}.
+  Some time in $(a,1)$ has norm greater than $z$.  These intervals
+  form a neighbourhood basis from the left, so the upper limit is
+  at least $z$.  This holds for every finite $y$.
+\end{proof}
+
+\begin{lemma}[Finiteness before the focus]
+  \label{sob:finite}
+  \lean{BoltzmannBlowup.slice_plancherel,
+    BoltzmannBlowup.phaseFourier_eq_fourier,
+    BoltzmannBlowup.phase_energy_iff,
+    BoltzmannBlowup.spatial_transform_sq_integrable,
+    BoltzmannBlowup.phase_to_spatial,
+    BoltzmannBlowup.spatialEnergy_integrable,
+    BoltzmannBlowup.schwartz_phase_sobolev,
+    BoltzmannBlowup.compact_phase_sobolev,
+    BoltzmannBlowup.cutoff_mixed_finite}
+  \leanok
+  \uses{sob:norm,thm:main}
+  At every $0\le t<1$, $N_s(\chi f(t))$ is finite for all
+  $s\ge0$ and $\chi\in C_c^\infty(\R^6)$ real valued.
+  Without a cutoff, $N_s(f(t))$ is finite for $0\le s\le s_\gamma$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{thm:main,prop:phase}
+  For measurable $g\in L^1\cap H^r$ and $0\le s\le r$,
+  \[
+    (1+|\xi|^2)^s\le(1+|\xi|^2+|\eta|^2)^r .
+  \]
+  Plancherel in position first gives $\widehat g_x\in L^2$.
+  Plancherel in velocity for almost every $\xi$ now transfers
+  the weighted estimate on the full transform to the partial
+  transform.  This applies to $f(t)$ by
+  Proposition~\ref{prop:phase}.  The smooth compactly supported
+  product $\chi f(t)$ is a Schwartz function on Euclidean
+  six-space.  Its Fourier transform is Schwartz as well, so its
+  phase energy is finite at every order.
+\end{proof}
+
+\begin{lemma}[A pointwise estimate for spatial differences]
+  \label{sob:fourier}
+  \lean{BoltzmannBlowup.stepMultiplier,
+    BoltzmannBlowup.stepMultiplier_le_two,
+    BoltzmannBlowup.stepMultiplier_le_linear,
+    BoltzmannBlowup.stepMultiplier_pow_le_homogeneous,
+    BoltzmannBlowup.stepMultiplier_pow_le,
+    BoltzmannBlowup.spatialEmbeddingConstant,
+    BoltzmannBlowup.weighted_frequency_bound,
+    BoltzmannBlowup.spatial_difference_fourier_bound}
+  \leanok
+  \uses{sob:norm,lem:difference}
+  Let $m=\lfloor\ellg\rfloor+1$, $0\le\eta\le m$,
+  $\eta<s-3/2$ and $h\ge0$.  For a continuous integrable real
+  function $u\in H^s(\R^3)$ and the forward difference in direction $e_1$,
+  \[
+    |\Delta_h^m u(x)|\le C_{m,s,\eta}h^\eta\|u\|_{H^s},
+    \qquad x\in\R^3 .
+  \]
+\end{lemma}
+
+\textbf{Lean form (C2.8s).}
+With the $2\pi$ Fourier convention Lean gives the homogeneous bound
+for any displacement. The inversion argument uses its inhomogeneous
+counterpart.
+
+\begin{proof}
+  \leanok
+  \uses{sob:norm}
+  The modulus of $e^{2\pi i h\xi_1}-1$ is bounded by both $2$
+  and $2\pi h|\xi|$. Splitting at $h|\xi|=1$ gives the bound
+  $(2+2\pi)^m(h|\xi|)^\eta$ for its $m$th power.  Using
+  $|\xi|\leq(1+|\xi|^2)^{1/2}$ then gives
+  \[
+    |e^{2\pi i h\xi_1}-1|^m
+    \le (2+2\pi)^m h^\eta(1+|\xi|^2)^{\eta/2}.
+  \]
+  Cauchy--Schwarz bounds the integral of
+  $(1+|\xi|^2)^{\eta/2}|\widehat u(\xi)|$ by
+  \[
+     \left(\int_{\R^3}(1+|\xi|^2)^{\eta-s}\,\dd\xi\right)^{1/2}
+        \|u\|_{H^s}.
+  \]
+  The integral is finite since $2(s-\eta)>3$.  In particular
+  $\widehat u\in L^1$.  Fourier inversion at the points of the
+  difference and the multiplier estimate give the claim, with
+  $C_{m,s,\eta}$ equal to $(2+2\pi)^m$ times the displayed
+  square root.
+\end{proof}
+
+\begin{lemma}[A common velocity ball for both differences]
+  \label{sob:cutoff}
+  \lean{BoltzmannBlowup.exists_sobolev_mesh,
+    BoltzmannBlowup.spatialStencil, BoltzmannBlowup.cutoff_stencils,
+    BoltzmannBlowup.stencilConstant, BoltzmannBlowup.spatial_stencil_bound}
+  \leanok
+  \uses{sob:norm,lem:difference}
+  Take $s>\ellg+3/2$ and a real phase function $\chi$ equal to one near
+  $(0,0)$.  Choose
+  \[
+    \ellg<\eta<\min(m,s-3/2),\qquad b=1/\eta,\qquad h=\tau^b .
+  \]
+  Write $t_0=1-\tau$, $t_1=1-\tau/2$, and
+  $x_j(t)=jh e_1+(t-t_0)v$.  There is $0<r\le1$ such that
+  for all sufficiently small $\tau>0$, all $|v|<r$ and
+  $t_0\le t\le t_1$ the cutoff is one at every
+  $(x_j(t),v)$, $0\le j\le m$.
+  For each continuous integrable real $g$ with finite spatial energy,
+  at almost every velocity,
+  \[
+    |\Delta_h^m g((t-t_0)v,v)|^2
+       \le \tau^2 C_{m,s,\eta}^2 E_s(g,v).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sob:fourier,lem:difference}
+  Both upper bounds for $\eta$ exceed $\ellg$, so $0<b<1/\ellg$.
+  Since $m\le5$, the positions have length at most $5\tau^b+\tau$
+  for $|v|\le1$.  Choose the velocity radius first within the
+  neighbourhood where $\chi=1$ and then take $\tau$ small.
+  Fubini gives integrable spatial slices of finite energy at almost
+  every velocity.  Lemma~\ref{sob:fourier} applies there and
+  $h^\eta=\tau$.
+\end{proof}
+
+\begin{lemma}[Integration over velocities]
+  \label{sob:integrated}
+  \lean{BoltzmannBlowup.IsMildFixedPoint.log_difference,
+    BoltzmannBlowup.quantitative_difference,
+    BoltzmannBlowup.integral_velocityEnergy,
+    BoltzmannBlowup.integrated_stencil_estimate,
+    BoltzmannBlowup.mixed_blowup_of_log_difference,
+    BoltzmannBlowup.focused_mixed_endpoint_lower}
+  \leanok
+  \uses{sob:cutoff,sob:finite,lem:difference}
+  Under the hypotheses of Lemma~\ref{sob:cutoff}, suppose
+  $g_t=\chi f(t)$ is continuous and integrable in phase with finite
+  spatial energy at every $0\le t<1$.  For each fixed admissible
+  amplitude, (2.10) gives $\mathcal B(f,s,\chi)$.
+
+  Fix $\gamma,s,\eta$ as in Lemma~\ref{sob:cutoff} and a real smooth
+  compactly supported cutoff equal to one near the origin.
+  There exists $K>0$ such that
+  for every admissible $\eps$ and all sufficiently small $\tau>0$,
+  \[
+    N_s(g_{1-\tau})^2+N_s(g_{1-\tau/2})^2
+       \ge K\eps^4(\log(1/\tau))^{2(1-q)} .
+  \]
+  This also holds for $\chi=1$ when $s\leq s_\gamma$.
+\end{lemma}
+
+\textbf{Lean proof (C2.8s).}
+Both arguments use \texttt{integrated\_stencil\_estimate} with a
+lower bound $\tau L$ for the larger difference, where $L\geq0$.
+For the upper limit, \texttt{log\_difference} supplies a diverging
+$L$ at fixed amplitude.  For the displayed estimate,
+\texttt{quantitative\_difference} supplies the dependence on $\eps$.
+
+\begin{proof}
+  \leanok
+  \uses{sob:cutoff,sob:finite,lem:difference}
+  Write $C=C_{m,s,\eta}$.  On $|v|<r$ the cutoff leaves both
+  differences unchanged.  Suppose their maximum in absolute value
+  is at least $\tau L$ there.  Square and apply the upper bounds at
+  both times.  Cancelling $\tau^2$ gives, for almost every such $v$,
+  \[
+     L^2\le C^2\big(E_s(g_{t_0},v)+E_s(g_{t_1},v)\big).
+  \]
+  Integrate over the ball and use nonnegativity to obtain
+  \[
+    |B_r(0)| L^2\le C^2
+         \left(N_s(g_{t_0})^2+N_s(g_{t_1})^2\right).
+  \]
+  For fixed $\eps$, take $L=c_\eps\Lambda^{1-q}$ with
+  $c_\eps>0$ from Lemma~\ref{lem:difference}.  The left side
+  tends to infinity since $q=9/10$.  For every $\delta>0$ both
+  times lie in $(0,1)\cap(1-\delta,1)$ once $\tau$ is small, and
+  the two norms cannot both remain bounded by a prescribed $M$.
+
+  For the quantitative estimate, Lemma~\ref{sob:finite} gives the
+  required finiteness.  Take $L=C_{b,\gamma}\eps^2\Lambda^{1-q}$
+  with $b=1/\eta$.  The radius $r$ and $C_{b,\gamma}$ can be fixed
+  before $\eps$.  Hence
+  \[
+    K=\frac{|B_r(0)| C_{b,\gamma}^2}{1+C^2}>0
+  \]
+  works for all admissible amplitudes.  The threshold for $\tau$
+  may still depend on $\eps$.
+\end{proof}
+
+\begin{lemma}[Complex cutoffs]
+  \label{sob:complex}
+  \lean{BoltzmannBlowup.complex_spatial_energy_integrable,
+    BoltzmannBlowup.fourier_real_part, BoltzmannBlowup.mixed_norm_re_le,
+    BoltzmannBlowup.complex_sobolev_blowup,
+    BoltzmannBlowup.focused_complex_mixed_endpoint_lower}
+  \leanok
+  \uses{sob:norm,sob:finite,sob:integrated}
+  Take $s,\eta$ as in Lemma~\ref{sob:cutoff}.  For a smooth compactly
+  supported complex cutoff $\chi$ equal to one near the origin,
+  both conclusions of Lemma~\ref{sob:integrated} hold with the
+  complex mixed norm.  The quantitative bound uses
+  the constant for $\operatorname{Re}\chi$.  In the uncut range the
+  complex norm of the real solution equals its real norm.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sob:finite,sob:integrated}
+  The Schwartz estimate gives finite energy as before.  For an
+  integrable complex function $u$ of position,
+  \[
+    2\widehat{\operatorname{Re}u}(\xi)
+       =\widehat u(\xi)+\overline{\widehat u(-\xi)}.
+  \]
+  Convexity of the squared modulus and invariance of the weight
+  and volume under reflection give
+  $N_s(\operatorname{Re}g)\le N_s(g)$ for $g=\chi f(t)$.
+  Since $f(t)$ is real,
+  $\operatorname{Re}g=(\operatorname{Re}\chi)f(t)$.  This real
+  cutoff is smooth, compactly supported and one near the origin.
+  Every time witnessing a large real norm therefore works for the
+  complex norm.  Squaring the comparison separately at $t_0$ and
+  $t_1$ and adding gives the quantitative estimate with the same
+  constant.  For $\chi=1$ the two Fourier integrands agree.
+\end{proof}
+
+\begin{lemma}[The constant kernel]
+  \label{sob:holder}
+  \lean{BoltzmannBlowup.firstAxisTrace,
+    BoltzmannBlowup.HolderBreakdown,
+    BoltzmannBlowup.third_difference_holder,
+    BoltzmannBlowup.constant_holder_breakdown_positive,
+    BoltzmannBlowup.constant_holder_breakdown,
+    BoltzmannBlowup.constant_kernel_blowup}
+  \leanok
+  \uses{lem:difference,thm:main}
+  Suppose $\gamma=0$ and put $u_t(r)=f(t,r e_1,0)$.
+  For every $\delta>0$ and $M\in\R$ there are
+  $t\in(0,1)\cap(1-\delta,1)$ and $0\leq r<r'<\delta$ with
+  \[
+    M(r'-r)^{3/4}<|u_t''(r')-u_t''(r)|.
+  \]
+\end{lemma}
+
+\textbf{Lean form (B-Holder, C2.8h).}
+Both points lie on the nonnegative half of the first axis.
+Division by the positive factor $(r'-r)^{3/4}$ gives a Hölder
+quotient exceeding $M$.
+The logarithm in (2.10) allows the endpoint $b=4/11$.
+
+\begin{proof}
+  \leanok
+  \uses{prof:mvt,lem:difference,thm:main}
+  Here $\ellg=5/2$ and $m=3$.  Take $h=\tau^{4/11}$, so
+  $h^{11/4}=\tau$ and $4/11<1/\ellg$.  For a smooth function
+  $u$, applying the mean value theorem twice to $\Delta_h u$
+  gives some $r\in[0,2h]$ with
+  \[
+      \Delta_h^3u(0)=h^2\big(u''(r+h)-u''(r)\big).
+  \]
+  Use the fixed-amplitude estimate in Lemma~\ref{lem:difference}
+  at $v=0$ and take the endpoint where the absolute difference is
+  larger.  Put $r'=r+h$.  Dividing by $h^2$ gives
+  \[
+    |u_t''(r')-u_t''(r)|\geq c_\eps\Lambda^{1-q}h^{3/4},
+    \qquad c_\eps>0 .
+  \]
+  For fixed $\eps$ the coefficient of $h^{3/4}$ eventually exceeds
+  $M$.  Both points lie in $[0,3h]$ and both times approach one
+  from the left.
+\end{proof}
+
+\begin{corollary}[Hölder seminorm of the spatial Hessian]
+  \label{sob:hessian}
+  \lean{BoltzmannBlowup.FocusingSolution.spatial_holder_bounded,
+    BoltzmannBlowup.FocusingSolution.spatial_holder_unbounded,
+    BoltzmannBlowup.focused_constant_spatial_holder,
+    BoltzmannBlowup.spatialHolderSeminorm,
+    BoltzmannBlowup.FocusingSolution.spatialHolderSeminorm_lt_top,
+    BoltzmannBlowup.FocusingSolution.spatialHolderSeminorm_limsup,
+    BoltzmannBlowup.constant_holder_seminorm_loss}
+  \leanok
+  \uses{thm:main,spatial:partial,sob:holder}
+  Fix $R>0$ and write $B_R(0)=\{x\in\R^3:|x|<R\}$.
+  For $g_t(x)=f(t,x,0)$ let $H_t(x)=D^2g_t(x)$.
+  Define \texttt{spatialHolderSeminorm} by the extended supremum
+  \[
+    S_R(t)=
+      \sup_{\substack{x,y\in B_R(0)\\x\ne y}}
+      \frac{\|H_t(x)-H_t(y)\|_{\mathrm{op}}}{|x-y|^{3/4}} .
+  \]
+  For every admissible kernel, $S_R(t)<+\infty$ at each $0\le t<1$.
+  For the constant kernel $\gamma=0$,
+  \[
+    \limsup_{t\to1^-}S_R(t)=+\infty .
+  \]
+\end{corollary}
+
+\textbf{Lean form (B-Holder).}
+For the last assertion of Remark~2 (\texttt{rem:sobolev}, after (1.4)),
+Lean takes the supremum in $[0,+\infty]$ over the open spatial ball.
+The radius stays fixed as the time approaches one.
+
+\begin{proof}
+  \leanok
+  \uses{thm:main,spatial:partial,sob:holder}
+  Fix $0\le t<1$.  By Theorem~\ref{thm:main} the third derivative
+  of $g_t$ is continuous, so its norm is bounded by some $C_{t,R}$
+  on the closed ball.  The segment between $x$ and $y$ lies in
+  this ball.  The mean value inequality gives
+  \[
+    \|H_t(x)-H_t(y)\|_{\mathrm{op}}
+       \le C_{t,R}|x-y|
+       \le C_{t,R}(2R)^{1/4}|x-y|^{3/4}.
+  \]
+  Thus $S_R(t)\le C_{t,R}(2R)^{1/4}$.
+
+  Now take $\gamma=0$.  Given $a<1$ and $M>0$, apply
+  Lemma~\ref{sob:holder} with $\delta=\min(R,1-a)$.
+  Its time $t$ lies in $(a,1)$ and the distinct points
+  $x=r'e_1$, $y=r e_1$ lie in $B_R(0)$.  By
+  Corollary~\ref{spatial:partial},
+  \[
+    |u_t''(r')-u_t''(r)|
+      =|(H_t(x)-H_t(y))[e_1,e_1]|
+      \le\|H_t(x)-H_t(y)\|_{\mathrm{op}} .
+  \]
+  Since $|x-y|=r'-r$, this pair gives $S_R(t)>M$.
+  Every left neighbourhood of one contains such a time for every
+  $M>0$, proving the infinite upper limit.
+\end{proof}
+
+\begin{lemma}[The initial norm as the amplitude decreases]
+  \label{sob:initial}
+  \lean{BoltzmannBlowup.phaseSobolevNorm, BoltzmannBlowup.phase_sobolev_scale,
+    BoltzmannBlowup.datum_phase_norm_tendsto, BoltzmannBlowup.hard_sphere_small,
+    BoltzmannBlowup.hard_small_datum}
+  \leanok
+  \uses{def:datum,prop:initial}
+  Denote the datum (1.2) at amplitude $\eps$ by $f_{\rm in}^{\eps}$.
+  For each fixed $\gamma$,
+  \[
+    \lim_{\eps\to0^+}\|f_{\rm in}^{\eps}\|_{H^{s_\gamma}(\R^6)}=0.
+  \]
+  For hard spheres the datum belongs to $H^9$ at every real amplitude,
+  and the limit is in the $H^9$ norm.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prop:initial}
+  By Proposition~\ref{prop:initial}, the norm $A$ at unit amplitude
+  is finite.  The datum at amplitude $\eps$ is $\eps$ times the
+  datum at amplitude one.  By linearity of the Fourier transform
+  its norm is $|\eps|A$, which tends to zero as $\eps\to0^+$.
+  For $\gamma=1$ the index is $s_1=9$.  Given $\rho>0$, the choice
+  $\eps=\min(2^{-16},\rho/(A+1))$ gives $\eps A<\rho$.
+\end{proof}
+
+\begin{theorem}[Remark 2, mixed Sobolev loss]
+  \label{thm:sobolev}
+  \lean{BoltzmannBlowup.local_sobolev_blowup,
+    BoltzmannBlowup.global_sobolev_blowup,
+    BoltzmannBlowup.sobolev_gap, BoltzmannBlowup.sobolev_window_iff,
+    BoltzmannBlowup.SpatialSobolevBreakdown,
+    BoltzmannBlowup.spatial_sobolev_breakdown,
+    BoltzmannBlowup.FocusingWithSobolevLoss,
+    BoltzmannBlowup.focused_sobolev_loss,
+    BoltzmannBlowup.focused_complex_sobolev_loss,
+    BoltzmannBlowup.focusingWithSobolevLoss_holds,
+    BoltzmannBlowup.RemarkTwo, BoltzmannBlowup.focused_remark_two,
+    BoltzmannBlowup.theorem_one_and_remark_two,
+    BoltzmannBlowup.hard_mixed_blowup, BoltzmannBlowup.hard_sphere_blowup}
+  \leanok
+  \uses{sob:norm,thm:main}
+  For the same solution as in Theorem~\ref{thm:main}, every real
+  or complex $\chi\in C_c^\infty(\R^6)$ equal to one near the origin and
+  every $s>\ellg+3/2$ satisfy (1.4),
+  \[
+      \limsup_{t\to1^-}\|\chi f(t)\|_{L^2_v H^s_x}=+\infty .
+  \]
+  The norm is finite at every earlier time.  Both conclusions
+  hold with $\chi=1$ when $\ellg+3/2<s\le s_\gamma$.
+  This interval is nonempty exactly for $\gamma>1/8$.
+  For hard spheres the initial $H^9$ norm can be made
+  arbitrarily small while the $L^2_v H^6_x$ norm becomes
+  unbounded.  For the constant kernel even the local
+  $C^{2,3/4}_x$ norm at $v=0$ becomes unbounded.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:main,sob:finite,sob:integrated,sob:complex,sob:limsup,sob:initial,sob:hessian}
+  Lemma~\ref{sob:finite} supplies finiteness for the real
+  cutoffs and for the uncut range.  Apply
+  Lemma~\ref{sob:integrated} to each of these choices, then
+  Lemma~\ref{sob:complex} for complex cutoffs.  Lemma~\ref{sob:limsup}
+  gives the displayed upper limit in each case.  The solution stays
+  fixed throughout.
+  Substituting $a=(2-\gamma)/3$ gives
+  \[
+    s_\gamma-\ellg-\frac32=\frac{8\gamma-1}{4-2\gamma}.
+  \]
+  For hard spheres $s_1=9$ and $\ell_1=4$, so the uncut range
+  includes $s=6$.  Lemma~\ref{sob:initial} gives arbitrarily small
+  initial $H^9$ norm.  For $\gamma=0$ the local $C^{2,3/4}$ norm
+  controls the Hessian seminorm of Corollary~\ref{sob:hessian},
+  proving the last assertion.
+\end{proof}

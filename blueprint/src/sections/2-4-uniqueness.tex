@@ -1,0 +1,469 @@
+\section{Uniqueness before focusing}
+\label{uniq:section}
+
+We prove the uniqueness clause of Theorem~1
+(\texttt{theo:main}, \S 2.4).  Write $z=(y,v)$ for an initial phase
+point, $S_t z=(y+tv,v)$ and $g^\sharp(t,z)=g(t,S_t z)$.
+The upper bound (2.6) is available for the constructed solution $f$.
+The other solution $g$ need only be a nonnegative conservative mild
+solution.  We first explain why its exceptional lines cause no problem
+when evaluating $g$ at the outgoing velocities.
+
+\begin{definition}[Competitors on a closed slab]
+  \label{uniq:competitor}
+  \lean{BoltzmannBlowup.MildLineAE,
+    BoltzmannBlowup.ConservativeMildAEOn,
+    BoltzmannBlowup.ConservativeMildAEBefore,
+    BoltzmannBlowup.AgreeOnLines}
+  \leanok
+  \uses{def:kernel,def:datum,def:mild}
+  On $[0,T]$ require $g(t)\ge0$ almost everywhere in phase space
+  and conservation of mass, momentum and energy at every time.
+  On almost every free line require the gain $Q^+(g,g)$ and the
+  full loss $g\nu_g$ to be separately integrable in time on $[0,T]$.
+  Require also the integrated equation
+  \[
+    g^\sharp(t,z)=f_{\rm in}(z)
+       +\int_0^t Q(g,g)(s,S_s z)\,\dd s
+       \qquad (0\le t\le T).
+  \]
+  On each good line this equality is required for every endpoint $t$
+  of integration.  Before focusing we require the conditions for every
+  $0\le T<1$.  Two densities agree on lines on a slab if, for almost
+  every $z$, their traces agree for \emph{every} $t\in[0,T]$.
+\end{definition}
+
+\textbf{Lean form (A-Mild, B-Unique).}
+The definition makes the local time integrability in \S 1.2 explicit.
+Absolute convergence of the velocity integrals defining the gain
+and the frequency follows below from the moment bounds and the
+equation on lines.  The competitor has no joint Borel measurability
+assumption or prescribed values outside the interval of comparison.
+
+\begin{lemma}[One exceptional set of lines]
+  \label{uniq:version}
+  \lean{BoltzmannBlowup.MildLineAE.continuousOn,
+    BoltzmannBlowup.ConservativeMildAEOn.borel_version,
+    BoltzmannBlowup.AgreeOnLines.slice,
+    BoltzmannBlowup.AgreeOnLines.spacetime,
+    BoltzmannBlowup.AgreeOnLines.conserved}
+  \leanok
+  \uses{uniq:competitor}
+  Each competitor on $[0,T]$ agrees on lines with a jointly Borel,
+  everywhere nonnegative density $\widetilde g$.  They agree almost
+  everywhere on each time slice and in space-time on the slab.
+  The conservation laws pass to $\widetilde g$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{uniq:competitor}
+  For almost every $z$ the integral equation gives an absolutely
+  continuous trace on $[0,T]$.  Extend it by its endpoint values,
+  writing $c(t)=\max(0,\min(t,T))$ for the time used in this
+  extension.  At fixed $t$ the extended trace as a function of $z$
+  has a Borel version by finite mass and preservation of volume
+  under $S_{c(t)}$.  Choose these versions at rational times.
+  Intersect the full set of continuous traces with the countably
+  many full sets on which the rational-time values agree with the
+  chosen nonnegative versions. Take a Borel subset $A$ of this
+  intersection of full phase measure.
+
+  Keep the extended traces on $A$ and replace them by zero off $A$.
+  They are now continuous and nonnegative for every $z$.  At any real
+  time the resulting slice is the pointwise limit of Borel slices
+  at rational times.  Measurability in $z$ and continuity in $t$
+  give joint Borel measurability.  Composing with $(t,S_t^{-1}(x,v))$
+  gives $\widetilde g$.
+
+  For $t\in[0,T]$ the set $S_t A$ has full measure, so the moments
+  agree.  In space-time the measurable set of points with
+  $S_t^{-1}(x,v)\in A$ has full measure by Fubini.  Equality holds
+  throughout this set, independently of measurability of the original
+  equality set.
+\end{proof}
+
+\begin{lemma}[Changing representatives in a collision]
+  \label{uniq:collision}
+  \lean{BoltzmannBlowup.AgreeOnLines.collision_terms,
+    BoltzmannBlowup.scattered_measure_preserving,
+    BoltzmannBlowup.collision_integrands_ae_congr,
+    BoltzmannBlowup.collision_terms_ae_congr,
+    BoltzmannBlowup.collision_lines_ae_congr,
+    BoltzmannBlowup.Comparison.frequency_on_lines,
+    BoltzmannBlowup.Comparison.gain_on_lines,
+    BoltzmannBlowup.speed_le_bracket,
+    BoltzmannBlowup.ConservativeMildAEOn.representative,
+    BoltzmannBlowup.ConservativeMildAEOn.characteristic,
+    BoltzmannBlowup.ConservativeMildOn.toAE}
+  \leanok
+  \uses{def:kernel,def:mild,uniq:version,cons:exchange,cons:balance}
+  The version $\widetilde g$ satisfies the conservative mild equation
+  on $[0,T]$.  For both versions the gain and frequency integrals
+  converge absolutely at almost every time on almost every line.
+  Conversely every nonnegative Borel conservative mild solution in
+  Definition~\ref{def:mild} belongs to the competitor class.
+\end{lemma}
+
+\textbf{Lean route (C2.4e).}
+Translations of the initial phase coordinates control both outgoing
+velocity evaluations.  The collision identity for nonnegative
+integrals then gives absolute convergence of the gain.
+A separate argument applies to arbitrary changes on space-time
+null sets. The outgoing pair has the same volume measure as the
+incoming pair after averaging over the scattering direction.
+Pulling back the null set in either velocity therefore preserves
+equality almost everywhere of both collision integrands.
+
+\begin{proof}
+  \leanok
+  \uses{def:kernel,uniq:version,cons:exchange,cons:balance}
+  Set $w=v+u$.  At the point $(s,y+sv)$ the three other velocities
+  $w,v',w'$ have the form $v+b$, where respectively
+  \[
+    b=u,\qquad b=\tfrac12(u+|u|\sigma),\qquad
+    b=\tfrac12(u-|u|\sigma).
+  \]
+  The initial label of the corresponding line is $z+(-sb,b)$.
+  For fixed $s,u,\sigma$ this translation preserves phase volume.
+  Its preimage of $A$ has full measure.  Fubini applied to these
+  measurable preimages, followed by translation from $u$ to $w$,
+  gives equality of the partner densities almost everywhere in $w$
+  and of the gain integrands almost everywhere in $(w,\sigma)$,
+  for almost every $s$ on almost every line.
+
+  Fix $s\in[0,T]$.  By conservation of mass and energy, for almost
+  every $x$ the Borel slice $h(v)=\widetilde g(s,x,v)$ satisfies
+  $\int V^2 h(v)\,\dd v<\infty$, where $V^2=1+|v|^2$.
+  The estimate $|v-w|^\gamma\le 2+|v|+|w|^2$ gives absolute
+  convergence of $\nu_h(v)$ for every $v$.
+
+  For the gain put $U^2=1+|w|^2$.  Since
+  $|v-w|^\gamma\le (1+|v-w|^2)^{1/2}\le 2V^2U^2$, the pair density
+  \[
+    P(v,w)=|v-w|^\gamma h(v)h(w)
+       \le 2\big(V^2 h(v)\big)\big(U^2 h(w)\big)
+  \]
+  is integrable in $(v,w)$.  The exchange of relative directions
+  in Lemma~\ref{cons:exchange} gives the balance of
+  Lemma~\ref{cons:balance} with test function one.  As
+  $|v'-w'|=|v-w|$, this yields
+  \[
+    \int_{\R^3}\int_{\R^3}\int_{\mathbb S^2}
+       |v-w|^\gamma h(v')h(w')\,\dd\bar\sigma\,\dd w\,\dd v
+       =\iint P(v,w)\,\dd w\,\dd v<\infty .
+  \]
+  Here the integrals are nonnegative extended integrals.  Tonelli
+  now gives absolute convergence of the gain integral in $(w,\sigma)$
+  for almost every $v$.
+
+  For the Borel version the sets of $(s,x,v)$ where the respective
+  integrals converge absolutely are measurable.  As $S_s$ preserves
+  volume, Fubini gives both conclusions for almost every time on
+  almost every line.  Equality of collision integrands transfers
+  both convergence assertions from $\widetilde g$ to $g$.
+  The two gains therefore agree almost everywhere in time.  The
+  frequencies agree there too, and the density factors on the line
+  agree at every time.  Hence the full losses agree almost everywhere.
+  Separate time integrability passes from $g$ to $\widetilde g$,
+  and the corresponding time integrals agree at every endpoint.
+  The integrated equation follows for $\widetilde g$.  Conversely,
+  a Borel conservative mild solution already satisfies all the
+  competitor conditions.
+\end{proof}
+
+\begin{definition}[The quantities in the comparison]
+  \label{uniq:quantities}
+  \lean{BoltzmannBlowup.ComparisonBalance, BoltzmannBlowup.ComparisonClass,
+    BoltzmannBlowup.ComparisonLine,
+    BoltzmannBlowup.MildCharacteristic.comparisonLine,
+    BoltzmannBlowup.ComparisonData,
+    BoltzmannBlowup.Comparison.shared,
+    BoltzmannBlowup.Comparison.gap,
+    BoltzmannBlowup.Comparison.positiveGap,
+    BoltzmannBlowup.Comparison.weighted,
+    BoltzmannBlowup.Comparison.total,
+    BoltzmannBlowup.Comparison.sink,
+    BoltzmannBlowup.Comparison.majorant,
+    BoltzmannBlowup.Comparison.transported}
+  \leanok
+  \uses{def:kernel,def:mild,uniq:collision}
+  Fix $0\le T<1$ and work with Borel representatives $f,g$ on
+  $[0,T]$, with the same initial datum. For the reference solution
+  $f$, assume $0\le f\le R W$ for all real times, as in the
+  construction on $[0,\infty)$ extended by zero to negative times.
+   Here $W=B(V)e^{-|x+(1-t)v|^2}$ and $V=(1+|v|^2)^{1/2}$.
+  Put
+  \begin{align*}
+    k&=\min(f,g),\quad h=|f-g|,\quad a_+=(f-g)_+,\quad a_-=(g-f)_+,\\
+    H&=Q(f,f)-Q(k,k)+k\nu_h,\\
+    M_b(t)&=\iint V^2 b(t,x,v)\,\dd x\,\dd v,\qquad D(t)=M_h(t).
+  \end{align*}
+  The comparison uses nonnegativity, the integrated equations and
+  conservation of $M_f$ and $M_g$.  Along free lines the weighted
+  integrand for $b$ is $V^2 b^\sharp(t,z)$.
+\end{definition}
+
+\textbf{Lean form (C2.4a).}
+The Borel comparison works for any common initial datum and a
+common conserved value of the weighted mass. For (1.2) the line condition in \texttt{ComparisonData} is
+\texttt{ComparisonLine}.  It retains absolute convergence of the
+gain and frequency integrals at almost every time and the equation
+at every endpoint.  For the time integral it suffices that the
+signed source $Q(b,b)=Q^+(b,b)-b\nu_b$ be integrable on $[0,T]$
+along the line.  This follows by subtraction from the two separate
+time integrability conditions in \texttt{MildCharacteristic}.
+
+The common part is defined as $\min(f,\max(g,0))$ on all of phase
+space and time.  This agrees with $k$ on the slab and inherits the
+global bound $0\le k\le RW$ even outside it.
+
+\begin{lemma}[Positive part on a characteristic]
+  \label{uniq:positive}
+  \lean{BoltzmannBlowup.measurePreserving_scattering_neg, BoltzmannBlowup.gain_comm,
+    BoltzmannBlowup.Comparison.shared_ball,
+    BoltzmannBlowup.Comparison.positive_rhs_le,
+    BoltzmannBlowup.Comparison.gain_expansion,
+    BoltzmannBlowup.Comparison.loss_gap_expansion,
+    BoltzmannBlowup.Comparison.majorant_expansion,
+    BoltzmannBlowup.Comparison.positive_rhs_le_expanded,
+    BoltzmannBlowup.comparison_positive_integral,
+    BoltzmannBlowup.Comparison.line_comparison}
+  \leanok
+  \uses{uniq:quantities,lem:gain,lem:line}
+  On a line where both mild equations hold and the collision
+  integrals exist almost everywhere,
+  \[
+    \frac{\dd}{\dd s}a_+^\sharp(s,z)\le H^\sharp(s,z)
+    \quad\text{almost everywhere}.
+  \]
+  At points of absolute convergence the same bound has the form
+  \[
+    H=2Q^+(k,a_+)+Q^+(a_+,a_+)-a_+\nu_f+k\nu_{a_-}.
+  \]
+  If $H^\sharp(\cdot,z)$ is integrable on $[0,t]$, then
+  \[
+    V^2 a_+^\sharp(t,z)
+       \le\int_0^t V^2 H^\sharp(s,z)\,\dd s.
+  \]
+\end{lemma}
+
+\textbf{Lean route (C2.4a).}
+Lean proves the inequality in both forms. The diagonal form
+allows two direct applications of the collision identity.
+
+\begin{proof}
+  \leanok
+  \uses{uniq:quantities,lem:gain,lem:line}
+  At the velocity under consideration choose $b=g$ if $f>g$ and
+  $b=f$ otherwise.  Thus $k(v)=b(v)$, while $0\le b-k\le h$ at
+  all velocities.  Monotonicity of the gain gives
+  \[
+    Q(k,k)(v)-Q(b,b)(v)
+      \le k(v)(\nu_b(v)-\nu_k(v))\le k(v)\nu_h(v).
+  \]
+  This bounds $Q(f,f)-Q(g,g)$ by $H$ where $f>g$ and gives
+  $0\le H$ elsewhere. To expand $H$, write $f=k+a_+$ and
+  $h=a_++a_-$. The envelope for $f$ dominates both factors
+  $k,a_+$ and gives absolute convergence for their mixed gains.
+  The angular substitution $\sigma\mapsto-\sigma$ makes the two
+  mixed terms equal. In the loss use
+  $\nu_h=\nu_f-\nu_k+\nu_{a_-}$ and collect terms.
+
+  The difference of the two traces is an
+  absolutely continuous primitive with initial value zero.  Taking
+  the positive part preserves absolute continuity.  On the positive
+  set its derivative agrees almost everywhere with that of the
+  difference.  At every other point of differentiability it vanishes
+  by the minimum property.  The fundamental theorem of calculus
+  gives the weighted inequality since $V$ is constant on the line.
+\end{proof}
+
+\begin{lemma}[A uniform bound for the mixed loss]
+  \label{uniq:moment}
+  \lean{BoltzmannBlowup.Comparison.coefficient,
+    BoltzmannBlowup.Comparison.speed_le_product,
+    BoltzmannBlowup.Comparison.uniform_velocity_moment,
+    BoltzmannBlowup.Comparison.weighted_density_bound,
+    BoltzmannBlowup.Comparison.weighted_loss,
+    BoltzmannBlowup.Comparison.transported_integrable,
+    BoltzmannBlowup.Comparison.transported_integral,
+    BoltzmannBlowup.Comparison.residual_bound}
+  \leanok
+  \uses{uniq:quantities,prop:fixed}
+  For $0\le s\le T<1$ the constructed solution satisfies
+  \[
+    \int_{\R^3} V^{2+\gamma}f(s,x,v)\,\dd v
+       \le R\int_{\R^3} e^{-(1-T)^2|v|^2}\,\dd v .
+  \]
+  For a nonnegative Borel density $b$ with finite $M_b(s)$ and
+  $0\le s\le T$,
+  \[
+    M_{f\nu_b}(s)\le C_T M_b(s),\qquad
+    C_T=2R\int_{\R^3}e^{-(1-T)^2|v|^2}\,\dd v .
+  \]
+  If $M_b$ is integrable in time, the weighted mixed loss is
+  absolutely integrable also in the initial phase coordinates and
+  time.  The inequality then holds after integration up to any
+  $0\le t\le T$.
+\end{lemma}
+
+\textbf{Lean route (C2.4b).}
+The envelope gives the stated moment directly. The mixed estimate
+uses the same calculation with order three throughout $0\le\gamma\le1$.
+
+\begin{proof}
+  \leanok
+  \uses{uniq:quantities,prop:fixed}
+  For the first assertion use $V^{2+\gamma} B(V)\le1$ and integrate
+  the translated Gaussian in $v$. Put $U=(1+|w|^2)^{1/2}$.
+  Since $|v-w|\le V+U\le2VU$ and $0\le\gamma\le1$,
+  \[
+    |v-w|^\gamma\le 2 V^\gamma U^\gamma\le 2VU^2 .
+  \]
+  Together with $V^3 B(V)\le1$ this gives
+  \[
+    V^2 f\nu_b(s,x,v)
+      \le 2R e^{-|x+(1-s)v|^2}
+               \int_{\R^3} U^2 b(s,x,w)\,\dd w
+  \]
+  at almost every $x$.  Translate $v$ by $x/(1-s)$ in the
+  Gaussian and use $1-s\ge1-T>0$.  Integrating first in $v$ and
+  then in $x$ gives the bound.  The shear $S_s$ preserves phase
+  volume, so Fubini gives the time-integrated assertion.
+\end{proof}
+
+\begin{lemma}[Cancellation and absolute integrability]
+  \label{uniq:cancel}
+  \lean{BoltzmannBlowup.Conserved.weighted,
+    BoltzmannBlowup.ConservativeMildOn.comparisonData,
+    BoltzmannBlowup.Comparison.FiniteSlab,
+    BoltzmannBlowup.Comparison.finite_gap,
+    BoltzmannBlowup.Comparison.gain_balance,
+    BoltzmannBlowup.Comparison.diagonal_cancellation,
+    BoltzmannBlowup.Comparison.majorant_cancellation,
+    BoltzmannBlowup.Comparison.majorant_bound,
+    BoltzmannBlowup.Comparison.phase_source,
+    BoltzmannBlowup.Comparison.phase_shared_gap,
+    BoltzmannBlowup.Comparison.comparison_phase_refined,
+    BoltzmannBlowup.Comparison.comparison_phase}
+  \leanok
+  \uses{uniq:moment,prop:initial,prop:conservation}
+  The function $D$ is integrable on $[0,T]$. For each $s\in[0,T]$
+  the absolute integral satisfies $M_{|H|}(s)\le 4C_T M_f(s)$.
+  The signed function
+  $V^2 H^\sharp$ is absolutely integrable in time and phase, and
+  \[
+    \int_0^t M_H(s)\,\dd s=\int_0^t M_{k\nu_h}(s)\,\dd s\le C_T\int_0^t D(s)\,\dd s
+    \qquad (0\le t\le T).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{uniq:moment,prop:initial,prop:conservation}
+  The moment $M_f=M_g$ is the same finite constant by mass and
+  energy conservation.  Since $h,k\le f+g$, their moments are
+  finite and bounded in time.  Apply Lemma~\ref{uniq:moment}
+  to each of $b=f,k$ with the same density $b$ in both slots.
+  Both inherit the envelope.  This establishes weighted
+  integrability of the two diagonal losses.  The collision identity
+  with test $V^2$ gives
+  \[
+    M_{Q^+(b,b)}(s)=M_{b\nu_b}(s).
+  \]
+  The identity for nonnegative integrals proves finiteness of each
+  gain before any subtraction.  Thus the two diagonal collision
+  operators have zero weighted integral, including in characteristic
+  coordinates.  Only $k\nu_h$ remains, and Lemma~\ref{uniq:moment}
+  gives the claimed estimate. For the absolute value each
+  diagonal term contributes at most $2C_T M_b$ and the last
+  term at most $C_T D$. Since $2k+h=f+g$, we have
+  $2M_k+D=2M_f$. Adding the three bounds gives $4C_T M_f$.
+\end{proof}
+
+\begin{lemma}[The weighted discrepancy vanishes]
+  \label{uniq:gap}
+  \lean{BoltzmannBlowup.Comparison.total_gap_eq,
+    BoltzmannBlowup.Comparison.positiveMass,
+    BoltzmannBlowup.Comparison.positiveMass_integrable,
+    BoltzmannBlowup.Comparison.positiveMass_le_majorant,
+    BoltzmannBlowup.Comparison.positiveMass_comparison,
+    BoltzmannBlowup.Comparison.gap_bound,
+    BoltzmannBlowup.comparison_gronwall,
+    BoltzmannBlowup.comparison_gronwall_integrable,
+    BoltzmannBlowup.comparison_unique,
+    BoltzmannBlowup.comparison_unique_of_conservative}
+  \leanok
+  \uses{uniq:positive,uniq:cancel}
+  At every $t\in[0,T]$ we have
+  \[
+    M_{a_+}(t)\le \int_0^t M_{k\nu_h}(s)\,\dd s
+      \le 2 C_T\int_0^t M_{a_+}(s)\,\dd s,\qquad D(t)=2 M_{a_+}(t).
+  \]
+  Consequently $f(t)=g(t)$ almost everywhere in phase space.
+\end{lemma}
+
+\textbf{Lean route (C2.4c).}
+We apply the continuous form of Gr\"onwall's inequality to a
+primitive.  Only integrability in time is required of $D$.
+
+\begin{proof}
+  \leanok
+  \uses{uniq:positive,uniq:cancel}
+  Integrate $h=2a_+-(f-g)$ with weight $V^2$.  The signed last
+  term has zero integral by conservation.  Absolute integrability
+  in Lemma~\ref{uniq:cancel} permits the line estimate of
+  Lemma~\ref{uniq:positive} on almost every line, followed by
+  integration over $z$ and exchange of the two integrals.  This
+  proves the inequality for $D$.  Extend $D$ by zero and let
+  $P(t)=\int_0^t D(s)\,\dd s$.  This is continuous, with
+  $0\le P(t)\le 2 C_T\int_0^t P(s)\,\dd s$ on the slab.
+  Gr\"onwall gives $P=0$ there.  Substituting into the inequality
+  for $D$ gives $D(t)=0$ for every $t$.  The weight is strictly
+  positive, so the values agree almost everywhere on each slice.
+\end{proof}
+
+\begin{proposition}[Uniqueness before focusing]
+  \label{prop:unique}
+  \lean{BoltzmannBlowup.unique_before_focus_slice,
+    BoltzmannBlowup.unique_before_focus,
+    BoltzmannBlowup.unique_before_focus_ae_slice,
+    BoltzmannBlowup.unique_before_focus_ae,
+    BoltzmannBlowup.ConservedFromZero, BoltzmannBlowup.mild_initial_ae,
+    BoltzmannBlowup.conserved_iff_from_zero, BoltzmannBlowup.ConservativeMildAEOn.of_initial_slice,
+    BoltzmannBlowup.unique_on_slab_ae_slice,
+    BoltzmannBlowup.IsMildFixedPoint.unique_on_slab_from_zero}
+  \leanok
+  \uses{uniq:competitor,uniq:version,uniq:collision,uniq:gap,prop:fixed,prop:conservation}
+  For $0<\eps\le\eps_0$ the constructed solution agrees with
+  every nonnegative conservative mild solution with datum (1.2)
+  almost everywhere on $[0,1)\times\R^6$.  Moreover, at each
+  fixed $t\in[0,1)$ it agrees almost everywhere on $\R^6$.
+\end{proposition}
+
+\textbf{Lean form (C2.4d).}
+The additional assertion at every fixed time permits the exceptional
+phase set to depend on time. A competitor given only on $[0,T]$ for
+$T<1$ suffices on that slab. Its conservation identities may use the
+initial values of its own moments. This comparison gives no uniqueness
+beyond the focus for general conservative mild solutions.
+
+\begin{proof}
+  \leanok
+  \uses{uniq:version,uniq:collision,uniq:gap,prop:fixed,prop:conservation}
+  The fixed point has radius $R=2\eps$ and satisfies the conservative
+  mild equation on every finite interval $[0,T]$. Fix a slab $[0,T]$ before the
+  focus. The identity at zero identifies the initial slice of the
+  competitor with the datum almost everywhere. This also identifies
+  their moments, including the vector momentum. Take the Borel version
+  of the competitor from
+  Lemma~\ref{uniq:collision}.  Lemma~\ref{uniq:gap} gives equality
+  almost everywhere on each slice.  For these Borel representatives
+  the equality set is measurable, so Fubini also gives space-time
+  equality almost everywhere.  Lemma~\ref{uniq:version} transfers
+  both conclusions to the original competitor.  Taking $T=t$
+  proves the assertion for a fixed time.  The countably many slabs
+  with rational right endpoints in $[0,1)$ cover the interval,
+  giving the space-time assertion.
+\end{proof}

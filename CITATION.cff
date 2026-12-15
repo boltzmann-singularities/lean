@@ -1,0 +1,20 @@
+cff-version: "1.2.0"
+type: software
+message: "Please cite the Lean formalisation with the Git commit used."
+title: "BoltzmannBlowup — a Lean 4 formalisation of finite-time focusing"
+abstract: >-
+  A Lean 4 and Mathlib development on finite-time loss of regularity,
+  mixed Sobolev norm blow-up, global conservative mild continuation
+  and the behaviour of small Schwartz data for the Boltzmann equation
+  with hard potentials.
+authors:
+  - name: "Open Math Common"
+repository-code: "https://github.com/lukasniebel/Boltzmann_blowup"
+license: "Apache-2.0"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "Boltzmann equation"
+  - "hard potentials"
+  - "finite-time singularity"
+  - "Sobolev regularity"

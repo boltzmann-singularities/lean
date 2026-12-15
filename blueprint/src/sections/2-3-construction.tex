@@ -1,0 +1,739 @@
+\section{Construction and conservation}
+\label{cons:section}
+
+The argument in \S 2.3 has two distinct estimates.  The weighted
+supremum controls the iteration on the whole half-line $[0,\infty)$, even
+across the focusing time.  For conservation one needs a second
+estimate, since the weight itself has infinite kinetic energy.  We
+obtain it by following a quadratic collision invariant along free lines.
+
+\begin{definition}[The positive iteration, (2.5)]
+  \label{cons:map}
+  \lean{BoltzmannBlowup.weightedSup,
+    BoltzmannBlowup.weightedSup_le_iff, BoltzmannBlowup.envelope_le_profile,
+    BoltzmannBlowup.BorelGas, BoltzmannBlowup.GasBall,
+    BoltzmannBlowup.GasGap, BoltzmannBlowup.free,
+    BoltzmannBlowup.attenuation, BoltzmannBlowup.integratedGain,
+    BoltzmannBlowup.mildMap, BoltzmannBlowup.picard,
+    BoltzmannBlowup.IsMildFixedPoint,
+    BoltzmannBlowup.positiveMap, BoltzmannBlowup.IsPositiveSolution,
+    BoltzmannBlowup.solutionFor}
+  \leanok
+  \uses{def:kernel,def:datum,def:admissible,lem:line}
+  For a terminal point $(t,x,v)$ write $X_u=x-(t-u)v$.  Put
+  \[
+    W(t,x,v)=B(V)e^{-|x+(1-t)v|^2},\qquad
+    \|h\|_W=\sup_{t\ge0,\,x,v}\frac{|h(t,x,v)|}{W(t,x,v)}.
+  \]
+  Let $\mathcal B_R$ be the nonnegative Borel functions on $t\ge0$
+  with $\|h\|_W\le R$.  For $0\le u\le t$ define
+  \begin{align*}
+    f_{\rm free}(t,x,v)&=f_{\rm in}(x-tv,v),\\
+    E_h(u,t)&=\exp\left(-\int_u^t \nu_h(s,X_s,v)\dd s\right),\\
+    (\mathcal T h)(t,x,v)
+      &=E_h(0,t)f_{\rm free}(t,x,v)
+        +\int_0^t E_h(u,t)Q^+(h,h)(u,X_u,v)\dd u .
+  \end{align*}
+  Write $f^0=0$ and $f^{n+1}=\mathcal T f^n$.  A fixed point in
+  the construction satisfies $f\in\mathcal B_{2\eps}$ and
+  $\mathcal T f=f$. For a general admissible datum $g$ write
+  $\mathcal T_g$ for the same map with $g(x-tv,v)$ in place of
+  $f_{\rm free}$ and $f_g$ for its Picard limit from zero.
+\end{definition}
+
+\textbf{Lean form (A-Construction, C2.3a).}
+The map in \texttt{eq:map} returns zero at negative times.
+Since $W>0$, an upper bound for the pointwise supremum is equivalent
+to a family of inequalities at every phase point with $t\ge0$.
+The predicates \texttt{GasBall} and \texttt{GasGap} use pointwise
+inequalities at all real times.  Extend inputs by zero at negative times to make
+these global bounds hold.  Every iterate and the fixed point already
+have this extension.  The time integrals use closed intervals.  The
+value of the frequency at $s=1$ has no effect on them.
+
+\begin{lemma}[Bounds on a single line]
+  \label{cons:line}
+  \lean{BoltzmannBlowup.SmallData.lineConstant,
+    BoltzmannBlowup.GasBall.bound_on, BoltzmannBlowup.weighted_loss_ae_on,
+    BoltzmannBlowup.weighted_gain_ae_on, BoltzmannBlowup.weighted_loss_integrable_on,
+    BoltzmannBlowup.weighted_gain_integrable_on, BoltzmannBlowup.integrated_loss_nonneg_on,
+    BoltzmannBlowup.integrated_abs_loss_on,
+    BoltzmannBlowup.integrated_loss_diff_on,
+    BoltzmannBlowup.integrated_abs_gain_on,
+    BoltzmannBlowup.integrated_gain_diff_on,
+    BoltzmannBlowup.attenuation_lower_on,
+    BoltzmannBlowup.attenuation_le_one_on,
+    BoltzmannBlowup.attenuation_lipschitz_on,
+    BoltzmannBlowup.GasBall.gain_integrable,
+    BoltzmannBlowup.GasBall.loss_integrable,
+    BoltzmannBlowup.GasBall.gain_line_integrable_on,
+    BoltzmannBlowup.GasBall.loss_line_integrable_on,
+    BoltzmannBlowup.GasBall.loss_product_integrable_on,
+    BoltzmannBlowup.GasBall.gain_line_integrable_Ici,
+    BoltzmannBlowup.GasBall.loss_line_integrable_Ici,
+    BoltzmannBlowup.GasBall.loss_product_integrable_Ici,
+    BoltzmannBlowup.GasBall.loss_line_bound_Ici,
+    BoltzmannBlowup.GasBall.gain_line_bound_Ici}
+  \leanok
+  \uses{cons:map,lem:line,lem:gain}
+  Set $K=4096$.  Suppose $h,g\in\mathcal B_R$ and
+  $\|h-g\|_W\le a$.  Evaluate the integrands below at $(s,X_s,v)$
+  and write $W_*=W(t,x,v)$.  For $0\le u\le t$ one has
+  \begin{align*}
+    \int_u^t \nu_h\dd s&\le KR,&
+    \int_u^t Q^+(h,h)\dd s&\le KR^2 W_*,\\
+    e^{-KR}\le E_h(u,t)&\le1,&
+    |E_h(u,t)-E_g(u,t)|&\le Ka,\\
+    \int_u^t |Q^+(h,h)-Q^+(g,g)|\dd s&\le 2KRa W_* .
+  \end{align*}
+  The first two integral bounds also hold on $[0,\infty)$.
+  The gain and the product $h\nu_h$ are separately integrable in
+  time there on every free line. The velocity integrals for gain
+  exist at every time and those for loss exist for $s\ne1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:map,lem:line,lem:gain}
+  The transported weight is constant along the line.  The two terms
+  of (2.2) give the first two inequalities separately, with a factor
+  $R$ for each input.  The velocity integrals are controlled by the
+  instantaneous gain bound and, for $s\ne1$, by a Gaussian in the
+  partner velocity.  The bound $h\le R$ gives integrability of the
+  full loss term.  The difference of the integrated frequencies is
+  at most $Ka$ in absolute value.  Use that $r\mapsto e^{-r}$ is
+  $1$-Lipschitz on $[0,\infty)$.  For the gain difference integrate
+  the absolute values of $Q^+(h-g,h)$ and $Q^+(g,h-g)$ separately.
+\end{proof}
+
+\begin{lemma}[Image radius and Lipschitz coefficient]
+  \label{cons:contract}
+  \lean{BoltzmannBlowup.mildMap_measurable,
+    BoltzmannBlowup.GasBall.attenuation_le_global,
+    BoltzmannBlowup.GasBall.damped_gain_integrable_global,
+    BoltzmannBlowup.GasBall.integratedGain_le_on,
+    BoltzmannBlowup.GasBall.integratedGain_bound_global,
+    BoltzmannBlowup.GasBall.integratedGain_diff_global,
+    BoltzmannBlowup.mildMap_quadratic_image,
+    BoltzmannBlowup.mildMap_weighted_lipschitz,
+    BoltzmannBlowup.slabExtension, BoltzmannBlowup.slabExtension_ball,
+    BoltzmannBlowup.mildMap_slabExtension,
+    BoltzmannBlowup.mildMap_weightedSup_lipschitz,
+    BoltzmannBlowup.SmallData.threshold, BoltzmannBlowup.SmallData.threshold_smallness,
+    BoltzmannBlowup.SmallData.iteration_bounds,
+    BoltzmannBlowup.mildMap_ball,
+    BoltzmannBlowup.mildMap_contract, BoltzmannBlowup.positiveMap_measurable,
+    BoltzmannBlowup.positiveMap_ball, BoltzmannBlowup.positiveMap_contract}
+  \leanok
+  \uses{cons:map,cons:line}
+  For $\eps>0$ and $h,g\in\mathcal B_{2\eps}$ the image is Borel,
+  nonnegative, and satisfies
+  \begin{align*}
+    \|\mathcal T h\|_W &\le \eps+4K\eps^2,\\
+    \|\mathcal T h-\mathcal T g\|_W
+      &\le (5K\eps+4K^2\eps^2)\|h-g\|_W .
+  \end{align*}
+  For $0<\eps\le\eps_0=2^{-16}$ this is a self-map of
+  $\mathcal B_{2\eps}$ with Lipschitz coefficient at most $21/64$.
+  For every admissible datum at this amplitude the positive map
+  preserves the same ball and contracts by at least a factor of two.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:map,cons:line}
+  Measurability follows by parameter integration, inserting the
+  indicator of each time interval with variable endpoints.  Positivity
+  of the gain and the exponential gives nonnegativity.  For the image
+  bound use $f_{\rm free}\le\eps W$ and discard the damping.
+  Put $a=\|h-g\|_W$.  The free terms differ by at most
+  $K\eps aW$.  In the integral, first change the gain and then the
+  damping.  The two errors are bounded by $4K\eps aW$ and
+  $Ka\cdot4K\eps^2 W$, respectively.  Since $K\eps\le1/16$,
+  the image radius is at most $2\eps$ and the coefficient is at most
+  $5/16+4/256=21/64$. Extending both inputs by zero at negative
+  times leaves both images unchanged, so only the supremum on
+  $[0,\infty)$ enters this estimate. The proof uses just continuity,
+  nonnegativity and the bound by $\eps W$ on the free transport of
+  the datum, which hold for the whole admissible class.
+\end{proof}
+
+\begin{proposition}[Fixed point and barriers, (2.5)--(2.6)]
+  \label{prop:fixed}
+  \lean{BoltzmannBlowup.weighted_iteration,
+    BoltzmannBlowup.mildMap_picard_ball,
+    BoltzmannBlowup.exists_mildFixedPoint, BoltzmannBlowup.focused_isMildFixedPoint,
+    BoltzmannBlowup.IsMildFixedPoint.picard_gap,
+    BoltzmannBlowup.IsMildFixedPoint.eq_focused,
+    BoltzmannBlowup.existsUnique_mildFixedPoint,
+    BoltzmannBlowup.IsMildFixedPoint.eq_global,
+    BoltzmannBlowup.IsMildFixedPoint.bounds_global,
+    BoltzmannBlowup.IsMildFixedPoint.pos_global,
+    BoltzmannBlowup.positiveMap_picard_ball, BoltzmannBlowup.AdmissibleDatum.limit,
+    BoltzmannBlowup.AdmissibleDatum.solution, BoltzmannBlowup.IsPositiveSolution.picard_gap,
+    BoltzmannBlowup.IsPositiveSolution.eq, BoltzmannBlowup.IsPositiveSolution.bounds}
+  \leanok
+  \uses{cons:map,cons:contract,cons:line}
+  For every admissible kernel and $0<\eps\le2^{-16}$ the map
+  $\mathcal T$ has exactly one fixed point $f\in\mathcal B_{2\eps}$.
+  The iterates satisfy $\|f^n-f\|_W\le 2\eps\,2^{-n}$.
+  For all $t\ge0$ and $x,v$,
+  \[
+    0<e^{-2K\eps} f_{\rm free}(t,x,v)
+      \le f(t,x,v)\le 2\eps W(t,x,v)\le 2\eps B(V).
+  \]
+  For admissible $g$ the iterates of $\mathcal T_g$ converge at
+  the same rate to a fixed point $f_g$ with
+  \[
+    0\le e^{-2K\eps}g(x-tv,v)\le f_g(t,x,v)\le2\eps W(t,x,v).
+  \]
+\end{proposition}
+
+\textbf{Lean form (C2.3a).}
+Every fixed point of (2.5) in the ball agrees with the Picard limit
+\texttt{focused} at every point.  This uses the weighted bound
+throughout $[0,\infty)$.
+Proposition~\ref{prop:unique} compares $f$ with all nonnegative
+conservative mild solutions with the same datum, giving equality
+almost everywhere on $[0,1)$ without a weighted bound on the competitor.
+
+\begin{proof}
+  \leanok
+  \uses{cons:map,cons:contract,cons:line}
+  Use the contraction factor $1/2$.  The successive differences
+  at each point are bounded by the summable sequence
+  $2\eps\,2^{-n}W(t,x,v)$.  Completeness of $\R$ gives a pointwise
+  limit, which is Borel and stays in the closed pointwise bounds.
+  Summing the geometric tail gives weighted convergence.  The
+  contraction then implies $\mathcal T f=f$.
+
+  For any fixed point $g\in\mathcal B_{2\eps}$, apply the contraction
+  $n$ times to $0$ and $g$.  Since $\mathcal T^n g=g$, this gives
+  \[
+    |f^n(t,x,v)-g(t,x,v)|\le 2\eps\,2^{-n}W(t,x,v).
+  \]
+  Thus the same sequence converges to $g$ at every point, so $g=f$.
+  The extensions at negative times all vanish.
+  Taking $g=f$ gives the stated error estimate.  For the lower barrier
+  in (2.6) (\texttt{eq:bounds}), retain the free term in (2.5) and
+  use $E_f(0,t)\ge e^{-2K\eps}$. This gives both lower bounds
+  since (1.2) is strictly positive and a general $g$ is nonnegative.
+\end{proof}
+
+\begin{lemma}[Absolute continuity and the integrated equation]
+  \label{cons:mild}
+  \lean{BoltzmannBlowup.scalar_mild_equation,
+    BoltzmannBlowup.IsMildFixedPoint.initial, BoltzmannBlowup.IsMildFixedPoint.line_global,
+    BoltzmannBlowup.IsMildFixedPoint.absolutelyContinuous_on,
+    BoltzmannBlowup.IsMildFixedPoint.gain_integrable_on,
+    BoltzmannBlowup.IsMildFixedPoint.loss_integrable_on,
+    BoltzmannBlowup.IsMildFixedPoint.equation_initial_global,
+    BoltzmannBlowup.IsMildFixedPoint.characteristic_global,
+    BoltzmannBlowup.IsPositiveSolution.line,
+    BoltzmannBlowup.IsPositiveSolution.equation_initial}
+  \leanok
+  \uses{prop:fixed,cons:line,def:mild}
+  On each free line with initial point $(y,v)$, the function
+  $F(t)=f(t,y+tv,v)$ is absolutely continuous on each $[0,T]$,
+  $T\ge0$, and for $0\le t\le T$,
+  \[
+    F(t)=f_{\rm in}(y,v)+
+    \int_0^t \bigl(Q^+(f,f)-f\nu_f\bigr)(u,y+uv,v)\dd u .
+  \]
+  The gain and loss terms in this formula are separately integrable.
+  The same assertions hold for $f_g$ with initial value $g(y,v)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,cons:line}
+  Write $q$ and $l$ for the gain and the frequency on this line,
+  and put $H(t)=\int_0^t l(u)\dd u$.  Additivity of the integral
+  rewrites (2.5) as
+  \[
+    F(t)=e^{-H(t)}
+      \left(f_{\rm in}(y,v)+\int_0^t e^{H(u)}q(u)\dd u\right).
+  \]
+  The primitive $H$ is absolutely continuous and bounded on $[0,T]$.
+  Both factors are therefore absolutely continuous.  Their product
+  has derivative $q-Fl$ almost everywhere by Lebesgue
+  differentiation.  Integrating gives the identity at every endpoint.
+\end{proof}
+
+\begin{lemma}[Frequency near and far from time one]
+  \label{cons:log}
+  \lean{BoltzmannBlowup.speed_profile_shift,
+    BoltzmannBlowup.GasBall.loss_log,
+    BoltzmannBlowup.envelope_loss_log,
+    BoltzmannBlowup.focus_gaussian_change_of_variables,
+    BoltzmannBlowup.GasBall.loss_cubic, BoltzmannBlowup.envelope_loss_far,
+    BoltzmannBlowup.GasBall.gain_bound}
+  \leanok
+  \uses{cons:map,lem:line,lem:gain}
+  For each $N\ge0$ there is a constant $C_N$ independent of the
+  kernel such that for $|v|\le N$, all $x$ and $u\ge0$, $u\ne1$,
+  \[
+    \nu_W(u,x,v)\le C_N
+    \begin{cases}
+      1+|\log |1-u|| & 0<|1-u|\le1,\\
+      |1-u|^{-3}     & |1-u|\ge1 .
+    \end{cases}
+  \]
+  For $h\in\mathcal B_R$, $Q^+(h,h)$ is bounded uniformly in $x$
+  and $u\ge0$ on this same velocity ball.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:map,lem:line,lem:gain}
+  First suppose $M=|1-u|^{-1}\ge1$ and write $U=(1+|w|^2)^{1/2}$.
+  The factor $|v-w|^\gamma B(U)$ is at most $(1+N)U^{-3}$.
+  On $|w|\le1$ use the constant bound, and on $1<|w|\le M$
+  integrate $|w|^{-3}$ to obtain $4\pi\log M$.  For the exterior
+  use $U^{-3}\le M^{-3}$ and keep the Gaussian.  The change of
+  variables $z=x+(1-u)w$ cancels $M^{-3}$ against its Jacobian.
+  If $|1-u|\ge1$, take $U^{-3}\le1$ on the whole space and use
+  the same change of variables. The Jacobian gives $|1-u|^{-3}$.
+  The gain bound follows by comparison with $R^2 Q^+(W,W)$ and
+  the pointwise part of (2.2).
+\end{proof}
+
+\begin{lemma}[Joint continuity through the focusing time]
+  \label{lem:continuous}
+  \lean{BoltzmannBlowup.partner_gaussian_le,
+    BoltzmannBlowup.GasBall.loss_tendsto,
+    BoltzmannBlowup.GasBall.gain_tendsto,
+    BoltzmannBlowup.GasBall.loss_time_majorant,
+    BoltzmannBlowup.GasBall.attenuation_tendsto,
+    BoltzmannBlowup.GasBall.integratedGain_tendsto,
+    BoltzmannBlowup.ContinuousTo, BoltzmannBlowup.FutureContinuous,
+    BoltzmannBlowup.futureContinuous_of_forall,
+    BoltzmannBlowup.GasBall.positiveMap_continuous,
+    BoltzmannBlowup.positiveMap_picard_continuous_global,
+    BoltzmannBlowup.IsPositiveSolution.uniformOn,
+    BoltzmannBlowup.IsPositiveSolution.continuousOn,
+    BoltzmannBlowup.mildMap_picard_continuous_global,
+    BoltzmannBlowup.IsMildFixedPoint.continuousOn_global}
+  \leanok
+  \uses{prop:fixed,cons:line,lem:gain,lem:tail}
+  Every $f^n$ and the fixed point $f$ are jointly continuous on
+  $[0,\infty)\times\R^3\times\R^3$. This holds for the iterates
+  and fixed point associated to any admissible datum.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,cons:line,lem:gain,lem:tail}
+  Fix a finite $T>0$. Suppose $h\in\mathcal B_{2\eps}$ is continuous
+  on the slab with $0\le t\le T$. At
+  $u\ne1$ the partner Gaussian gives a local integrable majorant
+  for the velocity integrals, so gain and loss are continuous there.
+  In varying $(t,x,v)$ over a compact set the positions $X_u$
+  stay bounded.  For almost every $u$, the frequency along all
+  these lines is bounded by a constant times
+  \[
+    \int_{\R^3} B_0(U)\exp\bigl(-|(1-u)w/2|^2\bigr)\dd w ,
+  \]
+  where $B_0$ denotes the profile for $\gamma=0$.  Indeed,
+  $|a+b|^2\ge |b|^2/4-|a|^2$ and the speed costs only a bounded
+  factor after replacing $B$ by $B_0$.  Integrating in $u$ first
+  yields an upper bound by a constant times
+  $\int B_0(U)|w|^{-1}\dd w$, finite by the loss tail estimate.
+
+  For each fixed lower endpoint, dominated convergence applies to
+  the accumulated frequency as the upper endpoint and terminal
+  phase point vary.  The indicators of the integration intervals
+  converge away from the limiting upper endpoint.  This proves
+  convergence of the attenuation for each fixed lower endpoint.
+  The pointwise gain bound on bounded velocity sets supplies
+  domination in the remaining time integral.  The upper endpoint
+  and $u=1$ form a null set for this limit.  Hence $\mathcal T_g h$
+  is continuous for each admissible $g$. Induct from zero on the
+  slab. Every $t\ge0$ belongs to $[0,T)$ for some $T$, so we
+  obtain continuity on the half-line. Use $W\le1$ and the Picard
+  error bound to pass to the uniform limit there.
+\end{proof}
+
+\textbf{Lean route (C2.3b).}
+The logarithmic estimate in Lemma~\ref{cons:log} is proved separately.
+The continuity proof uses the displayed integrable majorant, whose
+time integral follows directly from the Gaussian line estimate.
+
+\begin{lemma}[Why the upper barrier alone cannot give conservation]
+  \label{cons:energy}
+  \lean{BoltzmannBlowup.measurePreserving_flight_shear,
+    BoltzmannBlowup.shell_lower,
+    BoltzmannBlowup.not_integrable_of_shell_lower,
+    BoltzmannBlowup.envelope_energy_not_integrable,
+    BoltzmannBlowup.exists_infinite_energy_in_ball}
+  \leanok
+  \uses{cons:map,def:datum}
+  For every $t$ the function $(x,v)\mapsto |v|^2 W(t,x,v)$
+  is nonintegrable.  In particular every $\mathcal B_R$ with $R>0$
+  contains a function with infinite kinetic energy at each time.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:map,def:datum}
+  The measure-preserving shear $x=y+(t-1)v$ separates the positive
+  Gaussian in $y$ from $|v|^2 B(V)$.  On $|v|\ge1$ the latter
+  dominates $|v|^\gamma B(V)$.  On the shells
+  $2^n\le |v|<2^{n+1}$ this lower bound is at least
+  $c\,2^{-3n}/(n+1)$ for a constant $c>0$.  The shell volumes
+  are proportional to $2^{3n}$, giving a divergent harmonic sum.
+  Now take $h=RW$.
+\end{proof}
+
+\begin{lemma}[Exchange of relative directions]
+  \label{cons:exchange}
+  \lean{BoltzmannBlowup.sphere_area,
+    BoltzmannBlowup.scattering_probability,
+    BoltzmannBlowup.velocity_lintegral_polar,
+    BoltzmannBlowup.lintegral_scattering_radial,
+    BoltzmannBlowup.lintegral_collision_exchange}
+  \leanok
+  \uses{def:kernel}
+  For every nonnegative Borel function $H$ of two velocities,
+  with $\dd\bar\sigma=\dd\sigma/(4\pi)$ on the unit sphere,
+  \[
+    \iint\int_{\mathbb S^2} H(v',w')\dd\bar\sigma\dd v\dd w
+      =\iint H(v,w)\dd v\dd w .
+  \]
+  Both sides may be infinite.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:kernel}
+  Write $c=(v+w)/2$ and $r=v-w$.  The inverse change of variables
+  $(c,r)\mapsto(c+r/2,c-r/2)$ preserves volume.  It is the shear
+  $(c,r)\mapsto(c+r/2,r)$ followed by $(v,r)\mapsto(v,v-r)$.
+  At fixed $c$, passing to the outgoing pair replaces $r$ by
+  $|r|\sigma$.  Polar coordinates for $r$ give the same angular
+  average on each sphere, because its unit-sphere measure has total
+  mass $4\pi$.  Tonelli justifies the exchanges of order.
+\end{proof}
+
+\begin{lemma}[Balance for nonnegative collision invariants]
+  \label{cons:balance}
+  \lean{BoltzmannBlowup.collision_invariant_lintegral,
+    BoltzmannBlowup.moment_collision_nonnegative,
+    BoltzmannBlowup.collision_balance,
+    BoltzmannBlowup.moment_invariant}
+  \leanok
+  \uses{cons:exchange,def:kernel}
+  Let $\phi\ge0$ be Borel and satisfy
+  $\phi(v')+\phi(w')=\phi(v)+\phi(w)$ at every collision.
+  For a nonnegative Borel velocity density $h$, in the sense of
+  extended nonnegative integrals,
+  \[
+    \int \phi(v)Q^+(h,h)(v)\dd v
+      =\int \phi(v)h(v)\nu_h(v)\dd v .
+  \]
+  In particular this holds at each $(u,x)$ for
+  $P_u(x,v)=V^2+|x-uv|^2$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:exchange,def:kernel}
+  Put $H(v,w)=|v-w|^\gamma h(v)h(w)$.  The relative speed is
+  unchanged in a collision, so the gain uses $H(v',w')$.  The
+  incoming pair density and the angular average of the outgoing
+  pair density are each symmetric in $v,w$.  Thus doubling each
+  side replaces $\phi(v)$ by $\phi(v)+\phi(w)$.  Use invariance to
+  move this sum to the outgoing pair and apply
+  Lemma~\ref{cons:exchange} to $(\phi(v)+\phi(w))H(v,w)$.
+  The factor two cancels also for extended integrals.  For $P_u$
+  the invariance follows by expanding the square and using conservation
+  of momentum and kinetic energy of the pair.
+\end{proof}
+
+The identity requires no prior moment bound.  When the two inner
+integrals are absolutely convergent, it also gives the formula with
+the real gain and frequency of (1.1).
+
+For the rest of this section the datum is (1.2). The finite
+initial moment used below holds thanks to the narrowing Gaussian.
+
+\begin{definition}[Moments in the coordinates of a free line]
+  \label{cons:moments}
+  \lean{BoltzmannBlowup.momentWeight,
+    BoltzmannBlowup.TransportInvariant,
+    BoltzmannBlowup.lineAccumulation, BoltzmannBlowup.lineMoment,
+    BoltzmannBlowup.quadraticLoss, BoltzmannBlowup.weightedDatum,
+    BoltzmannBlowup.lineSupremum, BoltzmannBlowup.lineSupMoment,
+    BoltzmannBlowup.BoundedGainMoment}
+  \leanok
+  \uses{cons:map,cons:balance}
+  For $z=(y,v)$ write $h^\sharp(u,z)=h(u,y+uv,v)$ and
+  $\dd z=\dd y\dd v$.  A nonnegative Borel test $\Phi$ is a
+  transported invariant if each $\Phi(u,x,\cdot)$ is a collision
+  invariant and $\Phi^\sharp(u,z)=\Phi(0,z)$.  For a source $S$
+  define
+  \[
+    J_{\Phi,t}(S)(z)=\Phi(0,z)\int_0^t S^\sharp(u,z)\dd u .
+  \]
+  Here $t\ge0$ may also be $+\infty$, denoting integration over
+  the entire half-line. The relevant moments are
+  \begin{align*}
+    M &= \int P_0(z) f_{\rm in}(z)\dd z,\\
+    A(h) &= \int P_0(z)\sup_{u\ge0} h^\sharp(u,z)\dd z,\\
+    G(h) &= \int J_{P,\infty}(Q^+(h,h))(z)\dd z .
+  \end{align*}
+  We write $A_n=A(f^n)$ and $G_n=G(f^n)$.
+\end{definition}
+
+\begin{lemma}[Integrated source balance]
+  \label{cons:sources}
+  \lean{BoltzmannBlowup.momentWeight_transport,
+    BoltzmannBlowup.lintegral_flight_shear,
+    BoltzmannBlowup.lintegral_lineMoment,
+    BoltzmannBlowup.GasBall.line_balance,
+    BoltzmannBlowup.GasBall.line_gain_of_loss,
+    BoltzmannBlowup.GasBall.line_loss_of_gain}
+  \leanok
+  \uses{cons:line,cons:balance,cons:moments}
+  The weight $P$ is a transported invariant.  For every such
+  $\Phi$, every $h\in\mathcal B_R$ and $t\in[0,\infty]$,
+  \[
+    \int J_{\Phi,t}(Q^+(h,h))\dd z
+       =\int J_{\Phi,t}(h\nu_h)\dd z .
+  \]
+  Finiteness of either integral implies absolute integrability
+  of both sources with this weight.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:line,cons:balance,cons:moments}
+  Direct substitution gives $P_u(y+uv,v)=P_0(y,v)$.
+  The shear $(y,v)\mapsto(y+uv,v)$ preserves phase volume by
+  translation in the first variable.  For either nonnegative
+  source, Tonelli rewrites the integral of $J_{\Phi,t}(S)$ as
+  \[
+    \int_0^t \iint \Phi(u,x,v)S(u,x,v)\dd v\dd x\dd u .
+  \]
+  The velocity integrals defining the operators exist for $u\ne1$
+  by Lemma~\ref{cons:line}.  Apply Lemma~\ref{cons:balance} there
+  and integrate.  The single exceptional time is null.  Equality
+  of the extended integrals gives the asserted transfer of finiteness.
+\end{proof}
+
+\begin{lemma}[Uniform gain moments and Fatou's lemma]
+  \label{cons:fatou}
+  \lean{BoltzmannBlowup.weightedDatum_integrable,
+    BoltzmannBlowup.GasBall.loss_line_half,
+    BoltzmannBlowup.GasBall.mildMap_line_bound,
+    BoltzmannBlowup.GasBall.mildMap_loss_moment_bound,
+    BoltzmannBlowup.BoundedGainMoment.step,
+    BoltzmannBlowup.picard_gain_moment,
+    BoltzmannBlowup.IsMildFixedPoint.picard_gain_limit,
+    BoltzmannBlowup.IsMildFixedPoint.gain_moment}
+  \leanok
+  \uses{prop:initial,prop:fixed,cons:line,cons:sources}
+  Suppose $0<\eps\le2^{-16}$.  Then $M$ is finite and
+  \[
+    G_0=0,\qquad G_{n+1}\le\tfrac12(M+G_n),\qquad
+    G_n\le M,\qquad G(f)\le M .
+  \]
+  All the integrals in these bounds are finite.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prop:initial,prop:fixed,cons:line,cons:sources}
+  The initial moment is finite by Proposition~\ref{prop:initial}.
+  Write $h=f^n$ and $g=f^{n+1}$.  Dropping the damping and
+  extending the gain integral to the half-line gives, for
+  each $z$ and $u\ge0$,
+  \[
+    g^\sharp(u,z)\le f_{\rm in}(z)
+        +\int_0^\infty Q^+(h,h)^\sharp(s,z)\dd s .
+  \]
+  The frequency of $g$ integrates to at most
+  $2K\eps\le1/8\le1/2$ on this line.  Multiplying by
+  $P_0(z)\nu_g^\sharp(u,z)$ and integrating first in $u$
+  bounds the loss moment of $g$ by $(M+G_n)/2$.
+  Lemma~\ref{cons:sources} now bounds the gain moment by the
+  same quantity.  Starting from $G_0=0$ gives $G_n\le M$.
+
+  For the limit, the integrated gain difference in
+  Lemma~\ref{cons:line} with $R=2\eps$ and $a=2\eps\,2^{-n}$
+  tends to zero on each free line. The estimate holds on the
+  half-line by exhaustion, since its bound is uniform over all
+  terminal times. Thus the integrands defining
+  $G_n$ converge pointwise to the one defining $G(f)$.  Fatou's
+  lemma for nonnegative functions yields $G(f)\le M$.
+\end{proof}
+
+\textbf{Lean route (C2.3c).}
+The paper passes the maximal moment $A_n$ to the limit by Fatou.
+Here Fatou is applied to the accumulated undamped gain.  This gives
+the integrability needed for the conservation laws directly.
+The next lemma recovers the paper's recurrence and the same maximal
+bound for the limit.
+
+\begin{lemma}[Maximal moments on characteristics]
+  \label{cons:maximal}
+  \lean{BoltzmannBlowup.GasBall.lineSupMoment_measurable,
+    BoltzmannBlowup.GasBall.line_loss_le_supremum,
+    BoltzmannBlowup.BoundedGainMoment.supremum_step,
+    BoltzmannBlowup.picard_supremum_integrable,
+    BoltzmannBlowup.picard_supremum_recurrence,
+    BoltzmannBlowup.SmallData.uniform_moments,
+    BoltzmannBlowup.picard_supremum_moment,
+    BoltzmannBlowup.IsMildFixedPoint.supremum_moment}
+  \leanok
+  \uses{lem:continuous,cons:fatou,cons:sources,cons:line}
+  The time suprema defining the maximal moments are measurable,
+  and
+  \[
+    A_{n+1}\le M+\int_0^\infty\iint
+      P_u(x,v)\,(f^n\nu_{f^n})(u,x,v)\dd x\dd v\dd u
+        \le M+2K\eps A_n .
+  \]
+  In particular $A_n\le2M$ for every $n$ and $A(f)\le2M$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:continuous,cons:fatou,cons:sources,cons:line}
+  For a continuous iterate each evaluation at fixed $u$ is continuous
+  in the initial point.  The supremum is finite and lower
+  semicontinuous, hence Borel.  Taking the supremum in the previous
+  line bound gives $A_{n+1}\le M+G_n$.  By
+  Lemma~\ref{cons:sources}, $G_n$ is the displayed loss integral.
+  Bound the density on each free line by its supremum and integrate
+  the frequency on that line to get $G_n\le2K\eps A_n$.
+  Induct from $A_0=0$ using $2K\eps\le1/2$.  The same undamped
+  bound applied to $\mathcal T f=f$ gives $A(f)\le M+G(f)\le2M$.
+\end{proof}
+
+\begin{lemma}[Testing the integrated equation]
+  \label{cons:test}
+  \lean{BoltzmannBlowup.TransportInvariant.datum_integrable,
+    BoltzmannBlowup.IsMildFixedPoint.test_gain_integrable,
+    BoltzmannBlowup.IsMildFixedPoint.test_equation,
+    BoltzmannBlowup.IsMildFixedPoint.conserve_invariant,
+    BoltzmannBlowup.integrable_spacetime_of_lineMoment,
+    BoltzmannBlowup.IsMildFixedPoint.spacetime_collision_integrable_global,
+    BoltzmannBlowup.IsMildFixedPoint.spacetime_collision_integrable_Ici,
+    BoltzmannBlowup.IsMildFixedPoint.conserve_velocity,
+    BoltzmannBlowup.IsMildFixedPoint.moving_moment}
+  \leanok
+  \uses{cons:mild,cons:fatou,cons:sources}
+  Let $\Phi$ be a transported invariant with
+  $\Phi(0,z)\le C P_0(z)$.  For every $t\ge0$,
+  \[
+    \iint\Phi(t,x,v)f(t,x,v)\dd x\dd v
+      =\int\Phi(0,z)f_{\rm in}(z)\dd z <\infty .
+  \]
+  Both $V^2 Q^+(f,f)$ and $V^2 f\nu_f$ are integrable on
+  $[0,\infty)\times\R^6$.  The conservation identity also holds for
+  signed Borel collision invariants $\phi(v)$ with
+  $|\phi(v)|\le C V^2$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:mild,cons:fatou,cons:sources}
+  Since the gain is nonnegative, the integral of
+  $J_{\Phi,t}(Q^+(f,f))$ is at most $C G(f)$.  The loss has
+  the same finite moment.  In particular take $\Phi=V^2$ and
+  use Tonelli to obtain the spacetime integrability.
+  Multiply the characteristic equation by $\Phi(0,z)$ and
+  integrate in $z$.  The two collision contributions are now
+  finite, and cancel by Lemma~\ref{cons:sources}.  The free shear
+  gives the asserted identity.  For signed tests subtract the
+  two identities for $\phi+C V^2$ and $C V^2$, which are
+  nonnegative collision invariants.
+\end{proof}
+
+\textbf{Lean form (E-Invariant).}
+The general transported test includes $P_u$ itself, so its
+integral against $f(u)$ equals $M$.  The signed version covers
+each coordinate of the momentum.
+
+\begin{lemma}[Quadratic moments and absolute entropy]
+  \label{cons:entropy}
+  \lean{BoltzmannBlowup.momentWeight_controls_position,
+    BoltzmannBlowup.IsMildFixedPoint.second_moments,
+    BoltzmannBlowup.entropy_negative_part,
+    BoltzmannBlowup.entropy_lower,
+    BoltzmannBlowup.entropy_integrable_of_moments,
+    BoltzmannBlowup.IsMildFixedPoint.integrals_global}
+  \leanok
+  \uses{cons:test,prop:fixed}
+  At every time $t\ge0$ the weight $V^2+|x|^2$ is at most
+  $2(1+t^2)P_t(x,v)$, and
+  \begin{align*}
+    \iint (V^2+|x|^2)f(t,x,v)\dd x\dd v &<\infty,\\
+    \iint |f(t,x,v)\log f(t,x,v)|\dd x\dd v &<\infty .
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{cons:test,prop:fixed}
+  Since $|x|\le |x-tv|+t|v|$, we have
+  $V^2+|x|^2\le2(1+t^2)P_t(x,v)$.  Apply Lemma~\ref{cons:test}.
+  For $r,A\ge0$, with $0\log0=0$, one has
+  \[
+    \max\{-r\log r,0\}\le Ar+e^{-1-A}.
+  \]
+  For $r>0$ this follows from $\log s\le s-1$ at
+  $s=e^{-1-A}/r$.  Take $r=f(t,x,v)$ and $A=|x|^2+|v|^2$.
+  The positive part of $f\log f$ is at most $2\eps f$ since
+  $f\le2\eps$ and $\log r\le r$ for positive $r$.
+\end{proof}
+
+\textbf{Lean route (C2.3d).}
+The pointwise estimate above holds with the factor $e^{-1}$.
+For integrability the proof uses the larger Gaussian $e^{-A}$,
+which factors into two integrable Gaussians.
+
+\begin{proposition}[Global conservative continuation]
+  \label{prop:conservation}
+  \lean{BoltzmannBlowup.IsMildFixedPoint.conserved_global,
+    BoltzmannBlowup.datum_momentum_integrable,
+    BoltzmannBlowup.Conserved.weighted, BoltzmannBlowup.momentum_integrable_of_moments,
+    BoltzmannBlowup.momentum_coordinates_iff, BoltzmannBlowup.Conserved.vector_momentum,
+    BoltzmannBlowup.IsMildFixedPoint.vector_momentum_global,
+    BoltzmannBlowup.IsMildFixedPoint.conservativeMildOn_global,
+    BoltzmannBlowup.ConservativeMildOn.toAE,
+    BoltzmannBlowup.IsMildFixedPoint.integrals_global}
+  \leanok
+  \uses{def:mild,prop:fixed,cons:mild,lem:continuous,cons:test,cons:entropy}
+  For $0\le\gamma\le1$ and $0<\eps\le2^{-16}$, the fixed point of
+  Proposition~\ref{prop:fixed} is a positive, jointly continuous,
+  conservative mild solution on $[0,\infty)$.  Its mass, momentum and
+  kinetic energy agree with their initial values at every time.
+  Its spatial second moment and absolute entropy are finite
+  at each nonnegative time.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{def:mild,prop:fixed,cons:mild,lem:continuous,cons:test,cons:entropy}
+  The equation and separate time integrability hold on every free
+  line by Lemma~\ref{cons:mild}.  Test with $1$, the three
+  coordinate functions $v_i$, and $|v|^2$ in
+  Lemma~\ref{cons:test}.  Each is a collision invariant of at most
+  quadratic growth. The mass and energy bounds give integrability of
+  $f v$ since $|v|\leq 1+|v|^2$. Applying each coordinate functional
+  under the integral identifies the vector momentum with its three
+  scalar components. Adding mass and energy gives conservation
+  with weight $V^2$, used in the comparison argument.
+  Lemmas~\ref{lem:continuous} and~\ref{cons:entropy} give the other
+  assertions for this same representative.  These pointwise
+  properties also place it in the almost-everywhere solution
+  class used for comparison.
+\end{proof}
+
+\textbf{Lean form (B-Construction).}
+The statement of Theorem~1 asks for a global conservative mild continuation.
+The bounds and joint continuity here hold on both sides of the
+focus, including time one.  The uniqueness assertion concerns the
+interval before focusing.

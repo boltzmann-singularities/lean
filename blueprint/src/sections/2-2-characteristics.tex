@@ -1,0 +1,273 @@
+\section{Estimates along characteristics}
+\label{line:section}
+
+In \S 2.2 the time integration and the angular integration play
+different roles.  The first gains one inverse relative speed.  The
+second recovers the outgoing velocity weights.  We track the constants
+to obtain a single admissible amplitude for every $0\leq\gamma\leq1$.
+
+\begin{definition}[The transported weight]
+  \label{line:weight}
+  \lean{BoltzmannBlowup.focusY, BoltzmannBlowup.flight,
+    BoltzmannBlowup.envelope, BoltzmannBlowup.lineLoss,
+    BoltzmannBlowup.lineGain}
+  \leanok
+  \uses{def:kernel,def:datum}
+  At a point $(t,x,v)$ write
+  \[
+    Y_z=x+(1-t)z,\quad Y=Y_v,\quad X_u=x-(t-u)v,
+    \quad W(t,x,v)=B(V)e^{-|Y|^2}.
+  \]
+  Here $V=(1+|v|^2)^{1/2}$, $U=(1+|w|^2)^{1/2}$ and $B$ is the
+  profile from (1.2).  We evaluate the frequency and gain on the
+  characteristic $(u,X_u,v)$.
+\end{definition}
+
+\begin{lemma}[The partner Gaussian]
+  \label{line:gaussian}
+  \lean{BoltzmannBlowup.shifted_energy, BoltzmannBlowup.focus_on_line,
+    BoltzmannBlowup.partner_on_line, BoltzmannBlowup.gaussian_invariant,
+    BoltzmannBlowup.gain_on_line, BoltzmannBlowup.line_projection,
+    BoltzmannBlowup.gaussian_line_bound_on,
+    BoltzmannBlowup.gaussian_line_bound_univ}
+  \leanok
+  \uses{line:weight}
+  The value of $W$ is constant along the characteristic, and
+  \[
+    W(u,X_u,v')W(u,X_u,w')
+    =B(V')B(U')e^{-|Y|^2}e^{-|Y+(1-u)(w-v)|^2}.
+  \]
+  For $w\neq v$ the last Gaussian is integrable on $\R$ with integral
+  at most $\sqrt{\pi}/|v-w|$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{line:weight,def:kernel}
+  The identities $X_u+(1-u)v=Y$ and
+  $X_u+(1-u)w=Y+(1-u)(w-v)$ give the incoming arguments.
+  Conservation of momentum and energy preserves the sum of their
+  squared norms.  Set $a=w-v$ and $u_0=1+Y\cdot a/|a|^2$.  The
+  projection on $a$ gives
+  \[
+    |Y+(1-u)a|^2\geq |a|^2(u-u_0)^2 .
+  \]
+  The integral of the resulting one-dimensional Gaussian is
+  $\sqrt{\pi}/|a|$.  Restricting to $[0,T]$ preserves the bound for any $T\geq0$.
+\end{proof}
+
+\begin{lemma}[The translated loss tail, (2.3)]
+  \label{lem:tail}
+  \lean{BoltzmannBlowup.tailRadial,
+    BoltzmannBlowup.tailRadial_integral, BoltzmannBlowup.loss_tail,
+    BoltzmannBlowup.lineLoss_partner_on, BoltzmannBlowup.lineLoss_tail_on}
+  \leanok
+  \uses{line:gaussian,def:datum}
+  For every $M>0$ and $v\in\R^3$,
+  \[
+    \int_{U\geq M}|v-w|^{\gamma-1}B(U)\,\dd w
+      \leq \frac{16\pi}{M}.
+  \]
+  Integrating the corresponding part of $\nu_W(u,X_u,v)$ over
+  $0\leq u\leq T$ for any $T\geq0$ gives at most $16\pi\sqrt{\pi}/M$.
+\end{lemma}
+
+\textbf{Lean proof (C2.2a).}
+The paper sums dyadic shells for $M\geq1$.  The formalisation uses two
+translates of a common radial bound and allows every $M>0$.
+
+\begin{proof}
+  \leanok
+  \uses{line:gaussian,def:datum}
+  Let $K_M(r)=1/(r^2\max(r,M)^2)$ for $r>0$.
+  Away from $w=0,v$ put $r=\min(|w|,|w-v|)$.  On the indicated set,
+  $U\geq\max(r,M)$, so
+  \[
+    |v-w|^{\gamma-1}B(U)
+    \leq r^{\gamma-1} U^{-3-\gamma}
+    \leq K_M(r)
+    \leq K_M(|w|)+K_M(|w-v|).
+  \]
+  Each translate has integral
+  $4\pi(\int_0^M M^{-2}\,\dd r+\int_M^\infty r^{-2}\,\dd r)=8\pi/M$.
+  Apply Lemma~\ref{line:gaussian} to obtain the time estimate.
+\end{proof}
+
+\begin{lemma}[The outgoing angular average]
+  \label{line:average}
+  \lean{BoltzmannBlowup.outgoing_brackets, BoltzmannBlowup.outgoingQ,
+    BoltzmannBlowup.outgoingQ_sq, BoltzmannBlowup.outgoing_discriminant,
+    BoltzmannBlowup.polar_integral_le, BoltzmannBlowup.cylinder_volume,
+    BoltzmannBlowup.ellipsoid_in_cylinder,
+    BoltzmannBlowup.ellipsoid_three, BoltzmannBlowup.ellipsoid_four,
+    BoltzmannBlowup.outgoing_three, BoltzmannBlowup.outgoing_four,
+    BoltzmannBlowup.outgoing_profile, BoltzmannBlowup.outgoing_profile_decay}
+  \leanok
+  \uses{def:kernel,def:datum}
+  Put $P=V'U'$, $S=(V^2+U^2)/2$, $b=|v+w||v-w|/2$ and
+  $\Delta=S^2-b^2=V^2+|w|^2+(v\cdot w)^2$.
+  With $\dd\bar\sigma$ the normalised surface measure,
+  \[
+    \int_{\mathbb S^2} P^{-j}\,\dd\bar\sigma
+    \leq \frac{3}{2 S^2\Delta^{j/2-1}}
+       \qquad (j=3,4).
+  \]
+  For $p=3+\gamma$ and $q=9/10$ this yields
+  \[
+    \int_{\mathbb S^2} B(V') B(U')\,\dd\bar\sigma
+    \leq \frac{3}{L(V)^q S^2\Delta^{p/2-1}}
+    \leq 12\,U^{-5-\gamma}.
+  \]
+\end{lemma}
+
+\textbf{Lean proof (C2.2b).}
+The paper integrates in the cosine of the scattering angle.  Lean
+bounds the volume enclosed by the radial function $1/P$.
+
+\begin{proof}
+  \leanok
+  \uses{def:kernel,def:datum}
+  Take a unit vector $e$ along $v+w$, arbitrary if $v+w=0$.
+  The outgoing brackets give $P^2=S^2-b^2(e\cdot\sigma)^2$.
+  In the coordinates $r\sigma=ae+y$, $y\perp e$, the condition
+  $0<r<1/P$ implies
+  \[
+    \Delta a^2+S^2|y|^2=(rP)^2<1 .
+  \]
+  This region lies in a cylinder of radius $1/S$ and length
+  $2/\sqrt{\Delta}$.  Its volume equals
+  $\frac13\int_{\mathbb S^2}P^{-3}\,\dd\sigma$ by polar integration.
+  Divide by $4\pi$ to obtain the cubic estimate.  Take out another
+  factor $P^{-1}\leq\Delta^{-1/2}$ for the quartic estimate.
+
+  Since $P\geq\sqrt{\Delta}\geq V$, the inequality
+  $L(V)\leq L(V')+L(U')$ gives
+  $L(V)^q\leq2 L(V')^q L(U')^q$.  Apply the cubic estimate and
+  $P^{-\gamma}\leq\Delta^{-\gamma/2}$.  Finally $S\geq U^2/2$,
+  $\Delta\geq U^2$ and $L(V)\geq1$ give the stated decay.
+\end{proof}
+
+\begin{lemma}[Two integrable partner bounds]
+  \label{line:partners}
+  \lean{BoltzmannBlowup.softPartner, BoltzmannBlowup.hardPartner,
+    BoltzmannBlowup.exists_frame, BoltzmannBlowup.soft_partner_integral,
+    BoltzmannBlowup.hard_partner_integral, BoltzmannBlowup.soft_partner_small,
+    BoltzmannBlowup.hard_partner_small}
+  \leanok
+  \uses{lem:tail,line:average}
+  Write $d=|v-w|$.  The endpoint functions
+  \[
+     A_0(w)=\frac{V^3}{d S^2\sqrt\Delta},
+     \qquad A_1(w)=\frac{V^4}{S^2\Delta}
+  \]
+  have integrals at most $128\pi$ and $4\pi^2$ respectively.  If
+  $V\geq2$ and $0<\delta<1/4$, their integrals over
+  $|w|<\delta V$ are at most $32\pi\delta^3/3$ and $4\pi^2\delta^2$.
+\end{lemma}
+
+\textbf{Lean proof (C2.2c).}
+For the constant kernel the formalisation reuses the radial bound
+of Lemma~\ref{lem:tail}.  For hard spheres it separates the axial
+and transverse coordinates of $w$.
+
+\begin{proof}
+  \leanok
+  \uses{lem:tail,line:average}
+  The bounds $V^2\leq2S$, $d\leq2\sqrt\Delta$ and
+  $\max(d,V)^2\leq4S$ give $A_0(w)\leq16V K_V(d)$ for $d>0$.
+  On the smaller ball, $|v|\geq3V/4$ implies $d\geq V/2$ and hence
+  $A_0(w)\leq8/V^3$.
+
+  Choose an orthonormal frame with first axis parallel to $v$,
+  and any such frame at zero.  Write $w=(a,y)$ with $y\in\R^2$.
+  Now $\Delta=V^2(1+a^2)+|y|^2$ and $2S\geq V^2+|y|^2$, giving
+  \[
+     A_1(w)\leq\frac4{V^2}\frac1{1+a^2}
+                         \frac1{(1+|y|^2/V^2)^2}.
+  \]
+  The axial integral is $\pi$ and the transverse one is $\pi V^2$.
+  On the smaller ball the transverse projection lies in a disk of
+  area $\pi\delta^2V^2$, on which the transverse factor is at most one.
+\end{proof}
+
+\begin{lemma}[The gain integral, (2.4)]
+  \label{lem:gain}
+  \lean{BoltzmannBlowup.angularWeight,
+    BoltzmannBlowup.angularWeight_le, BoltzmannBlowup.angularWeight_bound,
+    BoltzmannBlowup.angular_integral_on, BoltzmannBlowup.angular_integral,
+    BoltzmannBlowup.angular_integral_small,
+    BoltzmannBlowup.angular_integral_constant_small}
+  \leanok
+  \uses{line:average,line:partners}
+  For every $v\in\R^3$,
+  \[
+    \int_{\R^3}\int_{\mathbb S^2}
+      |v-w|^{\gamma-1}\frac{B(V')B(U')}{B(V)}
+      \,\dd\bar\sigma\,\dd w \leq 2048 .
+  \]
+  Restricting to $|w|<\delta V$ when $V\geq2$ and $0<\delta<1/4$
+  gives an upper bound of $320\delta^2$ for all kernels and
+  $32\pi\delta^3$ for $\gamma=0$.
+\end{lemma}
+
+\textbf{Lean proof (C2.2d).}
+The formalisation bounds the geometric interpolation pointwise by
+the sum of the two endpoint functions before integrating.
+
+\begin{proof}
+  \leanok
+  \uses{line:average,line:partners}
+  For $d>0$ remove the logarithmic quotient, at cost at most two.
+  Use $(dV/P)^\gamma\leq1+dV/P$ to bound the integrand by
+  \[
+       2\left(\frac{V^3}{dP^3}+\frac{V^4}{P^4}\right).
+  \]
+  Lemma~\ref{line:average} bounds the angular integral by
+  $3(A_0+A_1)$.  Apply Lemma~\ref{line:partners} over the whole
+  space or the indicated ball.  For the constant kernel keep only
+  the cubic term, which gives $3A_0$ after angular integration.
+  The diagonal $w=v$ has zero measure.
+\end{proof}
+
+\begin{lemma}[The uniform line and instantaneous estimates, (2.2)]
+  \label{lem:line}
+  \lean{BoltzmannBlowup.line_integral_transfer_on,
+    BoltzmannBlowup.envelope_loss_on_line_on,
+    BoltzmannBlowup.lineGain_partner_on, BoltzmannBlowup.lineGain_transfer_on,
+    BoltzmannBlowup.envelope_gain_on_line_on,
+    BoltzmannBlowup.envelope_line_integral_on, BoltzmannBlowup.line_integral_Ici_of_Icc,
+    BoltzmannBlowup.envelope_line_integral_Ici,
+    BoltzmannBlowup.fourth_tail_integrable, BoltzmannBlowup.static_gain_all,
+    BoltzmannBlowup.envelope_gain_instant}
+  \leanok
+  \uses{line:gaussian,lem:tail,lem:gain,line:average}
+  Uniformly in the terminal point and kernel,
+  \[
+    \int_0^\infty \left(\nu_W+\frac{Q^+(W,W)}{W}\right)(u,X_u,v)\,\dd u
+    \leq 16\pi\sqrt\pi+4096 .
+  \]
+  At every point,
+  \[
+    Q^+(W,W)(t,x,v)\leq 12V\int_{\R^3}U^{-4}\,\dd w .
+  \]
+  The second bound is uniform on bounded sets of velocities.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{line:gaussian,lem:tail,lem:gain,line:average}
+  For the loss take $M=1$ in Lemma~\ref{lem:tail}.  For the gain,
+  divide by the constant value of $W$ on the line and integrate
+  the partner Gaussian first.  Lemma~\ref{line:gaussian} leaves
+  $\sqrt\pi$ times the integral in Lemma~\ref{lem:gain}, bounded by
+  $2048\sqrt\pi\leq4096$.  These bounds justify changing the order
+  of integration on every $[0,T]$.  Monotone convergence for the
+  nonnegative integrands gives integrability and the same bounds
+  on $[0,\infty)$. A possible infinite frequency at $u=1$ does
+  not affect the time integral.
+
+  For the instantaneous estimate bound $B(V')B(U')$ by $P^{-3}$
+  and $|v-w|^\gamma$ by $2VU$.  By Lemma~\ref{line:average} the
+  angular integral is at most $3VU/(S^2\sqrt\Delta)\leq12V/U^4$.
+  The latter is integrable in $w$ in dimension three.
+\end{proof}

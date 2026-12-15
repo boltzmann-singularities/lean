@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <meta name="description" content="Lean 4 proofs of kinetic focusing, global mild continuation and bounds for Schwartz data for the Boltzmann equation in the whole space. Read the proof blueprint and explore the Palomar challenge.">
+  <title>Finite-time focusing in the Boltzmann equation · Lean 4</title>
+  <style>
+    :root {
+      --paper: #f9f8f3;
+      --ink: #132e36;
+      --muted: #465f63;
+      --teal: #006455;
+      --deep: #0c3039;
+      --rule: #c7d3cf;
+      --copper: #93461f;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: .22em }
+    a:hover { text-decoration-thickness: 2px }
+    a:focus-visible { outline: 3px solid var(--copper); outline-offset: 5px }
+    :where(h1,h2,h3,p,figure,dl,dd) { margin: 0 }
+    :where(h1,h2,h3) { font: 400 1em/1.1 var(--serif); text-wrap: balance }
+    code, .eyebrow, .num { font-family: var(--mono) }
+    code { overflow-wrap: anywhere; font-size: .94em }
+    .wrap { width: min(89%, 76rem); margin-inline: auto }
+    .skip { position: fixed; left: 1rem; top: -10rem; padding: .8rem; background: white; z-index: 2 }
+    .skip:focus { top: 1rem }
+    header { border-bottom: 1px solid var(--rule) }
+    header .wrap, .brand, nav, .actions, .caption, footer .wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    header .wrap, .caption, footer .wrap { justify-content: space-between }
+    header .wrap { padding-block: 1.2rem }
+    .brand { gap: .7rem; color: var(--ink); font-weight: 650; letter-spacing: -.02em }
+    .brand svg { width: 2.6rem; height: 1.9rem }
+    nav { column-gap: clamp(1.2rem, 3vw, 2.5rem); font-size: .92rem }
+    nav a { text-decoration: none; font-weight: 550; color: var(--ink) }
+    nav a:hover { text-decoration: underline; color: var(--teal) }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: center;
+      padding-block: clamp(3rem, 7vw, 6.5rem);
+    }
+    .hero > *, .resources > * { min-width: 0 }
+    .eyebrow {
+      display: block;
+      color: var(--teal);
+      text-transform: uppercase;
+      font-size: .76rem;
+      font-weight: 650;
+      letter-spacing: .12em;
+      line-height: 1.4;
+    }
+    h1 {
+      font-size: clamp(3rem, 5.25vw, 4.85rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      margin-block: 1.1rem 1.4rem;
+    }
+    h1 em { color: var(--teal); font-weight: 400 }
+    .lead { color: var(--muted); font-size: clamp(1.05rem, 1.44vw, 1.22rem); max-width: 48ch }
+    .actions { gap: .7rem; margin-top: 2rem }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      justify-content: center;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      padding: .76rem 1.15rem;
+      border-radius: .35rem;
+      text-decoration: none;
+      font-size: .96rem;
+      font-weight: 620;
+      line-height: 1.35;
+      min-height: 2.95rem;
+    }
+    .primary, .button:hover { color: white; background: var(--teal) }
+    .primary:hover { background: var(--deep) }
+    .figure-body { background: var(--deep); border-radius: .7rem; overflow: hidden }
+    figure svg { display: block; width: 100%; height: auto }
+    .caption {
+      align-items: baseline;
+      gap: .4rem 1rem;
+      padding: .92rem 1.2rem;
+      border-top: 1px solid #406068;
+      color: #e9f4f0;
+      font-size: .93rem;
+    }
+    .time-control:not([hidden]) {
+      display: grid;
+      grid-template-columns: auto minmax(0,1fr) auto;
+      gap: .9rem;
+      align-items: center;
+      color: #e9f4f0;
+      font-size: .88rem;
+      padding: 0 1.2rem 1rem;
+    }
+    #time { width: 100%; min-height: 2rem; margin: 0; cursor: pointer; accent-color: #77d9c0 }
+    #time:focus-visible { outline: 2px solid #f4b38b; outline-offset: 2px }
+    #time-value { font: .9rem var(--mono); color: #a0efdb }
+    .math { font: italic 1.16em var(--serif); white-space: nowrap }
+    figcaption { color: var(--muted); margin-top: .92rem; font-size: .94rem; max-width: 57ch }
+    figcaption strong { color: var(--ink); font-weight: 650 }
+    .results {
+      border-block: 1px solid var(--rule);
+      padding-block: clamp(2.7rem, 5vw, 4.8rem);
+      display: grid;
+      grid-template-columns: .85fr 2fr;
+      gap: 3rem;
+    }
+    h2 { font-size: clamp(2.2rem, 3.7vw, 3.5rem); letter-spacing: -.035em }
+    .results .eyebrow { color: var(--copper); margin-bottom: .8rem }
+    .results p { max-width: 72ch; font-size: 1.04rem; color: var(--muted) }
+    .results p + p { margin-top: 1rem }
+    .results strong { color: var(--ink); font-weight: 620 }
+    .reading { padding-block: clamp(2.8rem, 5vw, 4.8rem) }
+    .guide { margin-top: .85rem; color: var(--muted) }
+    .resources { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; margin-top: 2.3rem }
+    .resource {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 1rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.25rem;
+    }
+    .num { color: var(--copper); font-size: .78rem; letter-spacing: .08em; padding-top: .24rem }
+    h3 { font-size: 1.6rem; letter-spacing: -.026em }
+    h3 a { color: var(--teal); text-decoration: none }
+    h3 a:hover { text-decoration: underline }
+    h3 span { font: 1.05rem var(--sans) }
+    .resource p { color: var(--muted); margin-top: .55rem; max-width: 48ch }
+    footer { background: #eaf0eb; border-top: 1px solid var(--rule) }
+    footer .wrap { padding-block: 2.2rem; gap: 1rem 3rem }
+    footer .eyebrow { margin-bottom: .52rem }
+    cite { font: italic 1.33rem/1.4 var(--serif) }
+    cite a { color: var(--ink) }
+    .source { max-width: 55ch }
+    .revision { color: var(--muted); font-size: .92rem }
+    @media (max-width: 58rem) {
+      .hero, .results { grid-template-columns: 1fr }
+      .hero { gap: 2.65rem }
+      .hero > div, figure { width: min(100%, 40rem); margin-inline: auto }
+      h1 { font-size: clamp(2.8rem, 8vw, 4.5rem) }
+      .results { gap: 1.15rem }
+      .resources { column-gap: 2rem }
+    }
+    @media (max-width: 41rem) {
+      .resources { grid-template-columns: 1fr; gap: 1.65rem }
+      .wrap { width: min(100% - 2.6rem, 37rem) }
+      nav { width: 100%; justify-content: space-between; gap: .55rem; font-size: .87rem }
+      .hero { padding-top: 2.5rem }
+      .caption { font-size: .85rem; padding: .8rem 1rem }
+      .button { font-size: .92rem; padding-inline: .95rem }
+      h1 { font-size: clamp(2.45rem, 10.4vw, 3.65rem) }
+    }
+    @media print {
+      header nav, .skip, .actions, #controls, #slice { display: none }
+      body, footer { background: white }
+      .hero, .results, .reading { padding-block: 1.5rem }
+      .hero { display: block }
+      figure { width: 25rem; margin: 1.2rem auto; print-color-adjust: exact }
+      figure, .resource { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 44 32" fill="none" aria-hidden="true">
+          <path d="M2 2 42 30M2 10 42 22M2 22 42 10M2 30 42 2" stroke="#006455" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="22" cy="16" r="4.2" stroke="#f9f8f3" stroke-width="1.8" fill="#93461f"/>
+        </svg>
+        Boltzmann focusing
+      </div>
+      <nav aria-label="Main">
+        <a href="#result">Result</a>
+        <a href="#proof">Proof files</a>
+        <a href="./blueprint/dep_graph_document.html">Proof graph</a>
+        <a href="./docs/find/index.html">Lean index</a>
+        <a href="https://github.com/lukasniebel/Boltzmann_blowup">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <span class="eyebrow">Kinetic theory &nbsp; / &nbsp; Lean 4</span>
+        <h1 id="headline">Finite-time <em>focusing</em> in the Boltzmann equation</h1>
+        <p class="lead">A gas starts from positive, real analytic data. Its density in phase space stays bounded, yet it loses spatial regularity in finite time.</p>
+        <div class="actions">
+          <a class="button primary" href="./blueprint/index.html">Read the blueprint <span aria-hidden="true">→</span></a>
+          <a class="button" href="./blueprint.pdf">PDF <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure>
+        <div class="figure-body">
+          <svg viewBox="0 0 560 388" role="img" aria-labelledby="plot-title plot-desc">
+            <title id="plot-title">Free characteristics crossing at the focusing time</title>
+            <desc id="plot-desc">A plot of position against time. Each straight line has velocity v and starts at position minus v. They all meet at position zero when time equals one, then separate again.</desc>
+            <rect width="560" height="388" fill="#0c3039"/>
+            <path d="M58 44H526M58 114H526M58 254H526M58 324H526M58 44V324M175 44V324M409 44V324M526 44V324" fill="none" stroke="#34545c" stroke-width="1"/>
+            <path d="M58 184H526" stroke="#89a8a9" stroke-width="1.2"/>
+            <path d="M292 44V324" stroke="#d6e6df" stroke-width="1.4" stroke-dasharray="4 5"/>
+            <g id="rays" fill="none" stroke-linecap="round" stroke-width="1.7">
+              <g stroke="#77d9c0">
+                <line x1="58" y1="198" x2="526" y2="170"/>
+                <line x1="58" y1="212" x2="526" y2="156"/>
+                <line x1="58" y1="226" x2="526" y2="142"/>
+                <line x1="58" y1="240" x2="526" y2="128"/>
+                <line x1="58" y1="254" x2="526" y2="114"/>
+                <line x1="58" y1="268" x2="526" y2="100"/>
+                <line x1="58" y1="282" x2="526" y2="86"/>
+                <line x1="58" y1="296" x2="526" y2="72"/>
+                <line x1="58" y1="310" x2="526" y2="58"/>
+                <line x1="58" y1="324" x2="526" y2="44"/>
+              </g>
+              <g stroke="#f4b38b">
+                <line x1="58" y1="170" x2="526" y2="198"/>
+                <line x1="58" y1="156" x2="526" y2="212"/>
+                <line x1="58" y1="142" x2="526" y2="226"/>
+                <line x1="58" y1="128" x2="526" y2="240"/>
+                <line x1="58" y1="114" x2="526" y2="254"/>
+                <line x1="58" y1="100" x2="526" y2="268"/>
+                <line x1="58" y1="86" x2="526" y2="282"/>
+                <line x1="58" y1="72" x2="526" y2="296"/>
+                <line x1="58" y1="58" x2="526" y2="310"/>
+                <line x1="58" y1="44" x2="526" y2="324"/>
+              </g>
+            </g>
+            <g id="slice" visibility="hidden">
+              <path d="M0 44V324" stroke="#eaf4f1" opacity=".55"/>
+              <g id="samples" fill="#f9f8f3" stroke="#0c3039" stroke-width="1.1"></g>
+            </g>
+            <circle cx="292" cy="184" r="14" fill="#0c3039" stroke="#f9f8f3" stroke-width="1.4"/>
+            <circle cx="292" cy="184" r="5.3" fill="#f9f8f3"/>
+            <g font-family="Georgia, serif" font-size="23" fill="#eaf4f1">
+              <text x="56" y="29" font-style="italic">x₁</text>
+              <text x="23" y="191">0</text>
+              <text x="58" y="358" text-anchor="middle">0</text>
+              <text x="292" y="358" text-anchor="middle">1</text>
+              <text x="526" y="358" text-anchor="middle">2</text>
+              <text x="292" y="29" text-anchor="middle" font-style="italic">focus</text>
+              <text x="491" y="358" text-anchor="end" font-style="italic">t</text>
+            </g>
+          </svg>
+          <div class="caption">
+            <span>Free transport</span>
+            <span class="math">x₁(t) = (t − 1) v₁</span>
+          </div>
+          <div class="time-control" id="controls" hidden>
+            <label for="time">Time</label>
+            <input type="range" min="0" max="2" step="0.01" value="0.4" id="time" aria-describedby="caption">
+            <output for="time" id="time-value" aria-hidden="true"></output>
+          </div>
+        </div>
+        <figcaption id="caption"><strong>The geometry of the datum.</strong> Particles starting at <i>−v</i> with velocity <i>v</i> reach the origin together at time one under free transport. The proof estimates how collisions change this picture.</figcaption>
+      </figure>
+    </section>
+    <section class="results" id="result" aria-labelledby="result-title">
+      <div>
+        <span class="eyebrow">Theorem 1 &amp; Remarks 2–3</span>
+        <h2 id="result-title">What breaks down?</h2>
+      </div>
+      <div>
+        <p>For every kernel <span class="math">|v − w|<sup>γ</sup></span> with <span class="math">0 ≤ γ ≤ 1</span>, the solution is smooth before time one. At the origin and zero velocity, the collision frequency tends to <strong>positive infinity</strong> and the time derivative of the distribution tends to <strong>negative infinity</strong>.</p>
+        <p>The same solution continues for all future times in the mild sense, conserving mass, momentum and energy. For hard spheres the initial <span class="math">H⁹</span> norm can be arbitrarily small while the <span class="math">L²<sub>v</sub> H⁶<sub>x</sub></span> norm becomes unbounded as time approaches one.</p>
+        <p>For smooth rapidly decreasing data under the same Gaussian bound, the solution stays smooth for all times. Cutting off the analytic datum at larger and larger speeds keeps the initial Sobolev norms bounded, yet the time derivative at the focus grows arbitrarily large in magnitude.</p>
+      </div>
+    </section>
+    <section class="reading" id="proof" aria-labelledby="proof-title">
+      <h2 id="proof-title">Explore the formal proof</h2>
+      <p class="guide">Look up a result in the <a href="./docs/find/index.html">Lean index</a> or follow its proof in the <a href="./blueprint/dep_graph_document.html">dependency graph</a>.</p>
+      <div class="resources">
+        <div class="resource">
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/Challenge.lean">Palomar challenge <span aria-hidden="true">↗</span></a></h3>
+            <p>Read the standalone statement of Theorem 1 and Remarks 2–3, including the collision operator, the uniqueness class and the estimates for Schwartz data.</p>
+          </div>
+        </div>
+        <div class="resource">
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/Solution.lean">Lean solution <span aria-hidden="true">↗</span></a></h3>
+            <p>Follow the imports from <code>Solution.lean</code> to the proof of <code>finite_time_focusing</code>.</p>
+          </div>
+        </div>
+        <div class="resource">
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/CORRESPONDENCE.md">Paper to Lean <span aria-hidden="true">↗</span></a></h3>
+            <p>Find the Lean declarations and files for a particular statement, estimate or equation in the manuscript.</p>
+          </div>
+        </div>
+        <div class="resource">
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/DEVIATIONS.md">Proof choices <span aria-hidden="true">↗</span></a></h3>
+            <p>Compare the arguments and conventions in the formalisation with those in the paper.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="source">
+        <span class="eyebrow">Source manuscript</span>
+        <cite><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex">Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism</a></cite>
+      </div>
+      <div class="revision">TeX <a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex"><code>SHA-256 024251aff57f</code></a></div>
+    </div>
+    <div class="wrap">
+      <div class="source">
+        <span class="eyebrow">Proofs and review</span>
+        <p>GPT-6.3 Astra obtained the mathematical proofs on <time datetime="2026-12-14">14 December 2026</time>.
+          Lukas Niebel and Clément Mouhot reviewed the Lean formalisation, as did independent Codex and Claude agents.</p>
+      </div>
+      <div class="revision">Cite <a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/CITATION.cff">Open Math Common</a> as the author of the Lean formalisation.</div>
+    </div>
+  </footer>
+  <script>
+    // For fixed velocity, position is affine in time. The SVG lines
+    // encode both endpoints, so the static and interactive plots agree.
+    const time = document.getElementById('time');
+    const value = document.getElementById('time-value');
+    const slice = document.getElementById('slice');
+    const samples = document.getElementById('samples');
+    const paths = Array.from(document.querySelectorAll('#rays line'), line => {
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('r', '3.8');
+      samples.append(dot);
+      return { line, dot };
+    });
+
+    function drawPositions() {
+      const t = time.valueAsNumber;
+      const fraction = t / Number(time.max);
+      const interpolate = (start, end) =>
+        (1 - fraction) * start.baseVal.value + fraction * end.baseVal.value;
+      const first = paths[0].line;
+      slice.setAttribute('transform', 'translate(' + interpolate(first.x1, first.x2) + ' 0)');
+      for (const { line, dot } of paths) {
+        dot.setAttribute('cy', interpolate(line.y1, line.y2));
+      }
+      value.value = 't = ' + t.toFixed(2);
+      const radius = (10 * Math.abs(t - 1)).toFixed(2);
+      const extent = t === 1 ? 'all paths meet at zero' :
+        'positions range from minus ' + radius + ' to ' + radius;
+      time.setAttribute('aria-valuetext', t.toFixed(2) + ', ' + extent);
+    }
+
+    drawPositions();
+    time.addEventListener('input', drawPositions);
+    slice.removeAttribute('visibility');
+    document.getElementById('controls').hidden = false;
+  </script>
+</body>
+</html>

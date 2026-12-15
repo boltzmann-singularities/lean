@@ -1,0 +1,502 @@
+\chapter{Introduction}
+
+This blueprint follows the manuscript
+\emph{Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism}
+at \href{https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex}{\texttt{manuscript/Boltzmann-singularity-focusing.tex}} (SHA-256 \texttt{024251aff57f}).
+Parenthesised equation numbers and section numbers refer to that text.
+The two chapters follow the two sections of the manuscript.
+The graph records dependencies between mathematical statements.
+A node can reference several Lean declarations, including estimates
+used inside its proof.
+
+\section{The problem at hand}
+
+If a particle with velocity $v$ starts at $-v$, it reaches the
+origin at time one under free transport. The data below concentrate
+around this family of trajectories. The narrower the concentration
+at high speeds, the smaller its contribution to total energy.
+At the focus the whole family contributes to the collision frequency.
+The distinction between a pointwise velocity integral and a phase
+space integral is central to the construction.
+
+\begin{definition}[The equation and the angular measure]
+  \label{def:kernel}
+  \lean{BoltzmannBlowup.Vel, BoltzmannBlowup.Gas,
+    BoltzmannBlowup.Kernel, BoltzmannBlowup.Kernel.constant,
+    BoltzmannBlowup.Kernel.hard, BoltzmannBlowup.speed,
+    BoltzmannBlowup.postV, BoltzmannBlowup.postW,
+    BoltzmannBlowup.scattering, BoltzmannBlowup.collisionMeasure,
+    BoltzmannBlowup.gainTerm, BoltzmannBlowup.gain,
+    BoltzmannBlowup.loss, BoltzmannBlowup.collisionRhs}
+  \leanok
+  Let $x,v\in\R^3$ and $0\le\gamma\le1$. For $\sigma\in\mathbb S^2$
+  put $v'=(v+w+|v-w|\sigma)/2$ and $w'=(v+w-|v-w|\sigma)/2$.
+  With surface measure $\dd\bar\sigma=\dd\sigma/(4\pi)$ define
+  \begin{align*}
+    Q^+(g,h)(v)&=\int_{\R^3}\int_{\mathbb S^2}
+        |v-w|^\gamma g(v')h(w')\,\dd\bar\sigma\,\dd w,\\
+    \nu_h(v)&=\int_{\R^3}|v-w|^\gamma h(w)\,\dd w .
+  \end{align*}
+  Suppressing $t,x$ in these operators, equation (1.1) is
+  \[
+    \partial_t f+v\cdot\nabla_x f=Q^+(f,f)-f\nu_f.
+  \]
+\end{definition}
+
+\textbf{Lean convention (A-Kernel).}
+The zero power is one even at $v=w$. When an estimate uses an inverse
+relative speed, its exceptional diagonal has measure zero in the
+partner variable. A finite collision integral always includes an
+absolute convergence assertion.
+
+\begin{lemma}[Normalisation and collision invariants]
+  \label{intro:invariants}
+  \lean{BoltzmannBlowup.sphere_area, BoltzmannBlowup.scattering_probability,
+    BoltzmannBlowup.collision_momentum, BoltzmannBlowup.collision_energy}
+  \leanok
+  \uses{def:kernel}
+  The angular measure has mass one. The outgoing pair has the same
+  sum and the same sum of squared lengths as the incoming pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:kernel}
+  The mass of the unnormalised sphere measure is $4\pi$.
+  Adding the two outgoing velocities cancels the relative term.
+  The parallelogram law and $|\sigma|=1$ give the energy identity.
+\end{proof}
+
+\begin{lemma}[A smooth compression with infinite mass]
+  \label{intro:compression}
+  \lean{BoltzmannBlowup.compression, BoltzmannBlowup.compression_pos,
+    BoltzmannBlowup.compression_local_maxwellian, BoltzmannBlowup.compression_smooth,
+    BoltzmannBlowup.compression_on_flight, BoltzmannBlowup.compression_on_line,
+    BoltzmannBlowup.compression_meeting, BoltzmannBlowup.compression_spatial_max,
+    BoltzmannBlowup.compression_transport, BoltzmannBlowup.compression_at_one,
+    BoltzmannBlowup.compression_density, BoltzmannBlowup.compression_density_atTop,
+    BoltzmannBlowup.compression_focus_density, BoltzmannBlowup.compression_spatial_integral,
+    BoltzmannBlowup.compression_infinite_mass}
+  \leanok
+  \uses{def:kernel}
+  The positive function $M(t,x,v)=e^{-|x+(1-t)v|^2}$ is smooth
+  through $t=1$ and solves the free transport equation. For $t<1$
+  it is Maxwellian in $v$ and its density is
+  \[
+    \int_{\R^3} M(t,x,v)\dd v=\frac{\pi^{3/2}}{(1-t)^3}.
+  \]
+  This tends to infinity at every $x$ as $t\to1^-$. The velocity
+  integral at time one and the total mass at every time are infinite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:kernel}
+  On $(y+tv,v)$ the Gaussian argument is $y+v$. Thus $M$ is
+  constant along each free line and reaches its maximum one on
+  those from $y=-v$. All these lines meet at $x=0$ at time one.
+  The exponential of the quadratic is smooth everywhere. For $t<1$
+  substitute $z=x+(1-t)v$ to compute the density. At time one the
+  profile $e^{-|x|^2}$ is independent of $v$. For every $t,v$ the
+  integral in $x$ is $\pi^{3/2}$, so Tonelli gives infinite mass.
+\end{proof}
+
+\begin{proposition}[Exact gain and loss cancellation]
+  \label{intro:cancellation}
+  \lean{BoltzmannBlowup.compressionMoment,
+    BoltzmannBlowup.compression_moment_integrable,
+    BoltzmannBlowup.compression_frequency_integrable,
+    BoltzmannBlowup.compression_loss, BoltzmannBlowup.compression_loss_on_line,
+    BoltzmannBlowup.compression_loss_time, BoltzmannBlowup.compression_gainTerm,
+    BoltzmannBlowup.compression_gain_integrable, BoltzmannBlowup.compression_gain_eq_loss,
+    BoltzmannBlowup.compression_pde, BoltzmannBlowup.compression_gain_time,
+    BoltzmannBlowup.compression_loss_term_time, BoltzmannBlowup.compression_mild,
+    BoltzmannBlowup.compression_balance}
+  \leanok
+  \uses{intro:compression,intro:invariants}
+  For $t<1$ the compression satisfies (1.1) with
+  $Q^+(M,M)=M\nu_M$. Both terms converge absolutely and are
+  separately time integrable on each compact segment of a free
+  line before time one. The integrated equation holds on each
+  such segment.
+\end{proposition}
+
+\textbf{Lean form (C1.1).}
+Besides the cancellation, Lean computes the frequency on each
+line and proves separate integrability of the two time terms.
+The collision equation here is asserted before time one.
+
+\begin{proof}
+  \leanok
+  \uses{intro:compression,intro:invariants}
+  The squared norms $|x+(1-t)v|^2$ and $|x+(1-t)w|^2$ have
+  invariant sum under a collision. Thus $M(v')M(w')=M(v)M(w)$
+  at fixed $t,x$, and the angular average has mass one. Substituting
+  $z=(1-t)(w-v)$ gives
+  \[
+    \nu_M(t,y+tv,v)=(1-t)^{-3-\gamma}
+       \int_{\R^3}|z|^\gamma e^{-|y+v+z|^2}\dd z .
+  \]
+  The integral is finite by Gaussian decay. The prefactor is
+  bounded on each compact time interval before the focus. Combine
+  this with the free transport identity of Lemma~\ref{intro:compression}.
+\end{proof}
+
+In the finite-mass construction we narrow the Gaussian as
+the speed increases. The gain at bounded velocities then stays bounded even
+when the loss becomes singular.
+
+\section{Main result}
+
+\begin{definition}[Datum and indices]
+  \label{def:datum}
+  \lean{BoltzmannBlowup.bracket, BoltzmannBlowup.degree,
+    BoltzmannBlowup.widthExponent, BoltzmannBlowup.profile,
+    BoltzmannBlowup.width, BoltzmannBlowup.datum, BoltzmannBlowup.free,
+    BoltzmannBlowup.sobolevIndex, BoltzmannBlowup.spatialIndex,
+    BoltzmannBlowup.differenceOrder}
+  \leanok
+  \uses{def:kernel}
+  Set $V=(1+|v|^2)^{1/2}$, $L(R)=\log(e+R)$ and
+  \begin{align*}
+    p&=3+\gamma,& a&=(2-\gamma)/3,& q&=9/10,& \beta&=1/24,\\
+    B(R)&=R^{-p}L(R)^{-q},& D(R)&=R^a L(R)^\beta .
+  \end{align*}
+  For $\eps>0$ take the datum (1.2) and its free transport
+  \[
+    f_{\rm in}(x,v)=\eps B(V)e^{-(1+D(V)^2)|x+v|^2},\qquad
+    f_{\rm free}(t,x,v)=f_{\rm in}(x-tv,v).
+  \]
+  The critical phase index, spatial threshold and difference order are
+  \[
+    s_\gamma=\frac32+\frac{3+2\gamma}{2a},\qquad
+    \ellg=1+\frac1a,\qquad m=\lfloor\ellg\rfloor+1 .
+  \]
+\end{definition}
+
+\begin{definition}[Mild solutions]
+  \label{def:mild}
+  \lean{BoltzmannBlowup.MildCharacteristic, BoltzmannBlowup.ConservesMoment,
+    BoltzmannBlowup.Conserved, BoltzmannBlowup.MildLineAE,
+    BoltzmannBlowup.ConservativeMildOn,
+    BoltzmannBlowup.ConservativeMildAEOn, BoltzmannBlowup.ConservativeMildAEBefore}
+  \leanok
+  \uses{def:kernel,def:datum}
+  On almost every free line $(y+tv,v)$ the gain and the full loss
+  $f\nu_f$ are separately integrable in time on $[0,T]$, and for every
+  $0\le t\le T$ on that line
+  \[
+    f(t,y+tv,v)=f_{\rm in}(y,v)
+       +\int_0^t (Q^+(f,f)-f\nu_f)(u,y+uv,v)\,\dd u.
+  \]
+  Conservation means that the integrals of $f$ against $1$, each $v_i$
+  and $|v|^2$ exist absolutely and equal their initial values at every time.
+  A global conservative mild solution has these properties on $[0,T]$
+  for every finite $T\ge0$.
+\end{definition}
+
+\textbf{Lean convention (A-Mild).}
+For comparison we allow nonnegativity almost everywhere on each slice.
+Both velocity integrals converge absolutely at almost every time
+on almost every line as a consequence of these hypotheses. Section~\ref{uniq:section} explains how to
+obtain a measurable representative. The constructed solution already
+comes with such a representative.
+
+\begin{theorem}[Finite-time focusing, Theorem 1]
+  \label{thm:main}
+  \lean{BoltzmannBlowup.SmallData.threshold_pos,
+    BoltzmannBlowup.InitialRegularity, BoltzmannBlowup.FocusingSolution,
+    BoltzmannBlowup.SpatialBreakdown, BoltzmannBlowup.FocusingStatement,
+    BoltzmannBlowup.focused, BoltzmannBlowup.focused_solution,
+    BoltzmannBlowup.finite_time_focusing, BoltzmannBlowup.focusingStatement_holds,
+    BoltzmannBlowup.DataConclusion, BoltzmannBlowup.SolutionConclusion,
+    BoltzmannBlowup.focused_solution_conclusion, BoltzmannBlowup.TheoremOne,
+    BoltzmannBlowup.theorem_one}
+  \leanok
+  \uses{def:kernel,def:datum,def:mild}
+  For all $0\le\gamma\le1$ and $0<\eps\le2^{-16}$ the datum is strictly
+  positive, real analytic and in $C_b^{\lfloor p/a\rfloor}\cap
+  H^{s_\gamma}(\R^6)$. It generates a classical solution satisfying
+  \[
+    f\in C^\infty([0,1)\times\R^6)\cap C([0,1),H^{s_\gamma}(\R^6)).
+  \]
+  The same $f$ is a jointly continuous conservative mild solution on
+  $[0,\infty)$, with
+  $0<f(t,x,v)\le 2\eps B(V)$. Its mass, energy, spatial second
+  moment and absolute entropy are finite at every such time.
+  On $[0,1)$ it is unique up to almost-everywhere equality among
+  nonnegative conservative mild solutions.
+  Both limits of (1.3) hold,
+  \[
+    \lim_{t\to1^-}\nu_f(t,0,0)=+\infty,\qquad
+    \lim_{t\to1^-}\partial_t f(t,0,0)=-\infty .
+  \]
+  The derivative $\partial_{x_1}^m f(t,x,0)$ is unbounded in every
+  neighbourhood of $(1,0)$.
+\end{theorem}
+
+\textbf{Lean form (B-Construction, B-PDE, B2).}
+The constant is numerical and independent of $\gamma$.
+Derivatives at $t=0$ are relative to the time domain.
+The last assertion is witnessed on the first coordinate axis.
+
+\begin{proof}
+  \leanok
+  \uses{prop:initial,prop:fixed,lem:continuous,prop:conservation,prop:unique,
+    prop:smooth,prop:phase,lem:pde,prop:sing,prop:spatial}
+  Start with the datum from Proposition~\ref{prop:initial}. The
+  positive Picard limit of Proposition~\ref{prop:fixed} gives a single
+  representative on the entire half-line. Proposition~\ref{prop:conservation}
+  supplies conservation and the moments. Apply
+  Proposition~\ref{prop:unique} on compact slabs before the focus.
+  Propositions~\ref{prop:smooth} and~\ref{prop:phase} give regularity,
+  and Lemma~\ref{lem:pde} identifies the pointwise equation.
+  Propositions~\ref{prop:sing} and~\ref{prop:spatial} then give the
+  three obstructions at the origin.
+\end{proof}
+
+The mixed Sobolev loss in Remark~2 is proved in
+Theorem~\ref{thm:sobolev}. It uses both endpoints of a short time
+interval near the focus, so the conclusion is an infinite upper
+limit. The two limits in (1.3) hold along the full approach.
+
+\begin{definition}[Admissible data for Remark 3]
+  \label{def:admissible}
+  \lean{BoltzmannBlowup.AdmissibleDatum, BoltzmannBlowup.admissible_datum,
+    BoltzmannBlowup.AdmissibleDatum.transport, BoltzmannBlowup.IsSchwartzDatum,
+    BoltzmannBlowup.SmoothGlobal}
+  \leanok
+  \uses{def:datum,def:kernel}
+  Call $g$ admissible at amplitude $\eps$ if $g$ is continuous on
+  phase space and
+  \[
+      0\le g(x,v)\le\eps B(V)e^{-|x+v|^2}.
+  \]
+  The datum (1.2) is admissible. Write $f_g$ for the limit of
+  the positive iteration (2.5) with initial value $g$. A smooth
+  global solution is smooth on $[0,\infty)\times\R^6$ with
+  absolutely convergent collision integrals and satisfies (1.1)
+  along every free line, also at time one.
+\end{definition}
+
+\begin{theorem}[Remark 3, Schwartz data]
+  \label{thm:schwartz}
+  \lean{BoltzmannBlowup.RemarkThree, BoltzmannBlowup.remark_three}
+  \leanok
+  \uses{def:admissible,def:mild,sob:norm}
+  There are numerical constants $C,c>0$ and $R_0\ge2$ for which
+  the following holds for all $0\le\gamma\le1$ and $0<\eps\le2^{-16}$.
+  Each admissible $g$ yields a continuous nonnegative global mild
+  solution $f_g$ satisfying (1.5),
+  \[
+    \int V^\gamma\sup_{t\ge0,\,x} f_g(t,x,v)\dd v
+       \le 2\int V^\gamma\sup_x g(x,v)\dd v .
+  \]
+  If $g\le A V^{-p-\eta}$ with $A\ge0$ and $\eta>0$, the frequency
+  at the origin stays bounded. If $g(-v,v)=\sup_x g(x,v)$ at
+  every $v$, this frequency tends to infinity as $t\to1^-$ exactly
+  when the right side of (1.5) is infinite. For a peak comparable
+  to $V^{-p}L(V)^{-\lambda}$ at large speeds, this means $\lambda\le1$.
+
+  If also $g\in\mathcal S(\R^6)$, then $f_g$ is smooth globally.
+  The truncations $g_R=e^{-V^2/R^2} f_{\rm in}$ are admissible
+  Schwartz data for $R\ge2$. They satisfy (1.6),
+  \begin{align*}
+    \|g_R\|_{H^{s_\gamma}}&\le C\eps &&(R\ge2),\\
+    -\partial_t f_{g_R}(1,0,0)&\ge c\eps^2(\log R)^{1-q} &&(R\ge R_0).
+  \end{align*}
+  For fixed $\gamma,\eps$ and each $\chi\in C_c^\infty(\R^6)$
+  equal to one near zero, if $s>\ellg+3/2$ then
+  \[
+     \lim_{R\to\infty}\sup_{0\le t<1}
+           \|\chi f_{g_R}(t)\|_{L^2_v H^s_x}=+\infty .
+  \]
+  Every individual local norm is finite.
+\end{theorem}
+
+\textbf{Lean form (B-Moment, B-Schwartz, B-Truncation).}
+Equation (1.5) uses extended nonnegative integrals and pointwise
+suprema. The mixed norm conclusion in the assembled theorem says
+that every real bound is exceeded before time one for all sufficiently
+large $R$. Section~\ref{sch:section} also gives the displayed
+extended limit.
+
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,cons:mild,lem:continuous,sch:moment,sch:criterion,
+    sch:global,sch:cutoff,sch:rate,sch:loss}
+  Apply the same contraction as for (1.2) to $g$.
+  Proposition~\ref{sch:moment} gives (1.5) and
+  Proposition~\ref{sch:criterion} gives the frequency tests.
+  For Schwartz data apply Proposition~\ref{sch:global}.
+  Lemma~\ref{sch:cutoff} puts the truncated data in this class.
+  Proposition~\ref{sch:rate} gives both inequalities of (1.6)
+  with uniform constants. Proposition~\ref{sch:loss} transfers
+  the mixed norm divergence of Remark~2 to the truncations.
+\end{proof}
+
+The final paragraph of Remark~3 considers a possible singularity
+from Schwartz data outside the small class above. By
+Corollary~\ref{sch:obstruction}, the frequency limit in (1.3)
+would force the moment and each higher weighted supremum to
+diverge. If the solution remains continuous in the Schwartz space
+before time one, the same limit would also force
+$\int_0^1\|V^p f(t)\|_\infty\dd t=\infty$ by
+Proposition~\ref{sch:critical}. For (1.2) this integral is small
+and the higher weighted suprema are infinite already at time zero.
+
+\begin{corollary}[The standalone comparison statement]
+  \label{intro:challenge}
+  \lean{BoltzmannBlowupChallenge.ConservativeMild,
+    BoltzmannBlowupChallenge.MildCompetitor, BoltzmannBlowupChallenge.MixedLoss,
+    BoltzmannBlowupChallenge.Admissible, BoltzmannBlowupChallenge.GlobalMild,
+    BoltzmannBlowupChallenge.initialSupMoment, BoltzmannBlowupChallenge.solutionSupMoment,
+    BoltzmannBlowupChallenge.FrequencyDiverges, BoltzmannBlowupChallenge.ComparableTail,
+    BoltzmannBlowupChallenge.RapidDatum, BoltzmannBlowupChallenge.SmoothEvolution,
+    BoltzmannBlowupChallenge.gaussianCutoff, BoltzmannBlowupChallenge.MomentConclusion,
+    BoltzmannBlowupChallenge.CutoffConclusion, BoltzmannBlowupChallenge.SchwartzConclusion,
+    BoltzmannBlowup.globalMild_of_fixed, BoltzmannBlowup.schwartz_statement,
+    BoltzmannBlowup.theorem_one_and_remarks,
+    BoltzmannBlowup.mildLine_iff, BoltzmannBlowup.conservativeMild_iff,
+    BoltzmannBlowup.mildCompetitor_iff, BoltzmannBlowup.challenge_statement,
+    BoltzmannBlowup.exists_smooth_cutoff, BoltzmannBlowup.exists_smooth_complex_cutoff,
+    BoltzmannBlowup.focused_mild_competitor,
+    BoltzmannBlowup.mild_competitor_finite_collision,
+    BoltzmannBlowup.initial_datum_energy_integrable,
+    BoltzmannBlowup.focused_nonintegrable_at_focus,
+    BoltzmannBlowup.constant_density_nonintegrable_at_focus,
+    BoltzmannBlowup.challenge_endpoint_values}
+  \leanok
+  \uses{thm:main,thm:sobolev,thm:schwartz,data:small,prop:sing}
+  A single solution operator for each $(\gamma,\eps)$ satisfies
+  Remark~3 and sends (1.2) to the solution of Theorem~1 with the
+  real-cutoff assertions of Remark~2 and the density distinction
+  following that remark. For each fixed kernel one can make both the
+  initial energy and the critical Sobolev norm arbitrarily small.
+  The cutoff and comparison classes are nonempty.
+\end{corollary}
+
+\textbf{Lean form (B-Challenge).}
+The definitions in \texttt{Challenge.lean} use only Mathlib.
+The file \texttt{Solution.lean} applies the library theorem
+\texttt{challenge\_statement} to prove the identical proposition.
+The complex-cutoff extension is also a theorem of the library.
+
+\begin{proof}
+  \leanok
+  \uses{thm:main,thm:sobolev,thm:schwartz,data:small,prop:sing,prop:unique}
+  Translate the characteristic and conservation clauses in both
+  directions. The Picard limit for (1.2) is the value of the general
+  solution operator there. Apply Theorems~\ref{thm:main},
+  \ref{thm:sobolev} and~\ref{thm:schwartz} with a common threshold.
+  For smallness use Corollary~\ref{data:small}. Products of
+  smooth Euclidean bumps give cutoffs. The constructed solution
+  restricted to a shorter interval is an admissible competitor.
+\end{proof}
+
+\section{Comparison with previous results}
+
+\begin{proposition}[Free transport and velocity weights]
+  \label{intro:decay}
+  \lean{BoltzmannBlowup.free_at_one, BoltzmannBlowup.free_analytic,
+    BoltzmannBlowup.free_integrable, BoltzmannBlowup.critical_tail,
+    BoltzmannBlowup.free_frequency_atTop, BoltzmannBlowup.free_nonintegrable_at_focus,
+    BoltzmannBlowup.datum_weighted_tendsto, BoltzmannBlowup.datum_weighted_unbounded,
+    BoltzmannBlowup.datum_supercritical_supremum,
+    BoltzmannBlowup.velocitySup, BoltzmannBlowup.GasBall.critical_supremum_measurable,
+    BoltzmannBlowup.GasBall.critical_supremum_le,
+    BoltzmannBlowup.IsMildFixedPoint.critical_supremum_integral,
+    BoltzmannBlowup.velocityPeak, BoltzmannBlowup.velocityPeak_eq_velocitySup,
+    BoltzmannBlowup.focused_weight_obstruction,
+    BoltzmannBlowup.schwartz_velocitySup_lt_top,
+    BoltzmannBlowup.frequency_le_of_velocitySup,
+    BoltzmannBlowup.velocitySup_tendsto_of_frequency}
+  \leanok
+  \uses{def:datum,prop:fixed}
+  Free transport stays analytic but its collision frequency at
+  $x=v=0$ tends to infinity as $t\to1^-$. At time one the velocity
+  integral there diverges. The nonlinear solution satisfies
+  $\|V^p f(t)\|_{L^\infty_{x,v}}\le2\eps$ for all $t\ge0$, with
+  \[
+    \int_0^1\|V^p f(t)\|_{L^\infty_{x,v}}\,\dd t\le2\eps ,
+    \qquad
+    \|V^{p+\eta} f_{\rm in}\|_{L^\infty_{x,v}}=+\infty\quad(\eta>0).
+  \]
+  A spatial and velocity weight with exponents $\mu,\nu$ and
+  $\mu+\nu>p$ also gives an infinite supremum on the datum.
+  For a gas with continuous phase slices on $0<t<1$, divergence
+  of the frequency at the origin forces
+  $\|V^{p+\eta} f(t)\|_\infty\to\infty$ for every $\eta>0$.
+  Every such weighted norm is finite for a Schwartz slice.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{data:analytic,data:weights,prop:fixed,prof:shell}
+  At the focus the free profile equals $\eps B(V)$. Its frequency
+  diverges by the logarithmic tail test, giving the limit by Fatou.
+  Bound the critical weight by (2.6). At $x=-v$ the higher weights
+  each contribute a positive power of $V$ beyond $p$, which
+  dominates the logarithmic factor. Continuity and full support of
+  phase volume turn this pointwise divergence into unboundedness of
+  the essential supremum.
+
+  For a continuous slice with $\|V^{p+\eta}f(t)\|_\infty\le A$,
+  bound the frequency integrand by $A V^{-3-\eta}$ and integrate.
+  This excludes any bounded subsequence of those norms when the
+  frequency tends to infinity. The Schwartz bounds control every
+  polynomial weight.
+\end{proof}
+
+\begin{proposition}[Two low-regularity estimates]
+  \label{intro:comparison}
+  \lean{BoltzmannBlowup.weightedSpatialDensity, BoltzmannBlowup.weightedSpatialSobolev,
+    BoltzmannBlowup.spatialDerivativeNorm, BoltzmannBlowup.spatialW21,
+    BoltzmannBlowup.sheared_fourier_bound_of_order,
+    BoltzmannBlowup.sheared_spatial_slice_bound_of_order,
+    BoltzmannBlowup.comparison_sobolev_weight_integrable,
+    BoltzmannBlowup.datum_weighted_spatial_sobolev_bound,
+    BoltzmannBlowup.comparison_w21_weight_integrable,
+    BoltzmannBlowup.datum_spatial_w21_bound,
+    BoltzmannBlowup.datum_comparison_small,
+    BoltzmannBlowup.comparison_frequency_unbounded}
+  \leanok
+  \uses{def:datum,intro:decay}
+  There is a numerical $C$ such that
+  \begin{align*}
+    \|V^{3/2} f_{\rm in}\|_{L^2_v H^{3/2}_x}^2
+       &\le C\eps^2\int V^3 B(V)^2\dd v,\\
+    \|f_{\rm in}\|_{W^{2,1}_x L^1_v}
+       &\le C\eps\int B(V)D(V)^{-1}\dd v .
+  \end{align*}
+  Both integrals converge. Given any $\eta>0$, both norms are
+  smaller than $\eta$ for all sufficiently small $\eps$, uniformly
+  in $\gamma$. Even with these bounds the frequency at a point
+  can take arbitrarily large finite values.
+\end{proposition}
+
+\textbf{Lean form (C1.3).}
+The manuscript uses the first estimate at $\gamma=0$ and the
+second at $\gamma=1$. Both are proved on the full range. The
+$W^{2,1}$ norm sums the integrals of the operator norms of the
+spatial derivatives of orders zero through two.
+
+\begin{proof}
+  \leanok
+  \uses{data:chain,data:spatial,data:log,data:moments,intro:decay}
+  The spatial Fourier estimate of Lemma~\ref{data:spatial} applies
+  at each order $0\le s\le9$. At $s=3/2$ its factor $D^{2s-3}$
+  is one. For $j\le2$, integrating (2.1) in $x$ gives a bound by a
+  constant times $\eps B D^{j-3}\le\eps B D^{-1}$. The common
+  integrable majorant for both velocity integrals is a constant
+  times $V^{-3}L(V)^{-41/40}$. Indeed $2q>41/40$ and
+  $B D^{-1}=D^2 B D^{-3}$ with $D\le(e+1)V$.
+
+  Free transport translates each spatial slice and preserves these
+  estimates. Choose $\eps$ small enough for both bounds, then take
+  $t<1$ close to one in Proposition~\ref{intro:decay}. The frequency
+  of that analytic free profile is finite and exceeds any prescribed
+  value for a suitable $t$.
+\end{proof}
+
+This construction uses particles from arbitrarily far away. The
+Schwartz result above concerns the class subject to the Gaussian
+bound. The literature surveyed in the manuscript supplies context
+for the estimates here and is independent of the formal proof.

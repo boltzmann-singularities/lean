@@ -1,0 +1,506 @@
+\section{The initial datum}
+\label{data:section}
+
+In \S 2.1 the change of variables $y=x+v$ separates the two
+regularity estimates.  The Gaussian has width comparable to
+$D(V)^{-1}$ in $y$ and to $D(V)$ in spatial frequency.
+Differentiation in $v$ at fixed $y$ costs no power of $D(V)$.
+Throughout, $0\leq\gamma\leq1$, $\eps>0$, and we abbreviate
+$B=B(V)$, $D=D(V)$ and $L=L(V)$, with the parameters of (1.2).
+
+\begin{definition}[Sheared datum and Fourier convention]
+  \label{data:shear}
+  \lean{BoltzmannBlowup.InitialChain.sheared,
+    BoltzmannBlowup.shearedDatum, BoltzmannBlowup.phaseShear,
+    BoltzmannBlowup.spatialTransform, BoltzmannBlowup.phaseFourier,
+    BoltzmannBlowup.phaseWeight, BoltzmannBlowup.IntegrablePhaseSobolev,
+    BoltzmannBlowup.phaseSobolevNorm}
+  \leanok
+  \uses{def:kernel,def:datum}
+  Set
+  \[
+    F(y,v)=f_{\mathrm{in}}(y-v,v)
+          =\eps B e^{-(1+D^2)|y|^2},
+    \qquad (Sg)(x,v)=g(x+v,v).
+  \]
+  Thus $SF=f_{\mathrm{in}}$.  Use the character
+  $e^{-2\pi i(y\cdot\xi+v\cdot\eta)}$ for the full transform.
+  Write $\mathcal F_y$ and $\mathcal F_v$ for its two partial
+  transforms.  For $g\in L^1\cap L^2$ the phase norm is given by
+  \[
+    \|g\|_{H^s}^2=
+      \int_{\R^3\times\R^3}
+      (1+|\xi|^2+|\eta|^2)^s|\widehat g(\xi,\eta)|^2
+      \,\dd\xi\,\dd\eta .
+  \]
+\end{definition}
+
+\textbf{Lean form (B-Initial).}
+The Sobolev predicate includes $L^1$ so that the classical Fourier
+integrals are available.  The partial transforms are taken in
+succession on the product of two Euclidean three-spaces.
+
+\begin{lemma}[Analyticity and the spatial maximum]
+  \label{data:analytic}
+  \lean{BoltzmannBlowup.datum_pos, BoltzmannBlowup.bracket_contDiff,
+    BoltzmannBlowup.profile_log_contDiff, BoltzmannBlowup.powers_contDiff,
+    BoltzmannBlowup.profile_contDiff, BoltzmannBlowup.width_contDiff,
+    BoltzmannBlowup.datum_analytic, BoltzmannBlowup.free_analytic,
+    BoltzmannBlowup.datum_spatial_max}
+  \leanok
+  \uses{def:datum}
+  The datum is strictly positive and real analytic in $(x,v)$,
+  and $f_{\mathrm{in}}(x-tv,v)$ is real analytic in $(t,x,v)$.
+  The exact velocity tail, uniformly in position, is
+  \[
+     \max_{x\in\R^3} f_{\mathrm{in}}(x,v)
+       = f_{\mathrm{in}}(-v,v)=\eps V^{-p}L^{-q}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum}
+  The squared norm is a polynomial, and the square root in $V$,
+  the logarithm in $L$ and all real powers have strictly positive
+  arguments.  Composition gives analyticity, including at $v=0$.
+  The Gaussian is positive and at most one, with equality at $x=-v$.
+\end{proof}
+
+\begin{lemma}[A common logarithmic integrability test]
+  \label{data:log}
+  \lean{BoltzmannBlowup.critical_powers,
+    BoltzmannBlowup.integrable_critical_log,
+    BoltzmannBlowup.energy_weight_eq,
+    BoltzmannBlowup.energy_weight_integrable,
+    BoltzmannBlowup.sobolev_index_bounds,
+    BoltzmannBlowup.datum_sobolev_powers,
+    BoltzmannBlowup.sobolev_log_power,
+    BoltzmannBlowup.sobolev_weight_eq,
+    BoltzmannBlowup.sobolev_weight_integrable,
+    BoltzmannBlowup.datum_sobolev_radial_bound}
+  \leanok
+  \uses{def:datum}
+  For $r>1$, $V^{-3}L^{-r}$ is integrable in velocity.  The two
+  weights for the energy and the spatial Sobolev estimate satisfy
+  \begin{align*}
+    V^2BD^{-3}&=V^{-3}L^{-41/40},\\
+    B^2D^{2s_\gamma-3}&=V^{-3}L^{-r_\gamma},
+    \qquad r_\gamma=2q-\beta(2s_\gamma-3)\geq 47/40 .
+  \end{align*}
+  In particular $|v|^2 B^2D^{2s_\gamma-3}\leq V^{-1}L^{-47/40}$.
+\end{lemma}
+
+\textbf{Lean proof (C2.1c).}
+The radial comparison at infinity in the paper is implemented by
+summing over shells of the bracket $V$.
+
+\begin{proof}
+  \leanok
+  \uses{def:datum}
+  On $2^n\leq V<2^{n+1}$, $n\geq0$, we have
+  $L\geq\max(1,n\log 2)\geq(n+1)(\log 2)/2$.
+  The volume is at most $(32\pi/3)2^{3n}$.  The integral on this
+  shell is bounded by
+  $(32\pi/3)(2/\log 2)^r(n+1)^{-r}$, a summable sequence.
+  Now $3a=2-\gamma$ and $q+3\beta=41/40$.  For the second identity,
+  $a(2s_\gamma-3)=3+2\gamma$ cancels all but three inverse powers of
+  $V$.  Since $15/4\leq s_\gamma\leq9$, the smallest possible
+  logarithmic exponent is $2(9/10)-15/24=47/40$.  Use
+  $|v|^2\leq V^2$ and $L\geq1$ for the radial bound.
+\end{proof}
+
+\begin{lemma}[Mass, second moments and absolute entropy]
+  \label{data:moments}
+  \lean{BoltzmannBlowup.datum_spatial_integral,
+    BoltzmannBlowup.datum_spatial_integral_bounds,
+    BoltzmannBlowup.shifted_scaled_gaussian_integrable,
+    BoltzmannBlowup.scaled_gaussian_integrable,
+    BoltzmannBlowup.initial_moment_bound,
+    BoltzmannBlowup.initial_moments_integrable,
+    BoltzmannBlowup.entropy_lower,
+    BoltzmannBlowup.entropy_integrable_of_moments,
+    BoltzmannBlowup.initial_integrals}
+  \leanok
+  \uses{data:analytic,data:log}
+  At each velocity,
+  \[
+    \int_{\R^3}f_{\mathrm{in}}(x,v)\,\dd x
+       =\eps B\left(\frac{\pi}{1+D^2}\right)^{3/2}.
+  \]
+  The integral lies between $(\pi/2)^{3/2}\eps BD^{-3}$ and
+  $\pi^{3/2}\eps BD^{-3}$.  Writing $P_0=V^2+|x|^2$, we have
+  \[
+    P_0 f_{\mathrm{in}}(x,v)
+       \leq 5\eps V^2B e^{-D^2|x+v|^2}.
+  \]
+  Both $P_0 f_{\mathrm{in}}$ and
+  $f_{\mathrm{in}}\log f_{\mathrm{in}}$ are absolutely integrable.
+\end{lemma}
+
+\textbf{Lean proof (C2.1c, C2.3d).}
+The proof integrates an upper bound after absorbing the spatial weight.
+It applies the entropy estimate of \S 2.3 already at time zero, with
+the larger reference Gaussian $e^{-|x|^2-|v|^2}$.
+
+\begin{proof}
+  \leanok
+  \uses{data:analytic,data:log}
+  Translate $x$ by $v$ and integrate the three-dimensional Gaussian.
+  Then $D^2\leq1+D^2\leq2D^2$ gives the comparison.
+  Since $P_0\leq3V^2+2|x+v|^2$ and $u e^{-u}\leq1$ for $u\geq0$,
+  the factor $e^{-|x+v|^2}$ absorbs $P_0$ at cost $5V^2$.
+  Translating and dilating by $z=D(x+v)$ gives a spatial integral
+  bounded by $5\pi^{3/2}\eps V^2BD^{-3}$.
+  Apply Lemma~\ref{data:log}.  With $A=|x|^2+|v|^2$ and
+  $r=f_{\mathrm{in}}(x,v)\leq\eps$,
+  \[
+    -Ar-e^{-A}\leq r\log r\leq\eps r .
+  \]
+  The left inequality follows from $\log u\leq u-1$ at $u=e^{-A}/r$.
+  Both bounds are integrable.
+\end{proof}
+
+\begin{lemma}[The radial densities at infinity]
+  \label{data:radial}
+  \lean{BoltzmannBlowup.free_frequency_radial_limit,
+    BoltzmannBlowup.datum_energy_radial_limit}
+  \leanok
+  \uses{data:analytic,data:moments}
+  For each unit vector $\omega$, the two densities from \S 1.2,
+  including the radial Jacobian and before angular integration,
+  satisfy the following limits as $r\to\infty$.
+  \begin{align*}
+    r(\log r)^{9/10}\,r^2 r^\gamma f_{\mathrm{in}}(-r\omega,r\omega)
+       &\longrightarrow \eps,\\
+    r(\log r)^{41/40}\,r^4
+       \int_{\R^3} f_{\mathrm{in}}(x,r\omega)\,\dd x
+       &\longrightarrow \eps\pi^{3/2}.
+  \end{align*}
+\end{lemma}
+
+\textbf{Lean form (C2.1c).}
+The limits give the leading constants as well as the logarithmic
+powers. The integrability proofs use the bounds in the preceding lemmas.
+
+\begin{proof}
+  \leanok
+  \uses{data:analytic,data:moments}
+  With $v=r\omega$ we have $r/V\to1$, $\log r/L(V)\to1$ and
+  $D(V)^2/(1+D(V)^2)\to1$. In the first line use $p=3+\gamma$.
+  In the second, apply the spatial integral formula and use
+  $p+3a=5$ and $q+3\beta=41/40$.
+\end{proof}
+
+\begin{lemma}[The derivative estimate, (2.1)]
+  \label{data:chain}
+  \lean{BoltzmannBlowup.InitialChain.Aux,
+    BoltzmannBlowup.InitialChain.mixed,
+    BoltzmannBlowup.InitialChain.mixed_form,
+    BoltzmannBlowup.InitialChain.mixed_chain_uniform,
+    BoltzmannBlowup.InitialChain.fixed_derivative_bound_uniform,
+    BoltzmannBlowup.InitialChain.frechet_mixed_uniform,
+    BoltzmannBlowup.InitialChain.uniform_norm_family,
+    BoltzmannBlowup.InitialChain.datum_chain_uniform}
+  \leanok
+  \uses{data:shear,data:analytic}
+  For every integer $j\geq0$ there is a constant $C_j$ such that,
+  for all $0\leq\gamma\leq1$, all amplitudes $\eps>0$ and all $(x,v)$,
+  \[
+    \|\mathrm d^j f_{\mathrm{in}}(x,v)\|\leq
+        C_j\eps BD^j e^{-(1+D^2/2)|x+v|^2}.
+  \]
+  For a fixed list $h$ of directions of the form $(-u,u)$,
+  the successive derivative $\partial_h f_{\mathrm{in}}$ has
+  absolute value at most $C_h\eps B e^{-D^2|x+v|^2/2}$.
+\end{lemma}
+
+\textbf{Lean form (C2.1a).}
+The paper bounds all mixed coordinate derivatives of order $j$.
+The operator norm estimate gives the same bound on every tuple of
+unit phase directions.
+
+\begin{proof}
+  \leanok
+  \uses{data:shear,data:analytic}
+  Write $E=e+V$ and $Q=D^2|y|^2$.  Consider the algebra generated by
+  constants and
+  \[
+    V^{-1},\ E^{-1},\ L^{-1},\ D^{-1},\
+    H_u=\frac{v\cdot u}{V},\quad X_u=D y\cdot u,\quad Q
+    \qquad (u\in\R^3).
+  \]
+  For a direction $b=(b_x,b_v)$ put $w=b_x+b_v$.  The logarithmic
+  derivative of $V^\lambda L^\mu$ is
+  $H_{b_v}(\lambda/V+\mu/(EL))$.  In particular the logarithmic
+  derivatives of $B$ and $D$ belong to the algebra.  Writing
+  $\rho=\partial_b\log D$ gives
+  \[
+    \partial_b X_u=\rho X_u+D w\cdot u,\qquad
+    \partial_b Q=2\rho Q+2D X_w .
+  \]
+  These identities and the product rule show that
+  $D^{-1}\partial_b$ preserves the algebra.  If $w=0$,
+  $\partial_b$ itself preserves it.  Since
+  $\partial_b |y|^2=2X_w/D$, induction gives the form
+  $\eps BD^j e^{-|y|^2-Q}P$ with $P$ in the algebra.  The same
+  induction leaves out $D^j$ when all the directions preserve $y$.
+  For a fixed list $h$, the same algebraic expression works for
+  every kernel, with the additional coefficients $a$ and $-p$
+  bounded in absolute value by $1$ and $4$.  All reciprocals are
+  bounded by one, $|H_u|\leq|u|$ and $|X_u|\leq|u|\sqrt Q$.
+  Thus $|P|\leq C_h e^{Q/2}$ uniformly in $\gamma$, giving the
+  directional estimates.
+
+  At amplitude one, divide the $j$th derivative by
+  $BD^j e^{-(1+D^2/2)|y|^2}$.  Its evaluation on each fixed
+  tuple of directions is bounded over all kernels and base points.
+  Applying Banach--Steinhaus successively in the $j$ arguments
+  bounds the operator norm of this family by a single $C_j$.
+  Linearity in $\eps$ restores the amplitude.
+\end{proof}
+
+\begin{lemma}[Bounded derivatives and local rapid velocity decay]
+  \label{data:bounded}
+  \lean{BoltzmannBlowup.degree_ratio_bounds,
+    BoltzmannBlowup.bounded_derivative_powers,
+    BoltzmannBlowup.InitialChain.weight_le,
+    BoltzmannBlowup.InitialChain.datum_derivatives_bounded,
+    BoltzmannBlowup.InitialChain.frechet_mixed,
+    BoltzmannBlowup.InitialChain.uniform_norm,
+    BoltzmannBlowup.InitialChain.datum_Cb,
+    BoltzmannBlowup.Regular.datum_op_norm,
+    BoltzmannBlowup.datum_weighted_derivative_bound,
+    BoltzmannBlowup.datum_rapid_decay}
+  \leanok
+  \uses{data:analytic,data:chain}
+  The datum belongs to $C_b^{\lfloor p/a\rfloor}(\R^6)$.
+  For every compact $K\subset\R^3$ and all integers $j,N\geq0$,
+  \[
+    V^N\|\mathrm d^j f_{\mathrm{in}}(x,v)\|\longrightarrow0
+        \quad\text{uniformly for }x\in K\text{ as }|v|\to\infty .
+  \]
+\end{lemma}
+
+\textbf{Lean proof (C2.1d).}
+Lean passes from fixed directional derivatives to multilinear operator
+norms by successive applications of Banach--Steinhaus.
+
+\begin{proof}
+  \leanok
+  \uses{data:analytic,data:chain}
+  For $j\leq\lfloor p/a\rfloor$ the exponents in
+  $BD^j=V^{-p+aj}L^{-q+\beta j}$ are nonpositive, since
+  $p/a\leq12$ and $12\beta<q$.  Hence $BD^j\leq1$.
+  Lemma~\ref{data:chain} now bounds the operator norm of the
+  derivative.  Analyticity supplies continuity.
+
+  For arbitrary $j$ put $R=1+|v|+|x+v|$.  The same argument with
+  a positive weight gives
+  $\|\mathrm d^j f_{\mathrm{in}}\|
+   \leq C R^{(a+\beta)j-3}e^{-|x+v|^2/2}$.
+  Indeed $D\leq C V^{a+\beta}$, $B\leq V^{-3}$ and
+  $R\leq2V(1+|x+v|)$, so half the broad Gaussian absorbs the
+  remaining polynomial.  On $K$, $R\leq C_K(1+|x+v|)$.
+  The Gaussian now bounds the derivative even after multiplication
+  by $V^{N+1}$.  Dividing by $V$ gives the asserted limit.
+\end{proof}
+
+\begin{corollary}[Failure of higher polynomial weights]
+  \label{data:weights}
+  \lean{BoltzmannBlowup.datum_weighted_tendsto,
+    BoltzmannBlowup.datum_weighted_unbounded,
+    BoltzmannBlowup.datum_supercritical_supremum}
+  \leanok
+  \uses{data:analytic}
+  For $\mu+\nu>p$, the product
+  $(1+|x|^2)^{\mu/2}V^\nu f_{\mathrm{in}}(x,v)$ tends to infinity
+  on $x=-v$ as $|v|\to\infty$.  In particular
+  $\|V^{p+\eta}f_{\mathrm{in}}\|_{L^\infty}=\infty$ for each $\eta>0$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{data:analytic}
+  On the maximising line the product is
+  $\eps V^{\mu+\nu-p}L^{-q}$.  Every positive power of $V$ dominates
+  $L^q$ at infinity.  A finite essential bound for a continuous
+  function would hold everywhere, since each open ball has positive
+  measure.  Take $\mu=0$ and $\nu=p+\eta$.
+\end{proof}
+
+\begin{lemma}[Spatial Fourier estimate at the fractional endpoint]
+  \label{data:spatial}
+  \lean{BoltzmannBlowup.sheared_fourier_sq,
+    BoltzmannBlowup.sheared_fourier_bound,
+    BoltzmannBlowup.sheared_spatial_sobolev,
+    BoltzmannBlowup.sheared_spatial_slice_bound,
+    BoltzmannBlowup.sheared_spatial_sobolev_bound}
+  \leanok
+  \uses{data:shear,data:log}
+  With $s=s_\gamma$ the weighted squared spatial transform satisfies
+  \[
+    (1+|\xi|^2)^s|\mathcal F_y F(\xi,v)|^2
+       \leq \eps^2\pi^3 B^2D^{2s-6}e^{-|\xi|^2/(2D^2)} .
+  \]
+  In particular $F\in L^2_v H^s_y$ and
+  \[
+    \|F\|_{L^2_v H^s_y}^2
+      \leq\eps^2\pi^3(2\pi)^{3/2}
+        \int_{\R^3} B^2D^{2s-3}\,\dd v<\infty .
+  \]
+\end{lemma}
+
+\textbf{Lean form (C2.1b).}
+Lean proves the pointwise majorant, the integrated estimate at each
+velocity and the full inequality with a numerical constant.
+
+\begin{proof}
+  \leanok
+  \uses{data:shear,data:log}
+  Put $b=1+D^2$.  The Gaussian transform gives
+  \[
+    |\mathcal F_y F(\xi,v)|^2
+       =(\eps B)^2(\pi/b)^3 e^{-2\pi^2|\xi|^2/b}.
+  \]
+  Since $D\geq1$,
+  $(1+|\xi|^2)^s\leq D^{2s}e^{s|\xi|^2/D^2}$ and
+  $2\pi^2/b\geq (19/2)D^{-2}$.  Use $s\leq9$ to retain the
+  factor $e^{-|\xi|^2/(2D^2)}$.  The change $\xi=D\zeta$
+  gives the integral $D^3(2\pi)^{3/2}$ of this last Gaussian.
+  Integrate in $v$ and use Lemma~\ref{data:log}.
+\end{proof}
+
+\begin{lemma}[Velocity regularity in the sheared coordinates]
+  \label{data:velocity}
+  \lean{BoltzmannBlowup.InitialChain.velocity_contDiff,
+    BoltzmannBlowup.InitialChain.velocity_derivative_bound,
+    BoltzmannBlowup.InitialChain.velocity_derivative_L1,
+    BoltzmannBlowup.InitialChain.velocity_derivative_integrable,
+    BoltzmannBlowup.velocity_derivative_uniform,
+    BoltzmannBlowup.velocity_derivative_square_uniform,
+    BoltzmannBlowup.slice_fourier_ae, BoltzmannBlowup.slice_plancherel,
+    BoltzmannBlowup.axis_energy_lower, BoltzmannBlowup.axis_energy_integral,
+    BoltzmannBlowup.derivative_sobolev_bound,
+    BoltzmannBlowup.velocity_sobolev_of_derivatives,
+    BoltzmannBlowup.sheared_velocity_sobolev,
+    BoltzmannBlowup.sheared_velocity_sobolev_integer,
+    BoltzmannBlowup.sheared_velocity_sobolev_bound,
+    BoltzmannBlowup.sheared_velocity_sobolev_uniform}
+  \leanok
+  \uses{data:chain,data:log,data:bounded}
+  For every integer $n\geq0$, the operator norm of $\mathrm d_v^n F$
+  belongs to $L^1\cap L^2$ in $(y,v)$.  For $0\leq s\leq n$,
+  \[
+    \|F\|_{L^2_y H^s_v}^2
+       \leq 4^n\big(\|F\|_2^2+3\|\mathrm d_v^n F\|_2^2\big)
+       \leq C_n\eps^2
+  \]
+  with $C_n$ independent of $\gamma$ and $s$.  This applies at
+  $s=s_\gamma$ with $n=9$.
+\end{lemma}
+
+\textbf{Lean proof (C2.1d).}
+The general derivative bound works for arbitrary $n$.  The final
+application uses nine derivatives in velocity for every kernel.
+
+\begin{proof}
+  \leanok
+  \uses{data:chain,data:log,data:bounded}
+  A velocity increment $u$ at fixed $y$ corresponds to $(-u,u)$
+  in $(x,v)$.  Divide the derivative by $B e^{-D^2|y|^2/2}$ and
+  apply uniform boundedness as in Lemma~\ref{data:chain}.
+  This gives
+  $\|\mathrm d_v^n F(y,v)\|\leq C'_n\eps B e^{-D^2|y|^2/2}$.
+  Integrating this bound and its square in $y$ costs a factor
+  $D^{-3}$.  Both $B$ and $B^2$ are at most $V^2B$, and
+  $V^2BD^{-3}=V^{-3}L^{-41/40}$ is independent of $\gamma$
+  and integrable by Lemma~\ref{data:log}.
+
+  For almost every $y$ the slice $g=F(y,\cdot)$ now satisfies
+  \[
+    \int_{\R^3}(1+|\eta|^2)^s|\widehat g(\eta)|^2\,\dd\eta
+      \leq 4^n\left(\|g\|_2^2+
+                   3\int_{\R^3}\|\mathrm d^n g(v)\|^2\,\dd v\right).
+  \]
+  Indeed if $|\eta|^2\leq3$ the multiplier is at most $4^n$.
+  Otherwise some coordinate satisfies $1+|\eta|^2\leq4|\eta_i|^2$.
+  The $L^1$ bounds through order $n$ justify
+  $\widehat{\partial_i^n g}=(2\pi i\eta_i)^n\widehat g$.
+  Sum the three squared pure derivative transforms and use Plancherel.
+  The classical and $L^2$ transforms agree almost everywhere by
+  testing against smooth compactly supported functions.
+  Integration in $y$ finishes the estimate.
+\end{proof}
+
+\begin{proposition}[Initial regularity in Theorem 1]
+  \label{prop:initial}
+  \lean{BoltzmannBlowup.phaseFourier_eq_fourier,
+    BoltzmannBlowup.phase_energy_eq, BoltzmannBlowup.phase_fourier_swap,
+    BoltzmannBlowup.spatial_to_phase, BoltzmannBlowup.phase_shear_integrable,
+    BoltzmannBlowup.phase_fourier_shear, BoltzmannBlowup.phase_shear_sobolev,
+    BoltzmannBlowup.datum_phase_sobolev, BoltzmannBlowup.InitialRegularity,
+    BoltzmannBlowup.initialRegularity_holds}
+  \leanok
+  \uses{data:analytic,data:moments,data:bounded,data:spatial,data:velocity}
+  For every $\eps>0$ the datum (1.2) is strictly positive, real
+  analytic and belongs to
+  $C_b^{\lfloor p/a\rfloor}(\R^6)\cap H^{s_\gamma}(\R^6)$.
+  It has finite mass, kinetic energy, spatial second moment and
+  absolute entropy.
+\end{proposition}
+
+\textbf{Lean form (B-Initial).}
+The initial regularity predicate groups positivity, analyticity,
+bounded continuous derivatives and the full phase Sobolev assertion.
+The moment and entropy statements are proved separately for the
+same datum.  None of these conclusions requires smallness.
+
+\begin{proof}
+  \leanok
+  \uses{data:analytic,data:moments,data:bounded,data:spatial,data:velocity}
+  It remains to combine the two partial estimates.  Since $F$ is
+  integrable, Fubini permits both orders of transformation and
+  identifies the iterated transform with the Euclidean transform.
+  Plancherel in the remaining variable shows that $|\widehat F|^2$
+  is integrable against each of the weights $(1+|\xi|^2)^s$ and
+  $(1+|\eta|^2)^s$ for $s=s_\gamma$.  The shear preserves measure
+  and gives $\widehat{SF}(\xi,\eta)=\widehat F(\xi,\eta-\xi)$.
+  The triangle inequality gives
+  \[
+    (1+|\xi|^2+|\eta|^2)^s
+       \leq 5^s\big((1+|\xi|^2)^s+(1+|\eta-\xi|^2)^s\big).
+  \]
+  Translate $\eta$ by $\xi$ to apply the two integrability
+  statements.  Lemmas~\ref{data:analytic}, \ref{data:moments}
+  and~\ref{data:bounded} give the other conclusions.
+\end{proof}
+
+\begin{corollary}[Simultaneous smallness of the initial norm and energy]
+  \label{data:small}
+  \lean{BoltzmannBlowup.phase_sobolev_scale,
+    BoltzmannBlowup.SmallData.threshold,
+    BoltzmannBlowup.small_amplitude}
+  \leanok
+  \uses{prop:initial}
+  For each fixed $\gamma$ and every $\delta>0$, one can choose
+  $0<\eps\leq 2^{-16}$ so that
+  \[
+     \|f_{\mathrm{in}}\|_{H^{s_\gamma}}<\delta,\qquad
+     \int_{\R^6}|v|^2 f_{\mathrm{in}}(x,v)\,\dd x\,\dd v<\delta .
+  \]
+\end{corollary}
+
+\textbf{Lean form (B-Size).}
+This gives the small energy of \S 1.1 and includes the $H^9$ example
+of Remark~2 at $\gamma=1$.  The Lean statement also uses conservation
+to carry the energy bound at every nonnegative time.
+
+\begin{proof}
+  \leanok
+  \uses{prop:initial}
+  Write $N$ and $E$ for the finite norm and energy at amplitude one.
+  Linearity of the Fourier transform and positivity of $\eps$ give
+  norm $\eps N$.  The energy is $\eps E$.  Choose
+  $\eps=\min(2^{-16},\delta/(N+E+1))$.
+\end{proof}

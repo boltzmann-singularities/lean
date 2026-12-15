@@ -1,0 +1,1251 @@
+\section{Proof of Remark 3}
+\label{sch:section}
+
+Fix $0\le\gamma\le1$, $0<\eps\le2^{-16}$ and an admissible datum $g$.
+We use the positive iteration $f^0=0$, $f^{n+1}=\mathcal T_g f^n$
+and its limit $f_g$ from Section~\ref{cons:section}. The moment
+in (1.5) takes the supremum in position as well as in time.
+
+\subsection{The moment of the pointwise supremum}
+
+\begin{definition}[Suprema and their velocity moment]
+  \label{sch:sup}
+  \lean{BoltzmannBlowup.spaceSup, BoltzmannBlowup.futureSup,
+    BoltzmannBlowup.supMoment, BoltzmannBlowup.le_spaceSup,
+    BoltzmannBlowup.le_futureSup, BoltzmannBlowup.spaceSup_lowerSemicontinuous,
+    BoltzmannBlowup.spaceSup_measurable, BoltzmannBlowup.futureSup_measurable,
+    BoltzmannBlowup.AdmissibleDatum.spaceSup_measurable,
+    BoltzmannBlowup.FutureContinuous.futureSup_measurable}
+  \leanok
+  \uses{def:admissible,cons:map}
+  For nonnegative functions put
+  \[
+    S_g(v)=\sup_x g(x,v),\quad
+    F_h(v)=\sup_{t\ge0,\,x} h(t,x,v),\quad
+    \mathcal M(F)=\int_{\R^3} V^\gamma F(v)\dd v .
+  \]
+  The suprema of continuous velocity slices are lower semicontinuous
+  in $v$, hence measurable. All three quantities take values in
+  $[0,\infty]$. Write $F_n=F_{f^n}$ and $M_n=\mathcal M(F_n)$.
+\end{definition}
+
+\begin{lemma}[The reciprocal chord on the sphere]
+  \label{sch:chord}
+  \lean{BoltzmannBlowup.invChord, BoltzmannBlowup.sphere_cap_area_le,
+    BoltzmannBlowup.lintegral_inv_chord}
+  \leanok
+  \uses{def:kernel,line:average}
+  For $y\ne0$ put $J(y,\sigma)=|y/|y|+\sigma|^{-1}$, with
+  value $+\infty$ when the denominator vanishes. If $\theta$ is
+  the angle between $y$ and $\sigma$ this is $1/(2\cos(\theta/2))$.
+  The normalised angular integral of $J(y,\cdot)$ is at most three.
+\end{lemma}
+
+\textbf{Lean route (C2.9a).}
+The formalisation bounds the areas of spherical caps by the
+volumes of cylinders. This gives an integrable bound for the
+distribution function, including the antipodal direction.
+
+\begin{proof}
+  \leanok
+  \uses{intro:invariants,line:average}
+  Write $e=y/|y|$. For $b>0$ the rays of length up to one through
+  the cap $|\sigma+e|\le b$ lie in a cylinder parallel to $e$ of
+  radius $b$ and length two. Indeed the orthogonal projection of
+  $\sigma$ transverse to $e$ has norm at most $|\sigma+e|$.
+  The volume swept out is a third of the cap's area by polar
+  integration, so this area is at most $6\pi b^2$. Integrate
+  the areas of the sets $J\ge s$ over $s>0$. For $s\le1$ use
+  $4\pi$ and for $s>1$ use $6\pi/s^2$. The sum is at most
+  $10\pi\le3\cdot4\pi$, as required.
+\end{proof}
+
+\begin{lemma}[Direction exchange with an angular weight]
+  \label{sch:exchange}
+  \lean{BoltzmannBlowup.lintegral_collision_invChord,
+    BoltzmannBlowup.momentDensity, BoltzmannBlowup.momentKernel,
+    BoltzmannBlowup.momentKernel_measurable,
+    BoltzmannBlowup.momentKernel_average_measurable,
+    BoltzmannBlowup.lintegral_momentKernel}
+  \leanok
+  \uses{sch:sup,sch:chord,cons:exchange}
+  For every nonnegative Borel function $H$ of two velocities,
+  \[
+    \iiint H(v',w')J(v-w,\sigma)\dd\bar\sigma\dd w\dd v
+       \le 3\iint H(v,w)\dd w\dd v .
+  \]
+  For nonnegative Borel $F$ set
+  \begin{align*}
+    H_F(v,w)&=V^\gamma F(v)|v-w|^{\gamma-1}B(U),\\
+    K_F(v,w,\sigma)&=H_F(v',w')J(v-w,\sigma).
+  \end{align*}
+  The kernel and its integral in $w,\sigma$ are measurable, and
+  \[
+     \iiint K_F(v,w,\sigma)\dd\bar\sigma\dd w\dd v
+        \le192\,\mathcal M(F).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{sch:chord,cons:exchange,lem:tail}
+  As in Lemma~\ref{cons:exchange}, keep the centre of mass fixed
+  and write $v-w=r\omega$ in polar coordinates. For each $r>0$
+  the outgoing pair depends on $\sigma$ alone. The chord factor
+  $|\omega+\sigma|^{-1}$ is symmetric in the two directions.
+  Integrating in $\omega$ first costs at most three times the
+  full area by Lemma~\ref{sch:chord}. The remaining integral
+  recovers the incoming one. The diagonal $v=w$ is null.
+  All factors of $K_F$ are Borel, so Tonelli applies, even for
+  infinite integrals. For $H_F$ the integral in $w$ costs at most
+  $16\pi\le64$ by (2.3) at $M=1$, giving $3\cdot64=192$.
+\end{proof}
+
+\begin{lemma}[The gain on a line with the velocity weight]
+  \label{sch:gain}
+  \lean{BoltzmannBlowup.moment_weight_le,
+    BoltzmannBlowup.moment_gaussian_factor, BoltzmannBlowup.lineMomentGain,
+    BoltzmannBlowup.GasBall.lineMomentGain_le,
+    BoltzmannBlowup.GasBall.integratedGain_moment_le}
+  \leanok
+  \uses{cons:map,sch:sup,sch:exchange}
+  Let $h\in\mathcal B_{2\eps}$ with measurable $F_h$. For all
+  $(t,x,v)$ with $t\ge0$ the gain term of (2.5) satisfies
+  \[
+    V^\gamma\int_0^t E_h(u,t)Q^+(h,h)(u,X_u,v)\dd u
+       \le 32\eps\iint K_{F_h}(v,w,\sigma)\dd\bar\sigma\dd w .
+  \]
+  In particular the right side depends only on $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{intro:invariants,cons:line,line:gaussian,sch:exchange}
+  Drop the attenuation. When $V'\ge U'$ we have
+  $V^2\le V'^2+U'^2\le2V'^2$, hence $V^\gamma\le2(V')^\gamma$.
+  Bound the outgoing factors by $F_h(v')$ and
+  $2\eps B(U')e^{-|X_u+(1-u)w'|^2}$. For $w\ne v$ write $d=|v-w|$.
+  The identity $2|v-w'|=d\,|(v-w)/d+\sigma|$ and
+  Lemma~\ref{line:gaussian} give
+  \[
+    d^\gamma\int_0^t e^{-|X_u+(1-u)w'|^2}\dd u
+      \le 4 d^{\gamma-1}J(v-w,\sigma).
+  \]
+  When $v=w'$ this upper bound is infinite. We obtain
+  $16\eps K_{F_h}(v,w,\sigma)$ on this branch. The other ordering
+  uses the same estimate at $-\sigma$, which swaps $v'$ and $w'$.
+  Add both nonnegative majorants and use invariance of the sphere
+  measure under the antipodal map.
+\end{proof}
+
+\begin{proposition}[The uniform moment estimate, (1.5)]
+  \label{sch:moment}
+  \lean{BoltzmannBlowup.GasBall.positiveMap_supMoment_le,
+    BoltzmannBlowup.AdmissibleDatum.picard_supMoment_le,
+    BoltzmannBlowup.supMoment_fatou, BoltzmannBlowup.IsPositiveSolution.supMoment_le,
+    BoltzmannBlowup.AdmissibleDatum.supMoment_le}
+  \leanok
+  \uses{sch:sup,prop:fixed}
+  The iterates and their limit satisfy
+  \[
+    M_{n+1}\le\mathcal M(S_g)+6144\eps M_n,\qquad
+    M_n\le2\mathcal M(S_g),\qquad
+    \mathcal M(F_{f_g})\le2\mathcal M(S_g).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{cons:line,prop:fixed,lem:continuous,sch:exchange,sch:gain}
+  Continuity gives measurable suprema. The free term of (2.5)
+  is bounded by $S_g(v)$ and Lemma~\ref{sch:gain} bounds the
+  weighted gain independently of $t,x$. Take the supremum and
+  integrate in $v$. Lemma~\ref{sch:exchange} gives the coefficient
+  $32\cdot192=6144$. Since $6144\eps\le1/2$, induction from
+  $M_0=0$ gives the uniform bound. For each $t,x,v$ the Picard
+  limit is at most $\liminf_n F_n(v)$. Take the supremum over
+  $t,x$ and apply Fatou's lemma to conclude.
+\end{proof}
+
+\subsection{The frequency criterion}
+
+\begin{lemma}[Power and logarithmic tails]
+  \label{sch:tails}
+  \lean{BoltzmannBlowup.logTail, BoltzmannBlowup.LogTailComparable,
+    BoltzmannBlowup.logTail_weight, BoltzmannBlowup.integrable_critical_log_iff,
+    BoltzmannBlowup.supMoment_ne_top_iff_integrable_peak,
+    BoltzmannBlowup.supMoment_eq_top_iff_logTail,
+    BoltzmannBlowup.supMoment_lt_top_of_extra_power,
+    BoltzmannBlowup.speed_le_moment_weight,
+    BoltzmannBlowup.supMoment_ne_top_iff_integrable_speed}
+  \leanok
+  \uses{sch:sup,def:datum}
+  A bound $g(x,v)\le A V^{-p-\eta}$ with $\eta>0$ and $A\ge0$
+  implies $\mathcal M(S_g)<\infty$. If $S_g(v)=g(-v,v)$ for
+  every $v$, then $\mathcal M(S_g)$ is finite exactly when
+  $|v|^\gamma g(-v,v)$ is integrable. If this peak lies between
+  two positive multiples of $V^{-p}L(V)^{-\lambda}$ outside a
+  ball, the moment is finite exactly when $\lambda>1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{sch:sup,data:log,prof:shell}
+  An extra power gives the integrable majorant $A V^{-3-\eta}$.
+  On the focusing line the peak is continuous and locally bounded,
+  and $V$ and $|v|$ are comparable for $|v|\ge1$. Multiplying
+  the logarithmic profile by $V^\gamma$ leaves
+  $V^{-3}L(V)^{-\lambda}$. For $\lambda>1$ apply the logarithmic
+  integral test of Section~\ref{data:section}. For $\lambda\le1$
+  the integral on $2^n\le|v|<2^{n+1}$ dominates a positive
+  constant times $(n+1)^{-1}$.
+\end{proof}
+
+\begin{proposition}[When the frequency diverges]
+  \label{sch:criterion}
+  \lean{BoltzmannBlowup.GasBall.frequency_of_supMoment,
+    BoltzmannBlowup.GasBall.not_frequency_atTop_of_supMoment,
+    BoltzmannBlowup.IsPositiveSolution.frequency_liminf,
+    BoltzmannBlowup.IsPositiveSolution.frequency_atTop_of_supMoment,
+    BoltzmannBlowup.future_supMoment_lt_top,
+    BoltzmannBlowup.IsPositiveSolution.frequency_atTop_iff_supMoment,
+    BoltzmannBlowup.AdmissibleDatum.frequency_of_supMoment,
+    BoltzmannBlowup.AdmissibleDatum.not_frequency_atTop_of_extra_power,
+    BoltzmannBlowup.AdmissibleDatum.frequency_atTop_iff_supMoment,
+    BoltzmannBlowup.AdmissibleDatum.frequency_atTop_iff_logTail}
+  \leanok
+  \uses{sch:moment,sch:tails}
+  A finite initial moment gives $\nu_{f_g}(t,0,0)\le2\mathcal M(S_g)$
+  for every $t\ge0$, including time one. In general,
+  \[
+    \liminf_{t\to1^-}\nu_{f_g}(t,0,0)
+       \ge e^{-8192\eps}\int |v|^\gamma g(-v,v)\dd v .
+  \]
+  Thus extra power decay precludes (1.3). Under the peak condition
+  $S_g(v)=g(-v,v)$ the frequency tends to infinity exactly when
+  $\mathcal M(S_g)=\infty$, or equivalently $\lambda\le1$ for the
+  tails of Lemma~\ref{sch:tails}.
+\end{proposition}
+
+\textbf{Lean form (C2.9b).}
+The lower limit is taken in the extended nonnegative reals.
+The velocity integral at each approaching time is a genuine
+finite integral. No integrability at time one is needed here.
+
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,cons:line,sch:moment,sch:tails}
+  The upper bound follows from $|v|^\gamma\le V^\gamma$ and (1.5).
+  For $0\le t<1$ the frequency integral exists, and (2.6) gives
+  $f_g(t,0,v)\ge e^{-8192\eps}g(-tv,v)$. Apply Fatou's lemma and
+  continuity of $g$. Lemma~\ref{sch:tails} identifies the cases
+  where this lower bound is infinite.
+\end{proof}
+
+\begin{lemma}[The equation through the focus at finite moment]
+  \label{sch:finite}
+  \lean{BoltzmannBlowup.FutureContinuous.velocity, BoltzmannBlowup.FutureContinuous.path,
+    BoltzmannBlowup.GasBall.gain_continuous_path,
+    BoltzmannBlowup.GasBall.loss_majorant_of_moment,
+    BoltzmannBlowup.GasBall.loss_integrable_of_moment,
+    BoltzmannBlowup.GasBall.loss_continuous_path,
+    BoltzmannBlowup.GasBall.collision_continuous_of_moment,
+    BoltzmannBlowup.IsPositiveSolution.derivWithin_of_moment,
+    BoltzmannBlowup.IsPositiveSolution.deriv_origin_of_moment,
+    BoltzmannBlowup.FiniteOriginLimits, BoltzmannBlowup.FiniteOriginLimits.not_singular,
+    BoltzmannBlowup.AdmissibleDatum.origin_limits_of_supMoment,
+    BoltzmannBlowup.AdmissibleDatum.origin_limits_of_extra_power}
+  \leanok
+  \uses{sch:moment,sch:criterion}
+  If $\mathcal M(S_g)<\infty$, the gain and frequency integrals
+  converge absolutely at every point and vary continuously along
+  every free line. The material derivative equals the collision
+  term at all $t\ge0$, including $t=1$. Both quantities in (1.3)
+  have finite limits equal to their values at time one. In
+  particular this applies under any extra power decay.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:line,cons:mild,lem:continuous,sch:moment,sch:tails}
+  Along a continuous spatial path at fixed $v$ the loss integrand
+  has the integrable majorant $2V^\gamma U^\gamma F_{f_g}(w)$
+  by (1.5). For the gain use the product of velocity profiles with
+  the speed factor, integrable by the instantaneous bound in (2.2).
+  Dominated convergence now applies at every time. Differentiate
+  the integrated equation along a line, using the right derivative
+  at zero. At $y=v=0$ this gives the ordinary derivative at one
+  and its continuity from the left.
+\end{proof}
+
+\begin{corollary}[Examples at the logarithmic threshold]
+  \label{sch:examples}
+  \lean{BoltzmannBlowup.logTailDatum, BoltzmannBlowup.logTailDatum_peak,
+    BoltzmannBlowup.logTailDatum_max, BoltzmannBlowup.logTailDatum_comparable,
+    BoltzmannBlowup.admissible_logTailDatum,
+    BoltzmannBlowup.AdmissibleDatum.logTail_exponent_ge,
+    BoltzmannBlowup.exists_admissible_logTail_iff,
+    BoltzmannBlowup.logTailDatum_criterion,
+    BoltzmannBlowup.logTailDatum_origin_limits, BoltzmannBlowup.logTailDatum_breakdown_iff}
+  \leanok
+  \uses{sch:tails,sch:criterion}
+  An admissible peak comparable to $V^{-p}L(V)^{-\lambda}$ exists
+  exactly for $\lambda\ge q$. For each such exponent take
+  \[
+     g(x,v)=\eps V^{-p}L(V)^{-\lambda} e^{-|x+v|^2}.
+  \]
+  Both singular limits of (1.3) hold for $q\le\lambda\le1$.
+  For $\lambda>1$ both limits at the origin are finite.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{def:admissible,sch:tails,sch:criterion,sch:finite,lem:line,prop:fixed,lem:continuous}
+  The Gaussian has maximum one at $x=-v$, and $L(V)\ge1$ gives
+  admissibility for $\lambda\ge q$. If $\lambda<q$, comparability
+  from below would force $L(V)^{q-\lambda}$ to stay bounded.
+  Apply Proposition~\ref{sch:criterion} and Lemma~\ref{sch:finite}.
+  In the divergent case (2.6) gives $f_g(1,0,0)>0$. By continuity
+  the full loss tends to infinity. The gain stays bounded by
+  (2.2), so the time derivative tends to $-\infty$.
+\end{proof}
+
+\begin{corollary}[Narrowing preserves the peak moment]
+  \label{sch:narrowing}
+  \lean{BoltzmannBlowup.datum_spatial_max, BoltzmannBlowup.narrowing_spaceSup,
+    BoltzmannBlowup.narrowing_supMoment, BoltzmannBlowup.narrowing_energy}
+  \leanok
+  \uses{sch:examples,def:datum}
+  The broader Gaussian of Corollary~\ref{sch:examples} at
+  $\lambda=q$ and the datum (1.2) have identical spatial suprema
+  and infinite initial moments in (1.5). Their kinetic energies
+  are respectively infinite and finite.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{data:moments,cons:energy,sch:tails}
+  Both maxima equal $\eps B(V)$ on $x=-v$. Apply
+  Lemma~\ref{sch:tails}. The broader datum is $\eps W(0)$ and
+  has infinite energy by Lemma~\ref{cons:energy}. The extra
+  Gaussian in (1.2) gives the integrable factor from
+  Lemma~\ref{data:moments}.
+\end{proof}
+
+\subsection{Smooth global solutions for Schwartz data}
+
+Suppose now $g\in\mathcal S(\R^6)$. In the moving coordinates
+of Section~2.5 set
+\[
+  z=(y,v),\quad Y=y+v,\quad P_c(z)=B(V)e^{-c|Y|^2},\quad
+  F(t,z)=f_g(t,y+tv,v).
+\]
+Here $P_{1/4}$ is the weight $P$ of \S 2.9. Differentiation in
+$z$ corresponds to the commuting fields $\nabla_x$ and
+$\nabla_v+t\nabla_x$ in the original coordinates.
+
+\textbf{Lean route (C2.9c).}
+The paper estimates weighted derivatives of the signed iterates.
+The formalisation works directly with the continuous solution of
+the integrated equation. It propagates all velocity powers and,
+separately, estimates all phase differences. Interpolation then
+gives rapid decay for every phase derivative. These bounds control
+the differentiated collision integrals through time one.
+
+\begin{lemma}[Interpolation of the initial derivatives]
+  \label{sch:initial}
+  \lean{BoltzmannBlowup.Interpolation.adjacent,
+    BoltzmannBlowup.Interpolation.scaled, BoltzmannBlowup.Interpolation.unit_ball,
+    BoltzmannBlowup.Interpolation.polynomial_bound,
+    BoltzmannBlowup.Interpolation.gaussian_bound,
+    BoltzmannBlowup.initial_schwartz_deriv_ball,
+    BoltzmannBlowup.initial_schwartz_deriv, BoltzmannBlowup.initial_schwartz_diff,
+    BoltzmannBlowup.Schwartz.Datum}
+  \leanok
+  \uses{def:admissible,reg:coordinates,reg:differences}
+  For each $0<c<1/2$, each pair of nonnegative integers $n,m$
+  and each fixed $D\ge0$, there is $C$ such that
+  \[
+    V^{2m}\|\mathrm D^n g(w)\|\le C P_c(z)\qquad(\|w-z\|\le D).
+  \]
+  For a list $h$ of $n$ phase increments of norm at most one,
+  with $N_h=\prod_i\|h_i\|$, one has
+  $V^{2m}|\Delta_h g(z)|\le C' N_h P_c(z)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:admissible,reg:differences}
+  On a unit ball about $w$, assume $\|g\|\le A$ and both
+  $\|g\|,\|\mathrm D^{2n}g\|\le H$, with $A,H>0$. The local
+  interpolation estimate gives
+  $\|\mathrm D^n g(w)\|^2\le C_n A H$. For $n>0$, apply the
+  scaled mean value estimates on the ball of radius
+  $r=(\min(A,H)/H)^{1/(2n)}$. Successively bounding intermediate
+  derivatives on smaller balls gives $\|\mathrm D^n g(w)\|\le
+  C_n' H r^n$. Order zero is immediate.
+
+  On the ball of radius $1+D$ about $z$, admissibility gives
+  $A$ a constant times $B(V)e^{-2c|Y|^2}$ since $2c<1$.
+  The Schwartz bounds allow $H$ a constant times
+  $B(V)V^{-4m}$. The square root of their product gives the
+  derivative estimate. Apply repeated mean value inequalities
+  with $D=n$ for the differences.
+\end{proof}
+
+\begin{lemma}[Line integration with a weaker Gaussian]
+  \label{sch:line}
+  \lean{BoltzmannBlowup.Schwartz.weight, BoltzmannBlowup.Schwartz.weight_pos,
+    BoltzmannBlowup.Schwartz.weight_mono, BoltzmannBlowup.Schwartz.lineMeasure,
+    BoltzmannBlowup.Schwartz.term, BoltzmannBlowup.Schwartz.angular,
+    BoltzmannBlowup.Schwartz.outgoing_integral, BoltzmannBlowup.Schwartz.incoming_integral,
+    BoltzmannBlowup.Schwartz.weight_integral}
+  \leanok
+  \uses{reg:coordinates,line:gaussian}
+  For $c\ge1/4$ and either pair of shifts from
+  Definition~\ref{reg:coordinates}, write $\tau_b z=(y-ub,v+b)$
+  at time $u$. Then
+  \[
+    \int_0^t\iint |r|^\gamma P_c(\tau_{b_1}z)P_c(\tau_{b_2}z)
+        \dd\bar\sigma\dd r\dd u
+       \le 4 A P_c(z)
+  \]
+  with $A=2048$ for the outgoing pair and $A=64$ for the incoming
+  pair, uniformly in $t\ge0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{line:gaussian,lem:tail,lem:gain}
+  The pair of Gaussian factors is
+  $e^{-c|Y|^2}e^{-c|Y+(1-u)r|^2}$ by collision invariance.
+  For $r\ne0$ the time integral of the second factor is at most
+  $2\sqrt\pi/|r|\le4/|r|$. After division by $P_c(z)$ apply
+  (2.4) to the outgoing pair and (2.3) with $M=1$ to the
+  incoming pair.
+\end{proof}
+
+\begin{lemma}[Absorption independent of order]
+  \label{sch:absorb}
+  \lean{BoltzmannBlowup.Schwartz.Solution,
+    BoltzmannBlowup.Schwartz.Bound, BoltzmannBlowup.Schwartz.PairBound,
+    BoltzmannBlowup.Schwartz.Solution.step, BoltzmannBlowup.Schwartz.Solution.absorb}
+  \leanok
+  \uses{sch:initial,sch:line,cons:mild}
+  Fix $c\ge1/4$, a list $h$ of increments and a nonnegative
+  weight $W_0(z)$. Suppose $W_0|\Delta_h g|\le A P_c$ and
+  $W_0|\Delta_h F|\le D P_c$ for some finite $D\ge0$, uniformly
+  in time. Suppose further that each such $D$ implies
+  \[
+    W_0(z)|\Delta_h(F(u,\tau_{b_1}\cdot)F(u,\tau_{b_2}\cdot))(z)|
+      \le (B+6\eps D)P_c(\tau_{b_1}z)P_c(\tau_{b_2}z)
+  \]
+  for both collision products, with $B\ge0$ fixed. Then
+  $D=6(A+9000B)$ is a valid bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,cons:mild,lem:continuous,sch:initial,sch:line}
+  In moving coordinates $F$ satisfies
+  $F(t,z)=g(z)+\int_0^t \mathcal Q(F)(u,z)\dd u$.
+  The envelope and Lemma~\ref{sch:line} give absolute integrability
+  in the joint variables $u,r,\sigma$ at each translate. Take the
+  finite difference inside and apply the two product bounds.
+  The sum of the line constants is $4(2048+64)\le9000$.
+  The least admissible $D$ exists by the closed pointwise
+  inequalities, and therefore satisfies
+  $D\le A+9000(B+6\eps D)$. As $54000\eps\le5/6$, this proves
+  the claim.
+\end{proof}
+
+\begin{lemma}[Propagation of every velocity power]
+  \label{sch:velocity}
+  \lean{BoltzmannBlowup.Schwartz.energy, BoltzmannBlowup.Schwartz.energy_one,
+    BoltzmannBlowup.Schwartz.energy_le, BoltzmannBlowup.Schwartz.Solution.weaker,
+    BoltzmannBlowup.Schwartz.Solution.velocity,
+    BoltzmannBlowup.schwartz_velocity_propagation}
+  \leanok
+  \uses{sch:initial,sch:absorb}
+  For every integer $m\ge0$,
+  \[
+    V^{2m}|F(t,z)|\le C_m P_{1/4}(z)\qquad(t\ge0).
+  \]
+  In particular $\sup_{t\ge0}\|V^p f_g(t)\|_\infty$ is finite
+  for every real power $p$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{intro:invariants,prop:fixed,sch:initial,sch:absorb}
+  For $m=0$ use (2.6). Given order $m$, take the empty difference
+  and $W_0=\min(L,V^{2(m+1)})$ for $L>0$. This bounded weight
+  gives an initial finite coefficient $D$ by (2.6). If $X,Y_*$ are
+  the two squared velocity brackets in the product, then
+  $X,Y_*\ge1$, $V^2\le X+Y_*$, and expansion gives
+  \[
+    W_0\le\min(L,X^{m+1})+\min(L,Y_*^{m+1})
+                 +4^{m+1}X^m Y_*^m .
+  \]
+  When either power exceeds $L$ the bound is immediate. In each
+  of the first two terms the other factor costs $2\eps$ by (2.6).
+  The last term uses only the induction hypothesis. By
+  Lemmas~\ref{sch:initial} and~\ref{sch:absorb} the new bound is
+  independent of $L$. Taking $L$ large at each fixed $v$ proves
+  the induction step.
+\end{proof}
+
+\begin{lemma}[All phase differences on the half-line]
+  \label{sch:difference}
+  \lean{BoltzmannBlowup.Schwartz.weight_shift, BoltzmannBlowup.Schwartz.weight_short,
+    BoltzmannBlowup.Schwartz.Solution.translated, BoltzmannBlowup.Schwartz.sum_norm_le,
+    BoltzmannBlowup.Schwartz.diff_perm, BoltzmannBlowup.Schwartz.diff_pair_extremes,
+    BoltzmannBlowup.Schwartz.OrderBound, BoltzmannBlowup.Schwartz.LowerBound,
+    BoltzmannBlowup.Schwartz.Solution.differences}
+  \leanok
+  \uses{sch:initial,sch:absorb,reg:differences}
+  For $1/4\le c<1/2$ and $n\ge0$, the differences of order $n$
+  with increments of norm at most one satisfy
+  \[
+     |\Delta_h F(t,z)|\le C_{n,c} N_h P_c(z)\qquad(t\ge0).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,sch:initial,sch:absorb}
+  Induct on $n$, starting with (2.6). For $c<b<1/2$, bounded
+  translations of $P_b$ are controlled by a constant times $P_c$,
+  by comparison of the brackets and completion of the square.
+  This supplies the bounds for translated differences of lower
+  orders. Expanding a fixed difference into translates of $F$
+  gives a finite initial bound without $N_h$.
+
+  First suppose $\|\sum_i h_i\|\le1/100$. In the product rule
+  the two terms of top order are $(\Delta_h U)H$ and
+  $U(\cdot+\sum_i h_i)\Delta_h H$ for the two shifted inputs.
+  Their undifferenced factors cost $2\eps$ and $4\eps$
+  respectively since $P_1(z+s)\le2P_c(z)$ for $\|s\|\le1/100$.
+  All other products involve lower orders and together cost at
+  most $4^n B^2 N_h$ times the product of weights, where $B$ is
+  a common lower-order bound. Lemma~\ref{sch:absorb} with
+  $W_0=1$ gives the estimate including $N_h$.
+
+  Otherwise some increment has norm greater than $1/(100n)$.
+  Differences commute, so expand this increment last. The two
+  resulting differences of order $n-1$ give the claim at cost
+  at most $200n B$.
+\end{proof}
+
+\begin{lemma}[Rapid phase decay of every derivative]
+  \label{sch:jets}
+  \lean{BoltzmannBlowup.Schwartz.Rapid,
+    BoltzmannBlowup.Schwartz.Solution.jets, BoltzmannBlowup.Schwartz.Solution.rapid,
+    BoltzmannBlowup.Schwartz.Rapid.derivative,
+    BoltzmannBlowup.Schwartz.Solution.rapid_jets}
+  \leanok
+  \uses{sch:velocity,sch:difference}
+  Fix $T>0$ and put $\rho(z)=1+|v|+|Y|$. Every iterated phase
+  derivative of $F$ is jointly continuous on $[0,T]\times\R^6$
+  and bounded there by $C_m\rho^{-m}$ for each $m\ge0$. The
+  constants can depend on the derivative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{reg:jets,sch:difference,sch:velocity}
+  The difference quotient argument of Lemma~\ref{reg:jets} applies
+  on this slab by Lemma~\ref{sch:difference}. It gives continuity
+  and polynomial growth for every phase derivative.
+  Lemma~\ref{sch:velocity} and the Gaussian in $Y$ give rapid
+  decay for $F$ itself.
+
+  If a derivative $U$ already decays rapidly and its second
+  derivative along a fixed direction grows at most like $\rho^n$,
+  take a difference quotient of step $\rho^{-(m+n)}$. The phase
+  radius along that segment is comparable to $\rho(z)$. Use the
+  bound $C\rho^{-(2m+n)}$ for $U$ to bound the slope by
+  $C'\rho^{-m}$. The mean value theorem applied to the first
+  derivative bounds its difference from the slope by a constant
+  times $\rho^n\rho^{-(m+n)}$. This proves rapid decay at the
+  next derivative order.
+\end{proof}
+
+\begin{lemma}[Collision integrals of rapidly decreasing fields]
+  \label{sch:collision}
+  \lean{BoltzmannBlowup.Schwartz.rapid_zero, BoltzmannBlowup.Schwartz.Rapid.add,
+    BoltzmannBlowup.Schwartz.Rapid.scale, BoltzmannBlowup.Schwartz.Rapid.product,
+    BoltzmannBlowup.Schwartz.Rapid.dominated, BoltzmannBlowup.Schwartz.Rapid.integrable,
+    BoltzmannBlowup.Schwartz.Rapid.bilinear,
+    BoltzmannBlowup.Schwartz.Solution.cascade,
+    BoltzmannBlowup.Schwartz.Solution.linear,
+    BoltzmannBlowup.Schwartz.Solution.represent,
+    BoltzmannBlowup.Schwartz.Solution.phase}
+  \leanok
+  \uses{reg:coordinates,sch:jets}
+  On $[0,T]$ the family generated from the phase derivatives of
+  $F$ by finite linear combinations and the operators $\mathcal B^a$
+  for continuous polynomially bounded multipliers $a(r,\sigma)$
+  consists of continuous fields with rapid phase decay. It is
+  closed under phase differentiation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{reg:coordinates,reg:calculus,sch:jets}
+  With $z_i=\tau_{b_i}z$, the collision geometry gives
+  $\rho(z),1+|r|\le4\rho(z_1)\rho(z_2)$. For each integer $j\ge0$
+  enough decay in both inputs therefore gives
+  \[
+    \rho(z)^j |a(r,\sigma)U(t,z_1)H(t,z_2)|
+          \le C_j(1+|r|^2)^{-2}.
+  \]
+  The right side is integrable in $r,\sigma$ independently of
+  $t,z$, even at the focus. Thus the output is continuous and
+  decays rapidly. The same argument for the differentiated inputs
+  justifies the bilinear product rule under the integral. Induct
+  on the construction of each field.
+\end{proof}
+
+\begin{proposition}[Global smoothness for admissible Schwartz data]
+  \label{sch:global}
+  \lean{BoltzmannBlowup.Schwartz.Solution.jet_equation,
+    BoltzmannBlowup.Schwartz.Solution.time,
+    BoltzmannBlowup.Schwartz.Solution.moving_smooth,
+    BoltzmannBlowup.schwartz_smooth, BoltzmannBlowup.IsSchwartzDatum.finite_moment,
+    BoltzmannBlowup.schwartz_solution}
+  \leanok
+  \uses{def:admissible,prop:fixed,sch:finite}
+  If $g$ is admissible and Schwartz, then $f_g$ is a smooth global
+  solution, including at the focus and with one-sided time
+  derivatives at zero.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{cons:mild,lem:continuous,sch:finite,sch:tails,sch:collision,prop:smooth}
+  Differentiate the integrated equation in phase. Every phase
+  derivative of $F$ is its initial value plus the time integral
+  of a member of the family in Lemma~\ref{sch:collision}. The
+  family thus contains representatives of the interior time
+  derivatives of all its generators. For a shifted input the chain
+  rule also differentiates in direction $(-b_i,0)$, which introduces
+  at most one extra power of $|r|$ in each multiplier. The same
+  integrable majorants apply. This closes the family under time
+  differentiation as well.
+
+  As in Proposition~\ref{prop:smooth}, the continuous extensions
+  of the derivatives to the closed slab give smoothness relative
+  to $[0,T]$. Compose with $y=x-tv$ and let $T$ vary. All
+  collision integrals and the material equation through time one
+  follow from Lemma~\ref{sch:finite} since Schwartz decay implies
+  a finite initial moment.
+\end{proof}
+
+\begin{corollary}[Growth required for singularity from Schwartz data]
+  \label{sch:obstruction}
+  \lean{BoltzmannBlowup.schwartz_weight_growth, BoltzmannBlowup.schwartz_moment_growth}
+  \leanok
+  \uses{sch:sup,intro:decay}
+  For any nonnegative gas with continuous phase slices and
+  Schwartz initial value, divergence of the frequency at the origin
+  as $t\to1^-$ forces both $\mathcal M(S_{f(t)})$ and
+  $\|V^{p+\eta}f(t)\|_\infty$ for every $\eta>0$ to tend to
+  infinity from finite initial values.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{sch:tails,intro:decay}
+  Bound the frequency by the moment of the spatial supremum on
+  each slice and use the velocity weight implication in
+  Proposition~\ref{intro:decay}. The Schwartz bounds give both
+  initial finiteness statements.
+\end{proof}
+
+\subsection{The critical time integral}
+
+\textbf{Lean route (C1.2a--C1.2c).}
+The last paragraph of Remark~3 also addresses the possibility of
+creating a divergent moment from Schwartz data outside the small
+class of Definition~\ref{def:admissible}. We prove the velocity
+weight implication cited there directly for (1.1). The calculation
+uses the normalised angular measure in three dimensions.
+
+\begin{definition}[Classical solutions before the focus]
+  \label{sch:classical}
+  \lean{BoltzmannBlowup.ClassicalBeforeFocus}
+  \leanok
+  \uses{def:kernel,def:datum}
+  In this subsection let $f$ be nonnegative and jointly continuous
+  on $[0,1)\times\R^6$. Require (1.1) along every free line, with
+  absolutely convergent collision integrals, for $0<t<1$. Assume
+  that for every $T\in[0,1)$ and integer $m\ge0$,
+  \[
+    \sup_{0\le t\le T,\,x,v}(1+|(x,v)|)^m f(t,x,v)<\infty .
+  \]
+  The bounds may depend on $T$.
+\end{definition}
+
+\begin{lemma}[Continuous paths in the Schwartz space]
+  \label{sch:path}
+  \lean{BoltzmannBlowup.rapid_of_schwartz_path,
+    BoltzmannBlowup.schwartz_collision_integrable,
+    BoltzmannBlowup.ClassicalBeforeFocus.of_schwartz}
+  \leanok
+  \uses{sch:classical}
+  A nonnegative continuous path in $\mathcal S(\R^6)$ on $[0,1)$
+  satisfying (1.1) along the free lines for $0<t<1$ meets all
+  conditions of Definition~\ref{sch:classical}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{sch:initial,lem:line,def:datum}
+  The inclusion into bounded continuous functions is continuous,
+  giving joint continuity by evaluation. On each compact interval
+  the Schwartz seminorms of the path have finite suprema, giving
+  the decay bounds. On a single time slice the bound
+  $|f(t,x,w)|\le C B(U)U^{-4}$ follows from rapid decay.
+  The gain thus converges by (2.2), while the frequency integrand
+  is bounded by $C(1+|v|)U^{-4}$.
+\end{proof}
+
+\begin{definition}[The gain estimate for comparison]
+  \label{sch:comparison}
+  \lean{BoltzmannBlowup.ContinuationGain}
+  \leanok
+  \uses{def:kernel,def:datum}
+  Write $\langle z\rangle=(1+|z|^2)^{1/2}$. The estimate asks
+  that for every sufficiently large integer $n$ there be $C_n\ge0$
+  with the following property. Fix $v$ and a nonnegative continuous
+  velocity slice $h$ for which both collision integrals at $v$
+  converge. Given $A,M\ge0$ with
+  \[
+      \langle z\rangle^{2n} h(z)\le A,\qquad
+      \langle z\rangle^p h(z)\le M\qquad(z\in\R^3),
+  \]
+  require
+  \[
+     V^{2n} Q^+(h,h)(v)\le A\big(\nu_h(v)+C_n M\big).
+  \]
+  The coefficient one on the frequency will allow cancellation
+  with the loss at a weighted maximum.
+\end{definition}
+
+\begin{lemma}[Integration at one outgoing velocity]
+  \label{sch:radial}
+  \lean{BoltzmannBlowup.lintegral_axial, BoltzmannBlowup.lintegral_scattering_inner,
+    BoltzmannBlowup.lintegral_postW_fixed, BoltzmannBlowup.lintegral_postW_ratio,
+    BoltzmannBlowup.lintegral_postW, BoltzmannBlowup.lintegral_postW_radial}
+  \leanok
+  \uses{def:kernel,intro:invariants}
+  Let $G,H$ be nonnegative Borel functions of one velocity and of
+  two real variables, respectively. Write $r=|v-w|$ and $d=|z-v|$.
+  Then
+  \[
+    \iint G(w') H(|w'-v|,r)\dd\bar\sigma\dd w
+       =\int G(z)\,\frac2d\int_d^\infty H(d,r)\dd r\dd z .
+  \]
+  The value assigned on $z=v$ is immaterial.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{line:average,cons:exchange,intro:invariants}
+  For a unit vector $e$, split $w$ into its axial coordinate $x$
+  and its orthogonal projection. Polar integration in that plane
+  with $s=|w|^2$ gives
+  \[
+    \int F(e\cdot w,|w|^2)\dd w
+      =\pi\int_0^\infty\int_{-\sqrt s}^{\sqrt s}F(x,s)\dd x\dd s .
+  \]
+  On the unit ball test this identity with a function of $x/\sqrt s$.
+  Substitution $x=\sqrt s\,b$ and comparison with spherical
+  coordinates show that $e\cdot\sigma$ has law $\dd b/2$ on
+  $(-1,1)$ under $\dd\bar\sigma$.
+
+  For fixed $\sigma$ put $y=w'-v=(w-v-r\sigma)/2$.
+  Outside the null line through $v$ parallel to $\sigma$, the
+  inverse change of variables is
+  \[
+    w-v=2y+r\sigma,\qquad
+    r=-\frac{|y|^2}{\sigma\cdot y},\qquad \sigma\cdot y<0 .
+  \]
+  The derivative is twice the identity plus the rank-one map
+  $\sigma\otimes\nabla_y r$. Its determinant is
+  $8+4\sigma\cdot\nabla_y r=4|y|^2/(\sigma\cdot y)^2$.
+  Exchange the two nonnegative integrations. With $z=v+y$ and
+  $b=\sigma\cdot y/d<0$, the remaining angular integral is
+  \[
+     \frac12\int_{-1}^0 \frac4{b^2}H(d,-d/b)\dd b
+       =\frac2d\int_d^\infty H(d,r)\dd r .
+  \]
+\end{proof}
+
+\begin{lemma}[The gain with a slow outgoing partner]
+  \label{sch:slow}
+  \lean{BoltzmannBlowup.slowPartner, BoltzmannBlowup.slowPartner_nonneg,
+    BoltzmannBlowup.slow_partner_gain, BoltzmannBlowup.near_partner_radial,
+    BoltzmannBlowup.lintegral_near_partner}
+  \leanok
+  \uses{sch:comparison,sch:radial}
+  Take the assumptions of Definition~\ref{sch:comparison}, $n\ge256$.
+  Write $z=w'$, $u=v'$, $Z=\langle z\rangle$,
+  $U_*=\langle u\rangle$ and keep $d,r$ as above.
+  When $10nZ<V$, set $b=1+(r/d-1)/4$. Then
+  \[
+     V^{2n}r^\gamma h(u)h(z)
+       \le 8A h(z)d^\gamma b^{-255}.
+  \]
+  Integrating the nonnegative majorant in $w,\sigma$ costs at most
+  $A\nu_h(v)/2$. The same holds with $u,z$ interchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{intro:invariants,sch:radial}
+  The triangle inequality gives $V\le2d$ on this region.
+  Conservation and $|w-z|^2+d^2=r^2$ give $d\le r$ and
+  \[
+     U_*^2\ge V^2-2Z^2+(r^2-d^2)/2.
+  \]
+  Indeed $|w-z|^2\le2(|w|^2+|z|^2)$. Now $2Z^2\le V^2/(2n)$
+  and $V^2(b-1)\le d(r-d)\le(r^2-d^2)/2$, whence
+  $U_*^2\ge(1-1/(2n))V^2 b$. Bernoulli's inequality gives
+  $V^{2n}b^{256}\le2U_*^{2n}$ since $b\ge1$ and $n\ge256$.
+  Combine $U_*^{2n}h(u)\le A$ with
+  $r^\gamma\le4 b d^\gamma$.
+
+  Extend the majorant over all collisions. For $d>0$ the radial
+  factor in Lemma~\ref{sch:radial} is
+  \[
+    \frac2d\int_d^\infty 8 b^{-255}\dd r
+       =64\int_1^\infty b^{-255}\dd b=\frac{64}{254}\le\frac12.
+  \]
+  This leaves the frequency integral. The antipodal map on the
+  sphere exchanges the two outgoing velocities.
+\end{proof}
+
+\begin{lemma}[The gain when both outgoing brackets are large]
+  \label{sch:far}
+  \lean{BoltzmannBlowup.farVelocityConstant, BoltzmannBlowup.farVelocityMajorant,
+    BoltzmannBlowup.farVelocityMajorant_nonneg, BoltzmannBlowup.farVelocityMajorant_integrable,
+    BoltzmannBlowup.farVelocityMajorant_integral, BoltzmannBlowup.far_gain_pointwise,
+    BoltzmannBlowup.far_velocity_bound}
+  \leanok
+  \uses{sch:comparison,intro:invariants}
+  Take $h$ as in Definition~\ref{sch:comparison} and $n\ge256$.
+  Order the outgoing velocities $u,z$ so that $Z\le U_*$.
+  If $V\le10nZ$, then
+  \[
+     V^{2n}r^\gamma h(u)h(z)\le AM\,D_n(v,w),\qquad
+     D_n(v,w)=\frac{2^{2n+1}(10n)^4}{V^3\langle w/V\rangle^4}.
+  \]
+  Its integral $\int D_n(v,w)\dd w=C_n$ is finite and
+  independent of $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{intro:invariants,sch:comparison}
+  Energy conservation gives $V\langle w/V\rangle\le2U_*$, hence
+  $V\le2U_*$ and $r\le4U_*$. Since $4U_*/V\ge1$ and
+  $0\le\gamma\le1$,
+  \[
+     r^\gamma V^4\le4U_* V^{3+\gamma}
+       \le4U_*(10n)^4 Z^p .
+  \]
+  Multiply by $(V\langle w/V\rangle)^4 V^{2n-5}$, bounded by
+  $(2U_*)^{2n-1}$. Use the weight $2n$ on $h(u)$ and the weight
+  $p$ on $h(z)$ to obtain the estimate. The substitution $w=Vy$
+  leaves the finite integral of $\langle y\rangle^{-4}$ times
+  the numerical coefficient.
+\end{proof}
+
+\begin{proposition}[Comparison of the gain with the frequency]
+  \label{sch:absorption}
+  \lean{BoltzmannBlowup.continuation_gain}
+  \leanok
+  \uses{sch:comparison}
+  The estimate in Definition~\ref{sch:comparison} holds for every
+  kernel of (1.1) with $n\ge256$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{sch:slow,sch:far,intro:invariants}
+  For each collision use Lemma~\ref{sch:slow} if either outgoing
+  bracket is less than $V/(10n)$. Otherwise use Lemma~\ref{sch:far}.
+  The sum of the three nonnegative majorants thus bounds the gain
+  integrand with its weight. The two slow contributions integrate
+  to at most $A\nu_h(v)$ together, and the last to $AMC_n$ since
+  the angular mass is one.
+\end{proof}
+
+\begin{lemma}[A continuous majorant of the weighted supremum]
+  \label{sch:peak}
+  \lean{BoltzmannBlowup.ClassicalBeforeFocus.peak_eq_sup,
+    BoltzmannBlowup.Continuation.value, BoltzmannBlowup.Continuation.majorant,
+    BoltzmannBlowup.Continuation.one_le_majorant, BoltzmannBlowup.Continuation.value_nonneg,
+    BoltzmannBlowup.Continuation.value_continuous, BoltzmannBlowup.Continuation.value_bound,
+    BoltzmannBlowup.Continuation.peak_le, BoltzmannBlowup.Continuation.peak_lt_top,
+    BoltzmannBlowup.Continuation.value_le_majorant,
+    BoltzmannBlowup.Continuation.majorant_continuous,
+    BoltzmannBlowup.Continuation.accumulated, BoltzmannBlowup.Continuation.accumulated_le,
+    BoltzmannBlowup.Continuation.discount, BoltzmannBlowup.Continuation.discount_zero,
+    BoltzmannBlowup.Continuation.discount_pos, BoltzmannBlowup.Continuation.discount_le_one,
+    BoltzmannBlowup.Continuation.discount_continuous, BoltzmannBlowup.Continuation.discount_deriv}
+  \leanok
+  \uses{sch:classical,intro:decay}
+  For $s\in\R$ put
+  \[
+    M_s(t)=\sup_{x,v} V^s f(t,x,v),\qquad B_s(t)=\max(1,M_s(t)).
+  \]
+  On $[0,1)$ the supremum is finite and agrees with the essential
+  supremum. The function $B_s$ is continuous on each $[0,T]$,
+  $T<1$. For $C\ge0$ put
+  \[
+    I=\int_0^1 M_p(t)\dd t,\qquad
+    E(t)=\exp\left(-(C+1)\int_0^t B_p(a)\dd a\right).
+  \]
+  Then $0<E\le1$, $E(0)=1$ and $E'=-(C+1)B_p E$ in the open
+  interval. If $I<\infty$, then $E(t)\ge e^{-(C+1)(1+I)}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{sch:classical,intro:decay}
+  Apply the rapid decay bound with $m>1+\max(0,s)$. On the
+  compact time interval there is one phase ball outside which
+  $V^s f\le1$. Thus $B_s$ is the maximum of $1$ and the maximum
+  on that closed ball, a continuous function of time by joint
+  continuity and compactness. Continuity on each phase slice and
+  full support of volume identify the two suprema. The fundamental
+  theorem of calculus gives the derivative of $E$, and integration
+  of $B_p\le1+M_p$ gives the last bound.
+\end{proof}
+
+\begin{lemma}[Maximum principle along characteristics]
+  \label{sch:maximum}
+  \lean{BoltzmannBlowup.Continuation.GrowthBound, BoltzmannBlowup.Continuation.growth_of_gain,
+    BoltzmannBlowup.Continuation.weighted_maximum, BoltzmannBlowup.Continuation.propagated_bound}
+  \leanok
+  \uses{sch:classical,sch:comparison,sch:peak}
+  For an exponent $2n$ satisfying Definition~\ref{sch:comparison}
+  take $C=C_n$ in Lemma~\ref{sch:peak}. For $0\le t<1$ one has
+  \[
+      E(t)V^{2n}f(t,x,v)\le B_{2n}(0).
+  \]
+  In particular, if $I<\infty$, then
+  $M_{2n}(t)\le e^{(C_n+1)(1+I)}B_{2n}(0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{sch:classical,sch:comparison,sch:peak}
+  If the bound fails at some $T<1$, take a maximum of $EV^{2n}f$
+  on $[0,T]$ and all of phase space. The exterior estimate in
+  Lemma~\ref{sch:peak} and $E\le1$ reduce this to a compact set.
+  A violating maximum occurs at a positive time $t$, where
+  $A=V^{2n}f(t,x,v)>0$ is maximal on that phase slice.
+  Apply the gain estimate at $x$ with $M=B_p(t)$.
+  The term $A\nu_f(v)$ cancels the full weighted loss in (1.1).
+  Thus the derivative of $V^{2n}f$ on the free line through the
+  maximum is at most $A C_n B_p(t)$. The derivative of the
+  product with $E$ is at most $-E(t)A B_p(t)<0$. This contradicts
+  the nonnegative derivative from the left at the maximum, also
+  when $t=T$. The lower bound on $E$ proves the last assertion.
+\end{proof}
+
+\begin{proposition}[Propagation of all velocity weights]
+  \label{sch:critical}
+  \lean{BoltzmannBlowup.Continuation.uniform_peak, BoltzmannBlowup.continuation_of_gain,
+    BoltzmannBlowup.critical_divergence_of_gain, BoltzmannBlowup.continuation_criterion,
+    BoltzmannBlowup.critical_integral_of_frequency,
+    BoltzmannBlowup.critical_norm_integral_of_frequency}
+  \leanok
+  \uses{sch:classical,sch:path,sch:peak,intro:decay}
+  For solutions of Definition~\ref{sch:classical}, including those
+  of Lemma~\ref{sch:path}, finiteness of
+  $\int_0^1\|V^p f(t)\|_\infty\dd t$ implies
+  \[
+     \sup_{0\le t<1}\|V^s f(t)\|_\infty<\infty
+     \qquad\text{for every }s\in\R .
+  \]
+  The frequency limit in (1.3) therefore forces the critical time
+  integral to be infinite.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{sch:absorption,sch:maximum,sch:peak,intro:decay}
+  Choose $n\ge256$ with $2n\ge s$. Proposition~\ref{sch:absorption}
+  and Lemma~\ref{sch:maximum} bound $M_{2n}$ uniformly. Since
+  $V\ge1$, this bounds $M_s$. Taking $s=p+1$ excludes divergence
+  of the frequency by Proposition~\ref{intro:decay}. The pointwise
+  and essential supremum versions agree by Lemma~\ref{sch:peak}.
+  These slice suprema are finite, so an infinite nonnegative
+  integral also rules out real integrability.
+\end{proof}
+
+\subsection{Gaussian truncations}
+
+Return to the datum of (1.2) and put
+$g_R(x,v)=e^{-V^2/R^2}f_{\rm in}(x,v)$, $f_R=f_{g_R}$ for $R\ge2$.
+The estimates below distinguish the properties of each individual
+smooth solution from the size of the norms as $R$ increases.
+
+\begin{lemma}[The truncated data]
+  \label{sch:cutoff}
+  \lean{BoltzmannBlowup.truncatedDatum, BoltzmannBlowup.truncatedDatum_smooth,
+    BoltzmannBlowup.truncatedDatum_le, BoltzmannBlowup.truncatedDatum_nonneg,
+    BoltzmannBlowup.truncatedDatum_le_envelope,
+    BoltzmannBlowup.admissible_truncatedDatum,
+    BoltzmannBlowup.truncatedDatum_focus_lower, BoltzmannBlowup.tendsto_truncatedDatum,
+    BoltzmannBlowup.truncatedDatum_decay, BoltzmannBlowup.truncatedSchwartz,
+    BoltzmannBlowup.truncatedDatum_schwartz, BoltzmannBlowup.truncatedSolution_smooth,
+    BoltzmannBlowup.truncatedDatum_extra_power, BoltzmannBlowup.truncated_supMoment_lt_top,
+    BoltzmannBlowup.truncated_future_supMoment_lt_top,
+    BoltzmannBlowup.truncated_frequency_integrable}
+  \leanok
+  \uses{def:datum,def:admissible,sch:global}
+  The functions $g_R$ are admissible Schwartz data with smooth
+  global solutions. They converge pointwise to $f_{\rm in}$ and
+  \[
+    g_R(-v,v)\ge e^{-2}\eps B(V) \quad (|v|\le R),\qquad
+    g_R(x,v)\le\eps R^2 V^{-p-2}.
+  \]
+  Both moments in (1.5) and the frequency at the focus are finite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{data:chain,def:admissible,sch:tails,sch:moment,sch:global}
+  The cutoff is at most one and tends to one at fixed $v$.
+  For $|v|\le R$ use $V^2/R^2\le2$, and for the upper bound use
+  $e^u\ge u$ at $u=V^2/R^2$. Derivatives of the cutoff are the
+  same Gaussian times polynomials. By (2.1), Leibniz' rule and
+  $|x|\le|x+v|+|v|$, every derivative of $g_R$ decays faster than
+  any power of the phase radius. Apply Proposition~\ref{sch:global}
+  and the moment estimate.
+\end{proof}
+
+\begin{lemma}[A uniform Gaussian multiplier]
+  \label{sch:multiplier}
+  \lean{BoltzmannBlowup.gaussianShift, BoltzmannBlowup.norm_gaussianShift_le,
+    BoltzmannBlowup.phaseFourier_velocity_gaussian, BoltzmannBlowup.gaussianShiftCost,
+    BoltzmannBlowup.gaussianAverageCost, BoltzmannBlowup.gaussianAverageCost_nonneg,
+    BoltzmannBlowup.gaussian_average_phase_bound,
+    BoltzmannBlowup.phaseFourier_congr_ae,
+    BoltzmannBlowup.IntegrablePhaseSobolev.congr_norm,
+    BoltzmannBlowup.IntegrablePhaseSobolev.velocity_gaussian}
+  \leanok
+  \uses{prop:initial}
+  For $R\ge2$ and $0\le s\le9$, multiplication by $e^{-V^2/R^2}$
+  on $L^1\cap H^s(\R^6)$ preserves membership and satisfies
+  \[
+    \|e^{-V^2/R^2}h\|_{H^s}^2
+       \le \mathbb E[2^9(1+|Z|)^{18}]\|h\|_{H^s}^2 ,
+  \]
+  where $Z$ is a standard Gaussian vector in $\R^3$.
+\end{lemma}
+
+\textbf{Lean form (C2.9d).}
+The phase norm uses the classical Fourier integral of a finite-mass
+function. The estimate applies to every such representative, with
+equality of the norms under almost-everywhere changes.
+
+\begin{proof}
+  \leanok
+  \uses{prop:initial}
+  In the Fourier convention with $2\pi$ in the exponential put
+  $b_R=\sqrt2/(2\pi R)$. The Gaussian characteristic function
+  and Fubini give
+  \[
+    \mathcal F(e^{-V^2/R^2}h)(\xi,\eta)
+       = e^{-1/R^2}\,\mathbb E[\widehat h(\xi,\eta-b_R Z)] .
+  \]
+  Square by Jensen's inequality and integrate. Translation in
+  $\eta$ moves the shift to the weight, where
+  \[
+    (1+|\xi|^2+|\eta+b_R Z|^2)^s
+       \le 2^9(1+|Z|)^{18}(1+|\xi|^2+|\eta|^2)^s .
+  \]
+  Here $b_R\le1$ and $s\le9$. The Gaussian expectation is finite.
+  Multiplication by the cutoff also preserves $L^1$ and $L^2$.
+\end{proof}
+
+\begin{lemma}[Uniform initial Sobolev bounds]
+  \label{sch:uniform}
+  \lean{BoltzmannBlowup.spatial_to_phase_integral,
+    BoltzmannBlowup.phase_shear_energy_bound,
+    BoltzmannBlowup.sheared_spatial_sobolev_uniform,
+    BoltzmannBlowup.datum_phase_norm_uniform,
+    BoltzmannBlowup.truncatedDatum_phase_sobolev,
+    BoltzmannBlowup.truncatedDatum_phase_bound}
+  \leanok
+  \uses{prop:initial,sch:cutoff,sch:multiplier}
+  With a common numerical constant $C$,
+  \[
+      \|f_{\rm in}\|_{H^{s_\gamma}}\le C\eps,\qquad
+      \|g_R\|_{H^{s_\gamma}}\le C\eps\quad(R\ge2).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{data:spatial,data:velocity,prop:initial,sch:multiplier}
+  In the proof of Proposition~\ref{prop:initial} the squared phase
+  norm after shearing is at most $5^9$ times the sum of the two
+  directional energies by Plancherel and $s_\gamma\le9$. The
+  spatial bound uses the common integrable logarithmic majorant
+  from Section~\ref{data:section}. The velocity derivatives at
+  fixed $y$ in Lemma~\ref{data:velocity} with $n=9$ control the
+  second energy uniformly as well. Both bounds scale as
+  $\eps^2$. Apply Lemma~\ref{sch:multiplier} at $s=s_\gamma$.
+\end{proof}
+
+\begin{lemma}[Frequency contributed by an annulus]
+  \label{sch:annulus}
+  \lean{BoltzmannBlowup.profile_annulus_integrable,
+    BoltzmannBlowup.profile_annulus_lower_exact,
+    BoltzmannBlowup.profile_annulus_lower,
+    BoltzmannBlowup.truncated_solution_focus_lower,
+    BoltzmannBlowup.truncated_solution_origin_lower,
+    BoltzmannBlowup.truncated_frequency_annulus,
+    BoltzmannBlowup.truncated_frequency_lower}
+  \leanok
+  \uses{sch:cutoff,prop:fixed}
+  With $b=e^{-1/8-2}$ we have
+  $f_R(1,0,v)\ge b\eps B(V)$ when $|v|\le R$. For all sufficiently
+  large $R$, uniformly in the kernel and the amplitude,
+  \[
+     \nu_{f_R}(1,0,0)\ge b\eps\,\frac{\pi}{12}(\log R)^{1-q}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,sch:cutoff,prof:shell}
+  The lower barrier (2.6) loses at most the factor $e^{-1/8}$.
+  Apply Lemma~\ref{sch:cutoff} on the ball and restrict the
+  frequency integral to $2\le|v|\le R$. The radial lower bound
+  of Section~\ref{prof:origin} and polar integration give
+  \begin{align*}
+    \int_{2\le|v|\le R} |v|^\gamma B(V)\dd v
+    &\ge \frac{\pi}{12}\int_2^R \frac{\dd r}{r(\log r)^q}\\
+    &=\frac{\pi}{12}\frac{(\log R)^{1-q}-(\log 2)^{1-q}}{1-q}.
+  \end{align*}
+  Since $1-q=1/10$, for large enough $R$ the last quotient
+  dominates $(\log R)^{1-q}$.
+\end{proof}
+
+\begin{proposition}[Growth of the central derivative, (1.6)]
+  \label{sch:rate}
+  \lean{BoltzmannBlowup.truncated_derivative,
+    BoltzmannBlowup.truncated_derivative_lower, BoltzmannBlowup.truncation_estimate}
+  \leanok
+  \uses{sch:cutoff,sch:uniform,sch:annulus}
+  There are numerical $C,c>0$ and $R_0\ge2$ such that for $R\ge R_0$
+  \[
+     \|g_R\|_{H^{s_\gamma}}\le C\eps,\qquad
+     -\partial_t f_R(1,0,0)\ge c\eps^2(\log R)^{1-q}.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:line,sch:finite,sch:uniform,sch:annulus}
+  The first assertion holds for all $R\ge2$ by Lemma~\ref{sch:uniform}.
+  The stationary characteristic equation gives the negative
+  derivative as $f_R\nu_{f_R}-Q^+(f_R,f_R)$ at the focus. By
+  Lemma~\ref{sch:annulus}, $f_R(1,0,0)\ge b\eps B(1)$ and the
+  frequency has the stated logarithmic lower bound. By (2.2) the
+  gain is at most a numerical constant times $\eps^2$. Choose
+  $R_0$ large enough to absorb this error in half the lower
+  bound for the loss.
+\end{proof}
+
+\begin{lemma}[Dependence on the datum at a fixed phase point]
+  \label{sch:convergence}
+  \lean{BoltzmannBlowup.tendsto_loss_of_pointwise,
+    BoltzmannBlowup.tendsto_gain_of_pointwise,
+    BoltzmannBlowup.tendsto_attenuation_of_pointwise,
+    BoltzmannBlowup.tendsto_integratedGain_of_pointwise,
+    BoltzmannBlowup.tendsto_positiveMap, BoltzmannBlowup.tendsto_positive_picard,
+    BoltzmannBlowup.tendsto_solutionFor, BoltzmannBlowup.tendsto_truncated_solution,
+    BoltzmannBlowup.GasBall.phase_measurable, BoltzmannBlowup.envelope_sq_integrable,
+    BoltzmannBlowup.tendsto_phase_L2_of_pointwise,
+    BoltzmannBlowup.tendsto_truncated_solution_L2,
+    BoltzmannBlowup.tendsto_truncated_solution_local_L2}
+  \leanok
+  \uses{cons:map,sch:cutoff}
+  Pointwise convergence of admissible data with the same parameters
+  to an admissible datum implies pointwise convergence of their
+  solutions. In particular $f_R(t,x,v)\to f(t,x,v)$ at every
+  point. At each fixed $t\ge0$ the convergence holds in $L^2(\R^6)$,
+  hence also locally in $L^2$.
+\end{lemma}
+
+\textbf{Lean form (C2.9e).}
+The squared envelope is integrable on the whole phase space at
+every fixed time. This gives global convergence in the spatial and
+velocity variables for the local convergence step of the paper.
+
+\begin{proof}
+  \leanok
+  \uses{lem:line,cons:line,prop:fixed,sch:cutoff}
+  For each Picard step apply dominated convergence in the partner
+  variables to gain and, away from $u=1$, to frequency. The common
+  envelope bounds of (2.2) dominate the time integrals, giving
+  convergence of the attenuation and integrated gain. Induction
+  from zero yields convergence at each fixed iterate. The uniform
+  geometric error of Proposition~\ref{prop:fixed} then gives
+  convergence of the limits. At fixed time the square of the
+  envelope integrates to a constant times $\int B(V)^2\dd v$ by
+  translation in $x$. This is finite, so dominated convergence
+  gives the asserted $L^2$ limit.
+\end{proof}
+
+\begin{lemma}[Lower semicontinuity of the mixed norm]
+  \label{sch:lower}
+  \lean{BoltzmannBlowup.extendedMixedNorm,
+    BoltzmannBlowup.extendedMixedNorm_eq,
+    BoltzmannBlowup.extendedMixedNorm_eq_top_iff,
+    BoltzmannBlowup.tendsto_spatialTransform_of_pointwise,
+    BoltzmannBlowup.eventually_lt_extendedMixedNorm}
+  \leanok
+  \uses{sob:norm,sch:convergence}
+  For each bounded measurable cutoff $\chi$ (possibly complex),
+  each $t\ge0$ and $s\in\R$, in the extended sense,
+  \[
+     \|\chi f(t)\|_{L^2_v H^s_x}
+       \le\liminf_{R\to\infty}\|\chi f_R(t)\|_{L^2_v H^s_x}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{sob:norm,prop:fixed,sch:convergence}
+  At each fixed $v$ the common envelope gives a Gaussian majorant
+  in $x$. Dominated convergence implies pointwise convergence of
+  the spatial Fourier transforms of the products with $\chi$.
+  Apply Fatou to their squared moduli with the Sobolev weight,
+  then take square roots. Whenever the energy integral is finite
+  this extended norm agrees with the real-valued norm.
+\end{proof}
+
+\begin{proposition}[Large local mixed norms before the focus]
+  \label{sch:loss}
+  \lean{BoltzmannBlowup.MixedBlowup.complex_ofReal,
+    BoltzmannBlowup.truncated_mixed_large,
+    BoltzmannBlowup.truncated_mixed_limit_of_loss,
+    BoltzmannBlowup.truncated_complex_mixed_limit,
+    BoltzmannBlowup.truncated_mixed_limit,
+    BoltzmannBlowup.truncated_global_mixed_limit,
+    BoltzmannBlowup.truncated_mixed_finite,
+    BoltzmannBlowup.truncated_complex_mixed_large_finite,
+    BoltzmannBlowup.truncated_mixed_large_finite}
+  \leanok
+  \uses{thm:sobolev,sch:cutoff,sch:lower}
+  Fix $\gamma,\eps$, a real or complex smooth compactly supported
+  $\chi$ equal to one near the origin, and $s>\ellg+3/2$.
+  Each local mixed norm is finite and
+  \[
+    \lim_{R\to\infty}\sup_{0\le t<1}
+         \|\chi f_R(t)\|_{L^2_v H^s_x}=+\infty .
+  \]
+  If also $s\le s_\gamma$, the same extended limit holds without
+  the cutoff.
+\end{proposition}
+
+\textbf{Lean form (B-Truncation, C2.9e).}
+For the local assertion one may fix any positive neighbourhood
+size $\delta$ and any real bound $M$. A single time
+$t\in(1-\delta,1)$ with $t>0$ works for all sufficiently large $R$.
+
+\begin{proof}
+  \leanok
+  \uses{thm:sobolev,sob:finite,sob:complex,sch:cutoff,sch:lower}
+  Given $M,\delta$, use (1.4) to choose $t$ in that interval
+  where $\|\chi f(t)\|_{L^2_v H^s_x}>M$. At this fixed time,
+  Lemma~\ref{sch:lower} gives the same strict inequality for
+  $f_R$ for all large $R$. Every truncated solution is smooth,
+  so its product with $\chi$ at fixed time is smooth with compact
+  support and the local norm is finite. Taking the supremum over
+  time proves the limit. For $\chi=1$ use the corresponding
+  conclusion of Theorem~\ref{thm:sobolev} and the same lower
+  semicontinuity.
+\end{proof}
