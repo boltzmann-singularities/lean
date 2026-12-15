@@ -86,7 +86,7 @@ def write_index(index, output):
     commit = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
     ).strip()
-    base = f"https://github.com/lukasniebel/Boltzmann_blowup/blob/{commit}"
+    base = f"https://github.com/boltzmann-singularities/lean/blob/{commit}"
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", encoding="utf-8") as stream:
         stream.write("""<!doctype html>

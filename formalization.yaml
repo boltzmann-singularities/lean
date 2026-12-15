@@ -35,7 +35,7 @@ sources:
   - title: "Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism"
     type: "paper"
     relationship: "formalizes"
-    id: "https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex"
+    id: "https://github.com/boltzmann-singularities/lean/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex"
     location: "manuscript/Boltzmann-singularity-focusing.tex, SHA-256 024251aff57f0c211d5713ca4295a90455dc6842b9562cfbab604a6f0f362f33"
     note: >-
       The source revision is preserved verbatim in the manuscript directory.

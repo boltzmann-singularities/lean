@@ -209,7 +209,7 @@ pinned formalization.yaml v0.4 and CFF 1.2.0 schemas.
 ## Blueprint
 
 The [two chapters](blueprint/src/chapters) follow §§1–2 of the manuscript.
-On pushes to `focusing`, [GitHub Actions](https://github.com/lukasniebel/Boltzmann_blowup/actions/workflows/blueprint.yml)
+On pushes to `focusing`, [GitHub Actions](https://github.com/boltzmann-singularities/lean/actions/workflows/blueprint.yml)
 runs the Lean checks and packages the PDF, web blueprint, dependency graph
 and searchable declaration index in the private `documentation-site` artifact.
 Download and extract it, then open `index.html`. The graph is rendered at
