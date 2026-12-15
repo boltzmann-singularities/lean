@@ -31,7 +31,7 @@ sources:
   - title: "Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile"
     type: "paper"
     relationship: "formalizes"
-    id: "https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex"
+    id: "https://github.com/boltzmann-singularities/lean/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex"
     location: "manuscript/Boltzmann-singularity-fluid.tex, SHA-256 adf5b09cfa0fe437456c5cbe2ce10ac07ccbc268df34d1a74a224f267ca88466"
     note: "The source revision is preserved verbatim in the manuscript directory."
   - title: "Finite-time blow-up for the Navier–Stokes equations"
@@ -43,7 +43,7 @@ sources:
     note: "External trajectory estimates for one conditional application."
 
 related_formalizations:
-  - id: "https://github.com/lukasniebel/Boltzmann_blowup/tree/focusing"
+  - id: "https://github.com/boltzmann-singularities/lean/tree/focusing"
     relationship: "builds-on"
     note: >-
       The fluid library reuses 94 auxiliary declarations on collisions,

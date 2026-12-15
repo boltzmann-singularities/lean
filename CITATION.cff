@@ -11,7 +11,7 @@ abstract: >-
   Alpöge–Buckmaster estimates.
 authors:
   - name: "Open Math Common"
-repository-code: "https://github.com/lukasniebel/Boltzmann_blowup"
+repository-code: "https://github.com/boltzmann-singularities/lean"
 license: "Apache-2.0"
 keywords:
   - "Lean 4"

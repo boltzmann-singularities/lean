@@ -1,6 +1,6 @@
 # Deviations from the manuscript
 
-[*Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile*](https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex) with SHA-256 `adf5b09cfa0fe437456c5cbe2ce10ac07ccbc268df34d1a74a224f267ca88466`.
+[*Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile*](https://github.com/boltzmann-singularities/lean/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex) with SHA-256 `adf5b09cfa0fe437456c5cbe2ce10ac07ccbc268df34d1a74a224f267ca88466`.
 
 The [standalone theorem](#f-b-challenge) covers Theorem 1 and Remarks 2–4.
 Its proof uses the [Gaussian construction](#fluid-proof-3) of the manuscript.

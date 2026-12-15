@@ -1,7 +1,7 @@
 # Prescribing a Navier–Stokes blow-up profile
 
 This branch formalises **Theorem 1 and Remarks 2–4** of
-[*Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile*](https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex)
+[*Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile*](https://github.com/boltzmann-singularities/lean/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex)
 with SHA-256 `adf5b09cfa0fe437456c5cbe2ce10ac07ccbc268df34d1a74a224f267ca88466`.
 
 For the Boltzmann equation with Maxwell molecules, three families of gases
@@ -176,7 +176,7 @@ pinned formalization.yaml v0.4 and CFF 1.2.0 schemas.
 
 The [seven chapters](blueprint/src/chapters) follow §§1–6 of the manuscript
 and develop the global continuation and Leray limit of Remark 4.
-When run on this branch, [GitHub Actions](https://github.com/lukasniebel/Boltzmann_blowup/actions/workflows/blueprint.yml)
+When run on this branch, [GitHub Actions](https://github.com/boltzmann-singularities/lean/actions/workflows/blueprint.yml)
 runs the Lean checks and packages the PDF, web blueprint, dependency graph
 and searchable declaration index in the private `documentation-site` artifact.
 Download and extract it, then open `index.html`. The graph is rendered at
