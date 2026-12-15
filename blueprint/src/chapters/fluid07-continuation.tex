@@ -1,0 +1,2164 @@
+\chapter{Global continuation and the Leray limit}
+\label{fluid:global-section}
+
+Remark 4 involves two limits with different compactness problems.
+For a \emph{fixed} Knudsen number $\eps$ we remove a cap on the
+collision frequency. We preserve the given mild solution on its
+entire closed interval, even when the density diverges at the focus.
+Only then do we let $\eps$ tend to zero. The entropy at the original
+initial time pays for the kinetic energy and the viscous dissipation
+of a global fluid velocity. In particular, no new energy allowance
+is introduced at the joining time.
+
+The manuscript invokes the renormalised existence and fluid limit
+results of Golse and Saint-Raymond. Here we prove what is needed for
+the constant Maxwell kernel. Throughout, $M(v)=(2\pi)^{-3/2}
+\exp(-|v|^2/2)$, $V=(1+|v|^2)^{1/2}$, and $\dd\bar\sigma$ is
+probability area on the unit sphere. We write $\dd\pi=\dd v\dd w
+\dd\bar\sigma$ and use $*$ for the partner velocity and primes for
+outgoing velocities. Thus
+\[
+   Q(g,g)(v)=\int (g'g_*'-gg_*)\dd w\dd\bar\sigma,\qquad
+   v',w'=\tfrac12(v+w\pm |v-w|\sigma).
+\]
+The ball $B_R$ is centred at zero. A finite time slab has all
+positions and velocities unless an additional restriction is
+indicated. For matrices $A:B=\sum_{i,j}A_{ij}B_{ij}$ and
+$(\nabla u)_{ij}=\partial_i u_j$.
+
+In the application $T>0$ and the strong trajectory $u$ solves
+\[
+   \partial_t u+u\cdot\nabla u+\nabla p=2\Delta u,\qquad
+   \nabla\cdot u=0,\qquad u(0)\in C_c^\infty(\R^3),
+\]
+with continuity in every spatial Sobolev order on each $[0,S]$,
+$S<T$. The solenoidal profile $w$ used for focusing can be
+chosen independently of $u$. Here each $w(t)$, $0\le t<T$,
+is smooth in space and belongs to $\mathcal X=\dot H^1\cap L^6$.
+Recall the hypotheses (H), with $\ell=\sqrt{T-t}$. The paths
+$s\mapsto r w(T-r^2s,r\,\cdot)$ for $0<r<\sqrt T/2$ are
+relatively compact in $C([1/4,4],\mathcal X)$ and
+$\liminf_{t\uparrow T}\ell^{1/2}\|\nabla w(t)\|_2>0$.
+The symbol $w$ inside a collision integral always denotes the
+partner velocity.
+
+\section{The solution to be continued}
+
+\begin{lemma}[Reflection variables]
+  \label{fluid:global-reflection}
+  \lean{BoltzmannBlowup.Fluid.Reflection.b_formula,
+    BoltzmannBlowup.Fluid.Reflection.b_mass,
+    BoltzmannBlowup.Fluid.Reflection.b_symmetry,
+    BoltzmannBlowup.Fluid.Reflection.formula_ae,
+    BoltzmannBlowup.Fluid.Reflection.production_formula,
+    BoltzmannBlowup.Fluid.Reflection.scattering_latitude,
+    BoltzmannBlowup.Fluid.Reflection.incoming_integral,
+    BoltzmannBlowup.Fluid.Reflection.outgoing_law,
+    BoltzmannBlowup.Fluid.Reflection.transform_preserving}
+  \leanok
+  \uses{fluid:kinetic,fluid:collision}
+  For $z=v-w\ne0$ let $e=z/|z|$. The collision law in outgoing
+  directions is equivalent to integration over normals $\omega$
+  with ordinary area $\dd\omega$ and density
+  \[
+    b(z,\omega)=\frac{|e\cdot\omega|}{2\pi},\qquad
+    v'=v-(z\cdot\omega)\omega,\quad w'=w+(z\cdot\omega)\omega .
+  \]
+  This density has mass one and is invariant under $z\mapsto-z$
+  and reflection of $z$ across the plane normal to $\omega$.
+  The same transformation applies to entropy production.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:kinetic}
+  Use latitude $s=e\cdot\omega$ and a uniform direction on the
+  transverse circle. The reflected unit vector has axial component
+  $1-2s^2$ and its transverse direction is uniform. Under the
+  stated density the marginal is $|s|\dd s$ on $[-1,1]$.
+  Combining the two half intervals gives uniform measure
+  $\dd r/2$ on $[-1,1]$ for $r=1-2s^2$. This proves the
+  measure identity before integrating in $w$. At $z=0$ a fixed
+  unit axis gives the same normalisation and the velocities are
+  unchanged. Both symmetries preserve the absolute cosine.
+\end{proof}
+
+\begin{definition}[Renormalised evolution on a closed interval]
+  \label{fluid:global-renormalized}
+  \lean{BoltzmannBlowup.Fluid.Renormalized.Normalizer,
+    BoltzmannBlowup.Fluid.Renormalized.Balance,
+    BoltzmannBlowup.Fluid.Renormalized.Kinetic,
+    BoltzmannBlowup.Fluid.Renormalized.Mass,
+    BoltzmannBlowup.Fluid.Renormalized.Local,
+    BoltzmannBlowup.Fluid.Renormalized.FinitePair,
+    BoltzmannBlowup.Fluid.Renormalized.Entropy,
+    BoltzmannBlowup.Fluid.Renormalized,
+    BoltzmannBlowup.Fluid.Renormalized.Global}
+  \leanok
+  \uses{fluid:kinetic,fluid:global-reflection}
+  Fix $\eps>0$ and $S\le U$. Write
+  $D_\eps=\partial_t+\eps^{-1}v\cdot\nabla_x$. On $[S,U]$
+  a jointly measurable gas $F$ is nonnegative almost everywhere
+  on every slice and belongs to $C([S,U],L^1_{\rm loc}(\R^6))$.
+  At every time the gain and loss are finite almost everywhere.
+  For every $\Gamma\in C^1([0,\infty))$ with
+  $|\Gamma'(s)|\le C(1+s)^{-1/2}$, put
+  $Z=M\Gamma(F/M)$ and $Y=\Gamma'(F/M)Q(F,F)$.
+  We require local integrability of $Y$ and, on every
+  $[a,b]\subset[S,U]$, the balances
+  \begin{align*}
+    \left[\int Z\phi\dd x\dd v\right]_a^b
+      &=\int_a^b\!\int (Z D_\eps\phi+\eps^{-2}Y\phi)
+             \dd x\dd v\dd t,\\
+    \left[\int F\psi\dd x\dd v\right]_a^b
+      &=\int_a^b\!\int F D_\eps\psi\dd x\dd v\dd t .
+  \end{align*}
+  Here $\phi(t,x,v)$ and $\psi(t,x)$ are arbitrary compactly
+  supported $C^1$ tests. All integrals include absolute
+  integrability. Write
+  \begin{align*}
+    H_v(s)&=s\log(s/M(v))-s+M(v),&
+    H(F)&=\int H_v(F)\dd x\dd v,\\
+    P(A,B)&=\tfrac14(A-B)\log(A/B),&
+    \mathcal D(F)&=\int P(F'F_*',FF_*)\dd\pi\dd x .
+  \end{align*}
+  Use $0\log0=0$ and $P(0,0)=0$. A pair with exactly one
+  product zero has infinite cost. Such pairs must form a null set
+  in time, space and collisions. Entropy is finite for every $t$,
+  the production is integrable, and
+  \[
+     H(F(t))+\eps^{-2}\int_S^t\mathcal D(F(s))\dd s
+        \le H(F(S))\qquad(S\le t\le U).
+  \]
+  A global evolution from $S$ satisfies these requirements for
+  every finite right endpoint $U\ge S$.
+\end{definition}
+
+\textbf{Lean form (F-C7.1).}
+This combines Definition 2.1 of Golse and Saint-Raymond with
+the local mass law and entropy bound of their Theorem 2.2.
+Recording the two endpoints makes the boundary cancellation
+explicit. The exclusion of pairs of infinite cost is a separate
+condition, so real integration of the production loses no mass
+at a zero of either product.
+
+\begin{lemma}[The initial slab and the join]
+  \label{fluid:global-join}
+  \lean{BoltzmannBlowup.Fluid.Renormalized.of_trace,
+    BoltzmannBlowup.Fluid.Renormalized.glue,
+    BoltzmannBlowup.Fluid.Renormalized.glue_global,
+    BoltzmannBlowup.Fluid.Renormalized.restart,
+    BoltzmannBlowup.Fluid.Renormalized.Balance.of_flight,
+    BoltzmannBlowup.Fluid.Renormalized.MildData.kinetic,
+    BoltzmannBlowup.Fluid.Renormalized.MildData.mass,
+    BoltzmannBlowup.Fluid.Renormalized.MildData.entropy_law,
+    BoltzmannBlowup.Fluid.Renormalized.Balance.glue,
+    BoltzmannBlowup.Fluid.Renormalized.Local.glue,
+    BoltzmannBlowup.Fluid.Renormalized.Entropy.glue,
+    BoltzmannBlowup.Fluid.Renormalized.Global.shift}
+  \leanok
+  \uses{fluid:trace,fluid:global-renormalized}
+  The positive mild solutions with the strong weighted trace of
+  the construction are renormalised up to their closed endpoint.
+  Two such renormalised intervals can be joined whenever the two
+  boundary values agree almost everywhere in phase space. One can
+  keep the left representative at the common time.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:trace,fluid:collision,fluid:global-renormalized}
+  On $x=y+tv/\eps$ differentiate $Z\phi$. The product rule gives
+  exactly the first integrand. The strong trace and the integrable
+  signed source allow integration through the exceptional time
+  and evaluation of both endpoints. Indeed $|Z|\le C(M+F)$
+  and $\Gamma'$ is bounded. The free shear preserves phase volume.
+  For the second identity apply the same argument directly to
+  $F\psi$ and use $\int Q(F,F)\dd v=0$ at almost every $(t,x)$.
+  The weighted estimate for $F-M$ and the local moments of $M$
+  justify the test independent of velocity. The entropy identity
+  supplies the inequality with equality.
+
+  Translate the second interval in time if necessary. Split each
+  integral crossing the join and cancel the two equal boundary
+  terms. The local $L^1$ traces agree on every compact set. The
+  first entropy bound controls the initial entropy for the second
+  interval, so adding the two inequalities counts each part of
+  production once. The value of the source at the single joining
+  time has no effect on this argument.
+\end{proof}
+
+\section{Approximation at a fixed Knudsen number}
+
+\begin{definition}[Restart datum and density cap]
+  \label{fluid:global-cap}
+  \lean{BoltzmannBlowup.Fluid.Global.Restart,
+    BoltzmannBlowup.Fluid.Global.trimmed,
+    BoltzmannBlowup.Fluid.Capped.factor,
+    BoltzmannBlowup.Fluid.Capped.source,
+    BoltzmannBlowup.Fluid.Capped.Solution,
+    BoltzmannBlowup.Fluid.Global.Approximation}
+  \leanok
+  \uses{fluid:global-renormalized}
+  A restart datum is a continuous, strictly positive function
+  $f(x,v)$ with $H(f)<\infty$. For $a>0$ put
+  \[
+    k_a(r)=(1+r/a)^{-1},\qquad
+    D_\eps F_a=\eps^{-2}k_a(\rho_a)Q(F_a,F_a),\qquad
+    \rho_a=\int F_a\dd v.
+  \]
+  We take $a=n+1$ and initial value $f_a=M+\chi_a(f-M)$,
+  where $\chi_a$ is one for $\max(|x|,|v|)\le a$, zero from
+  $a+1$ on and linear in the intervening radial variable.
+\end{definition}
+
+\begin{proposition}[Global evolutions with capped frequency]
+  \label{fluid:global-capped}
+  \lean{BoltzmannBlowup.Fluid.Global.Restart.approximation,
+    BoltzmannBlowup.Fluid.Capped.existence,
+    BoltzmannBlowup.Fluid.Global.Approximation.slice,
+    BoltzmannBlowup.Fluid.Global.Approximation.production_bound,
+    BoltzmannBlowup.Fluid.Capped.Solution.kinetic,
+    BoltzmannBlowup.Fluid.Capped.Solution.mass,
+    BoltzmannBlowup.Fluid.Global.lower_of_compact,
+    BoltzmannBlowup.Fluid.Global.Restart.trimmed_data,
+    BoltzmannBlowup.Fluid.Global.Restart.trimmed_entropy,
+    BoltzmannBlowup.Fluid.Capped.angle_estimate,
+    BoltzmannBlowup.Fluid.Capped.mixed_gain,
+    BoltzmannBlowup.Fluid.Capped.Setup.converges,
+    BoltzmannBlowup.Fluid.Capped.Approaches.spatial,
+    BoltzmannBlowup.Fluid.Capped.Solution.entropy_identity}
+  \leanok
+  \uses{fluid:global-cap,fluid:global-join}
+  The capped equation has a positive continuous solution on the
+  entire future half-line. On every finite interval it lies between
+  $cM$ and $C V^{-12}$, with constants depending on the cap and
+  interval. It has the two balances above with the source multiplied
+  by $k_a$, and
+  \[
+    H(F_a(t))+\eps^{-2}\int_0^t\!\int
+       k_a(\rho_a)P(F_a'F_{a*}',F_aF_{a*})\dd\pi\dd x\dd s
+        =H(f_a)\le H(f).
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-cap,fluid:global-join,fluid:collision,fluid:mass}
+  The segment from $M$ to $f$ decreases the entropy when followed
+  towards $M$. The positive continuous function $f_a/M$ equals one
+  outside a compact set, so it has a positive lower bound. This
+  step needs only strict positivity of $f$ itself.
+
+  For $0\le g\le B V^{-12}$ the mixed gain estimate is
+  \[
+     Q^+(g,g)(v)\le C B V(v)^{-12}\int g\dd v .
+  \]
+  To see the angular weight in this estimate put $u=v'$, $z=w'$.
+  Energy conservation bounds $V(v)$ by twice the larger outgoing
+  weight. If both weights are at least $V(v)/2$, use
+  $|z-v|^2+|u-v|^2\ge |u-z|^2/2$. If $V(z)<V(v)/2$ then
+  $|z-v|\ge V(v)/2$ and $|u-z|\le 2V(u)$, so two of the
+  twelve powers can supply the ratio $|z-v|^2/|u-z|^2$.
+  Interchanging $u,z$ covers the other ordering. In all cases the
+  product is bounded by a constant times $B V(v)^{-12}$ times
+  \[
+      g(z)\frac{|z-v|^2}{|u-z|^2}
+      +g(u)\frac{|u-v|^2}{|u-z|^2}.
+  \]
+  Away from the null sets of zero relative speed and the
+  exceptional direction, the change $w\mapsto z$ at fixed $\sigma$ has
+  Jacobian
+  \[
+      \frac{1+\sigma\cdot(v-w)/|v-w|}{8}
+         =\frac{|z-v|^2}{4|u-z|^2}.
+  \]
+  Thus the first weighted term integrates to at most $4\int g$.
+  The other term follows by symmetry.
+
+  Add $(a/\eps^2)F_a$ to both sides of the evolution. The resulting
+  forcing is nonnegative since $k_a(r)r\le a$. The mixed estimate
+  gives at most linear growth of the weighted supremum. Starting
+  from $M$, iterate the damped integral equation. On each finite
+  slab the exponential majorant bounds all iterates. Bilinearity
+  and the Lipschitz bound for the cap give a contraction after an
+  additional exponential time weight. The free term propagates
+  the lower bound. Comparing with the fixed point $M$ propagates
+  $|F_a-M|\le C(1+|x|^2)^{-2}V^{-7}$ on the slab. The signed
+  source is then integrable with two moments. The logarithm grows
+  at most quadratically. Testing on flights and symmetrising as
+  in the trace identity proves all three balances, since $k_a$
+  is independent of velocity.
+\end{proof}
+
+\begin{lemma}[Uniform integrability from entropy and production]
+  \label{fluid:global-bounds}
+  \lean{BoltzmannBlowup.Fluid.Renormalized.uniform_moment,
+    BoltzmannBlowup.Fluid.Renormalized.uniform_trunc,
+    BoltzmannBlowup.Fluid.Renormalized.source_bound,
+    BoltzmannBlowup.Fluid.Global.Approximation.integrated_budget,
+    BoltzmannBlowup.Fluid.Global.Approximation.log_bound,
+    BoltzmannBlowup.Fluid.Renormalized.young,
+    BoltzmannBlowup.Fluid.Renormalized.large_amplitude,
+    BoltzmannBlowup.Fluid.Renormalized.energy_dom,
+    BoltzmannBlowup.Fluid.Renormalized.uniform_pair,
+    BoltzmannBlowup.Fluid.Renormalized.Normalizer.multiplier,
+    BoltzmannBlowup.Fluid.Global.Slice.mass_bound}
+  \leanok
+  \uses{fluid:global-capped}
+  Write $D_v(g)=\int P(g'g_*',gg_*)\dd w\dd\bar\sigma$.
+  On each bounded spatial ball $\int V^2F_a\dd x\dd v$ is bounded
+  uniformly in $a,t$. With $T_B(s)=Bs/(B+s)$ one has
+  \[
+      \sup_{a,t}\int_{|x|\le R}\!\int
+         (F_a-T_B(F_a))\dd v\dd x\longrightarrow0
+       \quad(B\longrightarrow\infty).
+  \]
+  On any velocity slice of the approximation, for $0\le k\le1$,
+  $|m|\le C/\sqrt{1+g(v)}$ and $\eta>0$,
+  \[
+      |km Q(g,g)(v)|\le \eta k D_v(g)+C_\eta\int g(w)\dd w .
+  \]
+  Consequently the capped normalised sources are uniformly
+  integrable on bounded time, space and velocity boxes.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-capped,fluid:collision}
+  The convex dual bound $sr\le H_v(s)+M(v)(e^r-1)$ with
+  $r=V^2/4$ leaves an integrable Gaussian. With $r=1/\delta$
+  it gives $\rho\le\delta\int H_v(g)\dd v+\delta e^{1/\delta}$.
+  Also $s\le\delta H_v(s)$ for all sufficiently large $s$,
+  uniformly in $v$ since $M$ is bounded. On the remaining range
+  $s-T_B(s)\le s^2/B$, proving the truncation assertion.
+
+  For $A=g'g_*'$ and $B_0=g(v)g(w)$ split at
+  $A=e^{4C/\eta}B_0$. Above this threshold the logarithm alone
+  pays for $|m(A-B_0)|$. Below it use
+  \[
+    |A-B_0|^2\le4\max(A,B_0)P(A,B_0),\qquad m^2g(v)\le C^2 .
+  \]
+  Young's inequality leaves $\eta P+C_\eta g(w)$. Multiply by
+  $k$ and integrate in $w,\sigma$. The normalisers satisfy the
+  multiplier bound since $M\le1$. On a small set of phase and time,
+  first take $\eta$ small using the integrated production bound,
+  then take $\delta$ small in the density estimate and finally
+  shrink the measure of the set. This order also works for
+  $m=1/(1+g(v))$.
+\end{proof}
+
+\section{Two compactness arguments}
+
+The same duality calculation underlies both arguments. A squared
+average of a translated test reduces to a single integration against
+a finite measure with an $L^1$ density. Translations of that density
+are continuous in $L^1$. This gives a modulus uniform over the test
+functions whose signs realise an $L^1$ norm.
+
+\begin{lemma}[Averaging over short flights]
+  \label{fluid:global-averaging}
+  \lean{BoltzmannBlowup.Fluid.Averaging.FlightFamily,
+    BoltzmannBlowup.Fluid.Averaging.FlightFamily.spatial,
+    BoltzmannBlowup.Fluid.Averaging.FlightFamily.compact,
+    BoltzmannBlowup.Fluid.Averaging.FlightFamily.finite,
+    BoltzmannBlowup.Fluid.Averaging.capped_family,
+    BoltzmannBlowup.Fluid.Averaging.kernel_ac,
+    BoltzmannBlowup.Fluid.Averaging.Packet.adjoint_square,
+    BoltzmannBlowup.Fluid.Averaging.small_adjoint,
+    BoltzmannBlowup.Fluid.Averaging.select_flight,
+    BoltzmannBlowup.Fluid.Averaging.project_test,
+    BoltzmannBlowup.Fluid.Averaging.FlightFamily.shifts,
+    BoltzmannBlowup.Fluid.Averaging.exists_approximate,
+    BoltzmannBlowup.Fluid.Averaging.trunc_flight}
+  \leanok
+  \uses{fluid:global-bounds}
+  Suppose $g_n(t,x,v)$ are continuous, uniformly bounded on each
+  box, $0\le e_n\le E$ and
+  \[
+     \int_{\rm box}|g_n(t+e_ns,x+sv,v)-g_n(t,x,v)|
+           \dd t\dd x\dd v\longrightarrow0
+  \]
+  uniformly in $n$ as $s\downarrow0$. For $\psi\in C_c(\R^3)$
+  the averages $\int g_n\psi\dd v$ have uniformly small spatial
+  translations in local $L^1_{t,x}$. For fixed $e_n=\eps>0$
+  they are relatively compact there. This applies simultaneously
+  to finitely many velocity tests of $T_B(F_a)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-bounds}
+  Localise $g_n\psi$ on a slightly larger box so that all short
+  positive flights from the testing region stay inside it.
+  Put $z=(t,x)$, $S_e(t,x)=(et,x)$ and, for $|v|\le R$, set
+  \[
+     L_e^*w(z,v)=\int_0^h w(z-S_e(s,sv))\dd s .
+  \]
+  Squaring and translating $z$ gives
+  \[
+    \|L_e^*w\|_2^2=
+      \int w(z)\int w(z+S_e y)\dd\mu(y)\dd z ,
+  \]
+  where $\mu$ is the image of $\dd s\dd r\dd v$ on
+  $[0,h]^2\times B_R$ by $(s,r,v)\mapsto(s-r,(s-r)v)$.
+  It is absolutely continuous. The first coordinate has a density
+  and off $s=r$ the velocity dilation is invertible. Apply the
+  identity to $w(\cdot-S_e b)-w$, with $|w|\le1$ and bounded
+  support. Translating $\mu$ by $b$ in the inner integral shows
+  that the squared norm tends to zero uniformly in $e$.
+
+  Take $w$ to be the sign of the difference of the velocity
+  averages on the test box. The integral of the pairing over
+  $0\le s\le h$ is controlled by Cauchy--Schwarz against the
+  adjoint just estimated. Some $s$ thus gives a pairing no larger
+  than that bound divided by $h$. The short-flight hypothesis
+  controls its difference from the pairing at $s=0$. Choose $h$
+  first, then $b$. Taking $b$ purely spatial gives the uniform
+  claim. At fixed $\eps$ one also obtains short positive time
+  translations. Smoothing on small forward boxes now approximates
+  the averages in $L^1$ by bounded equicontinuous functions.
+  Extract on a countable sequence of smoothing scales.
+  Finally $T_B'(s)\le C_B/(1+s)$, so integration along the
+  approximate characteristics and the logarithmic source bound
+  give the required short-flight estimate.
+\end{proof}
+
+\begin{lemma}[Finite velocity tests control the gain]
+  \label{fluid:global-gain}
+  \lean{BoltzmannBlowup.Fluid.GainCompact.uniform_translation,
+    BoltzmannBlowup.Fluid.GainCompact.finite_tests,
+    BoltzmannBlowup.Fluid.GainCompact.finite_control,
+    BoltzmannBlowup.Fluid.GainCompact.gain_lipschitz,
+    BoltzmannBlowup.Fluid.GainCompact.dual,
+    BoltzmannBlowup.Fluid.GainCompact.kernel_ac,
+    BoltzmannBlowup.Fluid.GainCompact.square_identity,
+    BoltzmannBlowup.Fluid.GainCompact.translated_square,
+    BoltzmannBlowup.Fluid.GainCompact.smoother,
+    BoltzmannBlowup.Fluid.GainCompact.finite_probes,
+    BoltzmannBlowup.Fluid.GainCompact.smooth_comparison}
+  \leanok
+  \uses{fluid:kinetic,fluid:collision}
+  For each $R,B,\eta>0$ there are a finite set
+  $\mathcal P\subset C_c(\R^3)$ and a constant $C$ such that
+  for measurable $g,h$ supported in $B_R$ with $|g|,|h|\le B$,
+  \[
+    \|Q^+(g,g)-Q^+(h,h)\|_1
+      \le \eta+C\sum_{\psi\in\mathcal P}
+                        \left|\int(g-h)\psi\dd v\right|.
+  \]
+  For general integrable $g,h$ the left hand side is at most
+  $(\|g\|_1+\|h\|_1)\|g-h\|_1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:kinetic,fluid:collision}
+  Pair exchange proves the last bound by bilinearity and
+  identifies the dual of the gain with the angular average.
+  Write
+  \[
+    A_D u(v,w)=\mathbf{1}_{|v-w|\le D}\int u(v')\dd\bar\sigma .
+  \]
+  This depends only on centre and relative speed. Thus exchanging
+  incoming and outgoing directions in one factor gives
+  \[
+    \|A_D u\|_2^2=\int u(v)\int u(v+y)\dd\nu_D(y)\dd v .
+  \]
+  Here $\nu_D$ is the image of $\dd w\dd\bar\sigma$ on
+  $|w|\le D$ under $(w,\sigma)\mapsto(w-|w|\sigma)/2$.
+  The outgoing radial change of variables gives absolute
+  continuity, and the speed cutoff gives finite mass. As above,
+  $\|A_D(u(\cdot-b)-u)\|_2$ tends uniformly to zero when $u$
+  ranges over bounded tests supported in a fixed ball. Take
+  $D=2R$, pair against $g(v)g(w)$ and use the sign of the
+  translated gain difference. Energy conservation bounds the
+  support of the gain. Hence convolution with a sufficiently
+  narrow smooth bump changes each gain by less than $\eta/4$
+  in $L^1$.
+
+  For a bump centred at $y$, duality and polarisation leave
+  $g-h$ tested against its angular average with the other
+  velocity $w$ fixed, then integrated against $g+h$ in $w$.
+  These tests, multiplied by a cutoff equal to one on $B_R$,
+  depend continuously in the uniform norm on the bounded
+  parameters $(y,w)$. A finite net controls the smoothed
+  difference and the net error integrates to at most $\eta/2$.
+\end{proof}
+
+\begin{proposition}[Compact comparison of logarithmic trajectories]
+  \label{fluid:global-cost}
+  \lean{BoltzmannBlowup.Fluid.Global.cost,
+    BoltzmannBlowup.Fluid.Global.CompactCosts,
+    BoltzmannBlowup.Fluid.Global.costBall_le,
+    BoltzmannBlowup.Fluid.Global.Approximation.compactCosts,
+    BoltzmannBlowup.Fluid.Global.LogLimit.compare_abs,
+    BoltzmannBlowup.Fluid.Global.LogLimit.rate_le,
+    BoltzmannBlowup.Fluid.Global.LogLimit.barrier,
+    BoltzmannBlowup.Fluid.Global.logBall_le,
+    BoltzmannBlowup.Fluid.Global.CostBound.choose_crop,
+    BoltzmannBlowup.Fluid.Global.CostBound.low_entropy,
+    BoltzmannBlowup.Fluid.Global.CostBound.compare}
+  \leanok
+  \uses{fluid:global-bounds,fluid:global-averaging,fluid:global-gain}
+  Put $q_a=k_a Q^+(F_a,F_a)$, $r_a=k_a\rho_a$ and
+  $l_a=|k_a Q(F_a,F_a)|/(1+F_a)$, where $k_a=k_a(\rho_a)$.
+  For caps $a,b$ set
+  \[
+     c_{ab}=\min\{l_a+l_b,\ |q_a-q_b|+|r_a-r_b|\}.
+  \]
+  Along each free trajectory the increase of the absolute
+  difference of $\log(1+F_a)$ and $\log(1+F_b)$ is at most
+  $\eps^{-2}$ times the time integral of $c_{ab}$. On any
+  bounded box and for any prescribed tolerance, each subsequence
+  has a further subsequence on which the pairwise integrals of
+  $c_{ab}$ are eventually below that tolerance.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-bounds,fluid:global-averaging,fluid:global-gain}
+  The logarithmic derivative multiplied by $\eps^2$ is
+  $(q_a-r_a s)/(1+s)$ at $s=F_a$. For fixed nonnegative $q_a,r_a$
+  this is decreasing in $s$. Subtracting in the order of the
+  larger value therefore bounds the derivative by the second
+  entry of the minimum. The triangle inequality gives the first
+  entry. A scalar barrier argument across zeros of the difference
+  proves the integrated estimate.
+
+  At fixed $(t,x)$ let $E_a=\int(H_v(F_a)+k_aD_v(F_a))\dd v$.
+  Its integral over a finite slab is uniformly bounded. For every
+  $\eta>0$ and velocity ball $B_V$, one obtains, for large $a,b$,
+  \begin{align*}
+    \int_{B_V} c_{ab}\dd v
+       &\le\eta(1+E_a+E_b)\\
+       &\quad+C\sum_{\psi\in\mathcal P}
+           \left|\int\psi(T_B(F_a)-T_B(F_b))\dd v\right|.
+  \end{align*}
+  Indeed the first entry gives $(\eta/2)(E_a+E_b)+C_\eta$
+  by the source and density bounds. This suffices if $E_a+E_b$
+  is large. Otherwise the two masses are bounded by a common
+  $L$. Truncate the amplitudes and cut off large velocities.
+  The error is small in $L^1_v$ uniformly on this set by the
+  entropy inequalities on the velocity slice. Its cost for the
+  gain is at most $2L$ times that error, and
+  $1-k_a\le L/a$. Apply the finite test estimate to the truncated
+  gains, including the cutoff itself as a test for mass. This
+  proves the displayed bound. Integrate it and use simultaneous
+  compactness of the finitely many averages.
+\end{proof}
+
+\section{Removing the cap}
+
+\begin{proposition}[A limit on every time slice]
+  \label{fluid:global-limit}
+  \lean{BoltzmannBlowup.Fluid.Global.Limit,
+    BoltzmannBlowup.Fluid.Global.CollisionLimit,
+    BoltzmannBlowup.Fluid.Global.Approximation.log_limit,
+    BoltzmannBlowup.Fluid.Global.Approximation.response,
+    BoltzmannBlowup.Fluid.Global.LogLimit.extraction,
+    BoltzmannBlowup.Fluid.Global.LogLimit.Budget.uniform,
+    BoltzmannBlowup.Fluid.Global.LogLimit.Budget.approximate,
+    BoltzmannBlowup.Fluid.Global.LogLimit.Budget.local_limit,
+    BoltzmannBlowup.Fluid.Global.Approximation.limit_slice,
+    BoltzmannBlowup.Fluid.Global.Approximation.summable_velocity,
+    BoltzmannBlowup.Fluid.Global.velocity_limit}
+  \leanok
+  \uses{fluid:global-cost,fluid:global-gain}
+  Some subsequence has a jointly measurable limit $G\ge0$ with
+  $G(0)=f$. It converges almost everywhere in phase space at
+  every fixed $t\ge0$, and in $L^1$ on compact phase sets
+  uniformly on bounded time intervals. The limit is continuous
+  in this local norm. Along a further subsequence the densities
+  converge almost everywhere in $(t,x)$ and the signed collision
+  terms converge almost everywhere in $(t,x,v)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-cost,fluid:global-bounds,fluid:global-gain}
+  On a box in $(y,v)$ enlarge the spatial radius by the maximum
+  flight distance up to the chosen time. A diagonal extraction on
+  growing boxes ensures that successive data agree there at time
+  zero and successive integrated comparison costs on the enlarged
+  boxes are at most $\eps^2 2^{-j}$. The shear preserves volume.
+  Thus for almost every $(y,v)$ the supremum in time of each
+  successive logarithmic difference is bounded by a summable
+  sequence, on every finite time interval. Exponentiating gives
+  convergence on those flights. A measurable pointwise limit
+  representative and the inverse shear give the assertion at
+  each fixed time, including zero.
+
+  Fatou gives $H(G(t))\le H(f)$. For any $\delta>0$ choose
+  $A$ large enough that
+  \[
+     |s-r|\le (1+A)|\log(1+s)-\log(1+r)|
+               +\delta\bigl(H_v(s)+H_v(r)\bigr)
+     \quad(s,r\ge0).
+  \]
+  Use the mean value theorem if both arguments are at most $A$
+  and the large amplitude estimate on the larger one otherwise.
+  The integrated tail of the logarithmic series is uniformly
+  small. This proves the local convergence in norm, hence the
+  continuity. The velocity tail estimate also gives strong
+  $L^1$ convergence with unrestricted velocity on bounded
+  space-time cylinders.
+
+  Choose a subsequence with summable errors on each cylinder.
+  For almost every $(t,x)$ the $L^1_v$ errors are summable,
+  so the masses converge and are bounded at that point. The
+  bilinear gain estimate then makes the $L^1_v$ gain errors
+  summable there too. The loss converges directly. This avoids
+  any requirement that $\rho_a^2$ be uniformly integrable in
+  space-time.
+\end{proof}
+
+\begin{theorem}[Renormalised existence from the restart datum]
+  \label{fluid:global-restart}
+  \lean{BoltzmannBlowup.Fluid.Global.Restart.existence,
+    BoltzmannBlowup.Fluid.Global.Approximation.limit_collision,
+    BoltzmannBlowup.Fluid.Global.Approximation.limit_source_integrable,
+    BoltzmannBlowup.Fluid.Global.Approximation.limit_kinetic,
+    BoltzmannBlowup.Fluid.Global.Approximation.limit_mass,
+    BoltzmannBlowup.Fluid.Global.Approximation.limit_entropy,
+    BoltzmannBlowup.Fluid.Global.Passage.Budget.strong,
+    BoltzmannBlowup.Fluid.Global.Passage.source,
+    BoltzmannBlowup.Fluid.Global.Passage.strong_balance,
+    BoltzmannBlowup.Fluid.Global.Approximation.pairs,
+    BoltzmannBlowup.Fluid.Renormalized.cost_infinite,
+    BoltzmannBlowup.Fluid.Global.Approximation.lower_production,
+    BoltzmannBlowup.Fluid.Global.Approximation.lower_entropy,
+    BoltzmannBlowup.Fluid.Global.Approximation.limit_inequality}
+  \leanok
+  \uses{fluid:global-limit,fluid:global-renormalized,fluid:global-cap}
+  For each $\eps>0$ and each restart datum $f$ there is a global
+  renormalised solution with initial value exactly $f$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-limit,fluid:global-bounds,fluid:global-capped}
+  At almost every $(t,x)$ the cap tends to one. Continuity of
+  the multiplier and the collision convergence give almost
+  everywhere convergence of the normalised sources. On each
+  compact cylinder, truncate the differences, apply dominated
+  convergence and use uniform integrability to remove the
+  truncation. This gives strong local $L^1$ convergence for
+  every normaliser along the same subsequence. The boundary
+  factors converge by the Lipschitz bound on $\Gamma$. In the
+  mass law retain all velocities, using the second moment to
+  make the tails of $(1+|v|)F_a$ small. The two weak equations
+  therefore have no additional measure on the right. Finiteness
+  of the collision integrals at every time follows from the
+  local mass estimate and pair exchange.
+
+  For production one must allow a loss in the limit. Almost
+  everywhere convergence of the incoming densities gives the
+  same for the outgoing pair by exchange of directions. At
+  positive products $P$ is continuous. If both products tend
+  to zero use $P\ge0$. If exactly one limiting product vanishes,
+  $P$ tends to infinity and multiplication by the cap preserves
+  this divergence. Fatou and the finite production bound exclude
+  the last case outside a null set. For each $t$, apply Fatou
+  to the entropy on that slice and to the production on $[0,t]$.
+  The sum of the two lower limits is bounded by the lower limit
+  of the sums. The capped identity bounds those sums by $H(f)$,
+  giving precisely the asserted entropy inequality. This argument
+  requires no convergence of the entropy production in norm.
+\end{proof}
+
+\textbf{Lean form (F-C7.2).}
+The existence argument covers continuous, strictly positive
+finite-entropy data for this Maxwell kernel. A positive
+Maxwellian lower bound is obtained for each trimmed datum
+separately. The original datum can decay faster than $M$.
+The limit is allowed to vanish.
+
+\begin{theorem}[Global continuation of the three families]
+  \label{fluid:global}
+  \lean{BoltzmannBlowup.Fluid.Global.continuation,
+    BoltzmannBlowup.Fluid.GlobalFamily,
+    BoltzmannBlowup.Fluid.global_continuation,
+    BoltzmannBlowup.Fluid.Diagonal.global,
+    BoltzmannBlowup.Fluid.Diagonal.global_smooth,
+    BoltzmannBlowup.Fluid.Focused.global,
+    BoltzmannBlowup.Fluid.Moments.regular_trace,
+    BoltzmannBlowup.Fluid.GlobalFamily.initial,
+    BoltzmannBlowup.Fluid.GlobalFamily.entropy}
+  \leanok
+  \uses{fluid:diagonal,fluid:main,fluid:global-join,fluid:global-restart}
+  On the same decreasing sequence $\eps_n\to0$, the two focused
+  alternatives and the smooth comparison family admit global
+  renormalised continuations. For each $n$ the extension agrees
+  pointwise with the chosen mild solution on $[0,U_n]$ for the
+  longer endpoint $U_n>T$ of the diagonal. In particular the
+  focused families retain the two alternatives of concentrating
+  density and bounded density. For each of the three families
+  the convergence of the current to $u$ on $[0,S]\times\R^3$
+  is uniform for $S<T$, and the initial values $f_n$ satisfy
+  \[
+    \eps_n^{-2}H(f_n)\to\tfrac12\|u(0)\|_2^2,\qquad
+    \frac{f_n-M}{\eps_n}\to Mv\cdot u(0,x)
+           \quad\text{in }L^1(V^2\dd x\dd v).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:diagonal,fluid:trace,fluid:global-join,fluid:global-restart}
+  At each fixed scale the lower estimate
+  $F(t,x,v)\ge cM(v)\exp(-|v|^2/c)$ with $c>0$ gives strict
+  positivity. The endpoint values are continuous in phase space
+  and of finite entropy by the strong trace. Use them as restart
+  data, translate the resulting solutions and glue at $U_n$.
+  For the smooth family use the regular comparison solution at
+  parameter zero with its own trace. The initial preparation is
+  unchanged because the joining time lies strictly beyond the focus.
+\end{proof}
+
+\textbf{Lean form (F-C7.3).}
+The longer interval from the local continuation in Remark 3
+allows the restart to take place strictly after $T$. This retains
+the original solution even at the exceptional phase points of
+the focusing slice. The joining argument itself only uses
+almost everywhere equality of the two traces.
+
+\section{Square roots and the sharp energy bound}
+
+From now on let $F_\eps$ denote one of the global families, and
+suppress the sequence index. Set $m=\sqrt M$. All square norms
+below use Lebesgue measure, with probability area for the angular
+variable. In particular the Maxwellian factors in the next formulas
+belong to the functions being integrated.
+
+\begin{definition}[Two fluctuations and the linearised jump]
+  \label{fluid:global-roots}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.Family,
+    BoltzmannBlowup.Fluid.LerayEntropy.fluct,
+    BoltzmannBlowup.Fluid.LerayEntropy.rate,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence,
+    BoltzmannBlowup.Fluid.LerayEntropy.velocity,
+    BoltzmannBlowup.Fluid.Spectral.jump,
+    BoltzmannBlowup.Fluid.Spectral.P}
+  \leanok
+  \uses{fluid:global,fluid:collision}
+  For any sequence of global solutions with $\eps\to0$ and
+  $H(F_\eps(0))\le C\eps^2$, put
+  \[
+      h_\eps=\frac{\sqrt{F_\eps}-m}{\eps},\qquad
+      q_\eps=\frac{\sqrt{F_\eps'F_{\eps*}'}-
+                         \sqrt{F_\eps F_{\eps*}}}{\eps^2},
+      \qquad u_\eps=2\int vm h_\eps\dd v .
+  \]
+  Denote the respective weak limits of the first two fields on
+  finite time slabs by $h,q$, and write $\bar u=2\int vmh\dd v$.
+  On velocity functions define
+  \[
+    Jg=g'm_*'+m'g_*'-gm_*-mg_*,\qquad
+    N(g)=g'g_*'-gg_* .
+  \]
+  The orthogonal projection $\Pi$ is onto the span of the five
+  orthonormal functions $m$, $v_i m$ and $(|v|^2-3)m/\sqrt6$.
+  The symbol $J$ without a gas subscript refers to this jump.
+  The physical current is $J_{F_\eps}=\eps^{-1}\int vF_\eps\dd v$.
+  We use this velocity integral at almost every position on
+  each time slice. A divergence of the density at one position
+  does not affect these spatial integrals.
+\end{definition}
+
+\begin{lemma}[Weak compactness and the physical moment]
+  \label{fluid:global-weak}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.Family.compact,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.density,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.velocity_weak,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.quadratic_moment,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.quadratic_limit,
+    BoltzmannBlowup.Fluid.LerayEntropy.sqrt_entropy,
+    BoltzmannBlowup.Fluid.LerayEntropy.sqrt_production,
+    BoltzmannBlowup.Fluid.LerayEntropy.rate_entropy,
+    BoltzmannBlowup.Fluid.LerayEntropy.weak_windows,
+    BoltzmannBlowup.Fluid.LerayEntropy.deviation_eq,
+    BoltzmannBlowup.Fluid.LerayEntropy.quadratic_weight,
+    BoltzmannBlowup.Fluid.LerayMicro.Physical.gap_le}
+  \leanok
+  \uses{fluid:global-roots,fluid:global-renormalized}
+  For all $t\ge0$ and finite $U$ one has
+  \[
+      \|h_\eps(t)\|_{L^2_{x,v}}^2\le C,\qquad
+      \int_0^U\!\int q_\eps^2\dd\pi\dd x\dd t\le C .
+  \]
+  A single subsequence gives both weak $L^2$ limits on all
+  finite slabs. On bounded space-time sets with unrestricted
+  velocity, $(F_\eps-M)/\eps$ tends weakly in $L^1$ to $2mh$.
+  For each bounded spatial ball $K$,
+  \[
+     \sup_{t\ge0}\|J_{F_\eps}(t)-u_\eps(t)\|_{L^1(K)}
+          \longrightarrow0 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-bounds,fluid:global-roots}
+  Apply $(\sqrt{s}-m)^2\le H_v(s)$ and
+  $(\sqrt A-\sqrt B)^2\le P(A,B)$, the latter from the
+  logarithmic mean inequality for $\sqrt A,\sqrt B$. Multiply
+  the fields by $e^{-t/2}$ on the positive half-line and use
+  weak compactness in separable Hilbert space. The inverse
+  multiplier is bounded on each finite slab. The exact formula
+  \[
+     (F_\eps-M)/\eps=2m h_\eps+\eps h_\eps^2
+  \]
+  proves the weak density assertion, since bounded tests on
+  the indicated region become square integrable after multiplication
+  by $m$. For the first moment split at $|v|=\eps^{-1/2}$.
+  On the inner ball the error is at most $\sqrt\eps\,h_\eps^2$.
+  On the exterior, Gaussian Young duality bounds
+  $\eps |v|h_\eps^2$ by
+  \[
+      4H_v(F_\eps)/\eps+
+       8\sqrt\eps\,|v|^3 M(v)\exp(V^2/4).
+  \]
+  Both estimates integrate to quantities tending to zero
+  uniformly in time on $K$.
+\end{proof}
+
+\begin{proposition}[Sharp lower bound on the entropy and the rate]
+  \label{fluid:global-energy}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.Convergence.energy,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.energy_region,
+    BoltzmannBlowup.Fluid.LerayEntropy.entropy_cubic,
+    BoltzmannBlowup.Fluid.LerayEntropy.sharp_test,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.energy_test,
+    BoltzmannBlowup.Fluid.LerayEntropy.integral_crop,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.energy_earlier,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.cumulative_cont}
+  \leanok
+  \uses{fluid:global-weak}
+  Suppose $\eps^{-2}H(F_\eps(0))\to E$. For almost every $t\ge0$,
+  \[
+     2\int h(t)^2\dd x\dd v+
+        \int_0^t\!\int q^2\dd\pi\dd x\dd s\le E .
+  \]
+  The factor two in the first term will give the exact kinetic
+  energy of the projected velocity.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-weak,fluid:global-renormalized}
+  Put $r=\sqrt s$ and $d=r-m$. We claim
+  $2d^2m\le H_v(s)m+|d|^3$. Above equilibrium the stronger
+  $2d^2\le H_v(s)$ follows from
+  $\log(r/m)\ge2(r-m)/(r+m)$. For $0<r\le m$,
+  \[
+     (r-m)^2\le2m\bigl(r\log(r/m)-r+m\bigr)
+  \]
+  since the difference of right and left has nonpositive
+  derivative and vanishes at $m$. Multiply by $r$ and expand
+  to get the claim, which also holds at zero. For $|b|\le Bm$,
+  splitting at $|d|=4\eps|b|$ gives
+  \[
+     4h_\eps b-2b^2
+       \le H_v(F_\eps)/\eps^2+4\eps B h_\eps^2 .
+  \]
+  In the outer range use $d^2\le H_v(s)$ directly. Fix
+  $0\le r\le U$ and a measurable $I\subset[r,U]$. Integrate this
+  inequality on $I$ with $b=h\mathbf{1}_{|h|\le Bm}$. In the
+  dissipation term keep just the interval $[0,r]$, using the
+  tangent $2q_\eps q-q^2\le q_\eps^2$. Weak convergence and then
+  $B\to\infty$ yield
+  \[
+     2\int_I\!\int h^2\dd x\dd v\dd t
+       \le |I|\left(E-\int_0^r\!\int q^2\dd\pi\dd x\dd s\right).
+  \]
+  Since $I$ is arbitrary this gives the corresponding inequality
+  almost everywhere after $r$. Use integer $U$ and rational $r$,
+  then let $r\uparrow t$ by continuity of the cumulative integral.
+  This step avoids taking a weak space-time limit at a specified
+  individual time.
+\end{proof}
+
+\begin{lemma}[Matching the initial modes]
+  \label{fluid:global-preparation}
+  \lean{BoltzmannBlowup.Fluid.GlobalFamily.energy_matching,
+    BoltzmannBlowup.Fluid.GlobalFamily.test_matching,
+    BoltzmannBlowup.Fluid.GlobalFamily.initial_current,
+    BoltzmannBlowup.Fluid.GlobalFamily.initial_strong,
+    BoltzmannBlowup.Fluid.GlobalFamily.initial_velocity,
+    BoltzmannBlowup.Fluid.Small.initial_square,
+    BoltzmannBlowup.Fluid.PreparedFamily.current_initial_integrable,
+    BoltzmannBlowup.Fluid.PreparedFamily.initial_current,
+    BoltzmannBlowup.Fluid.GlobalFamily.initial_pairing,
+    BoltzmannBlowup.Fluid.LerayEntropy.stability_pointwise,
+    BoltzmannBlowup.Fluid.LerayEntropy.initial_budget}
+  \leanok
+  \uses{fluid:global,fluid:global-weak,fluid:pressure}
+  For the prepared families $E=\|u(0)\|_2^2/2$. Both the physical
+  and the projected initial velocities tend to $u(0)$ strongly
+  in $L^2_x$, and $h_\eps(0)$ tends in $L^2_{x,v}$ to
+  $h_0(x,v)=m(v)v\cdot u(0,x)/2$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:main,fluid:diagonal,fluid:global-weak,fluid:global-energy}
+  The pulse contribution to the initial second absolute moment
+  has $L^1_x$ and $L^\infty_x$ bounds $\eps^4$, hence squared
+  $L^2_x$ norm at most $\eps^8$. For the entire current the
+  weighted preparation gives an $L^1_x$ error tending to zero
+  by the Gaussian covariance identity. The uniform approximation
+  at time zero supplies the $L^\infty_x$ bound. Interpolation
+  gives the first assertion on velocities.
+
+  The local quadratic error estimate and compact support of
+  $u(0)$ give $4\langle h_\eps(0),h_0\rangle\to\|u(0)\|_2^2$.
+  For $d=h_\eps(0)$ the scalar entropy estimate strengthened by
+  completing a square gives
+  \[
+    \tfrac12(d-h_0)^2+4dh_0-2h_0^2
+     \le \eps^{-2}H_v(F_\eps(0))
+        +64\eps |u(0,x)|^3|v|^3M(v).
+  \]
+  Integrate and use $4\|h_0\|_2^2=\|u(0)\|_2^2$ and the matched
+  entropy. The squared difference tends to zero. Boundedness
+  of the momentum projection gives the projected convergence.
+\end{proof}
+
+\textbf{Lean form (F-C7.4).}
+The second absolute moment estimate gives the interpolation
+step of Remark 4. Entropy matching also yields the full initial
+square-root fluctuation in the strong square norm. In particular
+there is no initial velocity energy left unaccounted for by the
+weak limit.
+
+\section{Stress, viscosity and the weak gradient}
+
+\begin{lemma}[Stress and heat modes]
+  \label{fluid:global-modes}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.stressMode,
+    BoltzmannBlowup.Fluid.LerayEntropy.heatMode,
+    BoltzmannBlowup.Fluid.LerayEntropy.stressField,
+    BoltzmannBlowup.Fluid.LerayEntropy.transport_lower,
+    BoltzmannBlowup.Fluid.LerayEntropy.viscosity_eq,
+    BoltzmannBlowup.Fluid.LerayEntropy.conductivity_eq,
+    BoltzmannBlowup.Fluid.Expansion.linear_stress,
+    BoltzmannBlowup.Fluid.Expansion.linear_heat,
+    BoltzmannBlowup.Fluid.LerayEntropy.stress_pair,
+    BoltzmannBlowup.Fluid.LerayEntropy.heat_pair,
+    BoltzmannBlowup.Fluid.LerayEntropy.stress_jump_gram,
+    BoltzmannBlowup.Fluid.LerayEntropy.heat_jump_gram,
+    BoltzmannBlowup.Fluid.LerayEntropy.stress_heat_jump_gram,
+    BoltzmannBlowup.Fluid.LerayEntropy.dual_eq}
+  \leanok
+  \uses{fluid:global-roots,fluid:collision}
+  Define $A_{ij}=v_i v_j-\delta_{ij}|v|^2/3$,
+  $B_i=v_i(|v|^2-5)/2$ and
+  \[
+     S_{ij}(r)=\int r J(m A_{ij})\dd\pi,\qquad
+     L_i(r)=\int r J(m B_i)\dd\pi .
+  \]
+  For every $r\in L^2(\dd\pi)$,
+  \[
+    \tfrac14|S(r)|^2+\tfrac3{10}|L(r)|^2\le\int r^2\dd\pi .
+  \]
+  With Dirichlet form $\sum_i\|Jg_i\|_2^2/8$, its Legendre
+  transform evaluated at the stress and heat modes gives viscosity
+  $2$ and thermal conductivity $3$ after multiplication by $1/5$
+  and $4/15$, respectively.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-roots,fluid:collision}
+  The stress and heat eigenvalues of the positive linearised
+  operator are $1/2$ and $1/3$. Pair exchange makes the jump
+  pairing four times the operator pairing. In particular
+  $\langle Jg,J(m A_{ij})\rangle=2\langle g,m A_{ij}\rangle$.
+  Gaussian moments give
+  \begin{align*}
+    \langle J(m A_{ij}),J(m A_{kl})\rangle
+      &=2(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}
+                     -\tfrac23\delta_{ij}\delta_{kl}),\\
+    \langle J(m B_i),J(m B_j)\rangle&=\tfrac{10}3\delta_{ij}.
+  \end{align*}
+  The cross term vanishes by parity. Subtract from $r$ the
+  combination with coefficients $S_{ij}/4$ and $3L_i/10$ and
+  expand its nonnegative squared norm. Symmetry and vanishing
+  trace of $S$ give the claim. Completing the square in the
+  Legendre transform gives maximisers $2m A$ and $3m B$.
+  Since $\int M|A|^2=10$ and $\int M|B|^2=15/2$, the indicated
+  constants follow.
+\end{proof}
+
+\begin{proposition}[Incompressibility and the strain law]
+  \label{fluid:global-strain}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.Convergence.incompressible,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.constitutive,
+    BoltzmannBlowup.Fluid.LerayEntropy.StressLaw,
+    BoltzmannBlowup.Fluid.LerayEntropy.Leading.normalizer,
+    BoltzmannBlowup.Fluid.LerayEntropy.Leading.Fiber.source_error,
+    BoltzmannBlowup.Fluid.LerayEntropy.Leading.Fiber.transport_error,
+    BoltzmannBlowup.Fluid.LerayEntropy.Leading.polynomial_identity,
+    BoltzmannBlowup.Fluid.LerayMicro.jump_eq,
+    BoltzmannBlowup.Fluid.LerayEntropy.Leading.range_zero,
+    BoltzmannBlowup.Fluid.Expansion.linear_inverse_cubic,
+    BoltzmannBlowup.Fluid.LerayEntropy.Leading.action_stress,
+    BoltzmannBlowup.Fluid.LerayEntropy.Leading.viscous}
+  \leanok
+  \uses{fluid:global-weak,fluid:global-modes}
+  In distributions on the open future half-space,
+  \[
+     \nabla_x\cdot\bar u=0,\qquad
+     S_{ij}(q)=-2(\partial_i\bar u_j+\partial_j\bar u_i).
+  \]
+  Each identity tested against a fixed smooth compact spatial
+  function holds for almost every time.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-renormalized,fluid:global-weak,fluid:global-modes}
+  Use the normaliser $\beta_0(s)=2(s-1)/(1+s)$ and a fixed
+  test $\psi(x)W(v)$ on $[0,U]$, first with compact velocity
+  support. A time cutoff equal to one on the slab is harmless.
+  The two endpoint terms are $O(\eps)$ since
+  $|M\beta_0(F_\eps/M)|\le4\eps m|h_\eps|$. Dividing this
+  normalised density by $\eps$ gives $2mh_\eps$ with pointwise
+  error at most $\eps h_\eps^2$.
+
+  For the source write $A=F_\eps'F_{\eps*}'$, $B=F_\eps F_{\eps*}$.
+  Then
+  \[
+     (A-B)/\eps^2=2\sqrt B\,q_\eps+\eps^2 q_\eps^2 .
+  \]
+  The function $\beta_0'(r^2)r$ is bounded and differs from
+  one by at most $4|r-1|$ for $r\ge0$. Apply this at
+  $r=\sqrt{F_\eps}/m$, expand the partner root, and use
+  Cauchy--Schwarz. The integrated error in replacing the tested
+  source by $2q_\eps mm_*W(v)$ is bounded by a constant times
+  $\eps\int(q_\eps^2+h_\eps^2)$ with the respective measures.
+  Exchange the two particles and reverse the collision. The
+  linear source becomes $-\frac12\int q_\eps J(mW)\dd\pi$.
+  Weak convergence therefore gives
+  \[
+     4\int_0^U\!\int hmW\,v\cdot\nabla\psi\dd v\dd x\dd t
+        =\int_0^U\!\int qJ(mW)\psi\dd\pi\dd x\dd t .
+  \]
+  Approximation in the Gaussian square norms extends this
+  identity to polynomials $W$. In particular $W=1$ gives zero
+  divergence.
+
+  To take $W=A_{ij}$ we need a cubic moment of $h$. The exact
+  expansion $Jh_\eps=\eps(q_\eps-N(h_\eps))$ follows from
+  $m'm_*'=mm_*$. Pair exchange gives
+  $\|N(g)\|_{L^2(\dd\pi)}\le2\|g\|_2^2$. Thus pairing
+  $Jh_\eps$ against a fixed Gaussian polynomial jump and a
+  compact spatial test gives a vanishing integral on the slab.
+  Consequently $h$ annihilates the range of the linearised
+  operator on these modes. After subtracting
+  \[
+      \delta_{jk}v_i+\delta_{ik}v_j-\tfrac23\delta_{ij}v_k
+  \]
+  from $v_k A_{ij}$, the remainder is a combination of cubic
+  Hermite and heat modes with explicit inverse images. The
+  displayed linear polynomial hence gives the entire pairing.
+  The trace contribution vanishes by incompressibility.
+  Substitution in the slab identity gives the asserted strain
+  law after spatial integration by parts. Differentiating the
+  integrals with respect to $U$ recovers the time-slice laws.
+\end{proof}
+
+\begin{proposition}[The full gradient and its energy]
+  \label{fluid:global-gradient}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.WeakGradient,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.fluid_energy,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.stress_global,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.dissipation,
+    BoltzmannBlowup.Fluid.LerayEntropy.momentum_lower,
+    BoltzmannBlowup.Fluid.LerayEntropy.stress_lower,
+    BoltzmannBlowup.Fluid.LerayEntropy.Korn.smooth_bound,
+    BoltzmannBlowup.Fluid.LerayEntropy.Korn.Data.uniform,
+    BoltzmannBlowup.Fluid.LerayEntropy.Korn.spatial_weak,
+    BoltzmannBlowup.Fluid.LerayEntropy.Korn.Selected.gradient,
+    BoltzmannBlowup.Fluid.LerayEntropy.Korn.Data.gradient}
+  \leanok
+  \uses{fluid:global-modes,fluid:global-strain,fluid:global-energy}
+  The velocity has a spatial weak gradient on the whole future
+  half-line in $L^2_{t,x}$. For almost every $t\ge0$,
+  \[
+      \tfrac12\|\bar u(t)\|_2^2+
+         2\int_0^t\|\nabla\bar u(s)\|_2^2\dd s\le E .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-modes,fluid:global-strain,fluid:global-energy}
+  Orthogonality of the three momentum modes gives
+  $|\bar u|^2/2\le2\int h^2\dd v$. The stress projection
+  controls $\int|S(q)|^2/4$ by the rate term. Mollify spatially.
+  For a smooth field $z$ with square integrable derivatives
+  the integrated identity
+  \[
+     \int|\nabla z+(\nabla z)^{\mathsf T}|^2
+       =2\int|\nabla z|^2+2\int|\nabla\cdot z|^2
+  \]
+  follows by integrating the mixed terms twice by parts.
+  Apply it to the mollification and use the strain law on
+  translates of the kernel, with Fubini to handle exceptional
+  times. Convolution contracts the stress norm, so twice the
+  full gradient energy of each mollification is bounded by the
+  stress term on every slab. The uniform bound extends to the
+  whole half-line. Extract weak limits for the nine derivatives,
+  identify them by testing against compactly supported space-time
+  functions and use lower semicontinuity on each slab.
+\end{proof}
+
+\section{Excluding concentration of the microscopic energy}
+
+To pass to the momentum equation we must control products of two
+fluctuations. The preceding weak convergence by itself would permit
+a quadratic defect. We first remove the part orthogonal to the
+five collision invariants. The remaining velocity modes can still
+oscillate rapidly in time. That issue will be treated separately.
+
+\begin{proposition}[Velocity spectral gap]
+  \label{fluid:global-gap}
+  \lean{BoltzmannBlowup.Fluid.Spectral.gap,
+    BoltzmannBlowup.Fluid.Spectral.rigidity,
+    BoltzmannBlowup.Fluid.Spectral.cross_limit,
+    BoltzmannBlowup.Fluid.Spectral.exists_fixed,
+    BoltzmannBlowup.Fluid.Spectral.Fixed.modes,
+    BoltzmannBlowup.Fluid.Spectral.Invariant.modes,
+    BoltzmannBlowup.Fluid.Spectral.dirichlet_eq,
+    BoltzmannBlowup.Fluid.Spectral.uniform_cutoff,
+    BoltzmannBlowup.Fluid.Spectral.majorant_l2,
+    BoltzmannBlowup.Fluid.Spectral.localized_limit,
+    BoltzmannBlowup.Fluid.Spectral.unit_gap}
+  \leanok
+  \uses{fluid:global-roots,fluid:collision}
+  There is $K>0$ such that for every measurable $g\in L^2_v$,
+  \[
+    \|g-\Pi g\|_2^2\le K\int |Jg|^2\dd\pi .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-roots,fluid:global-gain,fluid:global-weak}
+  If $Jg=0$, the locally integrable function $g/m$ is a collision
+  invariant almost everywhere. Fix one outgoing direction for
+  which the equality holds for almost every incoming pair.
+  Convolution under simultaneous translation of both velocities
+  preserves that equality. For the continuous convolutions it
+  holds everywhere, so pairs with equal momentum and relative
+  speed give equal sums by comparison with the same outgoing
+  pair. Subtract the value at zero. The resulting function is
+  additive on orthogonal vectors. Rotating a centred pair shows
+  that each axis restriction has constant second differences for
+  fixed increment, and that its even part is independent of the
+  axis. Continuity gives a linear function plus a common multiple
+  of $|v|^2$. Approximation almost everywhere and closedness of
+  this finite dimensional space on a conull set recover
+  $g=\Pi g$.
+
+  Pair symmetry gives the identity
+  \[
+    \|Jg\|_2^2=4\|g\|_2^2+4\langle g,m\rangle^2-8C(g),\qquad
+    C(g)=\int g(v)m(w)m(v')g(w')\dd\pi .
+  \]
+  The mixed form is weakly continuous on the unit ball. Indeed
+  first make the tails $|w|>R$ and $|v'|>R$ small by Gaussian
+  decay and Cauchy--Schwarz. Else $|v-w'|=|v'-w|\le2R$,
+  so if $|v-w|>D$, the allowed angles have probability at most
+  $(2R/D)^2$. This controls the remaining tail by Cauchy--Schwarz.
+  On $|v|\le R+D$, $|v-w|\le D$ the change to $(v,w')$
+  gives a kernel dominated by
+  \[
+     C_D\,\mathbf{1}_{|v|\le R+D}\mathbf{1}_{|w'-v|\le D}|w'-v|^{-1}.
+  \]
+  This is square integrable in three dimensions. Approximation
+  by finite sums of tensor products proves weak continuity of
+  the truncated form, uniformly close to $C$.
+
+  A contradicting sequence can now be taken of norm one and
+  orthogonal to the five modes. If its jump tends to zero,
+  a weak limit $g$ is orthogonal to the modes and satisfies
+  $C(g)=1/2$. The identity forces $\|g\|_2=1$ and $Jg=0$,
+  contradicting the null-space description.
+\end{proof}
+
+\begin{lemma}[Short flights in the square norm]
+  \label{fluid:global-short}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.Family.short,
+    BoltzmannBlowup.Fluid.LerayFlight.box_bound,
+    BoltzmannBlowup.Fluid.LerayAveraging.Family.spatial,
+    BoltzmannBlowup.Fluid.LerayAveraging.velocity_data,
+    BoltzmannBlowup.Fluid.LerayFlight.characteristic,
+    BoltzmannBlowup.Fluid.LerayFlight.root_identity,
+    BoltzmannBlowup.Fluid.LerayFlight.endpoints,
+    BoltzmannBlowup.Fluid.LerayFlight.pair_bound,
+    BoltzmannBlowup.Fluid.LerayFlight.step_bound,
+    BoltzmannBlowup.Fluid.LerayFlight.sliding,
+    BoltzmannBlowup.Fluid.LerayAveraging.small_adjoint,
+    BoltzmannBlowup.Fluid.LerayAveraging.Family.spatial_window}
+  \leanok
+  \uses{fluid:global-weak,fluid:global-averaging}
+  On each bounded time, space and velocity box,
+  \[
+     \int_{\rm box}|h_\eps(t+\eps s,x+sv,v)-h_\eps(t,x,v)|^2
+             \dd t\dd x\dd v\longrightarrow0
+             \qquad(s\downarrow0)
+  \]
+  uniformly along the sequence. The moments against any fixed
+  $L^2_v$ test have uniformly small spatial translations in
+  local $L^2_{t,x}$. In particular this holds for $u_\eps$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-renormalized,fluid:global-bounds,
+    fluid:global-weak,fluid:global-averaging}
+  Pull back compact phase tests by the free shear and use a time
+  cutoff. For fixed endpoints the weak law gives the integrated
+  equation along almost every flight. Use
+  $\Gamma(s)=\sqrt{\kappa+s}$ with $0<\kappa\le1$ and remove a
+  factor $m$. For $R_\kappa=\sqrt{\kappa M+F_\eps}$ the resulting
+  source is $Q/(2\eps^2 R_\kappa)$.
+
+  For a flight of duration $\eps s$ let
+  $d=\eps^{-1}\min\{|\Delta R_\kappa|,B\}$. Given $\eta>0$,
+  take $12\kappa\le\eta$ and $B$ sufficiently large. Then
+  $|\Delta h_\eps|^2\le3d^2+\eta\eps^{-2}(H_v(F_{\rm start})
+  +H_v(F_{\rm end}))$. To see this, discard large endpoint
+  values by the large amplitude entropy estimate. On the
+  remaining range compare each regularised square root with
+  its value at equilibrium by rationalising the difference.
+  The resulting error relative to $|\sqrt F-m|$ is at most
+  $2\sqrt\kappa$.
+
+  At an intermediate point of the flight, with $A=F'F_*'$,
+  use $0\le d\le B/\eps$ and $m$ bounded below on the velocity
+  box to obtain
+  \[
+     d\,\frac{|A-FF_*|}{2\eps^2 R_\kappa}
+       \le \tfrac12d^2M_*+C_{\kappa,B,R}
+                       (q_\eps^2+h_{\eps*}^2).
+  \]
+  Indeed expand $A-FF_*$ in $q_\eps$ as before, bound
+  $\sqrt F/R_\kappa\le1$ and write $\sqrt{F_*}=m_*+\eps h_{\eps*}$.
+  Multiply the integrated flight equation by $d/\eps$ in
+  absolute value. The first term on the right gives at most
+  $sd^2/2$, which is absorbed for $s\le1$. Integrate the other
+  terms by the shear and Fubini. A given intermediate time
+  occurs for a set of starting times of length at most $\eps s$.
+  The final bound is $C\eta+C_{\kappa,B,R,U}s$.
+
+  For the square-norm averaging assertion, use the paired-flight
+  kernel from the earlier averaging lemma. For a translated
+  difference $w_b$ of a test $w$ of unit $L^2$ norm, the
+  correlation $\int w_b(z)w(z+S_e y)\dd z$ is bounded by two.
+  Move the other difference onto the kernel in $y$. This gives
+  small adjoint norm uniformly over the $L^2$ unit ball, even
+  when pointwise bounds on truncated tests grow. Local duality,
+  the short-flight estimate and approximation of the velocity
+  test in $L^2_v$ give the asserted translations.
+\end{proof}
+
+\begin{proposition}[The microscopic part tends strongly to zero]
+  \label{fluid:global-micro}
+  \lean{BoltzmannBlowup.Fluid.LerayMicro.micro_limit,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.high_density,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.velocity_tight,
+    BoltzmannBlowup.Fluid.LerayMicro.spatial_fluct,
+    BoltzmannBlowup.Fluid.LerayMicro.jump_estimate,
+    BoltzmannBlowup.Fluid.LerayMicro.Data.low_estimate,
+    BoltzmannBlowup.Fluid.LerayMicro.Data.excess_estimate,
+    BoltzmannBlowup.Fluid.LerayMicro.Control.dispersion,
+    BoltzmannBlowup.Fluid.LerayMicro.Control.concentrated,
+    BoltzmannBlowup.Fluid.LerayMicro.vanishes_of_gap,
+    BoltzmannBlowup.Fluid.LerayMicro.high_density_of_gap}
+  \leanok
+  \uses{fluid:global-gap,fluid:global-short,fluid:global-weak}
+  On $[0,U]\times B_R\times\R^3$,
+  $h_\eps-\Pi h_\eps\to0$ strongly in $L^2$. With
+  $D(t,x)=\int h_\eps^2\dd v$ and
+  $\theta_\tau=\min(1,\eps^2D/\tau)$, every fixed $\tau>0$
+  satisfies $\int_{[0,U]\times B_R}\theta_\tau D\to0$.
+  The velocity tails of $h_\eps^2$ are uniformly small on
+  finite time slabs, with all positions included.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-gap,fluid:global-short,fluid:global-bounds}
+  Set $d=h_\eps-\Pi h_\eps$ and $P_\eps=\int q_\eps^2\dd\pi$.
+  The exact jump expansion and the gap give
+  \[
+       \int d^2\dd v\le2K\eps^2(P_\eps+4D^2).
+  \]
+  Multiplication by $1-\theta_\lambda$ bounds its integral on
+  the whole slab by $C_U(\eps^2+\lambda)$ since
+  $(1-\theta_\lambda)\eps^2D\le\lambda$.
+
+  Let $b_j$ be the orthonormal velocity basis defining $\Pi$.
+  Cauchy--Schwarz gives $|\Pi h_\eps|^2\le D\sum_j b_j^2$.
+  On the remaining fraction use
+  \[
+     \theta_\lambda h_\eps^2\le
+       \lambda H_v(F_\eps)/\eps^2+
+              (e^{1/\lambda}+\lambda^{-1})M D ,
+  \]
+  from the entropy bound for the density. Thus
+  $h_\eps^2\le W_\lambda(v)D+r_\eps$, where
+  $W_\lambda=2\sum_j b_j^2+(e^{1/\lambda}+\lambda^{-1})M$
+  and the positive excess has integral at most
+  $C_U(\eps^2+\lambda)$. Choose $\lambda$ small first. Integrability
+  of $W_\lambda$ gives velocity tightness for the tail of the
+  sequence, and ordinary integrability covers finitely many
+  initial indices.
+
+  To bound $\theta_\tau h_\eps^2$ for fixed $\tau$, discard a
+  small velocity tail and replace $h_\eps$ by its value after
+  a short flight, keeping $\theta_\tau$ at the starting point.
+  The square of the flight error is small. The translated
+  excess is small by volume preservation on a slightly longer
+  slab. On bounded velocities the remaining term is bounded
+  after integration by a constant times
+  \[
+     \frac{\eps^2}{\tau s^3}\int_0^U
+        \left(\int D(t,x)\dd x\right)
+        \left(\int D(t+\eps s,y)\dd y\right)\dd t .
+  \]
+  Here $y=x+sv$ gives the factor $s^{-3}$. For fixed $s>0$
+  this tends to zero by the slice energy estimate. Let the
+  previous error bounds decrease to zero. Finally
+  $\int d^2\dd v\le D$ by orthogonal projection. Combining the
+  two fractions and then taking $\tau\downarrow0$ proves the
+  strong microscopic limit.
+\end{proof}
+
+\section{The renormalised momentum flux}
+
+\begin{lemma}[Weighted linearisation]
+  \label{fluid:global-weighted}
+  \lean{BoltzmannBlowup.Fluid.LerayMicro.Linearised,
+    BoltzmannBlowup.Fluid.LerayMicro.weighted_micro,
+    BoltzmannBlowup.Fluid.LerayMicro.Source.mixed_zero,
+    BoltzmannBlowup.Fluid.LerayMicro.Linearised.estimates,
+    BoltzmannBlowup.Fluid.LerayMicro.Control.deviation_fibre,
+    BoltzmannBlowup.Fluid.LerayMicro.difference_zero,
+    BoltzmannBlowup.Fluid.LerayMicro.clipped_bound,
+    BoltzmannBlowup.Fluid.LerayMicro.Data.scaled_estimate,
+    BoltzmannBlowup.Fluid.LerayMicro.Data.clipped_estimate,
+    BoltzmannBlowup.Fluid.LerayMicro.Source.mixed_le}
+  \leanok
+  \uses{fluid:global-micro}
+  Let $b$ be bounded and measurable on $[0,\infty)$ with
+  $|b(s)-a(\sqrt s-1)|\le C(\sqrt s-1)^2$. For each polynomial
+  $W$ and bounded space-time cylinder $K$ we have
+  \[
+      W\left(\frac m\eps b(F_\eps/M)-a\Pi h_\eps\right)
+           \longrightarrow0\qquad\text{in }L^2(K\times\R^3) .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-gap,fluid:global-micro,fluid:global-weak}
+  Set $\alpha=\min(1,\eps^2 h_\eps^2/M)$. Before projection the
+  squared remainder is bounded by $C h_\eps^2\alpha$, and
+  $\int M\alpha\dd v\le\min(1,\eps^2D)=\theta_1$.
+  Write $p=\Pi h_\eps$ and $d=h_\eps-p$. The basis bound
+  $p^2\le D M P_0(v)$, where $P_0$ is a fixed polynomial,
+  gives for any $\delta>0$
+  \[
+    \int h_\eps^2\alpha\dd v
+       \le 2\int d^2\dd v+C\delta D+\delta^{-1}\theta_1 D .
+  \]
+  Both terms involving microscopic or concentrated energy vanish
+  after space-time integration. The same argument gives
+  $\int D\int W^2 M\alpha\dd v\dd x\dd t\to0$ locally.
+
+  For the weight, the gap estimate divided by $\eps^2(1+D)$
+  bounds the integral of $d^2/(\eps^2(1+D))$ on the slab.
+  Boundedness and linearisation of $b$ bound the observable
+  squared by $C\min(h_\eps^2,M/\eps^2)$. For a nonnegative
+  polynomial $Y$, use
+  \[
+    Y\min(h_\eps^2,M/\eps^2)
+    \le (1+D)(2Y^2+P_0^2)M+\frac{d^2}{\eps^2(1+D)} .
+  \]
+  Indeed $\min(h_\eps^2,M/\eps^2)\le p^2+2|d|m/\eps$.
+  This follows by expanding the square of the smaller of
+  $|h_\eps|$ and $m/\eps$ around $|p|$. Apply Young's
+  inequality to the second term with weight $1+D$.
+  Taking $Y=W^4$ gives a uniform higher weight bound. Interpolate
+  with the unweighted convergence using
+  $W^2\le\delta W^4+\delta^{-1}$.
+\end{proof}
+
+\begin{definition}[Moments with a flat derivative at equilibrium]
+  \label{fluid:global-dynamic}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.beta,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.gamma,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.cutoff,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.pressure,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.moment,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.transport,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.defect}
+  \leanok
+  \uses{fluid:global-renormalized,fluid:global-roots}
+  Use a second normaliser
+  \[
+     \beta(s)=\frac{16}3\left(\frac{s}{1+s}\right)^3-\frac23,
+     \qquad \gamma(s)=\beta'(s)=\frac{16s^2}{(1+s)^4}.
+  \]
+  Thus $\beta(1)=0$, $\gamma(1)=1$ and $\gamma'(1)=0$.
+  Let $\chi_\eps(v)=\chi(\eps^{1/4}v)$ for a smooth cutoff in
+  $[0,1]$ equal to one on the unit ball and zero outside radius
+  two. With $Z=M\beta(F_\eps/M)$, set
+  \begin{align*}
+    m_\eps(W)&=\eps^{-1}\int W\chi_\eps Z\dd v,\\
+    T_{\eps,i}(W)&=\eps^{-2}\int v_i W\chi_\eps Z\dd v,\\
+    R_\eps(W)&=\eps^{-3}\int W\chi_\eps
+             \gamma(F_\eps/M)Q(F_\eps,F_\eps)\dd v .
+  \end{align*}
+  We use $W=v_j$ and $W=e(v)=|v|^2/3$. The associated linear
+  moments are $u_{\eps,j}$ and
+  $p_\eps=2\int emh_\eps\dd v$. The scalar $p_\eps$ is the
+  kinetic pressure fluctuation.
+\end{definition}
+
+\begin{proposition}[Disappearance of the conservation defect]
+  \label{fluid:global-defect}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.Family.balance,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.moment,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.defect,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.normalizer,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.cutoff_error,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.cutoff_scaled,
+    BoltzmannBlowup.Fluid.LerayMicro.Source.linearised,
+    BoltzmannBlowup.Fluid.LerayMicro.Source.expand,
+    BoltzmannBlowup.Fluid.Spectral.rate_cancel,
+    BoltzmannBlowup.Fluid.Spectral.rate_cancel_P,
+    BoltzmannBlowup.Fluid.LerayMicro.Source.error_bound,
+    BoltzmannBlowup.Fluid.LerayMicro.Source.budget_small}
+  \leanok
+  \uses{fluid:global-weighted,fluid:global-dynamic}
+  For either collision invariant $W$ above,
+  \[
+     \partial_t m_\eps(W)+\sum_i\partial_i T_{\eps,i}(W)
+                       =R_\eps(W)
+  \]
+  in the integrated sense with both boundary terms.
+  The moments differ from their linear counterparts by $o(1)$
+  in local $L^1_x$ uniformly in time. The right-hand side tends
+  to zero in local $L^1_{t,x}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-renormalized,fluid:global-weak,
+    fluid:global-weighted,fluid:global-dynamic}
+  Test the renormalised law by $\eps^{-1}\psi(x)W\chi_\eps$.
+  The cutoff satisfies
+  \[
+    |1-\chi_\eps|\le\eps^2|v|^8,\qquad
+    \eps|W\chi_\eps|\le4\sqrt\eps\quad(0<\eps\le1).
+  \]
+  The first controls Gaussian tails. The second, together with
+  $|\beta(r^2)-2(r-1)|\le20(r-1)^2$, controls moment errors on
+  each time slice.
+
+  Expand the collision product difference in $q_\eps$. The
+  term $\eps W\chi_\eps\gamma q_\eps^2$ is small in $L^1$.
+  For the remaining term use
+  \[
+       \gamma(F_\eps/M)\sqrt{F_\eps}=m+\eps b_\eps,
+       \qquad \sqrt{F_{\eps*}}=m_*+\eps h_{\eps*}.
+  \]
+  The observable $\gamma(s)\sqrt s-1$ is bounded with linear
+  coefficient one in $\sqrt s-1$ because $\gamma'(1)=0$.
+  Thus $b_\eps$ is approximated by $p=\Pi h_\eps$ in all the
+  weighted norms just proved. Up to a vanishing $L^1$ error,
+  the remaining integral is
+  \[
+      2\int q_\eps W(v)
+       \bigl(\eps^{-1}mm_*+p m_*+m p_*\bigr)\dd\pi .
+  \]
+  Indeed the factors containing a lost cutoff are small by
+  Gaussian moments, and the microscopic errors pair with the
+  bounded $L^2$ rate. The squared norm of
+  $\eps W b_\eps h_{\eps*}$ is controlled after velocity
+  integration by $C D\int W^2 M\alpha\dd v$, with
+  $\alpha=\min(1,\eps^2 h_\eps^2/M)$. This bound vanishes
+  locally in the integral. Symmetrise in $v,w$. The resulting
+  multiplier is unchanged by collision since $W+W_*$ and
+  $p/m+p_*/m_*$ are collision invariants and $mm_*=m'm_*'$.
+  Reversal negates $q_\eps$, so the displayed integral is zero.
+\end{proof}
+
+\begin{proposition}[The two halves of the convective stress]
+  \label{fluid:global-flux}
+  \lean{BoltzmannBlowup.Fluid.Spectral.momentumFlux,
+    BoltzmannBlowup.Fluid.Spectral.advective,
+    BoltzmannBlowup.Fluid.Spectral.stress_limit,
+    BoltzmannBlowup.Fluid.Spectral.coord_bound,
+    BoltzmannBlowup.Fluid.Spectral.energy_bound,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.quadratic_linearised,
+    BoltzmannBlowup.Fluid.Spectral.moment_error_le,
+    BoltzmannBlowup.Fluid.Spectral.linear_stress,
+    BoltzmannBlowup.Fluid.Spectral.linear_coord,
+    BoltzmannBlowup.Fluid.Spectral.linear_energy,
+    BoltzmannBlowup.Fluid.Spectral.jump_stress_P,
+    BoltzmannBlowup.Fluid.Spectral.stress_P,
+    BoltzmannBlowup.Fluid.Spectral.nonlinear_error}
+  \leanok
+  \uses{fluid:global-modes,fluid:global-weighted,fluid:global-dynamic}
+  Put $T_{\eps,ij}=T_{\eps,i}(v_j)$ and denote the traceless
+  part of a matrix by a superscript $\circ$. Then
+  \[
+     T_\eps^\circ=S(q_\eps)+(u_\eps\otimes u_\eps)^\circ
+                       +o_{L^1_{\rm loc}}(1).
+  \]
+  The differences $T_{\eps,ij}-\delta_{ij}p_\eps/\eps$ and
+  $T_{\eps,i}(e)-5u_{\eps,i}/(3\eps)$ are bounded in local
+  space-time $L^1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-modes,fluid:global-micro,fluid:global-weighted,
+    fluid:global-dynamic}
+  The bounded observable
+  $(\beta(s)-2(\sqrt s-1))/(\sqrt s-1)$, defined as zero at
+  one, also has linear coefficient one. Factor one square-root
+  increment and use the weighted linearisation on the other.
+  For $Y=A_{ij},v_iv_j$ or $v_i e$, Cauchy--Schwarz yields
+  \[
+    \eps^{-2}\int Y\chi_\eps Z\dd v
+       =\frac2\eps\int Ymh_\eps\dd v
+          +\int Y(\Pi h_\eps)^2\dd v+o_{L^1_{\rm loc}}(1).
+  \]
+  For $Y=A_{ij}$ the jump identity makes the first term
+  $S_{ij}(q_\eps)-\langle N(h_\eps),J(m A_{ij})\rangle$.
+  Replacing $h_\eps$ by $p=\Pi h_\eps$ in $N$ costs a vanishing
+  local integral by strong microscopic convergence and the
+  bilinear square bound. Since $p/m$ is a collision invariant,
+  squaring its conserved sum and using the stress pairing gives
+  \[
+    -\langle N(p),J(m A_{ij})\rangle
+       =\int A_{ij}p^2\dd v
+       =\tfrac12(u_\eps\otimes u_\eps)^\circ_{ij}.
+  \]
+  The last equality follows by Gaussian contraction. Only the
+  two momentum factors contribute to the traceless part. The
+  direct quadratic term gives the other half. For the full
+  coordinate flux split off $\delta_{ij}e$. For the energy
+  flux use $v_i e=2B_i/3+5v_i/3$ and the heat pairing.
+  All terms left after the indicated singular parts are bounded
+  by the local integrals of $1+D+P_\eps$ and the vanishing
+  errors above.
+\end{proof}
+
+\textbf{Lean form (F-C7.5).}
+For this collision law the gap, the short-flight estimate and
+the two rational normalisers give the stress and the vanishing
+conservation defect directly. The heat mode is used to control
+the pressure flux. The velocity conclusion of Remark 4 does
+not require an evolution equation for the limiting temperature.
+
+\section{Acoustic oscillations on the whole space}
+
+\begin{lemma}[Static acoustic estimates]
+  \label{fluid:global-acoustic}
+  \lean{BoltzmannBlowup.Fluid.LerayFlight.Acoustic,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.acoustic,
+    BoltzmannBlowup.Fluid.LerayFlight.Acoustic.cancellation,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.acoustic_energy,
+    BoltzmannBlowup.Fluid.LerayMicro.Acoustic.decomposition,
+    BoltzmannBlowup.Fluid.LerayMicro.Acoustic.endpoint_estimate,
+    BoltzmannBlowup.Fluid.LerayFlight.Defect.local_bound,
+    BoltzmannBlowup.Fluid.LerayFlight.primitive_product,
+    BoltzmannBlowup.Fluid.LerayFlight.scalar_cancellation}
+  \leanok
+  \uses{fluid:global-flux,fluid:global-defect}
+  Put $c^2=5/3$. For a smooth compact spatial pair $P=(\phi,W)$
+  define
+  \[
+      X_\eps(P,t)=\int (p_\eps\phi+u_\eps\cdot W)\dd x,\qquad
+      \mathcal A P=(\nabla\cdot W,c^2\nabla\phi).
+  \]
+  These pairings are uniformly bounded. For each $P$ and $U$
+  there are $\delta_\eps\to0$ and nonnegative $E_\eps$ bounded
+  in $L^1(0,U)$ such that for all $0\le a\le b\le U$,
+  \[
+     \left|X_\eps(P,b)-X_\eps(P,a)
+       -\eps^{-1}\int_a^b X_\eps(\mathcal A P,t)\dd t\right|
+         \le\delta_\eps+\int_a^b E_\eps(t)\dd t .
+  \]
+  In particular
+  $\int_0^U X_\eps(P,t)X_\eps(\mathcal A P,t)\dd t\to0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-weak,fluid:global-defect,fluid:global-flux}
+  The pressure and velocity have bounded $L^2_x$ norms at every
+  time by Cauchy--Schwarz. Add the energy and momentum balances
+  against the indicated tests. Put the two endpoint errors in
+  $\delta_\eps$ and the absolute integrals of the nonsingular
+  fluxes and sources into $E_\eps$.
+
+  Write $X=X_\eps(P)$ and $Y=X_\eps(\mathcal A P)$. The
+  estimate implies $|\int_a^b Y|\le C\eps$ uniformly in $a,b$.
+  Multiply the formula for $X(t)$ starting from $a$ by $Y(t)$
+  and integrate up to $b$. The primitive term is
+  $(\int_a^bY)^2/(2\eps)$ by Fubini on the two triangles.
+  Consequently
+  \[
+      \left|\int_a^b XY\right|\le C\eps+
+           C(b-a)\left(\delta_\eps+\int_a^b E_\eps\right).
+  \]
+  Sum on a fixed finite mesh, let $\eps\to0$, and finally let
+  the mesh size tend to zero.
+\end{proof}
+
+\begin{lemma}[Radial tests disperse]
+  \label{fluid:global-shells}
+  \lean{BoltzmannBlowup.Fluid.LerayFlight.Acoustic.gradient,
+    BoltzmannBlowup.Fluid.LerayFlight.Acoustic.wave_zero,
+    BoltzmannBlowup.Fluid.LerayFlight.Acoustic.propagation,
+    BoltzmannBlowup.Fluid.LerayFlight.Annular.divergence_eq,
+    BoltzmannBlowup.Fluid.LerayFlight.Annular.drive_eq,
+    BoltzmannBlowup.Fluid.LerayFlight.Acoustic.radial_cancellation,
+    BoltzmannBlowup.Fluid.LerayFlight.Annular.taylor,
+    BoltzmannBlowup.Fluid.LerayFlight.shift_invariance,
+    BoltzmannBlowup.Fluid.LerayFlight.Acoustic.sum_observations,
+    BoltzmannBlowup.Fluid.LerayFlight.observe_both}
+  \leanok
+  \uses{fluid:global-acoustic}
+  Let $y\in\R^3$ and let $f$ be smooth with support in
+  $[a,b]\subset(0,\infty)$. For each finite $U$,
+  \[
+     \int_0^U\left|\int u_\eps(t,x)\cdot\nabla_x f(|x-y|)
+                                  \dd x\right|^2\dd t\longrightarrow0 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-acoustic}
+  For $r=|x-y|$, a smooth profile $g$ supported in the same
+  annulus and either $k=c$ or $k=-c$, set
+  \[
+     P_k(g)=\left(\frac{g'(r)}{kr},
+         \left(\frac{g'(r)}{r^2}-\frac{g(r)}{r^3}\right)(x-y)\right).
+  \]
+  The pair vanishes near the centre. Radial differentiation in
+  dimension three gives $\mathcal A P_k(g)=kP_k(g')$.
+  Write $L_\eps(g)=X_\eps(P_k(g),\cdot)$.
+  The preceding cancellation yields
+  $\langle L_\eps(g),L_\eps(g')\rangle_{L^2(0,U)}\to0$.
+
+  Translate the profile outwards by $g_d(r)=g(r-d)$ for
+  $d\ge0$. Its test norm is uniformly bounded since
+  $\int_{a+d\le r\le b+d} r^{-2}\dd x=4\pi(b-a)$.
+  For $J_\eps(d)=\|L_\eps(g_d)\|_{L^2(0,U)}^2$ Taylor expansion
+  of the profile and its first derivative gives
+  \[
+     J_\eps(d+s)-J_\eps(d)
+       =-2s\langle L_\eps(g_d),L_\eps(g'_d)\rangle+O(s^2)
+  \]
+  uniformly for bounded positive steps. Subdivide $[0,d]$,
+  take the limit on the finitely many fixed profiles and then
+  refine the subdivision. Thus $J_\eps(d)-J_\eps(0)\to0$.
+  Take arbitrarily many fixed, disjoint translated annuli.
+  Their sum of squared observations is uniformly bounded by
+  the spatial energy, independently of their number. Hence
+  $J_\eps(0)\to0$. With $g(r)=rf(r)$ the vector component is
+  $\nabla_x f(r)$. Adding the two signs of $k$ cancels the
+  scalar component.
+\end{proof}
+
+\begin{proposition}[Strong convergence of velocities and currents]
+  \label{fluid:global-strong}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.Convergence.velocity_strong,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.velocity_product,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.current_strong,
+    BoltzmannBlowup.Fluid.LerayAveraging.VelocityData.null,
+    BoltzmannBlowup.Fluid.LerayAveraging.solenoidal_slow,
+    BoltzmannBlowup.Fluid.LerayAveraging.Slow.test,
+    BoltzmannBlowup.Fluid.LerayAveraging.VelocityData.extract,
+    BoltzmannBlowup.Fluid.LerayAveraging.Annihilates.curl,
+    BoltzmannBlowup.Fluid.LerayAveraging.smoothed_zero,
+    BoltzmannBlowup.Fluid.Pressure.harmonic_zero,
+    BoltzmannBlowup.Fluid.LerayAveraging.Measured.strong_box,
+    BoltzmannBlowup.Fluid.LerayAveraging.LocalKernel.error,
+    BoltzmannBlowup.Fluid.LerayAveraging.VelocityData.strong}
+  \leanok
+  \uses{fluid:global-weak,fluid:global-short,fluid:global-acoustic,
+    fluid:global-shells}
+  Along the weakly convergent subsequence, on every bounded
+  space-time cylinder including times beyond the focus,
+  \[
+     u_\eps\to\bar u\text{ in }L^2,\qquad
+     u_\eps\otimes u_\eps\to\bar u\otimes\bar u\text{ in }L^1,
+     \qquad J_{F_\eps}\to\bar u\text{ in }L^1 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-weak,fluid:global-short,fluid:global-acoustic,
+    fluid:global-shells,fluid:pressure}
+  Fix a smooth radial kernel $K$ supported on an annulus,
+  a point $y$, a component $j$ and a time interval $[0,U]$.
+  The functions
+  \[
+       g_\eps(t)=\int K(y-x)(u_{\eps,j}-\bar u_j)(t,x)\dd x
+  \]
+  tend weakly to zero in $L^2_t$. From any subsequence extract
+  one for which $G_\eps(x)=\int_0^U g_\eps(t)u_\eps(t,x)\dd t$
+  has a weak $L^2_x$ limit $G$.
+
+  For a smooth compact solenoidal test $W$, the observation
+  $X_\eps((0,W),t)$ has increments bounded by the acoustic
+  estimate with zero leading term. Freeze it at the left
+  endpoint of each cell in a mesh of size $\ell$. The integral
+  against $g_\eps$ of the frozen values tends to zero on each
+  fixed mesh by weak convergence. The sum of errors is bounded
+  by $C\sqrt\ell$ times the sum of the cell bounds
+  $\delta_\eps+\int_{\rm cell} E_\eps$. Taking limits in this
+  order shows that $G$ annihilates all such $W$. Testing curls
+  gives $\nabla\times G=0$. By the radial lemma and Cauchy--Schwarz,
+  $G$ also annihilates the gradients of every translate of $K$.
+  Hence $K*G$ is divergence free as well as curl free. Each
+  component is harmonic and square integrable on $\R^3$, hence
+  zero by the mean value bound on arbitrarily large balls.
+
+  It follows that
+  \[
+     \int_0^U g_\eps^2\dd t
+       =(K*G_\eps)_j(y)-
+          \int_0^U g_\eps(t)(K*\bar u(t))_j(y)\dd t\to0
+  \]
+  along the extracted subsequence. The subsequence criterion
+  proves the same limit along the original weakly convergent
+  sequence. Dominated convergence on bounded sets of centres
+  gives strong convergence of the smoothed fields. Take $K$
+  nonnegative of mass one on an arbitrarily small annulus.
+  Jensen's inequality and the uniform spatial translation bound
+  make the smoothing error small in $L^2$. This proves strong
+  convergence. Cauchy--Schwarz gives the product limit and the
+  quadratic moment bound gives the physical current limit.
+\end{proof}
+
+\section{Passage to the Leray trajectory}
+
+\begin{proposition}[Solenoidal momentum law]
+  \label{fluid:global-momentum}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.WeakFlow,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.momentum,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.weak_flow,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.momentum_rate,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.velocity_testing,
+    BoltzmannBlowup.Fluid.LerayEntropy.Dynamic.flux_identity,
+    BoltzmannBlowup.Fluid.LerayEntropy.WeakGradient.transpose_zero}
+  \leanok
+  \uses{fluid:global-preparation,fluid:global-gradient,
+    fluid:global-defect,fluid:global-flux,fluid:global-strong}
+  For each smooth compactly supported divergence-free vector
+  field $W(x)$ and almost every $t\ge0$,
+  \[
+    \langle\bar u(t),W\rangle-\langle u(0),W\rangle
+      =\int_0^t\!\int
+       (\bar u\otimes\bar u-2\nabla\bar u):\nabla W\dd x\dd s .
+  \]
+  Together with incompressibility and the energy inequality,
+  this gives a weak solution with the prescribed initial datum.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-preparation,fluid:global-strain,
+    fluid:global-defect,fluid:global-flux,fluid:global-strong}
+  Sum the three momentum balances tested by $W_j$. The entire
+  trace part of $T_\eps$ cancels against $\nabla\cdot W$.
+  The stress expansion, weak convergence of $q_\eps$ and strong
+  convergence of the quadratic velocities pass the flux integral
+  to the limit on every fixed slab. The conservation defect tends
+  to zero. At the lower endpoint use initial preparation. At the
+  upper endpoint, strong convergence on the support of $W$
+  gives a subsequence on which the velocity pairing converges
+  for almost every time. This auxiliary subsequence may depend
+  on $W$, since the limiting fields are already fixed. The
+  uniform moment estimate permits the same replacement at both
+  endpoints. Substitute $S(q)=-2(\nabla\bar u+
+  (\nabla\bar u)^{\mathsf T})$. The transpose term vanishes by
+  integration by parts against $\nabla(\nabla\cdot W)$.
+\end{proof}
+
+\begin{proposition}[Time traces, including the focusing instant]
+  \label{fluid:global-representative}
+  \lean{BoltzmannBlowup.Fluid.GlobalFamily.identification_subseq,
+    BoltzmannBlowup.Fluid.LerayEntropy.LerayRepresentative,
+    BoltzmannBlowup.Fluid.LerayEntropy.WeakFlow.representative,
+    BoltzmannBlowup.Fluid.LerayEntropy.LerayRepresentative.terminal_trace,
+    BoltzmannBlowup.Fluid.LerayEntropy.LerayRepresentative.unique,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.total,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.tests_closed,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.all_tests,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.choose_path,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.measurable_realization,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.classical_eq,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.path,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.Path.energy,
+    BoltzmannBlowup.Fluid.LerayEntropy.Trace.Path.momentum}
+  \leanok
+  \uses{fluid:global-momentum,fluid:global-gradient,
+    fluid:global-strong,fluid:main,fluid:pressure}
+  The velocity has a jointly measurable representative $u_L$,
+  weakly continuous in $L^2_x$ on $[0,\infty)$, which equals
+  $u$ pointwise on $[0,T)$ and attains $u(0)$ strongly in
+  $L^2_x$. Incompressibility, the integrated momentum equation
+  and the global energy inequality from zero hold at every
+  $t\ge0$. In particular $u(t)\rightharpoonup u_L(T)$ in
+  $L^2_x$ as $t\uparrow T$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-momentum,fluid:global-gradient,
+    fluid:global-strong,fluid:pressure,fluid:main}
+  On any earlier interval $[0,S]$, $S<T$, the physical currents
+  tend uniformly to $u$ by the original construction. Comparing
+  on bounded spatial balls identifies $\bar u=u$ almost
+  everywhere before $T$.
+
+  Consider the subspace of $L^2_x$ tests whose scalar pairing
+  with $\bar u$ has a continuous representative in time. It
+  contains smooth compact solenoidal fields by the integrated
+  momentum equation and smooth compact gradients by zero
+  divergence. The energy bound makes it closed. Indeed the
+  essential uniform estimate for a difference of pairings holds
+  everywhere for their continuous representatives. The indicated
+  tests span a dense subspace, since a field orthogonal to them
+  has zero curl and divergence and its mollifications are square
+  integrable harmonic fields. Thus every $L^2_x$ pairing has a
+  continuous version.
+
+  Uniqueness of continuous scalar versions preserves linearity.
+  Riesz representation at each time gives a weakly continuous
+  Hilbert-space path. A countable dense set of tests identifies
+  it with $\bar u$ for almost every time. To realise it jointly
+  measurably, select the first element of a fixed dense sequence
+  within $2^{-n}$ of the path at each time. These choices are
+  measurable by weak lower semicontinuity of the norm. The
+  summable norm errors imply almost everywhere spatial convergence
+  at each fixed time. On $[0,T)$ the classical trajectory is
+  strongly continuous in $L^2$ and agrees with these classes at
+  almost every time, hence at every time. Choose that trajectory
+  itself there.
+
+  The scalar laws extend by continuity. Lower semicontinuity of
+  the velocity norm and continuity of the cumulative gradient
+  integral extend the energy inequality. The left trace at $T$
+  follows by weak continuity. Any two such representatives of
+  the same space-time limit agree as $L^2$ classes at every time.
+\end{proof}
+
+\begin{corollary}[Space-time tests]
+  \label{fluid:global-spacetime}
+  \lean{BoltzmannBlowup.Fluid.LerayEntropy.LerayRepresentative.spacetime,
+    BoltzmannBlowup.Fluid.LerayEntropy.LerayRepresentative.spacetime_incompressible,
+    BoltzmannBlowup.Fluid.LerayEntropy.Korn.testT_div,
+    BoltzmannBlowup.Fluid.LerayEntropy.Korn.flux_triangle,
+    BoltzmannBlowup.Fluid.LerayEntropy.WeakFlow.flux_box,
+    BoltzmannBlowup.Fluid.LerayEntropy.Korn.integral_testT}
+  \leanok
+  \uses{fluid:global-representative}
+  For smooth compact $W(t,x)$ with $\nabla_x\cdot W=0$ and
+  $U\ge0$,
+  \begin{align*}
+     &\langle u_L(U),W(U)\rangle-\langle u(0),W(0)\rangle\\
+     &\qquad=\int_0^U\!\int \bigl(u_L\cdot\partial_tW+
+        (u_L\otimes u_L-2\nabla u_L):\nabla_x W\bigr)\dd x\dd t .
+  \end{align*}
+  Also $\int_0^U\int u_L\cdot\nabla_x\phi\dd x\dd t=0$
+  for smooth compact scalar tests $\phi(t,x)$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-representative,fluid:global-gradient}
+  Test at $U$ with $W(U)$, then subtract the time integral of
+  the static identity at $s$ with test $\partial_sW(s)$, which
+  is solenoidal. The energy bounds justify Fubini on
+  $0\le t\le s\le U$. Integrating the test derivative recovers
+  $W(U)-W(t)$, giving the formula. Integrating the time-slice
+  divergence law gives the scalar identity.
+\end{proof}
+
+\begin{theorem}[Remark 4 on a common subsequence]
+  \label{fluid:leray}
+  \lean{BoltzmannBlowup.Fluid.GlobalDiagonal,
+    BoltzmannBlowup.Fluid.GlobalConclusion,
+    BoltzmannBlowup.Fluid.LerayLimit,
+    BoltzmannBlowup.Fluid.CurrentLimit,
+    BoltzmannBlowup.Fluid.global_independent,
+    BoltzmannBlowup.Fluid.global_theorem,
+    BoltzmannBlowup.Fluid.GlobalConclusion.fluid,
+    BoltzmannBlowup.Fluid.GlobalFamily.family,
+    BoltzmannBlowup.Fluid.GlobalFamily.leray_subseq,
+    BoltzmannBlowup.Fluid.GlobalFamily.current_limit,
+    BoltzmannBlowup.Fluid.GlobalFamily.limit,
+    BoltzmannBlowup.Fluid.Diagonal.leray,
+    BoltzmannBlowup.Fluid.Diagonal.global_diagonal,
+    BoltzmannBlowup.Fluid.LerayEntropy.Convergence.subseq,
+    BoltzmannBlowup.Fluid.GlobalDiagonal.conclusion}
+  \leanok
+  \uses{fluid:global,fluid:global-spacetime,fluid:global-strong,
+    fluid:diagonal,fluid:pressure}
+  Let $T>0$, let $u$ solve the strong Navier--Stokes problem
+  with viscosity two on $[0,T)$, and let $w$ be a solenoidal
+  target with smooth spatial slices satisfying (H) as above.
+  The two prescribed focused alternatives for $w$ and the
+  comparison family smooth through $T$ have global
+  renormalised extensions on the same sequence $\eps_n\downarrow0$.
+  There is one subsequence on which all three physical currents
+  converge strongly in $L^1([0,U]\times B_R)$ for every finite
+  $U,R>0$. Each limit has a weakly continuous Leray representative
+  $u_L$ agreeing with $u$ on $[0,T)$ and satisfying
+  \[
+      \frac12\|u_L(t)\|_2^2+
+       2\int_0^t\|\nabla u_L(s)\|_2^2\dd s
+             \le\frac12\|u(0)\|_2^2\qquad(t\ge0).
+  \]
+  Taking $w=u$ when it has the required profile gives the
+  matched case of the manuscript.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global,fluid:global-weak,fluid:global-preparation,
+    fluid:global-strong,fluid:global-representative,fluid:global-spacetime}
+  The scaled initial entropy is bounded for every family.
+  Extract the two weak square-root limits for the first focused
+  family, repeat on that subsequence for the second and finally
+  for the smooth family. The weak convergences on every finite
+  slab persist under restriction to further subsequences.
+  Apply the preceding momentum, energy and representative
+  arguments to each, and replace $\bar u$ by its representative
+  in the strong current limit. The prescribed behaviour for each
+  fixed Knudsen number is retained by pointwise agreement on
+  the original mild slab. The theorem does not assert that the
+  three limiting velocities agree for $t>T$. No uniqueness of
+  continuation is used.
+\end{proof}
+
+\textbf{Lean form (F-C7.6).}
+This proves the energy-matched velocity conclusion used from
+Theorem 2.4 of Golse and Saint-Raymond for the three constructed
+families. It includes a single subsequence for their physical
+currents, and fixes the values of the Leray representatives at
+every time before $T$. The inequality just proved compares
+every later time with the initial time.
+
+\begin{corollary}[The zero fluid trajectory]
+  \label{fluid:global-zero}
+  \lean{BoltzmannBlowup.Fluid.GlobalFamily.current_zero,
+    BoltzmannBlowup.Fluid.global_unconditional,
+    BoltzmannBlowup.Fluid.LerayEntropy.Family.current_bound}
+  \leanok
+  \uses{fluid:leray,fluid:global-weak}
+  For the unconditional example with $u=0$ and a nonzero
+  self-similar target, the physical currents of the global
+  extensions tend to zero in $L^1(B_R)$ uniformly for
+  $t\ge0$ along the full sequence, for every $R$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:global-weak,fluid:global-preparation,fluid:leray}
+  The squared spatial norm of $u_\eps(t)$ is bounded by
+  $4\eps^{-2}H(F_\eps(0))$, which tends to zero. Cauchy--Schwarz
+  on the ball and the uniform bound on the quadratic current
+  error prove the claim, including at the focus.
+\end{proof}
+
+\textbf{Lean form (F-C7.7).}
+Vanishing initial scaled entropy removes the subsequence
+extraction for this example. The supremum in time is taken
+before passage to the limit.
+
+\section{From the plane formula to the global limits}
+
+To track the choices in the proof, write $P$ for the whole packet
+sequence, $\psi$ for the heat seed and $R_n$ for the regular family
+at the $n$th stage. Let $F_{b,n}$ be the two selected singular gases,
+where $b$ labels the density branch. Denote their global extensions
+by $G_{b,n}$ and those of $R_n(0)$ by $L_n$.
+
+\begin{theorem}[A single choice of the Gaussian witnesses]
+  \label{fluid:gaussian-global}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.SelectedDatum,
+    BoltzmannBlowup.Fluid.GaussianPulse.SelectedDatum.transfer,
+    BoltzmannBlowup.Fluid.GaussianPulse.Realization.global,
+    BoltzmannBlowup.Fluid.GaussianPulse.AtScale.global_regular,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.extend,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.limits,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.global_witnesses,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalWitnesses,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalWitnesses.singular_data,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalWitnesses.parameters_limit,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalWitnesses.regular_initial,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalSelection,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalSelection.conclusion,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalWitnesses.global_selection,
+    BoltzmannBlowup.Fluid.GaussianPulse.Selection.global_selection_with,
+    BoltzmannBlowup.Fluid.GaussianPulse.Selection.global_selection,
+    BoltzmannBlowup.Fluid.GaussianPulse.ExactConstruction,
+    BoltzmannBlowup.Fluid.GaussianPulse.ExactConstruction.shell_formula,
+    BoltzmannBlowup.Fluid.GaussianPulse.ExactConstruction.global,
+    BoltzmannBlowup.Fluid.GaussianPulse.construction_of_approximation,
+    BoltzmannBlowup.Fluid.GaussianPulse.exact_construction,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalConclusion,
+    BoltzmannBlowup.Fluid.GaussianPulse.GlobalConclusion.fluid}
+  \uses{fluid:gaussian-selection,fluid:gaussian-plane,fluid:gaussian-cuts,fluid:gaussian-positive-data,fluid:global-restart,fluid:global-join,fluid:leray}
+  \leanok
+  The global extensions have a common subsequence giving the three
+  Leray limits of Remark~4. For every $b,n$, both the original and
+  the extended gas begin with the same thermal amplitude $a_{b,n}$
+  and the same lower cutoff $N_{b,n}$. In particular,
+  \[
+   G_{b,n}(0)=R_n(a_{b,n})(0)+
+     e^{T/\eps_n^2}\sum_{j\ge N_{b,n}}H_{b,n,j}(0).
+  \]
+  Here $H_{b,n,j}$ is the $j$th shell at Knudsen number $\eps_n$.
+  Every shell uses (3.1) at $K_j=r_j^{-1/64}$ and satisfies
+  $|A_j|\le P_j/2$ with the correction of its branch. The amplitudes
+  tend to zero and the lower cutoffs tend to infinity.
+\end{theorem}
+\begin{proof}
+  \uses{fluid:gaussian-selection,fluid:gaussian-plane,fluid:gaussian-cuts,fluid:gaussian-positive-data,fluid:global-restart,fluid:global-join,fluid:leray}
+  \leanok
+  Retain the packets in the finite-net argument, then choose all
+  three local families before extending any of them. Restart each
+  kinetic solution from the trace at $U_n>T$ and keep agreement
+  through $U_n$. This preserves its initial data and the limit of
+  the nonlinear upper cuts. The original choice of $N_{b,n}$
+  ensures that all actual speeds exceed the support thresholds.
+  Hence the transform identity holds for each of the terms above.
+  The interval of parameters shrinks to zero, and $N_{b,n}\ge n$.
+
+  Apply the global compactness and identification argument to the
+  two singular branches in succession. Extract once more for the
+  regular branch, restricting the first two limits to the resulting
+  indices. All earlier strong and weak limits persist under this
+  last extraction.
+\end{proof}
+
+\begin{corollary}[Small entropy and dissipation for the same gases]
+  \label{fluid:gaussian-entropy}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.ExactConstruction.entropy_pos,
+    BoltzmannBlowup.Fluid.GaussianPulse.ExactConstruction.small_entropy,
+    BoltzmannBlowup.Fluid.Heavy.entropy_pos,
+    BoltzmannBlowup.Fluid.GlobalFamily.uniform_entropy,
+    BoltzmannBlowup.Fluid.PreparedFamily.entropy_tendsto}
+  \uses{fluid:gaussian-global,fluid:gaussian-tail,fluid:trace}
+  \leanok
+  Each of the two singular gases has strictly positive initial
+  relative entropy. For any $\delta>0$, at every sufficiently late
+  index the sum of the relative entropy and the scaled cumulative
+  entropy production is below $\delta$ for all three gases and all
+  nonnegative times.
+\end{corollary}
+\begin{proof}
+  \uses{fluid:gaussian-global,fluid:gaussian-tail,fluid:trace}
+  \leanok
+  Zero entropy for one of the singular data would force equality
+  with the reference Maxwellian almost everywhere and then everywhere
+  by continuity. This contradicts the infinite velocity moment of the
+  spatial supremum. The scaled initial limit and $\eps_n\to0$
+  give smallness on each branch. Use the global entropy inequality
+  and take the largest of the three thresholds.
+\end{proof}
+
+\section{The standalone theorem}
+
+\begin{theorem}[Prescribing the fluid velocity and the singular current]
+  \label{fluid:registry}
+  \lean{BoltzmannBlowup.Fluid.Registry.gaussian_trace,
+    BoltzmannBlowup.Fluid.Registry.gaussian_prescribed,
+    BoltzmannBlowup.Fluid.Registry.gaussian_conclusion,
+    BoltzmannBlowupChallenge.Incompressible.ClassicalFlow,
+    BoltzmannBlowupChallenge.Incompressible.Hypothesis,
+    BoltzmannBlowupChallenge.Incompressible.Profile,
+    BoltzmannBlowupChallenge.Incompressible.RoughProfile,
+    BoltzmannBlowupChallenge.Incompressible.Family,
+    BoltzmannBlowupChallenge.Incompressible.Prescribed,
+    BoltzmannBlowupChallenge.Incompressible.Prescription,
+    BoltzmannBlowupChallenge.Incompressible.WeakPrescription,
+    BoltzmannBlowupChallenge.Incompressible.SingularTrace,
+    BoltzmannBlowupChallenge.Incompressible.CurrentLimit,
+    BoltzmannBlowupChallenge.Incompressible.Leray,
+    BoltzmannBlowupChallenge.Incompressible.Renormalized,
+    BoltzmannBlowupChallenge.Incompressible.AlpogeBuckmaster,
+    BoltzmannBlowupChallenge.Incompressible.twice,
+    BoltzmannBlowupChallenge.Incompressible.MildData,
+    BoltzmannBlowupChallenge.Incompressible.Same,
+    BoltzmannBlowup.Fluid.Registry.singularTrace,
+    BoltzmannBlowup.Fluid.Registry.same_field,
+    BoltzmannBlowup.Fluid.Registry.independent,
+    BoltzmannBlowup.Fluid.Registry.weak,
+    BoltzmannBlowup.Fluid.Registry.example_zero,
+    BoltzmannBlowup.Fluid.Registry.application,
+    BoltzmannBlowup.Fluid.Registry.unique}
+  \uses{fluid:gaussian-global,fluid:gaussian-entropy,fluid:main,fluid:independent,fluid:swirl,fluid:application,fluid:uniqueness,fluid:leray}
+  \leanok
+  For $T>0$, a prescription of $(u,w)$ gives the three families
+  of Theorem~1 with fluid limit $u$ and singular current profile
+  $w$ for both density alternatives. The families share one
+  Knudsen sequence and one subsequence for the global limits of
+  Remark~4. The standalone statement has six conclusions.
+  \begin{enumerate}
+    \item If $u$ solves (1.2) and satisfies (H), one can prescribe
+      $(u,u)$.
+    \item For any solution $u$ of (1.2), one can prescribe $(u,w)$
+      for an independent solenoidal target $w$ with smooth spatial
+      slices satisfying (H).
+    \item The independent prescription also holds for a target
+      with a specified weak gradient satisfying (H).
+    \item At every $T>0$ one can prescribe zero fluid velocity
+      and a nonzero self-similar target generated by a smooth,
+      compactly supported solenoidal field.
+    \item Under the Alp\"oge--Buckmaster hypothesis of
+      Definition~\ref{fluid:external}, one can prescribe the same
+      field $2u^{(1)}(2t,\cdot)$ in both limits at $T=1/2$.
+    \item Two mild solutions in the class of Remark~3 with equal
+      initial data almost everywhere are equal almost everywhere
+      in phase space at each time of their common slab.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \uses{fluid:gaussian-global,fluid:gaussian-entropy,fluid:diagonal,fluid:curvature,fluid:uniqueness,fluid:leray,fluid:weak-target,fluid:swirl,fluid:application}
+  \leanok
+  Translate the characteristic equations, function spaces and
+  convergence predicates into the standalone definitions. Keep
+  the fields, sequences, extensions and common subsequence of the
+  exact Gaussian construction. The trace estimates identify the
+  exceptional velocity integrals at the focus. For a weak target,
+  transfer the matching and quotient limits from its smooth
+  approximation. The explicit solenoidal example gives the fourth
+  conclusion. Only the fifth uses the viscosity-one input. The
+  order-zero stability estimate gives the last conclusion for
+  every pair of solutions in the stated class.
+\end{proof}
+
+The Palomar comparison target
+\texttt{BoltzmannBlowupChallenge.finite\_time\_singularities}
+has the same type in \texttt{Challenge.lean} and \texttt{Solution.lean}.
+The former states the challenge and the latter proves all six clauses.

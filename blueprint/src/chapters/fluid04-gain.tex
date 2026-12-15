@@ -1,0 +1,563 @@
+\chapter{Estimates on the gain term}
+\label{fluid:gain-section}
+
+The profiles $N_p$ and $N_q$ concentrate near $x+(T-t)v/\eps=0$.
+Their velocity masses can grow as $t$ approaches $T$, at a rate
+integrable in time.  In the gain, the role of a narrow profile
+depends on which outgoing velocity carries it.  For the slower
+velocity we use the mass estimate twice, at consecutive exponents.
+For the faster one the profile localises an integral on a collision
+plane.  This gives the extra velocity decay in (4.1), both for the
+solution and for its first spatial derivative.
+
+\section{Transport and velocity mass}
+
+\begin{definition}[The weights of \S 4]
+  \label{fluid:gain-profiles}
+  \lean{BoltzmannBlowup.Fluid.timeScale,
+    BoltzmannBlowup.Fluid.timeWeight,
+    BoltzmannBlowup.Fluid.broad,
+    BoltzmannBlowup.Fluid.envelope,
+    BoltzmannBlowup.Fluid.Gain.loose,
+    BoltzmannBlowup.Fluid.Gain.velocityScale}
+  \leanok
+  \uses{fluid:weights}
+  Fix $\eps>0$ and $T\geq0$.  Unless specified otherwise the estimates
+  are uniform in $x,v\in\R^3$ and $t\in[0,T+1]\setminus\{T\}$.
+  Constants may depend on $\eps,T$ and the exponents.  Write
+  \[
+    \lambda=(T-t)/\eps,\quad \tau_*=\min(1,|T-t|),\quad
+    k(t)=\tau_*^{-b},\quad R=\tau_*^{-1/(1+b)}.
+  \]
+  Recall $b=7/8$, $p=3-1/128$, $q=2+1/128$ and
+  $V=\langle v\rangle=(1+|v|^2)^{1/2}$.  With $Y=x+\lambda v$ put
+  \[
+    \begin{aligned}
+      N_j&=V^{-j}\langle V^bY\rangle^{-8},
+      &\widetilde N_j&=V^{-j}\langle V^bY\rangle^{-7},\\
+      B_{h,\mu}&=V^{-h}\langle x/V\rangle^{-\mu},
+      & W&=N_p+V^{-9/2}.
+    \end{aligned}
+  \]
+  We abbreviate $B_*=B_{9/2,b}$ and $B'=V^{-7/2}$.
+\end{definition}
+
+\textbf{Lean form (F-C4.1).}
+The absolute value in $\tau_*$ combines the time scale of \S 4
+with its extension for local continuation in Remark~3.  The value
+assigned to $k$ at $T$ does not affect any time integral.
+
+\begin{lemma}[Weights on free flights]
+  \label{fluid:gain-flight}
+  \lean{BoltzmannBlowup.Fluid.Gain.narrow_flight,
+    BoltzmannBlowup.Fluid.Gain.envelope_flight,
+    BoltzmannBlowup.Fluid.Gain.broad_flight,
+    BoltzmannBlowup.Fluid.Gain.timeWeight_uniform,
+    BoltzmannBlowup.Fluid.Gain.integrableOn_timeWeight}
+  \leanok
+  \uses{fluid:gain-profiles}
+  Put $X_s=x+(s-t)v/\eps$.  The values of $N_j$ and $W$ at
+  $(s,X_s,v)$ equal their values at $(t,x,v)$.  For $\mu\geq0$ and
+  $|s-t|/\eps\leq L$,
+  \[
+    B_{h,\mu}(X_s,v)\leq (1+L)^\mu B_{h,\mu}(x,v).
+  \]
+  The function $k$ is locally integrable across $T$, with
+  $\int_c^d k(t)\dd t\leq d-c+C$ for all $c\leq d$ and an absolute $C$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-profiles}
+  The combination $X_s+(T-s)v/\eps$ is constant.  The change in $x/V$
+  has norm at most $L$, so the two spatial brackets differ by at
+  most $L$.  For the time integral, bound $k$ by one plus the
+  translate of $|t|^{-b}$ restricted to $|t|\leq1$.  Here $b<1$.
+\end{proof}
+
+\begin{lemma}[Velocity masses, (4.2)]
+  \label{fluid:mass}
+  \lean{BoltzmannBlowup.Fluid.Gain.velocityScale_balance,
+    BoltzmannBlowup.Fluid.Gain.flight_scale_upper,
+    BoltzmannBlowup.Fluid.Gain.flight_scale_inverse,
+    BoltzmannBlowup.Fluid.Gain.narrow_le_loose,
+    BoltzmannBlowup.Fluid.Gain.loose_mass,
+    BoltzmannBlowup.Fluid.Gain.narrow_mass,
+    BoltzmannBlowup.Fluid.Gain.broad_mass}
+  \leanok
+  \uses{fluid:gain-profiles}
+  For $b\leq j<3$ and for $\mu\geq0$, $h>3+\mu$, respectively,
+  \[
+    \begin{aligned}
+      \int_{\R^3} N_j\dd v
+        &\leq \int_{\R^3}\widetilde N_j\dd v
+         \lesssim \langle x\rangle^{-b}\tau_*^{-(3-j)/(1+b)},\\
+      \int_{\R^3} B_{h,\mu}\dd v
+        &\lesssim \langle x\rangle^{-\mu}.
+    \end{aligned}
+  \]
+\end{lemma}
+
+\textbf{Lean form and proof (F-C4.2, F-C4.1a).}
+The range includes $p,q,q+b$ from (4.2) and $p-2$ for the second
+moment.  A single split at $R$ replaces the dyadic sum.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-profiles}
+  We have $R\geq1$, $|\lambda|R\leq(T+1)/\eps$ and
+  $(|\lambda|R^b)^{-1}\leq\eps R$ since $\tau_*R^{1+b}=1$.
+  For $V\leq KR$, $K\geq1$, the triangle inequality gives
+  $\langle x\rangle\lesssim K\langle V^bY\rangle$.
+  Thus extracting $\langle x\rangle^{-b}$ leaves six spatial powers
+  and a factor $K^b$.  On $V\leq R$ integrate $|v|^{-j}$ over the
+  ball of radius $R$.  On $V>R$ take $K=V/R$ and use
+  $(V/R)^b V^{-j}\leq R^{-j}$.  The remaining integral is bounded by
+  \[
+    R^{-j}\int_{\R^3}\langle R^b(x+\lambda v)\rangle^{-6}\dd v
+      \lesssim R^{-j}(|\lambda|R^b)^{-3}\lesssim R^{3-j}.
+  \]
+  Both regions give the asserted time power.  For the broad weight
+  use $\langle x\rangle\leq V\langle x/V\rangle$ and integrate
+  $V^{-h+\mu}$.
+\end{proof}
+
+\begin{corollary}[Density bounds for the three profiles]
+  \label{fluid:gain-density}
+  \lean{BoltzmannBlowup.Fluid.Gain.narrow_mass_time,
+    BoltzmannBlowup.Fluid.Gain.mass_spatial,
+    BoltzmannBlowup.Fluid.Gain.mass_derivative,
+    BoltzmannBlowup.Fluid.Gain.mass_envelope}
+  \leanok
+  \uses{fluid:gain-profiles}
+  The three profiles on the left of (4.1) have the bounds
+  \[
+    \begin{aligned}
+      \int_{\R^3}(N_p+B_*)\dd v &\lesssim k(t)\langle x\rangle^{-b},\\
+      \int_{\R^3}(N_q+B')\dd v+\int_{\R^3}W\dd v &\lesssim k(t).
+    \end{aligned}
+  \]
+  Each right hand side is integrable in time up to $T$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:mass,fluid:gain-flight}
+  For $q\leq j<3$ we have $(3-j)/(1+b)<b$.  Apply (4.2)
+  and use $k(t)\geq1$ for the broad terms.
+\end{proof}
+
+\section{Ordering the velocities}
+
+\begin{definition}[Full and ordered gains]
+  \label{fluid:gain-order}
+  \lean{BoltzmannBlowup.Fluid.QplusTerm,
+    BoltzmannBlowup.Fluid.Qplus,
+    BoltzmannBlowup.Fluid.Gain.orderedTerm,
+    BoltzmannBlowup.Fluid.Gain.orderedGain,
+    BoltzmannBlowup.Fluid.Gain.IntegralBound,
+    BoltzmannBlowup.Fluid.Gain.Bound,
+    BoltzmannBlowup.Fluid.Gain.OrderedBound}
+  \leanok
+  \uses{fluid:gain-profiles}
+  At fixed $t,x$ write $u=v'$, $z=w'$ for the arguments of the
+  two profiles.  With $\dd\bar\sigma=\dd\sigma/(4\pi)$ on $S^2$,
+  \[
+    u,z=\tfrac12(v+w\pm |v-w|\sigma),\qquad
+    Q^+(f,g)(v)=\int_{\R^3\times S^2}f(u)g(z)\dd w\dd\bar\sigma.
+  \]
+  In a gain argument $V^{-m}$ denotes the function
+  $y\mapsto\langle y\rangle^{-m}$.
+  The ordered gain $Q^+_>$ inserts the restriction $|z|\leq |u|$.
+  Write $U=\langle u\rangle$, $Z=\langle z\rangle$, $a=|z-v|$.
+  All gain estimates below bound the integral of the absolute value
+  of the integrand.
+\end{definition}
+
+\textbf{Lean form (F-C4.1).}
+The bound is a nonnegative real majorant for the extended integral.
+For measurable profiles this also certifies absolute convergence,
+which is needed when using signed inputs.
+
+\begin{lemma}[Domination and the two orderings]
+  \label{fluid:gain-domination}
+  \lean{BoltzmannBlowup.Fluid.Gain.Bound.integrable,
+    BoltzmannBlowup.Fluid.Gain.Bound.abs_le,
+    BoltzmannBlowup.Fluid.Gain.Bound.dom,
+    BoltzmannBlowup.Fluid.Gain.OrderedBound.integrable,
+    BoltzmannBlowup.Fluid.Gain.OrderedBound.abs_le,
+    BoltzmannBlowup.Fluid.Gain.OrderedBound.dom,
+    BoltzmannBlowup.Fluid.Gain.Bound.of_ordered,
+    BoltzmannBlowup.Fluid.Gain.ordered_geometry}
+  \leanok
+  \uses{fluid:gain-order}
+  If $|F|\leq c f$ and $|G|\leq d g$ for $c,d\geq0$ and measurable
+  inputs, an absolute gain bound for $f,g$ gives one for $F,G$
+  multiplied by $cd$, also with the ordering.  The two ordered
+  bounds for $f,g$ and $g,f$ add to a bound for the full gain.
+  On $|z|\leq|u|$,
+  \[
+    V\leq 2U,\qquad Z\leq U,\qquad V+|v-w|\leq4U.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-order}
+  Apply pointwise domination before integration.  The map
+  $\sigma\mapsto-\sigma$ exchanges $u,z$ and preserves the sphere
+  measure.  Counting equal speeds twice gives an upper bound.
+  Conservation of energy gives $|v|^2\leq |u|^2+|z|^2\leq2|u|^2$,
+  and $|v-w|=|u-z|\leq2|u|$.
+\end{proof}
+
+\begin{lemma}[The measure on collision planes]
+  \label{fluid:gain-carleman}
+  \lean{BoltzmannBlowup.Fluid.Gain.PlaneFrame,
+    BoltzmannBlowup.Fluid.Gain.frame_nonempty,
+    BoltzmannBlowup.Fluid.Gain.planeKernel,
+    BoltzmannBlowup.Fluid.Gain.hemisphere_integral,
+    BoltzmannBlowup.Fluid.Gain.carleman_disintegration,
+    BoltzmannBlowup.Fluid.Gain.carleman_fiber,
+    BoltzmannBlowup.Fluid.Gain.lintegral_carleman}
+  \leanok
+  \uses{fluid:gain-order}
+  For every nonnegative measurable function $F$ of two velocities,
+  \[
+    \int_{\R^3\times S^2} F(v',w')\dd w\dd\bar\sigma
+      =\int_{\R^3}\frac{\dd z}{\pi a}
+        \int_{A\perp(z-v)}
+           \frac{F(v+A,z)}{\sqrt{a^2+|A|^2}}\dd^2 A .
+  \]
+  The inner integral uses Euclidean area on the plane, in any
+  orthonormal coordinates.  The point $z=v$ may be omitted.
+  The ordering amounts to restricting $F$ to $|z|\leq|v+A|$.
+\end{lemma}
+
+\textbf{Lean proof (F-C4.2a).}
+The paper represents the uniform measure on a sphere by a delta
+distribution.  Lean changes variables at fixed $\sigma$, then
+computes an angular integral by slicing a slab.  The angular formula
+gives a measurable function of $z$ before any transverse frame is
+chosen.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-order}
+  Fix $\sigma$ and change $w$ to $z=w'$.  For $z\neq v$ write
+  $e=(v-z)/a$ and $\xi=e\cdot\sigma$.  The image off a null set has
+  $\xi>0$, with $|v-w|=a/\xi$ and $v'=z+(a/\xi)\sigma$.
+  Differentiating $w\mapsto (v+w-|v-w|\sigma)/2$ gives the inverse
+  Jacobian $4/\xi^2$.  Tonelli thus leaves the hemisphere integral of
+  $4\xi^{-2}F(z+(a/\xi)\sigma,z)$ against $\dd\bar\sigma$.
+
+  To evaluate it, integrate
+  \[
+      \frac{4s}{|y|}F\bigl(z+(a/s)y,z\bigr),
+      \qquad s=e\cdot y,\qquad 0<s<1
+  \]
+  over the slab in $y$.  On rays $y=r\sigma$ with $\xi>0$ the cut-off is
+  $r<1/\xi$.  The other rays miss the slab.  Polar integration gives $4\pi/3$ times the hemisphere
+  integral.  In coordinates $y=se+(s/a)A$ with $A\perp e$, the
+  area factor is $(s/a)^2$, the first argument is $v+A$ and
+  $4s/|y|=4a/\sqrt{a^2+|A|^2}$.  Integrating $s^2$ from zero to one
+  and comparing the two evaluations gives the factor $1/(\pi a)$.
+\end{proof}
+
+\begin{lemma}[The two singular convolutions]
+  \label{fluid:gain-convolution}
+  \lean{BoltzmannBlowup.Fluid.Gain.inner_power_bound,
+    BoltzmannBlowup.Fluid.Gain.outer_power_bound,
+    BoltzmannBlowup.Fluid.Gain.convolution_integrable,
+    BoltzmannBlowup.Fluid.Gain.convolution_subcritical,
+    BoltzmannBlowup.Fluid.Gain.polynomial_convolution}
+  \leanok
+  \uses{fluid:gain-order}
+  If $0\leq i<3$, $i\leq j$, $i+j>3$ and $j\neq3$, then
+  \[
+     \int_{\R^3} a^{-i}Z^{-j}\dd z
+         \lesssim V^{-i+(3-j)_+},\qquad (3-j)_+=\max(3-j,0).
+  \]
+\end{lemma}
+
+\textbf{Lean form (F-C4.3).}
+The paper needs $i=1,2$ and $j>2$, $j\neq3$.  A common comparison
+using $V\leq a+Z$ gives the stated range of real exponents.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-order}
+  If $a\geq Z$, multiplying the integrand by $V^i$ gives at most
+  $2^i Z^{-j}$.  If $a<Z$, the product is bounded by
+  $2^i a^{-i}Z^{i-j}\leq 2^i a^{-j}$.
+  For $j>3$, use the sharper bound $2^i a^{-i}$ on $a<1$
+  in the second case.  All three resulting radial integrals are
+  bounded uniformly.
+  For $j<3$, apply the comparison on $|z|\leq2V$, where $a\leq3V$.
+  Integrating the powers of order $j$ up to radius $3V$ costs
+  $O(V^{3-j})$.  Outside this region $a\geq |z|/2$ and the original
+  integrand is bounded by $2^i |z|^{-i-j}$.
+\end{proof}
+
+\begin{lemma}[A polynomial on the faster velocity]
+  \label{fluid:gain-polynomial}
+  \lean{BoltzmannBlowup.Fluid.Gain.ordered_polynomial_of_convolution,
+    BoltzmannBlowup.Fluid.Gain.ordered_polynomial,
+    BoltzmannBlowup.Fluid.Gain.polynomial_gain,
+    BoltzmannBlowup.Fluid.Gain.polynomial_gain_zero}
+  \leanok
+  \uses{fluid:gain-order}
+  For $m>1$ and measurable $g$ with finite integral on the right,
+  \[
+    Q^+_>(V^{-m},|g|)(v)
+       \leq \frac{2\cdot4^m}{m-1} V^{1-m}
+         \int_{\R^3} a^{-1}|g(z)|\dd z .
+  \]
+  For $g(z)=Z^{-j}$, $j>3$, this is $O(V^{-m})$.  In particular
+  $Q^+(V^{-m},V^{-m})\lesssim V^{-m}$ for $m>3$.
+  At $v=0$ the full gain is bounded for every $m>2$.
+\end{lemma}
+
+\textbf{Lean proof (F-C4.3a).}
+The radial collision identity reduces the integration over the
+faster velocity to a single integral in the relative speed.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-domination,fluid:gain-carleman,fluid:gain-convolution}
+  With $r=|v-w|$ the ordered factor $U^{-m}$ is bounded by
+  $4^m(V+r)^{-m}$.  Drop the restriction after this comparison.
+  The radial identity gives the measure $(2/a)\dd r\dd z$ on
+  $r\geq a$.  Equivalently, in the plane formula set
+  $r^2=a^2+|A|^2$ and use polar coordinates in $A$.  Now
+  \[
+    \int_a^\infty(V+r)^{-m}\dd r\leq V^{1-m}/(m-1).
+  \]
+  Apply the convolution estimate with $i=1$ and combine the two
+  orderings for equal inputs.  At zero, when $2<m\leq3$, decrease the
+  slower exponent to $(2+m)/2$ and use the case $j<3$ at $V=1$.
+\end{proof}
+
+\section{Localisation and the four gain estimates}
+
+\begin{lemma}[A narrow profile on the faster velocity, (4.3)]
+  \label{fluid:plane}
+  \lean{BoltzmannBlowup.Fluid.Gain.plane_localisation,
+    BoltzmannBlowup.Fluid.Gain.planeKernel_le,
+    BoltzmannBlowup.Fluid.Gain.affine_gain,
+    BoltzmannBlowup.Fluid.Gain.ordered_localised,
+    BoltzmannBlowup.Fluid.Gain.ordered_plane,
+    BoltzmannBlowup.Fluid.Gain.ordered_plane_weight,
+    BoltzmannBlowup.Fluid.Gain.ordered_plane_spatial,
+    BoltzmannBlowup.Fluid.Gain.ordered_plane_spatial_weight}
+  \leanok
+  \uses{fluid:gain-profiles,fluid:gain-order}
+  For $m>1$, $j>2$, $j\neq3$ and $t\neq T$,
+  \[
+    Q^+_>(\widetilde N_m,V^{-j})(v)
+       \lesssim V^{-m+(3-j)_+}
+         \min\bigl(1,(|\lambda|V^{1+b})^{-2}\bigr).
+  \]
+  The constant here depends only on $m,j$.  For $0\leq\alpha\leq2$
+  this gives $O(\tau_*^{-\alpha}V^{-d})$ whenever
+  $d\leq m-(3-j)_++\alpha(1+b)$, with a constant also depending
+  on $\eps,\alpha$. Restoring the spatial weight, for $0\le\mu\le1$
+  and $h>1+\mu$ the bound for $Q^+_>(N_h,V^{-j})$ is
+  \[
+    C B_{h-(3-j)_+,\mu}(x,v)
+       \min\bigl(1,(|\lambda|V^{1+b})^{-2}\bigr).
+  \]
+\end{lemma}
+
+\textbf{Lean form and proof (F-C4.4, F-C4.3a).}
+Lean applies the plane bound after the spatial factor has been
+removed.  Taking $m=h-\mu$ and multiplying by $V^{-\mu}$ gives
+(4.3) with $h>1+\mu$.  The two estimates are proved on the entire
+ordered region, with no sum over faster speeds.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-domination,fluid:gain-carleman,fluid:gain-convolution,
+    fluid:gain-polynomial}
+  Discarding spatial decay, the polynomial estimate and the
+  convolution with $i=1$ give the first alternative.  For the other,
+  put $s=(V/2)^b$.  Since $U\geq V/2$,
+  \[
+     \widetilde N_m(u)
+       \leq 2^m V^{-m}\langle sx+s\lambda u\rangle^{-7}.
+  \]
+  The plane kernel is bounded by $a^{-1}$.  Project
+  $s(x+\lambda v)$ onto the plane and integrate the translated
+  profile there.  Changing variables in two dimensions gives
+  \[
+     \int_{A\perp(z-v)}
+       \langle s(x+\lambda v)+s\lambda A\rangle^{-7}\dd^2 A
+       \lesssim |s\lambda|^{-2}.
+  \]
+  Including the outer factor $1/(\pi a)$ leaves the convolution
+  with $i=2$.  It gives the second alternative.  Finally use
+  $\min(1,y^{-2})\leq y^{-\alpha}$ for $y>0$ and
+  $|\lambda|\geq\tau_*/\eps$.
+\end{proof}
+
+\begin{lemma}[A narrow profile on the slower velocity]
+  \label{fluid:gain-slow}
+  \lean{BoltzmannBlowup.Fluid.Gain.loose_convolution,
+    BoltzmannBlowup.Fluid.Gain.scale_le_timeWeight,
+    BoltzmannBlowup.Fluid.Gain.ordered_polynomial_loose,
+    BoltzmannBlowup.Fluid.Gain.ordered_polynomial_envelope}
+  \leanok
+  \uses{fluid:gain-profiles,fluid:gain-order}
+  For $1+b\leq j<3$,
+  \[
+    \int_{\R^3}a^{-1}\widetilde N_j(z)\dd z
+       \lesssim V^{-1}R^{3-j}.
+  \]
+  In particular, for $m>1$ and $q\leq j<3$,
+  \[
+     Q^+_>(V^{-m},\widetilde N_j)+Q^+_>(V^{-m},W)
+        \lesssim k(t)V^{-m}.
+  \]
+\end{lemma}
+
+\textbf{Lean proof (F-C4.4a).}
+The paper uses radial rearrangement near $v$.  Applying (4.2) at
+both $j$ and $j-1$ gives the same power of time throughout the
+displayed range.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:mass,fluid:gain-polynomial}
+  Multiply by $V$.  On $a\geq Z$ we have $V\leq2a$, so the mass
+  at $j$ suffices.  On $a<Z$ use $V\leq2Z$ to obtain
+  \[
+    Va^{-1}\widetilde N_j(z)
+       \leq 2a^{-1}\widetilde N_{j-1}(z)
+       \leq 2\,a^{-j}\mathbf{1}_{\{a\leq R\}}
+                   +2R^{-1}\widetilde N_{j-1}(z).
+  \]
+  Radial integration and the mass at $j-1$ give $O(R^{3-j})$.
+  For $j\geq q$ we have $(3-j)/(1+b)<b$, hence $R^{3-j}\leq k(t)$.
+  Apply the polynomial estimate, using $j=p$ for the narrow part
+  of $W$ and $9/2>3$ for its tail.
+\end{proof}
+
+\begin{lemma}[Combining the spatial weights]
+  \label{fluid:gain-mixed}
+  \lean{BoltzmannBlowup.Fluid.Gain.mixed,
+    BoltzmannBlowup.Fluid.Gain.reduced,
+    BoltzmannBlowup.Fluid.Gain.mixed_product,
+    BoltzmannBlowup.Fluid.Gain.ordered_reduced,
+    BoltzmannBlowup.Fluid.Gain.ordered_mixed,
+    BoltzmannBlowup.Fluid.Gain.mixed_gain}
+  \leanok
+  \uses{fluid:gain-profiles,fluid:gain-order}
+  Put $M_{j,h,\mu}=N_j+B_{h,\mu}$.  Let $q\leq i,j<3$, $h,l>3$,
+  $\mu,\nu\geq0$ and $\beta=\mu+\nu\leq1$.  Then
+  \[
+    Q^+(M_{j,h,\mu},M_{i,l,\nu})
+         \lesssim k(t) B_{d,\beta}
+  \]
+  for all $d\leq\min\{h,l,j+i-3+b(1+b)\}$.
+\end{lemma}
+
+\textbf{Lean form (F-C4.5).}
+The manuscript extracts a spatial exponent $0$ or $b$ from one
+input.  The formalisation allows both inputs to contribute and
+charges the loss of velocity decay to the faster one.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-domination,fluid:plane,fluid:gain-polynomial,
+    fluid:gain-slow}
+  On $|z|\leq|u|$ put $D_{j,h}=\widetilde N_j+V^{-h}$.
+  The inequalities $V\leq2U$, $Z\leq U$ and the uniform bound on
+  $|\lambda|$ give
+  \[
+    \langle x/V\rangle\lesssim (U/V)\langle x/Z\rangle
+      \lesssim (U/V)\langle Z^b(x+\lambda z)\rangle ,
+  \]
+  and the same inequalities with $u,U$ in place of $z,Z$.
+  Removing $\langle x/V\rangle^{-\beta}$ costs at most
+  $C(U/V)^\beta$ and leaves seven spatial powers in each narrow
+  profile.  Consequently the product of the two inputs is at most
+  \[
+    C B_{\beta,\beta}(x,v)
+       D_{j-\beta,h-\beta}(u)D_{i,l}(z).
+  \]
+  For the faster narrow term bound $D_{i,l}(z)$ by $2Z^{-i}$ and
+  apply (4.3) with $\alpha=b$.  This gives the condition
+  $d\leq j+i-3+b(1+b)$ after restoring $V^{-\beta}$.
+  For the faster polynomial term use the estimates for the two
+  types of slower input separately.  This gives $d\leq h$.
+  The reverse ordering gives $d\leq l$ and the same condition on
+  $j+i$.  Add the ordered bounds.
+\end{proof}
+
+\begin{proposition}[The four gain estimates, (4.1)]
+  \label{fluid:gain}
+  \lean{BoltzmannBlowup.Fluid.Gain.gain_spatial,
+    BoltzmannBlowup.Fluid.Gain.gain_derivative,
+    BoltzmannBlowup.Fluid.Gain.gain_envelope,
+    BoltzmannBlowup.Fluid.Gain.gain_short}
+  \leanok
+  \uses{fluid:gain-profiles,fluid:gain-order}
+  Uniformly for $0\leq t\leq T+1$, $t\neq T$,
+  \[
+    \begin{aligned}
+      Q^+(N_p+B_*,W)&\lesssim k(t)B_*,\\
+      Q^+(N_q+B',W)&\lesssim k(t)B',\\
+      Q^+(W,W)&\lesssim k(t)V^{-9/2}.
+    \end{aligned}
+  \]
+  For $0\leq t\leq S<T$,
+  \[
+    Q^+_>(N_p+V^{-11/2},W)\lesssim_S V^{-11/2}.
+  \]
+\end{proposition}
+
+\textbf{Lean form (F-C4.1).}
+Each bound controls the absolute collision integral.  The first
+three use the extended time interval.  The last keeps the speed
+ordering and allows the constant to depend on $S$.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-mixed,fluid:gain-domination,fluid:plane,fluid:gain-slow}
+  Write $W=M_{p,9/2,0}$.  For the first three bounds apply
+  Lemma~\ref{fluid:gain-mixed} with $W$ as the second input and
+  $M_{p,9/2,b}$, $M_{q,7/2,0}$ and $W$ as the respective first inputs.
+  The two limiting exponents satisfy
+  \[
+    2p-3+b(1+b)=37/8>9/2,\qquad
+    p+q-3+b(1+b)=233/64>7/2 .
+  \]
+  On $[0,S]$, $\tau_*$ is bounded below by $\min(1,T-S)>0$.
+  For the faster narrow term use $W(z)\leq2Z^{-p}$ and (4.3)
+  with $\alpha=2$, since $2p-3+2(1+b)>11/2$.  For the polynomial
+  term apply the slower profile estimate with $m=11/2$.
+\end{proof}
+
+\begin{corollary}[The weight on a shorter interval]
+  \label{fluid:gain-short}
+  \lean{BoltzmannBlowup.Fluid.Gain.shortEnvelope,
+    BoltzmannBlowup.Fluid.Gain.short_le_envelope,
+    BoltzmannBlowup.Fluid.Gain.short_gain,
+    BoltzmannBlowup.Fluid.Gain.short_moment}
+  \leanok
+  \uses{fluid:gain-profiles,fluid:gain-order}
+  For $W_*=N_p+V^{-11/2}$ and $0\leq t\leq S<T$,
+  \[
+    Q^+(W_*,W_*)\lesssim_S V^{-11/2},\qquad
+    \int_{\R^3}V^2 W_*\dd v\lesssim_S 1.
+  \]
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:gain,fluid:gain-domination,fluid:mass}
+  Since $W_*\leq W$, the full gain is bounded by
+  $2Q^+_>(W_*,W)$.  The moment integrand equals
+  $N_{p-2}+V^{-7/2}$.  Apply (4.2) and the lower bound on $\tau_*$
+  on the shorter interval.
+\end{proof}

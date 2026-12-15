@@ -1,0 +1,2067 @@
+\chapter{Preparation of the regular solution}
+\label{fluid:prep-section}
+
+The density at the focus will be prescribed by varying the temperature
+of a regular gas. The resulting density change has size $\eps^{3/2}$.
+We need to follow it with an error of order $\eps^2$, uniformly over a
+whole interval of initial temperatures.
+
+Fix $0<b_0<1$. The trajectory
+\[
+  U(t,x)=b_0u(b_0^2t,b_0x)
+\]
+is regular on $[0,S]$ for some $S>T$. We use the pressure $P$ from the
+Riesz transform formula. The input from the preceding chapter is
+\[
+  \partial_t U+(U\cdot\nabla)U+\nabla P=2\Delta U,\qquad
+  \operatorname{div} U=0 .
+\]
+The initial velocity has compact support. Spatial derivatives of the
+fields and of their first time derivatives are bounded in
+$L^2_x\cap L^\infty_x$ on the slab. Time derivatives at endpoints
+are one-sided. Throughout this chapter the constants in the
+approximation may depend on this regular trajectory, $S$ and the
+fixed temperature seed. Write $V=\langle v\rangle=(1+|v|^2)^{1/2}$.
+
+\section{Equilibria and fluctuation estimates}
+
+\begin{lemma}[Maxwellians and their moments]
+  \label{fluid:collision}
+  \lean{BoltzmannBlowup.Fluid.M,
+    BoltzmannBlowup.Fluid.sqrtM,
+    BoltzmannBlowup.Fluid.Thermal.maxwell,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_pos,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_pair,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_collision,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_mass,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_momentum,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_energy,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_energy_flux,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_substitution,
+    BoltzmannBlowup.Fluid.integral_M,
+    BoltzmannBlowup.Fluid.integral_inner_mul_inner_mul_M,
+    BoltzmannBlowup.Fluid.Expansion.integral_norm_sq_mul_M,
+    BoltzmannBlowup.Fluid.Expansion.integral_odd_mul_M}
+  \leanok
+  \uses{fluid:kinetic}
+  Write $M(v)=(2\pi)^{-3/2}e^{-|v|^2/2}$ and $m=\sqrt M$.
+  For $n,\tau>0$ and $w\in\R^3$ the local Maxwellian
+  \[
+    \mathcal M_{n,w,\tau}(v)
+       =n\tau^{-3/2}M\big((v-w)/\sqrt\tau\big)
+  \]
+  is positive and satisfies $Q(\mathcal M,\mathcal M)=0$.
+  Its mass, momentum, kinetic energy and energy flux are
+  \[
+    n,\qquad nw,\qquad \tfrac n2(|w|^2+3\tau),\qquad
+    \tfrac{nw}2(|w|^2+5\tau),
+  \]
+  respectively. In particular $\int M=1$ and
+  $\int v_i v_j M(v)\dd v=\delta_{ij}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:kinetic}
+  The product of the Maxwellians at two velocities is unchanged
+  by a collision since the sum of the squared distances to $w$ is
+  conserved. This gives detailed balance pointwise. Set
+  $v=w+\sqrt\tau\,y$. The integration measure becomes $nM(y)\dd y$.
+  Gaussian integration by parts gives the covariance matrix $I$.
+  The odd terms vanish. In the energy flux the cross term contributes
+  $n\tau\int y(y\cdot w)M(y)\dd y=n\tau w$ in addition to the
+  energy times $w$.
+\end{proof}
+
+\begin{definition}[Fluctuations and spatial derivatives]
+  \label{fluid:prep-fluctuation}
+  \lean{BoltzmannBlowup.Fluid.Regular.gammaTerm,
+    BoltzmannBlowup.Fluid.Regular.Γ,
+    BoltzmannBlowup.Fluid.Regular.Fluctuation,
+    BoltzmannBlowup.Fluid.Energy.symTensor,
+    BoltzmannBlowup.Fluid.Energy.jump,
+    BoltzmannBlowup.Fluid.Expansion.lin,
+    BoltzmannBlowup.Fluid.Spectral.basis,
+    BoltzmannBlowup.Fluid.Spectral.P,
+    BoltzmannBlowup.Fluid.Regular.xDeriv,
+    BoltzmannBlowup.Fluid.Regular.xJet,
+    BoltzmannBlowup.Fluid.Energy.words,
+    BoltzmannBlowup.Fluid.Energy.energy}
+  \leanok
+  \uses{fluid:collision}
+  Use $v,w$ for the incoming velocities and primes for outgoing
+  velocities. Set $\dd\pi=\dd v\dd w\dd\bar\sigma$, with normalised
+  angular measure, and put
+  \[
+    S_{f,g}(v,w)=\tfrac12(f(v)g(w)+g(v)f(w)),\qquad
+    \Gamma(f,g)(v)=\int m(w)(S_{f,g}'-S_{f,g})\dd w\dd\bar\sigma .
+  \]
+  Write $\mathcal L f=-2\Gamma(m,f)$, and let $\Pi$ be the
+  $L^2_v$ projection on $m\,\operatorname{span}(1,v,|v|^2)$.
+  For spatial derivatives $\partial^\alpha$ indexed by ordered words
+  in the three axes, use the norms
+  \[
+    \|f\|_{X_k}^2=\sum_{|\alpha|\le k}
+       \int |\partial^\alpha f(x,v)|^2\dd x\dd v .
+  \]
+  The empty word gives $f$. We write
+  $D_\eps=\partial_t+\eps^{-1}v\cdot\nabla_x$ for differentiation
+  along a free flight.
+\end{definition}
+
+\begin{lemma}[The fluctuation equation]
+  \label{fluid:prep-equation}
+  \lean{BoltzmannBlowup.Fluid.Regular.gamma_physical,
+    BoltzmannBlowup.Fluid.Regular.gamma_expand,
+    BoltzmannBlowup.Fluid.Regular.Mild.physical_flow,
+    BoltzmannBlowup.Fluid.Regular.Mild.fluctuation_flow,
+    BoltzmannBlowup.Fluid.Regular.sqrtM_pair,
+    BoltzmannBlowup.Fluid.Regular.gammaTerm_self,
+    BoltzmannBlowup.Fluid.Regular.integrable_gammaTerm,
+    BoltzmannBlowup.Fluid.Regular.quotient_expand,
+    BoltzmannBlowup.Fluid.Regular.physical_expand}
+  \leanok
+  \uses{fluid:kinetic,fluid:prep-fluctuation}
+  Write $G=mH=M+\eps m g$ with $g$ continuous and bounded.
+  Then the Boltzmann equation along flights takes the two forms
+  \[
+    D_\eps H=\eps^{-2}\Gamma(H,H),\qquad
+    D_\eps g+\eps^{-2}\mathcal L g=\eps^{-1}\Gamma(g,g).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:collision,fluid:prep-fluctuation}
+  Detailed balance gives $m(v')m(w')=m(v)m(w)$, hence
+  $Q(mH,mH)=m\Gamma(H,H)$. All the expanded integrands are bounded
+  in absolute value by a constant times $m(w)$.
+  Substitute $H=m+\eps g$ and use $\Gamma(m,m)=0$.
+\end{proof}
+
+\begin{lemma}[Velocity estimates and absorption]
+  \label{fluid:prep-absorption}
+  \lean{BoltzmannBlowup.Fluid.Energy.SquareBound.gamma,
+    BoltzmannBlowup.Fluid.Thermal.Profile.gamma_basis,
+    BoltzmannBlowup.Fluid.Energy.velocity_absorption,
+    BoltzmannBlowup.Fluid.Energy.before_preserving,
+    BoltzmannBlowup.Fluid.Energy.after_preserving,
+    BoltzmannBlowup.Fluid.Energy.swap_preserving,
+    BoltzmannBlowup.Fluid.Energy.SquareBound.symm_tensor,
+    BoltzmannBlowup.Fluid.Energy.SquareBound.difference,
+    BoltzmannBlowup.Fluid.Energy.gamma_pairing,
+    BoltzmannBlowup.Fluid.LerayEntropy.jump_pairing,
+    BoltzmannBlowup.Fluid.Spectral.jump_basis,
+    BoltzmannBlowup.Fluid.Spectral.basis_orthonormal}
+  \leanok
+  \uses{fluid:prep-fluctuation}
+  For $e,f,g\in L^2_v$ and $c\in\R$ we have
+  \[
+    \|\Gamma(f,g)\|_2\le 2\|f\|_2\|g\|_2,\qquad
+    \Pi\Gamma(f,g)=0 ,
+  \]
+  \[
+    2\big(\langle e,\Gamma(m,e)\rangle+
+          c\langle e,\Gamma(f,g)\rangle\big)
+      \le c^2\|f\|_2^2\|g\|_2^2 .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:collision,fluid:prep-fluctuation}
+  Put $F=S_{f,g}$ and $H=S_{m,e}$. Both the incoming and outgoing
+  pairs push $\dd\pi$ to Lebesgue measure on the velocity pair.
+  Indeed in relative polar coordinates the outgoing direction
+  replaces the incoming one, with the same uniform law.
+  Thus $\|F'\|_{L^2(\pi)}=\|F\|_{L^2(\pi)}\le\|f\|_2\|g\|_2$.
+  The first estimate follows by Cauchy--Schwarz against the unit
+  vector $m(w)$. Exchanging the incoming velocities gives
+  \[
+    \langle e,\Gamma(f,g)\rangle=\int H(F'-F)\dd\pi .
+  \]
+  If $e$ is any of $m$, $mv_i$, $m(|v|^2-3)/\sqrt6$, then $H'=H$.
+  Exchange of the two directions makes the last integral zero.
+  For general $e$ integrate
+  \[
+    2H(H'-H+c(F'-F))
+      =(H'+cF')^2-(H+cF)^2+c^2F^2-(H'+cF'-H)^2 .
+  \]
+  The first two squares have equal integrals.
+\end{proof}
+
+\textbf{Lean route (F-C2.1).}
+The last inequality absorbs a collision source directly in the
+linearised dissipation. We will exhibit the order-one defect of the
+expansion as a sum of such sources. The spectral
+gap
+\[
+  \|(1-\Pi)f\|_2^2\le C\langle f,\mathcal Lf\rangle
+\]
+on the orthogonal complement of the five invariants is proved separately in
+\texttt{Spectral.gap} for the global limit. The comparison in $X_6$ uses
+the direct absorption inequality above. At the end of the chapter
+we give a second proof in $X_2$ using the spectral gap.
+
+\begin{lemma}[The two-derivative bilinear estimate]
+  \label{fluid:prep-h2}
+  \lean{BoltzmannBlowup.Fluid.H2.Core,
+    BoltzmannBlowup.Fluid.H2.Represents,
+    BoltzmannBlowup.Fluid.H2.Represents.weak,
+    BoltzmannBlowup.Fluid.H2.Represents.unique,
+    BoltzmannBlowup.Fluid.H2.Represents.collision,
+    BoltzmannBlowup.Fluid.H2.collision_bound,
+    BoltzmannBlowup.Fluid.H2.pointwise,
+    BoltzmannBlowup.Fluid.H2.fourth,
+    BoltzmannBlowup.Fluid.H2.scalar_product,
+    BoltzmannBlowup.Fluid.H2.Core.product_slices,
+    BoltzmannBlowup.Fluid.H2.Core.product_collision,
+    BoltzmannBlowup.Fluid.H2.Core.product_rule,
+    BoltzmannBlowup.Fluid.H2.Core.estimate,
+    BoltzmannBlowup.Fluid.H2.Core.difference_bound,
+    BoltzmannBlowup.Fluid.H2.collision_limit,
+    BoltzmannBlowup.Fluid.H2.velocity_closed,
+    BoltzmannBlowup.Fluid.H2.identify}
+  \leanok
+  \uses{fluid:prep-absorption}
+  In $X_2=H^2_x L^2_v$, realised as the graph completion of finite
+  sums $u(x)p(v)$ with $u\in C_c^\infty$ and $p$ bounded, continuous
+  and square integrable, the velocity collision satisfies
+  \[
+    \|\Gamma(f,g)\|_{X_2}\le C\|f\|_{X_2}\|g\|_{X_2}.
+  \]
+  The graph components are the weak spatial derivatives of the
+  collision integral.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-absorption}
+  For a spatial test $u$, Fourier inversion and Cauchy--Schwarz
+  against $(1+|\xi|)^{-2}\in L^2_\xi$ bound $\|u\|_\infty$ by its
+  $H^2$ norm. Also $\int |u|^4\le\|u\|_2\|u\|_6^3$ gives the
+  $H^1$ to $L^4$ estimate by Sobolev's inequality.
+  For $|\beta|+|\gamma|\le2$ these bounds yield
+  \[
+    \int |\partial^\beta u|^2|\partial^\gamma w|^2\dd x
+       \le C\|u\|_{H^2}^2\|w\|_{H^2}^2 .
+  \]
+  Use two $L^4$ bounds when both words have length one and an
+  $L^\infty$ bound for an undifferentiated factor otherwise.
+  On the tensor core apply this inequality at fixed incoming
+  velocities and integrate them out. The velocity estimate then
+  controls every term of the product rule. The bilinear difference
+  estimate makes the graphs of the collisions of approximants Cauchy.
+  A common subsequence of the inputs and the resulting collisions
+  converges in $L^2_v$ for almost every $x$. The velocity estimate
+  identifies the zeroth component. Integration by parts against
+  compact tests identifies the other components and gives uniqueness.
+\end{proof}
+
+\subsection{Local evolution in the two-derivative space}
+
+We first give the local theory at the regularity used in the paper.
+Here $X_2=H^2_xL^2_v$ and $\eps>0$ is fixed. The guaranteed lifespan
+depends on $\eps$ and the initial norm. A separate argument below
+controls the whole prescribed interval for the smooth prepared family.
+
+\begin{lemma}[Weak derivative characterisation of the graph]
+  \label{fluid:prep-h2-density}
+  \lean{BoltzmannBlowup.Fluid.H2.Data,
+    BoltzmannBlowup.Fluid.H2.WeakData,
+    BoltzmannBlowup.Fluid.H2.X,
+    BoltzmannBlowup.Fluid.H2.represents_iff,
+    BoltzmannBlowup.Fluid.H2.weak_collision_bound,
+    BoltzmannBlowup.Fluid.H2.range_criterion,
+    BoltzmannBlowup.Fluid.H2.translated_pairing,
+    BoltzmannBlowup.Fluid.H2.WeakData.transfer,
+    BoltzmannBlowup.Fluid.H2.cross_continuous,
+    BoltzmannBlowup.Fluid.H2.cross_test,
+    BoltzmannBlowup.Fluid.H2.WeakData.orthogonal}
+  \leanok
+  \uses{fluid:prep-h2}
+  Write $z=(x,v)$ and let $U=(U_\alpha)_{|\alpha|\le2}$ be a
+  tuple of phase $L^2$ classes. It belongs to the completed graph
+  precisely when, for $|\alpha|<2$ and every smooth compact phase
+  test $\phi$,
+  \[
+    \int U_\alpha\,\partial_{x_i}\phi\dd z
+      =-\int U_{i\alpha}\phi\dd z .
+  \]
+  Thus the preceding collision estimate applies to arbitrary weak
+  Sobolev representatives of the two inputs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-h2}
+  Integration by parts on the core passes to the limit. For the
+  converse take any tuple $W$ orthogonal to the core graphs. By
+  strong continuity of translations in $L^2$, the function
+  \[
+    K(y)=\sum_\alpha\int U_\alpha(z)W_\alpha(z+y)\dd z
+  \]
+  is continuous and bounded. Pair it with a product test
+  $p(x,v)=u(x)q(v)$ with both factors smooth and compactly supported.
+  Change variables to $w=z+y$ and move the spatial derivatives of
+  $U$ onto $p(w-z)$. Reflection cancels the integration by parts
+  sign at each step. This gives
+  \[
+    \int K(y)p(y)\dd y =
+    \int U_{\varnothing}(z)
+      \sum_\alpha\int W_\alpha(w)\partial_x^\alpha p(w-z)
+      \dd w\dd z=0 .
+  \]
+  Cauchy--Schwarz bounds each absolute correlation uniformly in the
+  shift, justifying Fubini for the test and its derivatives. The last
+  sum vanishes because each translated product is a core element.
+  Testing first in $x$ and then in $v$ gives $K=0$. In particular
+  $K(0)=\langle U,W\rangle=0$, so $U$ lies in the closed graph.
+\end{proof}
+
+\begin{lemma}[Evaluation in position]
+  \label{fluid:prep-h2-trace}
+  \lean{BoltzmannBlowup.Fluid.H2.Represents.continuous_slices,
+    BoltzmannBlowup.Fluid.H2.X.trace,
+    BoltzmannBlowup.Fluid.H2.X.trace_unique,
+    BoltzmannBlowup.Fluid.H2.X.trace_bound,
+    BoltzmannBlowup.Fluid.H2.X.trace_continuous,
+    BoltzmannBlowup.Fluid.H2.X.trace_path,
+    BoltzmannBlowup.Fluid.H2.Core.slice,
+    BoltzmannBlowup.Fluid.H2.Core.view_continuous,
+    BoltzmannBlowup.Fluid.H2.Core.view_dist,
+    BoltzmannBlowup.Fluid.H2.X.trace_ae,
+    BoltzmannBlowup.Fluid.H2.X.trace_sub,
+    BoltzmannBlowup.Fluid.H2.Represents.velocity_bound}
+  \leanok
+  \uses{fluid:prep-h2-density}
+  Each $g\in X_2$ determines a unique continuous map
+  $x\mapsto g[x]\in L^2_v$ agreeing almost everywhere with its slices.
+  For an absolute constant $C$,
+  \[
+     \sup_x\|g[x]\|_{L^2_v}\le C\|g\|_{X_2}.
+  \]
+  Evaluation is jointly continuous in $g$ and $x$. In particular
+  a continuous path in $X_2$ has jointly continuous velocity classes
+  in time and position.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-h2,fluid:prep-h2-density}
+  On finite tensor sums integrate the squared scalar evaluation
+  estimate over velocity. Applying it to differences gives uniform
+  convergence in $x$ of the velocity classes along any approximating
+  sequence. Almost everywhere convergence of a subsequence on phase
+  space identifies the slices. Uniqueness follows by continuity, and
+  the uniform difference bound gives joint continuity.
+\end{proof}
+
+\begin{lemma}[Free transport and the collision source]
+  \label{fluid:prep-h2-source}
+  \lean{BoltzmannBlowup.Fluid.H2.X.shift,
+    BoltzmannBlowup.Fluid.H2.X.shift_add,
+    BoltzmannBlowup.Fluid.H2.X.shift_continuous,
+    BoltzmannBlowup.Fluid.H2.X.gamma,
+    BoltzmannBlowup.Fluid.H2.X.background,
+    BoltzmannBlowup.Fluid.H2.equation,
+    BoltzmannBlowup.Fluid.H2.source_rep,
+    BoltzmannBlowup.Fluid.H2.locally_lipschitz,
+    BoltzmannBlowup.Fluid.H2.shear_volume,
+    BoltzmannBlowup.Fluid.H2.WeakData.transport,
+    BoltzmannBlowup.Fluid.H2.X.shift_rep,
+    BoltzmannBlowup.Fluid.H2.linearPhase_bound,
+    BoltzmannBlowup.Fluid.H2.Core.slot_background,
+    BoltzmannBlowup.Fluid.H2.linearData_preserves,
+    BoltzmannBlowup.Fluid.H2.X.background_rep,
+    BoltzmannBlowup.Fluid.H2.X.gamma_rep,
+    BoltzmannBlowup.Fluid.H2.Dynamics.source_lipschitz}
+  \leanok
+  \uses{fluid:prep-fluctuation,fluid:prep-h2-density}
+  The maps $T_r g(x,v)=g(x+rv,v)$ form a strongly continuous
+  group of linear isometries on $X_2$. The source
+  \[
+    N_\eps(g)=2\eps^{-2}\Gamma(m,g)+\eps^{-1}\Gamma(g,g)
+  \]
+  maps $X_2$ to itself and is Lipschitz on each bounded ball.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-absorption,fluid:prep-h2-density}
+  The phase shear preserves volume. Apply it to every graph
+  component and use the inverse shear on tests to preserve the weak
+  derivative equations. Continuity on each phase $L^2$ factor gives
+  strong continuity on the graph. The spatially constant $m$ has
+  unit velocity norm, so $g\mapsto\Gamma(m,g)$ has norm at most
+  two on phase $L^2$. It commutes with all the spatial derivatives
+  on the core and therefore preserves the completed graph.
+  For the quadratic term expand the difference as
+  $\Gamma(f-g,f)+\Gamma(g,f-g)$ and apply the bilinear estimate.
+\end{proof}
+
+\begin{definition}[Continuous mild solution]
+  \label{fluid:prep-h2-mild}
+  \lean{BoltzmannBlowup.Fluid.H2.Dynamics.source,
+    BoltzmannBlowup.Fluid.H2.Dynamics.vector,
+    BoltzmannBlowup.Fluid.H2.Dynamics.material,
+    BoltzmannBlowup.Fluid.H2.Dynamics.Solves,
+    BoltzmannBlowup.Fluid.H2.Dynamics.Mild}
+  \leanok
+  \uses{fluid:prep-h2-source}
+  A mild solution on $I$ is a continuous $g:I\to X_2$ satisfying
+  \[
+    g(t)=T_{(s-t)/\eps}g(s)+
+      \int_s^t T_{(r-t)/\eps}N_\eps(g(r))\dd r
+  \]
+  on every $[s,t]\subset I$. In free coordinates set
+  $w(t)=T_{t/\eps}g(t)$ and
+  $F(t,y)=T_{t/\eps}N_\eps(T_{-t/\eps}y)$.
+\end{definition}
+
+\begin{proposition}[Local existence, uniqueness and continuation]
+  \label{fluid:prep-h2-local}
+  \lean{BoltzmannBlowup.Fluid.H2.Dynamics.solves_iff_mild,
+    BoltzmannBlowup.Fluid.H2.local_existence,
+    BoltzmannBlowup.Fluid.H2.uniqueness,
+    BoltzmannBlowup.Fluid.H2.continuation,
+    BoltzmannBlowup.Fluid.H2.blowup,
+    BoltzmannBlowup.Fluid.H2.Dynamics.vector_continuous,
+    BoltzmannBlowup.Fluid.H2.Dynamics.vector_lipschitz,
+    BoltzmannBlowup.Fluid.H2.Dynamics.vector_bound,
+    BoltzmannBlowup.Fluid.H2.Dynamics.Solves.mild,
+    BoltzmannBlowup.Fluid.H2.Dynamics.Mild.solves,
+    BoltzmannBlowup.Fluid.H2.Dynamics.local_solution,
+    BoltzmannBlowup.Fluid.H2.Dynamics.Solves.unique,
+    BoltzmannBlowup.Fluid.H2.Dynamics.Solves.glue,
+    BoltzmannBlowup.Fluid.H2.Dynamics.Mild.blowup}
+  \leanok
+  \uses{fluid:prep-h2-mild}
+  For each $R\ge0$ there is a $\delta>0$ such that every datum
+  of norm at most $R$ at any time $s$ gives a unique mild solution
+  on $[s,s+\delta]$. If a solution on $[s,b)$ with $s<b$ has no
+  extension to a larger closed interval, then
+  $\|g(t)\|_{X_2}\to\infty$ as $t\uparrow b$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-h2-source,fluid:prep-h2-mild}
+  Apply $T_{t/\eps}$ to the integral equation. The result is
+  equivalent to $w'=F(t,w)$ by the fundamental theorem of calculus,
+  including one-sided derivatives at closed endpoints. The field is
+  jointly continuous. On the ball of radius $R+1$ it has a Lipschitz
+  constant $K$ independent of time and norm at most $K(R+1)$ since
+  $F(t,0)=0$. Picard--Lindelöf gives the common lifespan
+  $\delta=(1+K(R+1))^{-1}$. Uniqueness on any common closed interval
+  follows by taking a ball containing both continuous trajectories.
+  If the norm stays bounded along times approaching $b$, restart at
+  one of these times within $\delta$ of $b$. Uniqueness on the
+  overlap gives the extension.
+\end{proof}
+
+\begin{lemma}[Collision estimate at the positivity constraint]
+  \label{fluid:prep-h2-contact}
+  \lean{BoltzmannBlowup.Fluid.H2.Positive.lower,
+    BoltzmannBlowup.Fluid.H2.Positive.clipped,
+    BoltzmannBlowup.Fluid.H2.Positive.fault,
+    BoltzmannBlowup.Fluid.H2.Positive.contact,
+    BoltzmannBlowup.Fluid.H2.Positive.velocity_reaction,
+    BoltzmannBlowup.Fluid.H2.integrable_term,
+    BoltzmannBlowup.Fluid.H2.gap_bound,
+    BoltzmannBlowup.Fluid.H2.Positive.clip_nonneg,
+    BoltzmannBlowup.Fluid.H2.Positive.clip_contact,
+    BoltzmannBlowup.Fluid.H2.Positive.clip_bound,
+    BoltzmannBlowup.Fluid.H2.Positive.growth}
+  \leanok
+  \uses{fluid:prep-h2-source}
+  For a velocity slice $f$ put $k=\max(f,-m/\eps)$ and $d=f-k$.
+  If $\|f\|_2^2\le B$, then
+  \[
+    2\int d(v)N_\eps(f)(v)\dd v\le C_{\eps,B}\|d\|_2^2.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-absorption,fluid:prep-h2-source}
+  We have $|k|\le |f|$ and $H=m+\eps k\ge0$. The velocity integrals
+  converge absolutely almost everywhere. Detailed balance gives
+  $N_\eps(k)=\eps^{-3}\Gamma(H,H)$. Wherever $d<0$ one has $H=0$,
+  so the loss vanishes and the gain is nonnegative. Thus
+  $dN_\eps(k)\le0$. The velocity bilinear estimate gives
+  $\|N_\eps(f)-N_\eps(k)\|_2\le C\|d\|_2$ with $C$ depending only
+  on $\eps$ and $B$. Pair the difference with $d$.
+\end{proof}
+
+\begin{proposition}[Preservation of physical nonnegativity]
+  \label{fluid:prep-h2-positive}
+  \lean{BoltzmannBlowup.Fluid.H2.Nonnegative,
+    BoltzmannBlowup.Fluid.H2.nonnegative_iff,
+    BoltzmannBlowup.Fluid.H2.preserves_nonnegativity,
+    BoltzmannBlowup.Fluid.H2.nonnegative_slices,
+    BoltzmannBlowup.Fluid.H2.local_nonnegative,
+    BoltzmannBlowup.Fluid.H2.Positive.physical_iff,
+    BoltzmannBlowup.Fluid.H2.Positive.defect_zero,
+    BoltzmannBlowup.Fluid.H2.Positive.defect_continuous,
+    BoltzmannBlowup.Fluid.H2.Positive.defect_min,
+    BoltzmannBlowup.Fluid.H2.Positive.defect_pull,
+    BoltzmannBlowup.Fluid.H2.Positive.phase_reaction,
+    BoltzmannBlowup.Fluid.H2.Positive.material_reaction,
+    BoltzmannBlowup.Fluid.H2.Positive.slope_bound,
+    BoltzmannBlowup.Fluid.H2.Positive.defect_estimate,
+    BoltzmannBlowup.Fluid.H2.Nonnegative.trace}
+  \leanok
+  \uses{fluid:prep-h2-trace,fluid:prep-h2-local,fluid:prep-h2-contact}
+  Let $g$ be a mild solution on $[s,b]$ with
+  $M+\eps m g(s)\ge0$ almost everywhere in phase space.
+  Then for every $t\in[s,b]$ and every $x$,
+  \[
+    M(v)+\eps m(v)g(t)[x](v)\ge0
+    \qquad\text{for almost every }v .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-h2-trace,fluid:prep-h2-local,fluid:prep-h2-contact}
+  Let $P_\eps f=\max(f,-m/\eps)$ on phase space and set
+  $D(f)=\|f-P_\eps f\|_{L^2_{x,v}}^2$. The distance $\sqrt{D(f)}$ is
+  $1$-Lipschitz in phase $L^2$. Both the constraint and the distance are invariant
+  under free transport. The continuous path $g$ is bounded in $X_2$,
+  giving a single bound $B$ on all squared velocity norms. Integrate
+  the preceding estimate in position and use the shear to obtain
+  \[
+     2\langle w(t)-P_\eps w(t),w'(t)\rangle_{L^2_{x,v}}\le C_{\eps,B}D(w(t)).
+  \]
+  At a fixed $t$ the function $r\mapsto\|w(r)-P_\eps w(t)\|_2^2$ majorises
+  $D(w(r))$ and agrees with it at $t$. Its right derivative there
+  is the left hand side of the last inequality. The right-slope
+  form of Grönwall's lemma yields
+  $D(g(t))\le D(g(s))e^{C_{\eps,B}(t-s)}=0$.
+  For each time, the sign condition extends from almost every
+  position to every position by continuity in $L^2_v$ and closedness
+  of the constraint in that space.
+\end{proof}
+
+\textbf{Lean route (F-C2.10).}
+This proof for general $X_2$ solutions controls the
+squared distance to the constraint. The projection enters only in
+phase $L^2$, so the argument never requires two spatial derivatives
+of a clipped function. For the prepared family the construction
+below also gives a strictly positive lower bound on the entire slab.
+
+\section{Transported temperature and exact initial data}
+
+\begin{proposition}[The temperature field]
+  \label{fluid:prep-heat}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Seed,
+    BoltzmannBlowup.Fluid.Thermal.seed_exists,
+    BoltzmannBlowup.Fluid.Thermal.Heat,
+    BoltzmannBlowup.Fluid.Thermal.heat_exists,
+    BoltzmannBlowup.Fluid.Thermal.Advection.heat_gradient,
+    BoltzmannBlowup.Fluid.Thermal.Advection.heat,
+    BoltzmannBlowup.Fluid.Thermal.Advection.response,
+    BoltzmannBlowup.Fluid.Thermal.Advection.source_bound,
+    BoltzmannBlowup.Fluid.Thermal.Advection.damping_small,
+    BoltzmannBlowup.Fluid.Thermal.Advection.contraction,
+    BoltzmannBlowup.Fluid.Thermal.Advection.term_series,
+    BoltzmannBlowup.Fluid.Thermal.Advection.Series.formula,
+    BoltzmannBlowup.Fluid.Thermal.Advection.fixed,
+    BoltzmannBlowup.Fluid.Thermal.Advection.heat_square,
+    BoltzmannBlowup.Fluid.Thermal.Advection.response_square,
+    BoltzmannBlowup.Fluid.Thermal.Advection.heat_derivative,
+    BoltzmannBlowup.Fluid.Thermal.Advection.response_integrated,
+    BoltzmannBlowup.Fluid.Thermal.Advection.driven_component,
+    BoltzmannBlowup.Fluid.Thermal.Advection.driven_equation}
+  \leanok
+  \uses{fluid:pressure,fluid:scale,fluid:collision}
+  Choose a nonnegative, nonzero $\psi\in C_c^\infty(\R^3)$
+  independently of $b_0$. There is a solution
+  \[
+    \partial_t\vartheta+U\cdot\nabla\vartheta=3\Delta\vartheta,
+    \qquad \vartheta(0)=\psi .
+  \]
+  Every spatial derivative of $\vartheta$ and of $\partial_t\vartheta$
+  is continuous on the closed slab and uniformly bounded in
+  $L^2_x\cap L^\infty_x$. The first time derivative commutes with
+  all spatial derivatives.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:pressure,fluid:scale,fluid:collision}
+  Use the Gaussian averages and their time integrals
+  \[
+    R_t f(x)=\int M(y) f(x+\sqrt{6t}\,y)\dd y,\qquad
+    J f(t)=\int_0^t R_{t-s} f(s)\dd s .
+  \]
+  Starting from $f_0(t)=R_t\psi$, put
+  $f_{j+1}=J(-\operatorname{div}(U f_j))$.
+  Integration by parts in $y_i$ gives, for $t>0$,
+  \[
+    \|R_t\partial_i f\|_\infty
+      \le (6t)^{-1/2}\|f\|_\infty\int |y|M(y)\dd y .
+  \]
+  Commute spatial derivatives through the averages and apply this
+  estimate to the outer divergence. At each order $k$ the iteration
+  has norm at most
+  \[
+    C_k\int_0^S r^{-1/2}e^{-\lambda r}\dd r
+  \]
+  in the maximum of the weighted norms
+  $\sup_{t,x}e^{-\lambda t}|\partial^\alpha f|$, $|\alpha|\le k$.
+  Here $C_k$ uses the product rule and the uniform bounds on $U$.
+  Choose $\lambda$ so that this expression is at most $1/2$.
+  The terms are independent of $\lambda$, so the series converges
+  with all its spatial derivatives. Its sum satisfies
+  $\vartheta=R_t\psi+J(-\operatorname{div}(U\vartheta))$.
+
+  In the differentiated source put the derivative of $U$ in $L^2$
+  and the derivative of $\vartheta$ in $L^\infty$. Jensen's inequality
+  and translation invariance give $L^2$ contraction of $R_t$ and hence
+  the spatial $L^2$ bounds. A second use of Gaussian integration by
+  parts gives $\partial_t R_t f=3R_t\Delta f$ for $t>0$.
+  Integrate this identity down to zero, then exchange the two time
+  integrals over the triangle in $J$. The resulting integral equation
+  differentiates up to both endpoints, also after any spatial
+  derivative. Finally
+  $\operatorname{div}(U\vartheta)=U\cdot\nabla\vartheta$.
+\end{proof}
+
+\begin{lemma}[Strict positivity along moving balls]
+  \label{fluid:prep-positive}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Heat.nonnegative,
+    BoltzmannBlowup.Fluid.Thermal.Heat.path,
+    BoltzmannBlowup.Fluid.Thermal.Heat.positive,
+    BoltzmannBlowup.Fluid.Thermal.Positive.comparison,
+    BoltzmannBlowup.Fluid.Thermal.Positive.lower_strict,
+    BoltzmannBlowup.Fluid.Thermal.Positive.lower_far,
+    BoltzmannBlowup.Fluid.Thermal.Positive.bump_fits,
+    BoltzmannBlowup.Fluid.Thermal.Positive.strict_algebra,
+    BoltzmannBlowup.Fluid.Thermal.Positive.interior_strict}
+  \leanok
+  \uses{fluid:prep-heat}
+  We have $\vartheta\ge0$ and $\vartheta(t,x)>0$ for $0<t\le S$.
+  In particular $m_{b_0}=\vartheta(T,0)>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-heat}
+  Write $L=\partial_t+U\cdot\nabla-3\Delta$. For $B\ge\sup|U|^2$
+  the function $-\delta e^t(19+B+|x|^2)$ has strictly negative $L$
+  for every $\delta>0$. A negative minimum of $\vartheta$ minus
+  this barrier would lie in a compact ball at positive time.
+  The time derivative there is nonpositive, the spatial gradient
+  zero and the Laplacian nonnegative, a contradiction. Send
+  $\delta$ to zero.
+
+  Take a ball of radius $r$ centred at $y$ on which $\psi$ is
+  bounded below by a positive constant. For any speed $w$ put
+  \[
+    d=x-y-tw,\quad q=r^2-|d|^2,\quad
+    b=A e^{-Kt}\max(q,0)^2,\quad
+    K=2C+50/r^2,\quad C\ge\sup|U-w|^2 .
+  \]
+  Choose $A>0$ small enough that $b(0)\le\psi$.
+  Any negative value of $\vartheta-b$ would force a negative minimum
+  inside the moving ball, since the closed tube is compact and
+  $\vartheta\ge0$ outside. At this minimum $q>0$ and the smooth
+  interior formula applies. It gives
+  \[
+    \begin{aligned}
+      A^{-1}e^{Kt}Lb
+        &=-Kq^2+36q-24|d|^2-4q(U-w)\cdot d\\
+        &\le -50q^2/r^2+36q-14|d|^2\\
+        &=-\big(50(q-r^2/2)^2+3r^4/2\big)/r^2<0 .
+    \end{aligned}
+  \]
+  This excludes the minimum. The centre $y+tw$ can reach any given
+  $x$ at positive time, and there $b=A r^4e^{-Kt}>0$.
+\end{proof}
+
+\begin{lemma}[Two derivatives of the Maxwellian curve]
+  \label{fluid:prep-curve}
+  \lean{BoltzmannBlowup.Fluid.Expansion.C,
+    BoltzmannBlowup.Fluid.Expansion.lead,
+    BoltzmannBlowup.Fluid.Thermal.Profile.curve,
+    BoltzmannBlowup.Fluid.Thermal.initial,
+    BoltzmannBlowup.Fluid.Thermal.Profile.curve_deriv,
+    BoltzmannBlowup.Fluid.Thermal.Profile.curve_second}
+  \leanok
+  \uses{fluid:collision,fluid:prep-heat}
+  For $|a|\le\sqrt\eps$ put
+  \[
+    \Theta=a\vartheta,\qquad C(v)=\tfrac12(|v|^2-5),\qquad
+    h=v\cdot U+C(v)\Theta,\qquad
+    \mathcal A(z)=\mathcal M_{1-z\Theta,zU,1+z\Theta}.
+  \]
+  Holding $t,x,v$ fixed, we have
+  \[
+    \mathcal A'(0)=Mh,\qquad
+    \mathcal A''(0)=M\big(h^2+\Theta^2/2-|U|^2
+                              -2\Theta v\cdot U-|v|^2\Theta^2\big).
+  \]
+  Our initial datum is $G_{\rm in}=\mathcal A(\eps)|_{t=0}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:collision}
+  Near zero the logarithm of the ratio $\mathcal A(z)/M$ is
+  \[
+    \log(1-z\Theta)-\tfrac32\log(1+z\Theta)
+       +\frac{z(v\cdot U+|v|^2\Theta/2)-z^2|U|^2/2}{1+z\Theta}.
+  \]
+  Its derivative at zero is $h$. Differentiating the exponential
+  a second time adds $h^2$ to the second derivative of this expression.
+\end{proof}
+
+\begin{lemma}[Uniform phase bounds and Taylor remainder]
+  \label{fluid:prep-data}
+  \lean{BoltzmannBlowup.Fluid.Thermal.datum,
+    BoltzmannBlowup.Fluid.Thermal.leading,
+    BoltzmannBlowup.Fluid.Thermal.PositiveData,
+    BoltzmannBlowup.Fluid.Thermal.SmallInitial,
+    BoltzmannBlowup.Fluid.Thermal.prepare,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_data,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.quotient,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.window_exists,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.Window.extension,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.Frame.gaussian,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.Window.positive_data,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.Extension.first,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.parameter_jet,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.Extension.error_jet,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.Extension.small_initial}
+  \leanok
+  \uses{fluid:prep-curve,fluid:prep-fluctuation}
+  Set $d=(G_{\rm in}-M)/(\eps m)$ and $g_0=mh$. For all sufficiently
+  small $\eps>0$, uniformly in $|a|\le\sqrt\eps$,
+  \[
+    G_{\rm in}\ge c e^{-C V^2},\qquad
+    \|d-g_0(0)\|_{X_6}\le C\eps .
+  \]
+  Outside a fixed ball in $x$, $G_{\rm in}=M$. For fixed $\eps$ the
+  fluctuation $d$ is jointly continuous in $a,x,v$ and is Schwartz in
+  $(x,v)$ with all seminorms bounded uniformly in $a$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-curve,fluid:prep-fluctuation}
+  Write $q=za\psi(x)$, $w=zU(0,x)$. Cut these fields off smoothly
+  in $(z,a,x)$, preserving their values for small $|z|$ and $|a|\le1$,
+  so that $|q|\le1/2$ everywhere. This is possible by compact spatial
+  support. The bounded shift $w$ and the lower bounds on $1\pm q$
+  give the lower Gaussian. Completing the square yields
+  \[
+    \frac{\mathcal M_{1-q,w,1+q}(v)}{m(v)}
+     =(1-q)(1+q)^{-3/2}
+       e^{|w|^2/(2(1-q))}
+       m\left(\sqrt{\frac{1-q}{1+q}}\left(v-\frac{2w}{1-q}\right)\right).
+  \]
+  The dilation is bounded away from zero. The change of variables
+  keeping $(z,a,x)$ fixed and making this affine change of $v$ has
+  polynomially bounded derivatives and controls $|v|$ by a constant
+  times one plus the new speed. Subtract $m$ and use a compact cutoff
+  in $(z,a,x)$ equal to one on the required parameter window over
+  the two spatial supports. This gives a joint Schwartz extension
+  $F$ of $(\mathcal A(z)|_{t=0}-M)/m$ there, with the correct zero
+  values outside those supports.
+
+  Now $F(0)=0$ and $\partial_z F(0)=g_0(0)$. Commute the parameter
+  derivative with $\partial^\alpha$ and apply the mean value estimate
+  twice. For $|\alpha|\le6$,
+  \[
+    \big|\partial^\alpha(F(\eps)/\eps-\partial_z F(0))\big|
+       \le C\eps(1+|(x,v)|)^{-4}.
+  \]
+  The square of the weight is integrable in six dimensions.
+\end{proof}
+
+\begin{lemma}[Entropy and weighted preparation]
+  \label{fluid:prep-entropy}
+  \lean{BoltzmannBlowup.Fluid.Thermal.maxwell_entropy_density,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_entropy,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_preparation,
+    BoltzmannBlowup.Fluid.Regular.initialError,
+    BoltzmannBlowup.Fluid.Thermal.entropyDensity_error,
+    BoltzmannBlowup.Fluid.Thermal.entropyDensity_scaled,
+    BoltzmannBlowup.Fluid.Thermal.initial_entropy_integral,
+    BoltzmannBlowup.Fluid.Thermal.initial_entropy_bound,
+    BoltzmannBlowup.Fluid.Thermal.WeightedInitial.phase_eq,
+    BoltzmannBlowup.Fluid.Thermal.WeightedInitial.test_bound,
+    BoltzmannBlowup.Fluid.Thermal.WeightedInitial.thermal_bound}
+  \leanok
+  \uses{fluid:collision,fluid:prep-data}
+  Let $\mathcal H(F)=\int(F\log(F/M)-F+M)\dd x\dd v$.
+  For all sufficiently small $\eps>0$ and $|a|\le\sqrt\eps$,
+  \[
+    \begin{aligned}
+      \left|\eps^{-2}\mathcal H(G_{\rm in})
+          -\tfrac12\int |U(0,x)|^2\dd x\right|
+       &\le C(a^2+\eps|a|),\\
+      \int V^2\left|\eps^{-1}(G_{\rm in}-M)-Mv\cdot U(0,x)\right|
+          \dd x\dd v
+       &\le C(\eps+|a|).
+    \end{aligned}
+  \]
+  Both integrals are absolutely convergent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:collision,fluid:prep-data}
+  For a Maxwellian the velocity integral of the entropy density is
+  \[
+    n\log n-n+1+\tfrac12 n|w|^2+
+         \tfrac32 n(\tau-1-\log\tau).
+  \]
+  This follows by expanding the logarithm and taking the Gaussian
+  moments. Put $q=\eps a\psi(x)$, $n=1-q$, $\tau=1+q$,
+  $w=\eps U(0,x)$. For $|q|\le1/2$ the absolute difference from
+  $|w|^2/2$ is at most $6q^2+|q||w|^2/2$ by the elementary logarithm
+  bounds for $s$ and $1/s$. Integrate in $x$ on the union of the two
+  compact supports. For the second inequality the difference inside
+  the absolute value is $m(d-g_0(0))+a\psi CM$. Apply
+  Cauchy--Schwarz to the first term against $V^2m$ restricted to
+  the same spatial set, then integrate the second term directly.
+\end{proof}
+
+\section{The expansion and its defect}
+
+\begin{lemma}[Stress and heat flux eigenvalues]
+  \label{fluid:prep-modes}
+  \lean{BoltzmannBlowup.Fluid.Expansion.LinearAction,
+    BoltzmannBlowup.Fluid.Expansion.linear_stress,
+    BoltzmannBlowup.Fluid.Expansion.linear_heat,
+    BoltzmannBlowup.Fluid.Expansion.linear_lead,
+    BoltzmannBlowup.Fluid.Expansion.linear_shifted_heat,
+    BoltzmannBlowup.Fluid.Expansion.linear_integrand,
+    BoltzmannBlowup.Fluid.Expansion.LinearAction.of_averages,
+    BoltzmannBlowup.Fluid.Expansion.angular_covariance,
+    BoltzmannBlowup.Fluid.Expansion.angular_stress,
+    BoltzmannBlowup.Fluid.Expansion.angular_heat,
+    BoltzmannBlowup.Fluid.Expansion.partner_stress,
+    BoltzmannBlowup.Fluid.Expansion.partner_heat,
+    BoltzmannBlowup.Fluid.Expansion.gaussian_energy_pair,
+    BoltzmannBlowup.Fluid.Expansion.gaussian_fourth}
+  \leanok
+  \uses{fluid:prep-fluctuation,fluid:prep-curve}
+  Write $r=|v|^2$, $D=v\otimes v-rI/3$ and
+  $\widehat{\mathcal L}p=m^{-1}\mathcal L(mp)$.
+  Then $\widehat{\mathcal L}$ kills the collision invariants
+  $1,v,r$ and
+  \[
+    \widehat{\mathcal L}D=\tfrac12 D,\qquad
+    \widehat{\mathcal L}(Cv)=\tfrac13 Cv .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:collision,fluid:prep-fluctuation,fluid:prep-curve}
+  Detailed balance yields
+  \[
+    \widehat{\mathcal L}p(v)=
+      \int M(w)\big(p(v)+p(w)-p(v')-p(w')\big)\dd w\dd\bar\sigma .
+  \]
+  The conserved quantities give zero pointwise. Write $z=(v+w)/2$
+  and $d=v-w$. In the outgoing pair $z\pm|d|\sigma/2$, odd powers of
+  the direction cancel. Its covariance is $I/3$ by rotational symmetry.
+  For $D$ and $rv$ the angular means of the differences are respectively
+  $D(d)/2$ and $d(d\cdot z)-|d|^2z/3$. The Gaussian mean in $w$ gives
+  $D(v)/2$ and $(r-5)v/3$. Subtract the invariant linear term and
+  divide by two in the latter formula.
+\end{proof}
+
+\begin{proposition}[The first correction]
+  \label{fluid:prep-expansion}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Profile.Point.zeroth_formula,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.g₀,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.first_formula,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.g₁,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.Compatible.first_balance,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.profile_eq,
+    BoltzmannBlowup.Fluid.Expansion.lead_invariant,
+    BoltzmannBlowup.Fluid.Expansion.gamma_lead,
+    BoltzmannBlowup.Fluid.Expansion.linear_quadratic,
+    BoltzmannBlowup.Fluid.Expansion.Jet.Compatible.linear_core,
+    BoltzmannBlowup.Fluid.Expansion.Jet.Compatible.first_balance,
+    BoltzmannBlowup.Fluid.Thermal.Profile.linear_offset}
+  \leanok
+  \uses{fluid:prep-curve,fluid:prep-modes,fluid:prep-equation}
+  Use $(\nabla U)_{ij}=\partial_j U_i$. Define
+  \[
+    \begin{aligned}
+      g_0&=\mathcal A'(0)/m=mh,\\
+      g_1&=\frac{\mathcal A''(0)}{2m}
+        +m\big(P+\Theta^2-2D:\nabla U
+                       +3(1-C)v\cdot\nabla\Theta\big),\\
+      A&=g_0+\eps g_1 .
+    \end{aligned}
+  \]
+  The two singular orders in the fluctuation equation cancel,
+  \[
+    \mathcal L g_0=0,\qquad
+    v\cdot\nabla g_0+\mathcal L g_1=\Gamma(g_0,g_0).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-curve,fluid:prep-modes,fluid:pressure}
+  Put $B=5/4-r/2$. The derivative formula gives
+  \[
+    \frac{g_1}{m}
+      =\frac{h^2}{2}+P-\frac{|U|^2}{2}
+       -2D:\nabla U-\Theta v\cdot U
+       +3(1-C)v\cdot\nabla\Theta+B\Theta^2 .
+  \]
+  Since $h(v)+h(w)$ is invariant, squaring this sum gives
+  $\mathcal L(mh^2/2)=\Gamma(mh,mh)$. This is the quadratic
+  coefficient identity from detailed balance. The pressure, speed,
+  linear mode and $B$ are all in the kernel after multiplication by
+  $m$. The remaining terms have image
+  $-m(D:\nabla U+Cv\cdot\nabla\Theta)$ by the two eigenvalues.
+  This equals $-v\cdot\nabla g_0$ by incompressibility.
+\end{proof}
+
+\begin{lemma}[Conserved moments and fluxes]
+  \label{fluid:prep-flux}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Profile.Point.moments,
+    BoltzmannBlowup.Fluid.Thermal.Profile.gaussian_coord_C,
+    BoltzmannBlowup.Fluid.Thermal.Profile.gaussian_coord_C_sq,
+    BoltzmannBlowup.Fluid.Thermal.maxwell_energy_flux_expansion,
+    BoltzmannBlowup.Fluid.Thermal.Profile.gaussian_mass_flux,
+    BoltzmannBlowup.Fluid.Thermal.Profile.gaussian_tensor,
+    BoltzmannBlowup.Fluid.Thermal.Profile.gaussian_energy_flux,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.first_mass_flux,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.first_momentum_flux,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.first_energy_flux}
+  \leanok
+  \uses{fluid:prep-expansion,fluid:collision}
+  Against $(1,v,r/2)$ the moments of $m g_0$ are
+  $(-\Theta,U,0)$. The corresponding fluxes of $m g_1$ are
+  \[
+    -\Theta U+3\nabla\Theta,\qquad
+    U\otimes U+PI-2\big(\nabla U+(\nabla U)^{\mathsf T}\big),
+    \qquad 0 .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:collision,fluid:prep-expansion}
+  Odd Gaussian moments vanish. The diagonal identities
+  \[
+    \int v_i^2 C M\dd v=0,\qquad
+    \int v_i^2 C^2 M\dd v=5/2
+  \]
+  follow from Gaussian integration by parts, and the mixed entries
+  vanish by reflection. In the momentum flux the terms in $\Theta^2$
+  cancel since $\int v_i^2 B M\dd v=-5/4$.
+  In the fourth moment, pairing the four indices in all three ways
+  gives the convective tensor and the symmetric gradient. The trace
+  terms cancel by the speed correction and $\operatorname{div}U=0$.
+  The energy flux of $\mathcal A(z)$ equals
+  \[
+    \tfrac12(1-z\Theta)zU\big(z^2|U|^2+5(1+z\Theta)\big)
+  \]
+  and has zero quadratic coefficient. The remaining odd correction
+  $3(1-C)v\cdot\nabla\Theta$ contributes zero energy flux as
+  $r/2=C+5/2$.
+\end{proof}
+
+The moment identities and the two fluid equations explain the
+vanishing projection of the leading defect. For the energy argument
+we need a more explicit statement. We give a polynomial whose image
+under the linearised collision is the full leading streaming term.
+
+\begin{lemma}[Polynomial preimages]
+  \label{fluid:prep-polynomial}
+  \lean{BoltzmannBlowup.Fluid.Expansion.linear_inverse_cubic,
+    BoltzmannBlowup.Fluid.Expansion.linear_inverse_quartic,
+    BoltzmannBlowup.Fluid.Thermal.Profile.linear_radial,
+    BoltzmannBlowup.Fluid.Thermal.Profile.factor,
+    BoltzmannBlowup.Fluid.Thermal.Profile.linear_matrix,
+    BoltzmannBlowup.Fluid.Thermal.Profile.linear_quintic,
+    BoltzmannBlowup.Fluid.Expansion.angular_cubic,
+    BoltzmannBlowup.Fluid.Expansion.partner_cubic,
+    BoltzmannBlowup.Fluid.Expansion.linear_cubic,
+    BoltzmannBlowup.Fluid.Expansion.angular_quartic,
+    BoltzmannBlowup.Fluid.Expansion.partner_quartic,
+    BoltzmannBlowup.Fluid.Expansion.linear_quartic,
+    BoltzmannBlowup.Fluid.Thermal.Profile.speed_pair,
+    BoltzmannBlowup.Fluid.Thermal.Profile.factor_eq,
+    BoltzmannBlowup.Fluid.Thermal.Profile.linear_form_quintic}
+  \leanok
+  \uses{fluid:prep-modes,fluid:prep-expansion}
+  Put $\mathcal T_{ijk}=v_i v_j v_k$,
+  $J_{ijk}=\delta_{ij}v_k+\delta_{jk}v_i+\delta_{ik}v_j$ and
+  \[
+    I_3=\tfrac43\mathcal T+\tfrac23 CJ,\qquad
+    I_4=\tfrac{12}{7}(C-1)D,\qquad
+    F=C^2+2B=\tfrac14(r^2-14r+35).
+  \]
+  Then
+  \[
+    \begin{aligned}
+      \widehat{\mathcal L} I_3&=\mathcal T-J,&
+      \widehat{\mathcal L} I_4&=(C-1)D,\\
+      \widehat{\mathcal L}(r^2/2)&=(C-1)r/3-C,&
+      \widehat{\mathcal L}(2Fv)&=Fv.
+    \end{aligned}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:collision,fluid:prep-modes,fluid:prep-expansion}
+  For the cubic and quartic modes the two successive averages give
+  \[
+    \widehat{\mathcal L}\mathcal T=\tfrac34\mathcal T-\tfrac{r+4}{12}J,\qquad
+    \widehat{\mathcal L}((C-1)D)=\tfrac7{12}(C-1)D .
+  \]
+  Combine the cubic formula with $\widehat{\mathcal L}(CJ)=CJ/3$.
+  For the last two computations use $X=r+|w|^2$, $d=v\cdot w$ and
+  \[
+    |v'|^2,\ |w'|^2
+     =\tfrac12\big(X\pm |v-w|\sigma\cdot(v+w)\big).
+  \]
+  The angular mean of the outgoing sum for $r^2/2$ is
+  $(X^2-d^2)/3$, whose Gaussian mean is $(r^2+5r+15)/3$.
+  Subtract it from $(r^2+15)/2$.
+  For $Fv$ the outgoing angular mean is
+  \[
+    \left(\frac{X^2}{8}-\frac{Xd}{12}-\frac{d^2}{12}
+                    -\frac{7X}{3}+\frac{7d}{6}+\frac{35}{4}\right)(v+w).
+  \]
+  Using $\int |w|^4 M(w)\dd w=15$ and
+  $\int |w|^2w_iw_jM(w)\dd w=5\delta_{ij}$ gives $Fv/2$.
+  The incoming mean is $Fv$.
+\end{proof}
+
+\begin{proposition}[Differentiated expansion and microscopic residual]
+  \label{fluid:prep-residual}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Profile.partials,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.residualZero,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.residualOne,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.preimage,
+    BoltzmannBlowup.Fluid.Thermal.Profile.approximation,
+    BoltzmannBlowup.Fluid.Thermal.Profile.equations,
+    BoltzmannBlowup.Fluid.Thermal.Profile.residual,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.Compatible.linear_preimage,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.projection_residualZero,
+    BoltzmannBlowup.Fluid.Thermal.Profile.derivative_coefficients,
+    BoltzmannBlowup.Fluid.Thermal.Profile.derivative_profile,
+    BoltzmannBlowup.Fluid.Thermal.Profile.along_flight,
+    BoltzmannBlowup.Fluid.Thermal.Profile.compatible,
+    BoltzmannBlowup.Fluid.Expansion.Jet.Compatible.drift_trace,
+    BoltzmannBlowup.Fluid.Expansion.Jet.Compatible.linear_second,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.Compatible.second_balance,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.residual_decomposition,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Point.residualZero_basis}
+  \leanok
+  \uses{fluid:prep-equation,fluid:prep-heat,fluid:prep-expansion,
+    fluid:prep-flux,fluid:prep-polynomial,fluid:prep-absorption}
+  The residual of $A$ along each free flight is
+  \[
+    \begin{aligned}
+      D_\eps A+\eps^{-2}\mathcal L A-\eps^{-1}\Gamma(A,A)
+         &=R_0+\eps R_1,\\
+      R_0&=\partial_t g_0+v\cdot\nabla g_1-2\Gamma(g_0,g_1),\\
+      R_1&=\partial_t g_1-\Gamma(g_1,g_1).
+    \end{aligned}
+  \]
+  We have $\Pi R_0=0$. In fact, defining
+  \[
+    E_{ijk}=U_k\partial_jU_i-2\partial_j\partial_k U_i,\qquad
+    N_{ij}=U_i\partial_j\Theta-3\partial_i\partial_j\Theta ,
+  \]
+  the polynomial
+  \[
+    Z= I_3:E+ I_4:(\Theta\nabla U+N)
+        +\tfrac12 r^2\operatorname{tr}N+2\Theta Fv\cdot\nabla\Theta
+  \]
+  satisfies $\partial_tg_0+v\cdot\nabla g_1=\mathcal L(mZ)$.
+  The symbol $:$ denotes full tensor contraction.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:pressure,fluid:prep-heat,fluid:prep-expansion,
+    fluid:prep-polynomial,fluid:prep-absorption}
+  Differentiate the coefficients along $(t,y+tv/\eps)$. In
+  particular for $\partial=\partial_t$ or $v\cdot\nabla$,
+  the product rule gives
+  \[
+    \begin{aligned}
+      \partial g_0/m={}&v\cdot\partial U+C\partial\Theta,\\
+      \partial g_1/m={}&h\partial g_0/m+\partial P-U\cdot\partial U
+             -2\sum_{i,j}v_i v_j\partial\partial_j U_i\\
+        &-(\partial\Theta)v\cdot U-\Theta v\cdot\partial U
+             +3(1-C)v\cdot\nabla\partial\Theta+2B\Theta\partial\Theta .
+    \end{aligned}
+  \]
+  Here incompressibility allowed the trace term to be dropped
+  before differentiation. The first balance cancels the
+  $\eps^{-1}$ term, giving the asserted residual.
+
+  To identify its leading part, use
+  $\operatorname{tr}N=-\partial_t\Theta$. Of the three contractions
+  in $J:E$, one vanishes by differentiated incompressibility.
+  The sum of the other two is
+  \[
+    v\cdot\big((U\cdot\nabla)U-2\Delta U+\nabla(|U|^2/2)\big)
+      =v\cdot\big(-\partial_tU-\nabla P+\nabla(|U|^2/2)\big).
+  \]
+  Collecting the terms in the differentiated formulas now gives
+  \[
+    \begin{aligned}
+      m^{-1}(\partial_tg_0+v\cdot\nabla g_1)
+        ={}&(\mathcal T-J):E+(C-1)D(v):(\Theta\nabla U+N)\\
+         &+\big((C-1)r/3-C\big)\operatorname{tr}N
+                +\Theta Fv\cdot\nabla\Theta .
+    \end{aligned}
+  \]
+  Apply the four polynomial identities. Consequently $R_0=\mathcal L(mZ)-2\Gamma(g_0,g_1)$
+  is a sum of collisions orthogonal to all five invariants.
+\end{proof}
+
+\begin{proposition}[Uniform bounds on the coefficients]
+  \label{fluid:prep-control}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Profile.uniform,
+    BoltzmannBlowup.Fluid.Thermal.corrected_uniform,
+    BoltzmannBlowup.Fluid.Thermal.corrected,
+    BoltzmannBlowup.Fluid.Thermal.Corrected,
+    BoltzmannBlowup.Fluid.Energy.Controlled,
+    BoltzmannBlowup.Fluid.Energy.Approximation,
+    BoltzmannBlowup.Fluid.Expansion.Separated.controlled,
+    BoltzmannBlowup.Fluid.Thermal.Profile.family,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Family.first,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Family.timeFirst,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Family.preimage,
+    BoltzmannBlowup.Fluid.Thermal.Profile.leading_defect,
+    BoltzmannBlowup.Fluid.Thermal.Profile.next_defect,
+    BoltzmannBlowup.Fluid.Thermal.Profile.MicroFamily.projection,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Bounds.equation,
+    BoltzmannBlowup.Fluid.Thermal.Profile.Bounds.slice}
+  \leanok
+  \uses{fluid:prep-residual,fluid:pressure,fluid:prep-heat}
+  Uniformly for $|a|\le1$, $0<\eps\le1$ and $0\le t\le S$, the
+  $X_6$ norms of $g_0,g_1,R_0,R_1$ are bounded, and
+  $\Pi\partial^\alpha R_0=0$ for every spatial word.
+  More precisely one may write
+  \[
+    \begin{aligned}
+      R_0+\eps R_1&=\Gamma(m,f_1)+\Gamma(f_2,f_3)+r_\eps,\\
+      f_1&=-2mZ,\qquad f_2=g_1,\qquad f_3=-2g_0-\eps g_1,\qquad
+      r_\eps=\eps\partial_tg_1 .
+    \end{aligned}
+  \]
+  The $f_i$ are bounded in $X_6$ and $\|r_\eps\|_{X_6}\le C\eps$.
+  Also
+  \[
+    \|A-g_0\|_{X_6}+\sup_x\|A(x,\cdot)-g_0(x,\cdot)\|_{L^2_v}
+       \le C\eps .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-residual,fluid:pressure,fluid:prep-heat,fluid:prep-absorption}
+  Before forming the collisions, each term is a product of a fixed
+  Gaussian times a polynomial in $v$ and a spatial coefficient.
+  Every coefficient is a sum of products of derivatives of $U,P$ and
+  $\vartheta$ with at most one time derivative and bounded powers of
+  $a$. Bound one spatial factor in $L^2$ and the rest in $L^\infty$.
+  All coefficients also have uniform supremum bounds.
+  For collisions of separated terms the spatial factors multiply
+  and the velocity factors are controlled by the velocity estimate.
+  Their projected moments vanish separately, also after spatial
+  differentiation. The decomposition follows by collecting the
+  two collision terms and the remaining time derivative.
+\end{proof}
+
+\section{Uniform energy comparison}
+
+For the evolution we use $X_6$. The extra derivatives permit an
+elementary pointwise bound in $x$ for every factor carrying at most
+half the derivatives. We keep track of a squared norm throughout.
+
+\begin{lemma}[Spatial products in the collision form]
+  \label{fluid:prep-products}
+  \lean{BoltzmannBlowup.Fluid.Energy.RegularSlice.embed,
+    BoltzmannBlowup.Fluid.Energy.Microscopic,
+    BoltzmannBlowup.Fluid.Energy.microscopic_collision,
+    BoltzmannBlowup.Fluid.Energy.collision_chain,
+    BoltzmannBlowup.Fluid.Energy.line_lintegral,
+    BoltzmannBlowup.Fluid.Energy.three_axes,
+    BoltzmannBlowup.Fluid.Energy.gamma_derivative,
+    BoltzmannBlowup.Fluid.Energy.Step.collide,
+    BoltzmannBlowup.Fluid.Energy.Microscopic.scale,
+    BoltzmannBlowup.Fluid.Energy.Microscopic.add,
+    BoltzmannBlowup.Fluid.Energy.SquareBound.microscopic}
+  \leanok
+  \uses{fluid:prep-absorption,fluid:prep-fluctuation}
+  For smooth spatial slices with continuous derivatives and finite
+  $X_6$ energy,
+  \[
+    \sup_x\int |\partial^\beta f(x,v)|^2\dd v
+        \le C\|f\|_{X_6}^2\qquad (|\beta|\le3).
+  \]
+  Call a phase source $q$ microscopic with bound $K$ if
+  $\|q\|_2^2\le4K$ and for all $e\in L^2_{x,v}$ and $c\in\R$,
+  \[
+    2\big(\langle e,\Gamma(m,e)\rangle_{x,v}
+                  +c\langle e,q\rangle_{x,v}\big)\le c^2 K .
+  \]
+  For smooth $f,g$ with bounded continuous spatial derivatives
+  through order six, square integrable in phase and on every velocity
+  slice through that order, each $\partial^\alpha\Gamma(f,g)$,
+  $|\alpha|\le6$, is microscopic with bound
+  $C\|f\|_{X_6}^2\|g\|_{X_6}^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-absorption}
+  In one dimension differentiate $(s-1)u(s)^2$ on $[0,1]$.
+  If $u^2,(u')^2\le F$, this gives $u(0)^2\le3\int_{\R} F$.
+  Apply it in each of the three coordinate directions to the
+  derivatives of $f$, increasing the order available in the majorant
+  by one at each step. Integrating in velocity gives the first claim.
+  For a product term $\Gamma(\partial^\beta f,\partial^\gamma g)$,
+  integrate the velocity absorption inequality in $x$. Its bound is
+  \[
+    \int\|\partial^\beta f(x,\cdot)\|_2^2
+          \|\partial^\gamma g(x,\cdot)\|_2^2\dd x .
+  \]
+  At least one word has length at most three. Use the first claim on
+  that factor. Differentiation under the collision integral follows
+  by domination by a multiple of $m(w)$. The bounds for a scalar
+  multiple and a sum of microscopic sources are $d^2K$ and
+  $2(K_1+K_2)$ respectively, the latter by averaging the estimates
+  with coefficient $2c$. This controls the full product rule.
+  The linear source $\Gamma(m,f)$ has bound $\|f\|_2^2$ since
+  $\|m\|_{L^2_v}=1$.
+\end{proof}
+
+\begin{proposition}[Comparison on every shorter interval]
+  \label{fluid:prep-energy}
+  \lean{BoltzmannBlowup.Fluid.Energy.Comparison,
+    BoltzmannBlowup.Fluid.Energy.comparison,
+    BoltzmannBlowup.Fluid.Energy.ErrorSolution.energy_estimate,
+    BoltzmannBlowup.Fluid.Energy.ErrorSolution.energy_balance,
+    BoltzmannBlowup.Fluid.Energy.difference_equation,
+    BoltzmannBlowup.Fluid.Energy.differentiated_error,
+    BoltzmannBlowup.Fluid.Energy.Evolves.jet,
+    BoltzmannBlowup.Fluid.Energy.microscopic_chain,
+    BoltzmannBlowup.Fluid.Energy.forcing_work,
+    BoltzmannBlowup.Fluid.Energy.forcing_rate,
+    BoltzmannBlowup.Fluid.Energy.Evolves.balance,
+    BoltzmannBlowup.Fluid.Energy.square_follow,
+    BoltzmannBlowup.Fluid.Energy.microSize_le,
+    BoltzmannBlowup.Fluid.Energy.comparison_explicit}
+  \leanok
+  \uses{fluid:prep-equation,fluid:prep-products}
+  Suppose $g$ is a regular solution of the fluctuation equation on
+  $[0,s]$, $s\le S$, with rapid phase decay of every spatial derivative.
+  Compare it to a profile $A$ whose defect is
+  $\Gamma(m,f_1)+\Gamma(f_2,f_3)+r_\eps$. Assume the regularity of
+  the preceding product estimate, uniformly on the slab and with
+  jointly continuous derivatives, for the profile and defect factors.
+  For each spatial word of length at most six let
+  $B_*,K,W,D_0$ respectively bound the squared phase norms of
+  the derivatives of $A$, each $f_i$, $r_\eps$, and $g(0)-A(0)$.
+  Put
+  \[
+    \Delta_*=\eps^2(K+K^2)+W .
+  \]
+  There is a constant $C_*$ depending only on $S,B_*$ such that
+  if $C_*(D_0+\Delta_*)\le1/2$, then for $0\le t\le s$ and $e=g-A$,
+  \[
+    \begin{aligned}
+      \|e(t)\|_{X_6}^2+\sup_x\|e(t,x,\cdot)\|_2^2
+           &\le C_*(D_0+\Delta_*),\\
+      \sup_x\|g(t,x,\cdot)\|_2^2&\le C_* .
+    \end{aligned}
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-equation,fluid:prep-products}
+  Subtract the equations. Writing $\mathcal E(t)=\|e(t)\|_{X_6}^2$,
+  the equation for each spatial derivative $e_\alpha$ is
+  \[
+    D_\eps e_\alpha
+      =2\eps^{-2}\Gamma(m,e_\alpha)+\eps^{-1}q_\alpha
+                                      -\partial^\alpha r_\eps ,
+  \]
+  where $q_\alpha$ is the derivative of
+  \[
+    \Gamma(e,e)+2\Gamma(A,e)
+        -\eps\big(\Gamma(m,f_1)+\Gamma(f_2,f_3)\big).
+  \]
+  To justify this step first integrate the equation on free lines,
+  differentiate in their starting positions and then differentiate
+  the resulting primitive in time. The microscopic bound for
+  $q_\alpha$ is at most
+  \[
+    C\big(\mathcal E^2+B_*\mathcal E+\eps^2(K+K^2)\big).
+  \]
+  Take $c=\eps/2$ in the absorption inequality. Twice the scalar
+  product of $e_\alpha$ with the first two terms of its equation is
+  at most half this bound. The final term costs at most
+  $\|e_\alpha\|_2^2+W$.
+
+  Sum over the words and choose $\lambda$ depending only on $B_*$
+  so that while $\mathcal E\le1$,
+  $\mathcal E'\le\lambda(\mathcal E+\Delta_*)$ in integrated form.
+  More precisely, differentiate the discounted squares
+  $e^{-\lambda t}|e_\alpha(t,y+tv/\eps,v)|^2$ and integrate in
+  $t,y,v$. Cauchy--Schwarz gives integrability of the rates and the
+  free shear preserves phase volume. Thus $\mathcal E$ is continuous
+  and, up to any first crossing of one,
+  \[
+    e^{-\lambda t}\mathcal E(t)
+       \le \mathcal E(0)+t\lambda\Delta_* .
+  \]
+  Since $\mathcal E(0)$ is at most the number of words times $D_0$,
+  the smallness hypothesis excludes such a crossing. Enlarge $C_*$
+  to include the spatial embedding and the bound on $A$.
+\end{proof}
+
+\begin{corollary}[Error relative to the leading mode]
+  \label{fluid:prep-leading}
+  \lean{BoltzmannBlowup.Fluid.Thermal.SmallInitial.comparison,
+    BoltzmannBlowup.Fluid.Thermal.Corrected.compare,
+    BoltzmannBlowup.Fluid.Energy.Approximation.mono,
+    BoltzmannBlowup.Fluid.Thermal.comparisonFactor,
+    BoltzmannBlowup.Fluid.Thermal.comparison_small,
+    BoltzmannBlowup.Fluid.Thermal.leadingFactor}
+  \leanok
+  \uses{fluid:prep-energy,fluid:prep-control,fluid:prep-data}
+  For sufficiently small $\eps>0$, every such solution with initial
+  fluctuation $d$ and $|a|\le\sqrt\eps$ satisfies
+  \[
+    \sup_{0\le t\le s,x}\|g(t,x,\cdot)\|_2^2\le C,\qquad
+    \sup_{0\le t\le s,x}\|g(t,x,\cdot)-g_0(t,x,\cdot)\|_2^2\le C\eps^2 .
+  \]
+  The constants and the threshold for $\eps$ are independent of $s$
+  and $a$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-energy,fluid:prep-control,fluid:prep-data}
+  Denote the squared Taylor error bound per word by $D\eps^2$.
+  Enlarge $K$ so that it also bounds the squared norms of the
+  derivatives of $g_1$ and $\partial_tg_1$ in the comparison.
+  Then $D_0=2(D+K)\eps^2$ and $W=K\eps^2$ suffice. The comparison
+  applies on every restriction of the profile. Add the velocity
+  slice bound for $\eps g_1$ to pass from $A$ to $g_0$.
+\end{proof}
+
+\section{Positive evolution and continuation}
+
+\textbf{Lean route (F-C2.2).}
+For the smooth prepared family at fixed $\eps$ we first solve a truncated integral equation on the
+whole slab. On every initial interval where the truncation is inactive
+we prove smoothness and rapid decay, so the preceding comparison applies.
+A velocity estimate then gives a bound independent of the truncation.
+This order of proof supplies existence, positivity and regularity
+simultaneously for the whole preparation interval.
+
+\begin{lemma}[Truncated evolution in free coordinates]
+  \label{fluid:prep-truncated}
+  \lean{BoltzmannBlowup.Fluid.Regular.DataCore,
+    BoltzmannBlowup.Fluid.Regular.source,
+    BoltzmannBlowup.Fluid.Regular.clip,
+    BoltzmannBlowup.Fluid.Regular.Truncated,
+    BoltzmannBlowup.Fluid.Regular.truncated_solution,
+    BoltzmannBlowup.Fluid.Regular.Truncated.lower,
+    BoltzmannBlowup.Fluid.Regular.Truncated.mild_of_le,
+    BoltzmannBlowup.Fluid.Regular.source_bound,
+    BoltzmannBlowup.Fluid.Regular.source_change,
+    BoltzmannBlowup.Fluid.Regular.continuousOn_source,
+    BoltzmannBlowup.Fluid.Regular.truncatedIntegral_change,
+    BoltzmannBlowup.Fluid.Regular.weighted_fixed_point,
+    BoltzmannBlowup.Fluid.Regular.source_lower,
+    BoltzmannBlowup.Fluid.Regular.Truncated.deriv}
+  \leanok
+  \uses{fluid:prep-equation,fluid:prep-data}
+  Suppose $d$ is a jointly continuous family of uniformly Schwartz
+  phase functions with $m+\eps d>0$, as for the exact datum above.
+  Let $H=G/m$ and use the material variable
+  $Y(t,y,v)=H(t,y+tv/\eps,v)$. For fixed $t,y,v$ denote by
+  \[
+    Y_u=Y(t,y+t(v-u)/\eps,u),\qquad
+    \mathcal S_t(Y)(y,v)=\eps^{-2}\Gamma(Y_\cdot,Y_\cdot)(v)
+  \]
+  the values at the same physical position and the corresponding
+  source. Put $Y_{\rm in}=m+\eps d$ and
+  $\chi_B(r)=\min(B,\max(0,r))$ for $B>0$. There is a continuous
+  solution, jointly in $a,t,y,v$, of
+  \[
+    Y(t)=Y_{\rm in}+\int_0^t\mathcal S_s(\chi_B(Y(s)))\dd s .
+  \]
+  With $\mu=\int m(w)\dd w$ it satisfies
+  \[
+    Y(t,y,v)\ge e^{-(\eps^{-2}B\mu+1)t}Y_{\rm in}(y,v)>0 .
+  \]
+  Thus on any initial interval with $Y\le B$ the true integral
+  equation holds.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-equation,fluid:prep-data}
+  The truncated source has absolute bound $2\eps^{-2}B^2\mu$
+  and Lipschitz constant $L=4\eps^{-2}B\mu$ in the supremum norm.
+  Indeed the truncation is nonexpansive, and differences of the two
+  products cost at most $4B$ times the uniform difference before
+  integration against $m(w)$. Dominated convergence gives continuity.
+  In the supremum norm with factor $e^{-2Lt}$ the integral has
+  Lipschitz constant at most $1/2$. The fixed point therefore
+  depends continuously on all the displayed variables.
+  The gain is nonnegative and the loss is bounded above by
+  $\eps^{-2}B\mu\,\chi_B(Y)$. At any contact with the positive
+  exponential barrier the derivative of $Y$ is strictly larger
+  than that of the barrier, proving the lower estimate.
+\end{proof}
+
+\textbf{Lean route (F-C2.2a).}
+To differentiate along flights we use the partner velocity relative
+to the observed velocity. In these coordinates the outgoing
+displacements depend only on the integration variables. Mixed
+differences of the solution can then be estimated before any
+regularity of the solution has been established.
+
+\begin{lemma}[Smooth phase slices before continuation]
+  \label{fluid:prep-smooth}
+  \lean{BoltzmannBlowup.Fluid.Regular.Mild,
+    BoltzmannBlowup.Fluid.Regular.DifferenceBound,
+    BoltzmannBlowup.Fluid.Regular.SmoothBounds,
+    BoltzmannBlowup.Fluid.Regular.DataCore.material_diffs,
+    BoltzmannBlowup.Fluid.Regular.SmoothBounds.smooth,
+    BoltzmannBlowup.Fluid.Regular.source_relative,
+    BoltzmannBlowup.Fluid.Regular.fibre_translate,
+    BoltzmannBlowup.Fluid.Regular.equilibrium_difference,
+    BoltzmannBlowup.Fluid.Regular.DataCore.start_difference,
+    BoltzmannBlowup.Fluid.Regular.relativeTerm_difference,
+    BoltzmannBlowup.Fluid.Regular.source_difference,
+    BoltzmannBlowup.Fluid.Regular.absorb_bound,
+    BoltzmannBlowup.Fluid.Regular.SmoothBounds.differentiable,
+    BoltzmannBlowup.Fluid.Regular.SmoothBounds.line,
+    BoltzmannBlowup.Fluid.Regular.SmoothBounds.mixed}
+  \leanok
+  \uses{fluid:prep-truncated}
+  On an initial interval where the true equation holds and
+  $|Y|\le B$, all phase derivatives exist and are continuous in
+  $(t,y,v)$. Mixed differences of order $n$ satisfy
+  \[
+    |\Delta_{h_1}\cdots\Delta_{h_n}Y(t,z)|
+       \le C_n\prod_{i=1}^n|h_i|,\qquad |h_i|\le1,
+  \]
+  where $z=(y,v)$ and $\Delta_h Y(z)=Y(z+h)-Y(z)$.
+  The constants are uniform over the family for fixed $\eps,B,S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-truncated,fluid:prep-data}
+  Set $w=v+b$ inside the collision integral and use the translations
+  $\tau_u z=(y-tu/\eps,v+u)$. The integrand apart from $\eps^{-2}$
+  becomes
+  \[
+    m(v+b)\big(Y(t,\tau_{b_+}z)Y(t,\tau_{b_-}z)
+                     -Y(t,z)Y(t,\tau_b z)\big),
+    \qquad b_\pm=(b\pm |b|\sigma)/2 .
+  \]
+  The shifts are independent of $z$. All differences on the Gaussian
+  are bounded by a multiple of $(1+|v+b|)^{-4}$ times the product
+  of the corresponding step lengths. This majorant has a uniform
+  integral in $b$. In the difference product rule a term of order $n$
+  on one copy of $Y$ leaves the other factors undifferentiated.
+  If $D$ bounds the difference for the fixed list of $n$ steps, the
+  source difference is therefore bounded by
+  $K_n(D+\prod |h_i|)$, once all lower orders are known.
+  The initial estimate follows from the mixed mean value bound.
+  Applying an exponential time weight to the integral equation gives
+  the result by induction, starting from the crude bound $2^n B$.
+
+  The first and second difference bounds imply differentiability
+  with a quadratic remainder. Directional difference quotients
+  converge locally uniformly, so the derivative is jointly continuous.
+  Passing to the limit in the next order of the mixed difference
+  bound gives the same family of bounds for each directional derivative.
+  Iteration gives smoothness in phase.
+\end{proof}
+
+\begin{lemma}[Rapid decay of the perturbation]
+  \label{fluid:prep-decay}
+  \lean{BoltzmannBlowup.Fluid.Regular.weighted_source,
+    BoltzmannBlowup.Fluid.Regular.DataCore.material_decay,
+    BoltzmannBlowup.Fluid.Regular.DataCore.fluctuation_regular,
+    BoltzmannBlowup.Fluid.Regular.DataCore.physical_velocity_jets,
+    BoltzmannBlowup.Fluid.Regular.DataCore.physical_decay_jets,
+    BoltzmannBlowup.Fluid.Regular.DataCore.spatial,
+    BoltzmannBlowup.Fluid.Regular.cutWeight_fast,
+    BoltzmannBlowup.Fluid.Regular.cutWeight_other,
+    BoltzmannBlowup.Fluid.Regular.DataCore.quotient_decay,
+    BoltzmannBlowup.Fluid.Regular.DataCore.fluctuation_decay,
+    BoltzmannBlowup.Fluid.Regular.DataCore.physical_decay,
+    BoltzmannBlowup.Fluid.Regular.Rapid.line,
+    BoltzmannBlowup.Fluid.Regular.Rapid.iterated,
+    BoltzmannBlowup.Fluid.Regular.SmoothBounds.xJet_eq}
+  \leanok
+  \uses{fluid:prep-smooth,fluid:prep-equation}
+  On the same interval $g$ is a regular fluctuation as required by
+  the comparison. For every $n,k\ge0$ one has
+  \[
+    \begin{aligned}
+      (1+|(x,v)|)^k|\nabla_{x,v}^n(G-M)|&\le C_{n,k},\\
+      V^k|\nabla_{x,v}^nG|&\le C_{n,k},\\
+      |G-M|&\le C\langle x\rangle^{-1} V^{-8}.
+    \end{aligned}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-smooth,fluid:prep-data,fluid:collision,fluid:prep-equation}
+  Use the truncated weight $W_N(z)=\min((1+|z|)^k,N)$ in free
+  coordinates. Write $z_u=(x-tu/\eps,u)$. In either product of
+  the collision choose the faster factor $u$ and call the other $w$,
+  so $|v|\le2|u|$. Both shears have norm at most $1+S/\eps$, whence
+  \[
+    W_N(z_v)\le C W_N(z_u),\qquad
+    W_N(z_v)\le C(1+|u|)^k W_N(z_w).
+  \]
+  Subtract the equilibrium product using detailed balance. In
+  \[
+    (Y_u-m(u))Y_w + m(u)(Y_w-m(w))
+  \]
+  use the first inequality on the first term and absorb the polynomial
+  of the second inequality in $m(u)$. After integrating the outside
+  Gaussian, the weighted source is bounded by
+  $C\sup_z W_N(z)|Y(t,z)-m(v)|$ independently of $N$.
+  The weighted integral estimate and the initial decay allow
+  $N\to\infty$. Undo the shear to obtain rapid phase decay of
+  $g=(H-m)/\eps$ and $G-M$, and rapid velocity decay of $G$.
+
+  To pass the decay to derivatives, use either weight
+  $W=1+|z|$ or $1+|v|$. Estimate the line derivative along $h$
+  by the difference quotient at step
+  $\big(W(z)^k(1+|h|)\big)^{-1}$ and its quadratic Taylor remainder
+  divided by that step. The decay of order $2k$ controls the quotient
+  after multiplication by $W^k$, and the second difference bound
+  controls the remainder. Iterate in the directions and pass to
+  multilinear operator norms by uniform boundedness. Taking order
+  nine in the phase weight gives the last displayed estimate.
+\end{proof}
+
+\begin{lemma}[Linear growth from a velocity square bound]
+  \label{fluid:prep-growth}
+  \lean{BoltzmannBlowup.Fluid.Regular.gamma_self_linear,
+    BoltzmannBlowup.Fluid.Regular.quotient_square,
+    BoltzmannBlowup.Fluid.Regular.Mild.linear_source,
+    BoltzmannBlowup.Fluid.Regular.Mild.bound_of_energy,
+    BoltzmannBlowup.lintegral_postW_radial,
+    BoltzmannBlowup.Fluid.Regular.growthRate,
+    BoltzmannBlowup.Fluid.Regular.integral_exp_bound}
+  \leanok
+  \uses{fluid:prep-fluctuation,fluid:prep-truncated}
+  If $f$ is bounded, continuous and square integrable, then
+  \[
+    |\Gamma(f,f)(v)|\le\|f\|_\infty(2+5\|f\|_2^2).
+  \]
+  In particular if $\sup_{t,x}\int g^2\dd v\le C$ on the interval of
+  the true equation and $|Y_{\rm in}|\le D_*$, then
+  \[
+    |Y|\le2D_*e^{2L_* S},\qquad
+    L_*=\eps^{-2}\big(2+5(2+2\eps^2 C)\big).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:kinetic,fluid:collision,fluid:prep-truncated}
+  One of $|v'-v|,|w'-v|$ is at least $|v-w|/2$.
+  Bound the other factor in the gain by $\|f\|_\infty$.
+  Use $m(w)|f(z)|\le M(w)+f(z)^2$ on the farther velocity $z$.
+  The radial change of variables for the outgoing partner gives
+  \[
+    \int_{|v-w|\le2|w'-v|} f(w')^2\dd w\dd\bar\sigma
+      =\int f(z)^2\left(\frac2b\int_b^{2b}\dd r\right)\dd z
+      \le 2\|f\|_2^2,\qquad b=|z-v| .
+  \]
+  The centre $z=v$ is negligible. Reversing the angle gives the
+  other estimate. The loss contributes at most
+  $\|f\|_\infty(1+\|f\|_2^2)$, giving the stated constants.
+  Since $H=m+\eps g$, its velocity square integral is at most
+  $2+2\eps^2 C$. Apply the linear bound in the integral equation with
+  weight $e^{-2L_*t}$ and absorb half the weighted supremum.
+\end{proof}
+
+\begin{proposition}[Removal of the truncation]
+  \label{fluid:prep-continuation}
+  \lean{BoltzmannBlowup.Fluid.Regular.UniformControl,
+    BoltzmannBlowup.Fluid.Regular.DataCore.evolution,
+    BoltzmannBlowup.Fluid.Regular.Truncated.unclip,
+    BoltzmannBlowup.Fluid.Thermal.Corrected.uniform,
+    BoltzmannBlowup.Fluid.Regular.DataCore.start_bound,
+    BoltzmannBlowup.Fluid.Regular.Truncated.time_change,
+    BoltzmannBlowup.Fluid.Regular.Evolution.initial,
+    BoltzmannBlowup.Fluid.Thermal.PositiveData.core}
+  \leanok
+  \uses{fluid:prep-leading,fluid:prep-truncated,fluid:prep-decay,fluid:prep-growth}
+  For all sufficiently small $\eps>0$ there is a common finite
+  $B$ such that the truncated family solves the true equation on
+  all of $[0,S]$, for every $|a|\le\sqrt\eps$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-leading,fluid:prep-truncated,fluid:prep-decay,fluid:prep-growth}
+  Take the constants of the comparison and the initial bound,
+  then $B=2D_* e^{2L_*S}+D_*+1$.
+  On every initial interval with $Y\le B$ the regularity and decay
+  proved above justify the comparison, so the velocity square bound
+  holds there. Linear growth improves the endpoint estimate to
+  $Y\le B-1$. The truncated equation has a uniform time Lipschitz
+  bound $2\eps^{-2}B^2\mu$ at each material point. Thus a fixed
+  positive increment in time preserves $Y\le B$, up to the right
+  endpoint. Starting at time zero this covers the slab.
+\end{proof}
+
+\begin{proposition}[Regularity, Gaussian bounds and dependence on the parameter]
+  \label{fluid:prep-family}
+  \lean{BoltzmannBlowup.Fluid.Thermal.RegularGas,
+    BoltzmannBlowup.Fluid.Thermal.PositiveData.regularGas,
+    BoltzmannBlowup.Fluid.Regular.RegularFamily,
+    BoltzmannBlowup.Fluid.Regular.RegularFamily.phase_dependence,
+    BoltzmannBlowup.Fluid.Thermal.RegularGas.dependence_real,
+    BoltzmannBlowup.Fluid.Regular.Evolution.physical_bounds,
+    BoltzmannBlowup.Fluid.Thermal.PositiveData.gaussian,
+    BoltzmannBlowup.Fluid.thermalTail,
+    BoltzmannBlowup.Fluid.Thermal.gaussian_tail,
+    BoltzmannBlowup.Fluid.Regular.VelocityField.average,
+    BoltzmannBlowup.Fluid.Regular.FlowFamily.phase,
+    BoltzmannBlowup.Fluid.Regular.FlowFamily.time,
+    BoltzmannBlowup.Fluid.Regular.Characteristic.time,
+    BoltzmannBlowup.Fluid.Regular.Characteristic.jet_rule,
+    BoltzmannBlowup.Fluid.Regular.Characteristic.smooth,
+    BoltzmannBlowup.Fluid.Regular.Sample.smooth_of_core,
+    BoltzmannBlowup.Fluid.Regular.Evolution.dependence_all}
+  \leanok
+  \uses{fluid:prep-continuation,fluid:prep-decay,fluid:prep-data}
+  For fixed sufficiently small $\eps>0$ the resulting $G_a$ are
+  smooth in $(t,x,v)$ up to both time endpoints and satisfy
+  \[
+    0<c e^{-C V^2}\le G_a(t,x,v)\le C m(v),\qquad
+    |G_a-M|\le C\langle x\rangle^{-1}V^{-8}.
+  \]
+  All the phase derivative bounds hold on the full slab, uniformly
+  in $a$. At every $a$ in the parameter interval, as $b\to a$ within
+  that interval,
+  \[
+    \sup_{t,x,v}(1+|(x,v)|)^k |G_b-G_a|\longrightarrow0
+    \qquad(k\ge0).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-continuation,fluid:prep-truncated,fluid:prep-decay,fluid:prep-data}
+  Multiply the characteristic estimates by $m$. The lower Gaussian
+  loses only a fixed exponential factor on the slab. Decreasing a
+  positive constant $c$ if necessary gives the convenient common
+  lower bound $cM(v)\exp(-|v|^2/c)$, also valid for temperatures
+  below one.
+
+  For joint smoothness first recover the time derivative at fixed
+  position by undoing the characteristic displacement,
+  \[
+    \partial_t G=\eps^{-2}Q(G,G)-\eps^{-1}v\cdot\nabla_x G .
+  \]
+  The expressions generated by phase derivatives, sums, coordinate
+  multipliers in $v$ and collision integrals remain continuous with
+  rapid velocity decay. In relative velocity variables each factor is
+  translated, and the phase derivative rule for the integral follows
+  from rapid decay. Integrate the time equation first to apply the
+  phase derivatives to its primitive. This gives a time derivative
+  in the same class for every phase derivative, hence by iteration
+  joint smoothness through the endpoints.
+
+  On compact phase sets the joint continuity furnished by the fixed
+  point gives uniform parameter continuity. Outside those sets the
+  rapid decay of $G_b-M$ and $G_a-M$ controls every prescribed
+  weight by choosing a higher order. Real exponents are covered
+  by rounding up.
+\end{proof}
+
+\section{The approximation and the two density signs}
+
+\begin{theorem}[Uniform approximation, estimate (2.1)]
+  \label{fluid:approx}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Prepared,
+    BoltzmannBlowup.Fluid.Thermal.approximate,
+    BoltzmannBlowup.Fluid.Thermal.Prepared.bounds,
+    BoltzmannBlowup.Fluid.Thermal.Prepared.uniform,
+    BoltzmannBlowup.Fluid.Thermal.exact_evolution,
+    BoltzmannBlowup.Fluid.Thermal.ExactData.reconstruct,
+    BoltzmannBlowup.Fluid.Expansion.moment_comparison,
+    BoltzmannBlowup.Fluid.Thermal.thermal_moment_bound}
+  \leanok
+  \uses{fluid:prep-family,fluid:prep-leading,fluid:prep-flux,fluid:prep-entropy}
+  With $\Theta=a\vartheta$, there is $C_{b_0}>0$ such that for
+  each sufficiently small $\eps>0$ there exists a regular family
+  $G_a$ on $[0,S]$ with the exact local Maxwellian data
+  $G_a(0)=\mathcal A(\eps)|_{t=0}$ satisfying, uniformly for
+  $|a|\le\sqrt\eps$,
+  \[
+    \|J_{G_a}-U\|_\infty
+      +\eps^{-1}\|\rho_{G_a}-1+\eps\Theta\|_\infty
+       \le C_{b_0}\eps .
+  \]
+  Both suprema range over the entire slab. Here
+  $J_G=\eps^{-1}\int vG\dd v$ is the full current.
+  The entropy and initial weighted error estimates hold for the same
+  family.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-family,fluid:prep-leading,fluid:prep-flux,fluid:prep-entropy}
+  For $b=g-g_0$ the first two moment identities give
+  \[
+    J_G-U=\int vm b\dd v,\qquad
+    \rho_G-1+\eps\Theta=\eps\int m b\dd v .
+  \]
+  The $L^2_v$ norms of $|v|m$ and $m$ are $\sqrt3$ and one.
+  Cauchy--Schwarz therefore bounds the sum of the two pointwise
+  errors, with the density error divided by $\eps$, by $C\eps$.
+  Taking the suprema separately costs at most a factor of two.
+  The identity $M+\eps m d=G_{\rm in}$ transfers both preparation
+  estimates.
+\end{proof}
+
+\begin{theorem}[Background for the perturbation]
+  \label{fluid:background}
+  \lean{BoltzmannBlowup.Fluid.Regular.Background,
+    BoltzmannBlowup.Fluid.Thermal.background,
+    BoltzmannBlowup.Fluid.Regular.RegularFamily.initial,
+    BoltzmannBlowup.Fluid.Regular.RegularFamily.classical,
+    BoltzmannBlowup.Fluid.Regular.RegularFamily.smooth_through,
+    BoltzmannBlowup.Fluid.Thermal.Prepared.support,
+    BoltzmannBlowup.Fluid.Thermal.Prepared.straddle,
+    BoltzmannBlowup.Fluid.Thermal.RegularGas.toRegularFamily,
+    BoltzmannBlowup.Fluid.Regular.RegularFamily.gaussian_lower,
+    BoltzmannBlowup.Fluid.Regular.gaussian_integrals}
+  \leanok
+  \uses{fluid:scale,fluid:pressure,fluid:prep-heat,fluid:prep-positive,
+    fluid:prep-family,fluid:approx}
+  Fix $0<T<S$ and $\delta>0$. For the viscosity-two trajectory $U$
+  on $[0,S]$ and the independently chosen seed $\psi$ there exist a
+  transported temperature $\vartheta$ and, for every sufficiently small
+  $\eps>0$, a family $G_a$ as in estimate (2.1), smooth through $T$.
+  It satisfies the Gaussian, phase decay and continuity bounds above,
+  in particular the estimates of (2.2). All $G_a(0)-M$ vanish outside
+  a common ball in space. The entropy error, the weighted initial
+  error, $\|\rho_{G_a}-1\|_\infty$ and $\|J_{G_a}-U\|_\infty$ are
+  each at most $\delta$. At the focus we have
+  \[
+    \rho_{G_{-\sqrt\eps}}(T,0)>1>\rho_{G_{\sqrt\eps}}(T,0).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-positive,fluid:prep-data,fluid:prep-entropy,
+    fluid:prep-family,fluid:approx}
+  At either endpoint the leading density displacement has magnitude
+  $\eps\sqrt\eps\,m_{b_0}$. The density error is at most $C\eps^2$.
+  Take $\eps$ so small that $C\sqrt\eps<m_{b_0}$. This gives the two
+  strict signs. Throughout the interval of parameters the density
+  deviation is at most $C\eps^2+\eps^{3/2}\|\vartheta\|_\infty$.
+  The other bounds tend to zero uniformly since $a^2\le\eps$.
+  The support claim follows from the two compact initial supports.
+  The Gaussian upper bound implies absolute convergence of the mass,
+  momentum and gain integrals. Restriction of the smooth solution
+  on $[0,S]$ gives a classical solution extending through $T$.
+\end{proof}
+
+\textbf{Alternative preparation (F-C2.3).}
+The main construction uses the transported temperature and the exact
+Maxwellian curve. A separate proof gives the background required by
+the perturbation step with a stationary temperature profile.
+
+\begin{proposition}[A quadratic alternative]
+  \label{fluid:prep-quadratic}
+  \lean{BoltzmannBlowup.Fluid.Regular.quadratic_background,
+    BoltzmannBlowup.Fluid.Expansion.approximation,
+    BoltzmannBlowup.Fluid.Regular.SignedMoments,
+    BoltzmannBlowup.Fluid.Regular.ApproximateData.moments,
+    BoltzmannBlowup.Fluid.Expansion.datum_lower,
+    BoltzmannBlowup.Fluid.Expansion.cutoff,
+    BoltzmannBlowup.Fluid.Expansion.cutoff_gradient,
+    BoltzmannBlowup.Fluid.Expansion.cutoff_hessian,
+    BoltzmannBlowup.Fluid.Expansion.separated_thermal,
+    BoltzmannBlowup.Fluid.Expansion.controlled_equation,
+    BoltzmannBlowup.Fluid.Regular.eventually_accurate,
+    BoltzmannBlowup.Fluid.Regular.ApproximateData.evolution,
+    BoltzmannBlowup.Fluid.Regular.SignedMoments.above,
+    BoltzmannBlowup.Fluid.Regular.scaled_entropy_error,
+    BoltzmannBlowup.Fluid.Regular.SignedMoments.below,
+    BoltzmannBlowup.Fluid.Regular.SeedBounds.eventually_initial}
+  \leanok
+  \uses{fluid:scale,fluid:pressure,fluid:prep-energy,
+    fluid:prep-truncated,fluid:prep-decay,fluid:prep-growth}
+  For the same $T,S,U,\delta$ one can also obtain the regularity,
+  support and four $\delta$ bounds of the background theorem with
+  $G_a\ge cM$ on the slab and both endpoint density displacements
+  at least $\eps\sqrt\eps/2$ in their respective directions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-energy,fluid:prep-truncated,fluid:prep-decay,
+    fluid:prep-growth,fluid:prep-modes}
+  Take $\Theta=a\psi_R$ with $\psi_R(x)=\chi(x/R^2)$ for a unit
+  plateau bump $\chi$ and $R\ge1$. Use
+  $G_{\rm in}=M(1+\eps h+\eps^2h^2)\ge3M/4$ with $h$ evaluated at
+  time zero. Drop the invariant $B\Theta^2$ from $g_1$.
+  The linear thermal remainder now involves $U_i\partial_j\psi_R$
+  and $\partial_i\partial_j\psi_R$. Their spatial Sobolev norms are
+  $O(R^{-1})$ by dilation, using the $L^2$ bounds on the spatial
+  derivatives of $U$ in the first product. The quadratic thermal remainder
+  is $O_R(a^2)$. Thus the squared remainder bound can be taken to be
+  $K_R\eps^2+\eta a^2$ for any $\eta>0$ by first enlarging $R$.
+  The profile bound in the comparison is independent of $R$ once
+  $\eps$ is sufficiently small for that radius. Choose $\eta$ small
+  compared with the resulting comparison constant, then $R$, then
+  $\eps$. This gives
+  \[
+    \|J_G-U\|_\infty\le\sqrt\eps/2,\qquad
+    \|\rho_G-1+\eps a\psi_R\|_\infty\le\eps\sqrt\eps/2 .
+  \]
+  The signs follow from $\psi_R(0)=1$. The characteristic lower
+  estimate preserves a positive multiple of $M$. A cubic remainder
+  estimate for the scalar entropy and Gaussian integration on the
+  compact spatial support give both initial bounds.
+\end{proof}
+
+\section{The spectral-gap proof in the two-derivative norm}
+
+Here is a second proof of (2.1) with the spatial norms and
+differential inequality of the manuscript. Write $X=X_2$ and
+$m=\sqrt M$. The gap used here is established in the chapter on
+the global limit by an argument involving only the velocity operator.
+
+\begin{lemma}[The velocity form and orthogonal projection]
+  \label{fluid:prep-gap-velocity}
+  \lean{BoltzmannBlowup.Fluid.GapEnergy.velocity_pair,
+    BoltzmannBlowup.Fluid.GapEnergy.projection_eq,
+    BoltzmannBlowup.Fluid.GapEnergy.linearised,
+    BoltzmannBlowup.Fluid.GapEnergy.linearised_zero_iff,
+    BoltzmannBlowup.Fluid.GapEnergy.spectral_gap,
+    BoltzmannBlowup.Fluid.GapEnergy.projection_iff,
+    BoltzmannBlowup.Fluid.GapEnergy.projection_sum,
+    BoltzmannBlowup.Fluid.GapEnergy.velocity_form,
+    BoltzmannBlowup.Fluid.GapEnergy.velocity_kernel,
+    BoltzmannBlowup.Fluid.GapEnergy.velocity_gap,
+    BoltzmannBlowup.Fluid.GapEnergy.operator_symm,
+    BoltzmannBlowup.Fluid.GapEnergy.operator_norm,
+    BoltzmannBlowup.Fluid.GapEnergy.inner_gap}
+  \leanok
+  \uses{fluid:prep-absorption,fluid:global-gap}
+  On velocity $L^2$, the operator $\mathcal L$ is bounded, symmetric
+  and nonnegative, with kernel $m\,\operatorname{span}(1,v,|v|^2)$.
+  Write $Jf$ for the increment of $m(w)f(v)+m(v)f(w)$ in a collision.
+  For some $c>0$,
+  \[
+    \langle g,\mathcal Lf\rangle
+      =\tfrac14\int Jg\,Jf\dd\pi,\qquad
+    c\|f-\Pi f\|_2^2\le\langle f,\mathcal Lf\rangle .
+  \]
+  The integral formula for $\Pi$ gives the orthogonal projection
+  onto this kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-absorption,fluid:global-gap}
+  The symmetric tensor $S_{m,f}$ is half the pair sum in the
+  definition of $Jf$. Exchange incoming and outgoing directions
+  in the pairing for $\Gamma(m,f)$ and average the two expressions.
+  The factor $-2$ in $\mathcal L$ gives the stated $1/4$.
+  The velocity bilinear bound gives $\|\mathcal L\|\le4$.
+  Project by summing the coefficients of the five orthonormal
+  Gaussian modes. Their pair sums are invariant, and the difference
+  from the projected function pairs to zero with each mode.
+  The jump gap gives $c=1/(4K)$ if $K$ is the constant in the
+  bound by $\int |Jf|^2\dd\pi$.
+\end{proof}
+
+\begin{lemma}[The gap on the weak derivative graph]
+  \label{fluid:prep-gap-space}
+  \lean{BoltzmannBlowup.Fluid.GapEnergy.projector,
+    BoltzmannBlowup.Fluid.GapEnergy.projector_slot,
+    BoltzmannBlowup.Fluid.GapEnergy.projector_eq,
+    BoltzmannBlowup.Fluid.GapEnergy.projector_gamma,
+    BoltzmannBlowup.Fluid.GapEnergy.Gap.hilbert,
+    BoltzmannBlowup.Fluid.GapEnergy.error_norms,
+    BoltzmannBlowup.Fluid.GapEnergy.phaseProject_symm,
+    BoltzmannBlowup.Fluid.GapEnergy.projectData,
+    BoltzmannBlowup.Fluid.GapEnergy.projection_mem,
+    BoltzmannBlowup.Fluid.GapEnergy.projector_symm,
+    BoltzmannBlowup.Fluid.GapEnergy.projector_eq_self_iff,
+    BoltzmannBlowup.Fluid.GapEnergy.Gap.phase,
+    BoltzmannBlowup.Fluid.GapEnergy.Lines.weak,
+    BoltzmannBlowup.Fluid.GapEnergy.derivatives_represents,
+    BoltzmannBlowup.Fluid.GapEnergy.micro_represents}
+  \leanok
+  \uses{fluid:prep-gap-velocity,fluid:prep-h2-density,fluid:prep-h2-source}
+  On $X$, velocity projection is the orthogonal projection onto
+  $\ker\mathcal L$. It acts on each of the thirteen weak derivative
+  components by the same velocity formula, and
+  \[
+    \Pi\Gamma(f,g)=0,\qquad
+    c\|(1-\Pi)e\|_X^2\le\langle e,\mathcal Le\rangle_X .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-gap-velocity,fluid:prep-h2-density,fluid:prep-h2-source}
+  Integrate the velocity projection identity in $x$. The resulting
+  symmetric contraction sends $u(x)q(v)$ to $u(x)(\Pi q)(v)$.
+  It preserves the tensor core and commutes there with every spatial
+  derivative, hence preserves the closed graph. Cancellation for the
+  collision follows from the five velocity pairings almost everywhere
+  in $x$. Integrating the velocity gap and adding the components
+  shows that every vector in the kernel is fixed by the projection.
+  The converse follows from $J\Pi q=0$. For classical representatives
+  integration by parts in each coordinate identifies the spatial
+  derivatives in this graph. Differentiation against the integrable
+  Gaussian modes commutes with each such derivative.
+\end{proof}
+
+\begin{lemma}[Differentiation of the energy on free flights]
+  \label{fluid:prep-gap-rate}
+  \lean{BoltzmannBlowup.Fluid.GapEnergy.lower_square,
+    BoltzmannBlowup.Fluid.GapEnergy.continuous_pair,
+    BoltzmannBlowup.Fluid.GapEnergy.derivative_square,
+    BoltzmannBlowup.Fluid.GapEnergy.derivative_E,
+    BoltzmannBlowup.Fluid.Energy.Evolves.jet,
+    BoltzmannBlowup.Fluid.Energy.Evolves.balance,
+    BoltzmannBlowup.Fluid.Energy.rate_integrableOn,
+    BoltzmannBlowup.Fluid.Regular.derivWithin_timeIntegral}
+  \leanok
+  \uses{fluid:prep-equation,fluid:prep-h2-source}
+  Let $D_\eps f=q$ along characteristics, with $f,q$ bounded and
+  jointly continuous and uniformly bounded in phase $L^2$.
+  At every time, with one-sided derivatives at the endpoints,
+  \[
+    \frac{\dd}{\dd t}\|f(t)\|_2^2=2\langle f(t),q(t)\rangle .
+  \]
+  The identity sums over the differentiated equations through
+  spatial order two.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-equation,fluid:prep-h2-source}
+  The free shear preserves phase volume. Integration along it gives
+  $F(t)=F(0)+2\int_0^t I(s)\dd s$ for $F=\|f\|_2^2$ and
+  $I=\langle f,q\rangle$. Absolute integrability follows from the
+  uniform phase bounds, so $F$ is continuous.
+  For each scalar $b$, the integral
+  \[
+    F+2b I+b^2\|q\|_2^2=\|f+bq\|_2^2
+  \]
+  is lower semicontinuous by truncating the integrand by its value
+  at the reference time and applying dominated convergence.
+  Taking $b$ and $-b$ and using $\|q\|_2^2\le B$ bounds both
+  deviations of $I$ in the limit by $|b|B/2$.
+  Let $b\to0$ and apply the fundamental theorem of calculus.
+\end{proof}
+
+\begin{proposition}[The differential inequality of Section 2.2]
+  \label{fluid:prep-gap-estimate}
+  \lean{BoltzmannBlowup.Fluid.GapEnergy.E,
+    BoltzmannBlowup.Fluid.GapEnergy.Z,
+    BoltzmannBlowup.Fluid.GapEnergy.Differential,
+    BoltzmannBlowup.Fluid.GapEnergy.thermal_differential,
+    BoltzmannBlowup.Fluid.GapEnergy.Differential.interior,
+    BoltzmannBlowup.Fluid.GapEnergy.Differential.small,
+    BoltzmannBlowup.Fluid.GapEnergy.thermal_bounds,
+    BoltzmannBlowup.Fluid.GapEnergy.ThermalBounds.norms,
+    BoltzmannBlowup.Fluid.GapEnergy.Profile.difference,
+    BoltzmannBlowup.Fluid.GapEnergy.Profile.chain,
+    BoltzmannBlowup.Fluid.GapEnergy.Profile.derivative,
+    BoltzmannBlowup.Fluid.GapEnergy.collision_jets,
+    BoltzmannBlowup.Fluid.GapEnergy.CollisionJets.pair_bound,
+    BoltzmannBlowup.Fluid.GapEnergy.Valid.abs_pair_micro,
+    BoltzmannBlowup.Fluid.GapEnergy.Profile.coercive,
+    BoltzmannBlowup.Fluid.GapEnergy.Profile.differential}
+  \leanok
+  \uses{fluid:prep-gap-space,fluid:prep-gap-rate,fluid:prep-h2,
+    fluid:prep-residual,fluid:prep-control}
+  Let $g$ be a smooth rapidly decreasing fluctuation on any
+  initial subinterval, $A=g_0+\eps g_1$, $e=g-A$,
+  $E=\|e\|_X$ and $Z=\|(1-\Pi)e\|_X$. Uniformly for
+  $0<\eps\le1$ and $|a|\le1$,
+  \[
+    \tfrac12(E^2)' + c\eps^{-2} Z^2
+      \le C\big(\eps^{-1}(E+E^2)Z+Z+\eps E\big).
+  \]
+  While $E\le1$, this implies $(E^2)'\le C'(E^2+\eps^2)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-gap-space,fluid:prep-gap-rate,fluid:prep-h2,
+    fluid:prep-residual,fluid:prep-control}
+  Subtract the two characteristic equations to get
+  \[
+    D_\eps e+\eps^{-2}\mathcal Le
+      =\eps^{-1}\big(\Gamma(e,e)+2\Gamma(A,e)\big)-R_0-\eps R_1 .
+  \]
+  The auxiliary smooth bounds justify each differentiated identity.
+  Uniqueness of weak derivatives identifies the collision components
+  with the product in $X$. The bilinear estimate therefore bounds
+  their norms by $C E^2$ and $C\|A\|_X E$. Both collisions and $R_0$
+  are orthogonal to the macroscopic subspace, so their pairings with
+  $e$ cost $Z$. The last term costs $\eps E\|R_1\|_X$.
+  Apply the gap and the uniform bounds on $A,R_0,R_1$.
+  When $E\le1$, put $Y=Z/\eps$ and absorb $C(2E+\eps)Y$ by
+  completing the square against $cY^2$.
+  The estimate $(2E+\eps)^2\le5(E^2+\eps^2)$ finishes the proof.
+\end{proof}
+
+\begin{theorem}[Maxwellian preparation by the spectral gap]
+  \label{fluid:prep-gap-family}
+  \lean{BoltzmannBlowup.Fluid.GapEnergy.approximate,
+    BoltzmannBlowup.Fluid.GapEnergy.approximate_with_gap,
+    BoltzmannBlowup.Fluid.GapEnergy.approximate_mild,
+    BoltzmannBlowup.Fluid.GapEnergy.MildFamily,
+    BoltzmannBlowup.Fluid.GapEnergy.HilbertDifferential,
+    BoltzmannBlowup.Fluid.GapEnergy.InSpace.comparison,
+    BoltzmannBlowup.Fluid.GapEnergy.initial_bound,
+    BoltzmannBlowup.Fluid.GapEnergy.Differential.gronwall,
+    BoltzmannBlowup.Fluid.GapEnergy.slice,
+    BoltzmannBlowup.Fluid.GapEnergy.Profile.estimates,
+    BoltzmannBlowup.Fluid.GapEnergy.ThermalBounds.uniform_control,
+    BoltzmannBlowup.Fluid.GapEnergy.ThermalBounds.evolution,
+    BoltzmannBlowup.Fluid.GapEnergy.trajectory,
+    BoltzmannBlowup.Fluid.GapEnergy.integral_eq,
+    BoltzmannBlowup.Fluid.GapEnergy.mild,
+    BoltzmannBlowup.Fluid.GapEnergy.strong_graph,
+    BoltzmannBlowup.Fluid.GapEnergy.Realized.mild}
+  \leanok
+  \uses{fluid:prep-gap-estimate,fluid:prep-h2-local,fluid:prep-h2-trace,
+    fluid:prep-data,fluid:prep-entropy,fluid:prep-family,fluid:prep-continuation}
+  The preparation and estimates (2.1) hold with $E(t)\le L\eps$
+  uniformly for $|a|\le\sqrt\eps$. The actual fluctuation is the
+  unique mild solution in $X$ with its initial class. Its comparison
+  path is strongly continuous in $X$ and the displayed inequality
+  holds in these Hilbert norms on every shorter slab.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{fluid:prep-gap-estimate,fluid:prep-h2-local,fluid:prep-h2-trace,
+    fluid:prep-data,fluid:prep-entropy,fluid:prep-family,fluid:prep-continuation}
+  Taylor's estimate gives $E(0)^2\le D\eps^2$. Compare
+  $E^2+\eps^2$ with $(D+1)\eps^2\exp((C'+1)t)$.
+  Choose $\eps$ so the latter stays at most one up to $S$.
+  At any point of contact the differential inequality applies and
+  the exponential has strictly larger derivative. Thus $E\le L\eps$
+  on every interval of existence. The $X$ embedding gives the
+  corresponding velocity estimate at almost every position.
+  Lower semicontinuity of the squared velocity norm extends it to
+  every position. Adding the bounded comparison path gives the
+  bound needed to remove the truncation. Removing the first
+  corrector costs $O(\eps)$ in velocity $L^2$, and the two moments
+  then give (2.1).
+
+  Strong continuity of the fluctuation follows by dominated
+  convergence in each derivative component. Test the free-coordinate
+  integral equation against an arbitrary phase $L^2$ function.
+  Fubini identifies its primitive as the zeroth component of the
+  Hilbert integral, which determines the full weak derivative graph.
+  Undoing the shear gives Duhamel's formula. The error graph is also
+  strongly continuous by continuity of its squared norm and of its
+  pairing with each fixed time slice. Taking the difference gives
+  strong continuity of the comparison path. Uniqueness identifies
+  the solution on every shorter slab.
+\end{proof}

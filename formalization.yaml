@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile"
+  description: >-
+    This Lean 4 formalisation constructs positive solutions of the Boltzmann
+    equation for Maxwell molecules on three-dimensional Euclidean space.
+    Three families with arbitrarily small initial relative entropy have
+    the same incompressible limit on every earlier time interval. At the
+    prescribed time one family concentrates and another loses regularity
+    with bounded density. Both track a prescribed current profile at each
+    fixed Knudsen number. A third family remains smooth through that time.
+    The target may be prescribed independently, even for zero limiting
+    velocity. A viscosity-two Navier–Stokes flow satisfying the profile
+    hypothesis can supply both limits. Only the application to a rescaled
+    viscosity-one trajectory assumes the estimates of Alpöge and Buckmaster.
+  # These fields concern the Lean project alone.
+  authors: ["Open Math Common"]
+  responsible_maintainers: ["Lukas Niebel"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.AP", "math-ph"]
+  msc2020: ["35Q20", "35Q30", "35B44", "76P05"]
+
+sources:
+  - title: "Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile"
+    type: "paper"
+    relationship: "formalizes"
+    id: "https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex"
+    location: "manuscript/Boltzmann-singularity-fluid.tex, SHA-256 adf5b09cfa0fe437456c5cbe2ce10ac07ccbc268df34d1a74a224f267ca88466"
+    note: "The source revision is preserved verbatim in the manuscript directory."
+  - title: "Finite-time blow-up for the Navier–Stokes equations"
+    authors: ["Levent Alpöge", "Tristan Buckmaster"]
+    type: "paper"
+    relationship: "background"
+    id: "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+    location: "Theorem 1.1 and (1.2)–(1.6), cited as AB in the manuscript"
+    note: "External trajectory estimates for one conditional application."
+
+related_formalizations:
+  - id: "https://github.com/lukasniebel/Boltzmann_blowup/tree/focusing"
+    relationship: "builds-on"
+    note: >-
+      The fluid library reuses 94 auxiliary declarations on collisions,
+      transport, regularity and related estimates from the earlier Lean
+      development. These are included locally. The fluid result is proved
+      independently of the earlier main theorem.
+
+status:
+  scope: >-
+    The single comparison theorem covers Theorem 1 and Remarks 2–4.
+    It includes the strong trace and entropy identity, the prepared
+    initial limits, convergence on earlier slabs, current tracking, the
+    two kinds of singularity and smooth passage. It covers independent
+    targets with classical or weak gradients, a nonzero unconditional
+    example, the quantitative derivative bound, mild uniqueness,
+    renormalised extensions and limiting Leray velocities. Only the
+    application after Remark 2 assumes the viscosity-one trajectory
+    and estimates of Alpöge and Buckmaster. Lean derives hypothesis (H)
+    for the rescaled field. The external construction and its numerical
+    certificate are outside the proof. Novelty relative to other
+    formalisations has not been established.
+  # The sole intentional challenge placeholder is excluded under v0.4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BoltzmannBlowupChallenge.finite_time_singularities"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: >-
+            Only the conditional same-field application takes the viscosity-one
+            trajectory, regularity, relative periodicity, decay, gradient growth
+            and error estimates as a premise. This is an implication in Lean.
+          source: "Finite-time blow-up for the Navier–Stokes equations"
+
+automation:
+  methods:
+    - method: "other"
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        Astra obtained the mathematical proofs in the source manuscript
+        on 14 December 2026.
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Parallel coding agents worked on the Lean proofs and documentation.
+        They used Lean 4, Lake and Mathlib to check declarations and inspected
+        axiom dependencies with Lean.
+  notes: >-
+    Codex agents formalised the proofs and prepared the standalone
+    statement, solution, verification scripts and documentation.
+    Lean and Mathlib are pinned to v4.36.0. The local checks include
+    Lean proof replay, con-ron and NanoDa.
+
+fidelity:
+  divergences: >-
+    The comparison states the pointwise Boltzmann equation along free
+    lines, with a right derivative at time zero. The library derives the
+    Eulerian form. It includes an explicit pressure in the fluid equation
+    and permits weak spatial derivatives of an independent target.
+    A common decreasing sequence works for all three families.
+    The proof uses the plane formula (3.1) and Gaussian series (3.4)
+    with the printed exponents. The curvature lower bound has coefficient
+    one on all sufficiently fine dyadic scales. The upper truncations
+    converge to the same singular solutions used for global continuation
+    and the Leray limits. A separate proof with a compact phase cutoff
+    uses different exponents. CORRESPONDENCE.md maps the claims to Lean
+    and DEVIATIONS.md describes the formulations and changes in the proofs.
+
+review:
+  status: "human-and-agent-reviewed"
+  reviewers:
+    - "Lukas Niebel"
+    - "Independent Codex agents"
+    - "Independent Claude agents"
+  notes: >-
+    GPT-6.3 Astra obtained the mathematical proofs on 14 December 2026.
+    Lukas Niebel reviewed the Lean formalisation, as did independent Codex
+    and Claude agents. The Codex reviewers compared the
+    statements, quantifiers and proof arguments with the TeX manuscript
+    and checked the accompanying documentation.
+
+alignment:
+  statements:
+    - source: "Theorem 1 (th:main) and Remarks 2–4"
+      lean: "BoltzmannBlowupChallenge.finite_time_singularities"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1, same velocity in both limits under hypothesis (H)"
+      lean: "BoltzmannBlowup.Fluid.Registry.same_field"
+      module: "BoltzmannBlowup.ChallengeStatement.Fluid.Main"
+      status: "proved"
+    - source: "Remark 2, independent smooth target"
+      lean: "BoltzmannBlowup.Fluid.Registry.independent"
+      module: "BoltzmannBlowup.ChallengeStatement.Fluid.Main"
+      status: "proved"
+    - source: "Remark 2, independent target with weak gradient"
+      lean: "BoltzmannBlowup.Fluid.Registry.weak"
+      module: "BoltzmannBlowup.ChallengeStatement.Fluid.Main"
+      status: "proved"
+    - source: "Remark 2, unconditional nonzero example for every positive terminal time"
+      lean: "BoltzmannBlowup.Fluid.Registry.example_zero"
+      module: "BoltzmannBlowup.ChallengeStatement.Fluid.Main"
+      status: "proved"
+    - source: "Application after Remark 2, conditional on the Alpöge–Buckmaster input"
+      lean: "BoltzmannBlowup.Fluid.Registry.application"
+      module: "BoltzmannBlowup.ChallengeStatement.Fluid.Main"
+      status: "proved"
+    - source: "Remark 3, uniqueness in the stated mild class"
+      lean: "BoltzmannBlowup.Fluid.Registry.unique"
+      module: "BoltzmannBlowup.ChallengeStatement.Fluid.Solutions"
+      status: "proved"
+    - source: "Theorem 1 (th:main), fixed velocity in the two limits"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.global_classical_compact"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Main"
+      status: "proved"
+    - source: "Construction for Theorem 1 and Remark 2, (3.1), (3.4) and (5.1)"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.exact_construction"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Main"
+      status: "proved"
+    - source: "Initial data and classical equation (1.1)"
+      lean: "BoltzmannBlowup.Fluid.perturbed_initial"
+      module: "BoltzmannBlowup.Fluid.Conclusion.Initial"
+      status: "proved"
+    - source: "Theorem 1(i), strong trace and entropy equality"
+      lean: "BoltzmannBlowup.Fluid.Moments.perturbation"
+      module: "BoltzmannBlowup.Fluid.Moments.Results"
+      status: "proved"
+    - source: "Theorem 1(i), entropy and weighted initial limits"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.ExactConstruction.small_entropy"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Construction.Entropy"
+      status: "proved"
+    - source: "Theorem 1(ii), uniform convergence for every earlier closed slab"
+      lean: "BoltzmannBlowup.Fluid.Parabolic.uniform"
+      module: "BoltzmannBlowup.Fluid.Parabolic.Uniform"
+      status: "proved"
+    - source: "Theorem 1(iii), (1.3) (eq:match)"
+      lean: "BoltzmannBlowup.Fluid.Current.comparison_of_free"
+      module: "BoltzmannBlowup.Fluid.Current.Comparison"
+      status: "proved"
+    - source: "Theorem 1(iv), first choice"
+      lean: "BoltzmannBlowup.Fluid.concentrates_of_free"
+      module: "BoltzmannBlowup.Fluid.Conclusion.Concentration"
+      status: "proved"
+    - source: "Theorem 1(iv), second choice"
+      lean: "BoltzmannBlowup.Fluid.bounded_density_of_rate"
+      module: "BoltzmannBlowup.Fluid.Conclusion.Bounded"
+      status: "proved"
+    - source: "Final sentence of Theorem 1"
+      lean: "BoltzmannBlowup.Fluid.through_zero"
+      module: "BoltzmannBlowup.Fluid.Conclusion.Fixed"
+      status: "proved"
+    - source: "Remark 2, an independent target on positive times with weak spatial gradient"
+      lean: "BoltzmannBlowup.Fluid.Registry.weak_open"
+      module: "BoltzmannBlowup.ChallengeStatement.Fluid.InitialTime"
+      status: "proved"
+    - source: "Remark 2, independent target"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.global_independent"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Main"
+      status: "proved"
+    - source: "Remark 2, explicit example with zero fluid velocity"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.global_unconditional"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Main"
+      status: "proved"
+    - source: "Application after Remark 2"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.global_application"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Main"
+      status: "proved"
+    - source: "Remark 3, quantitative breakdown"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.unit_rate_series"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Curvature.Main"
+      status: "proved"
+    - source: "Remark 3, mild continuation and uniqueness"
+      lean: "BoltzmannBlowup.Fluid.perturbed_continued"
+      module: "BoltzmannBlowup.Fluid.Conclusion.Equation"
+      status: "proved"
+    - source: "Remark 4, continuation"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.Realization.global"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Continuation.Extension"
+      status: "proved"
+    - source: "Remark 4, Leray limit"
+      lean: "BoltzmannBlowup.Fluid.GaussianPulse.Selection.global_selection_with"
+      module: "BoltzmannBlowup.Fluid.GaussianPulse.Continuation.Main"
+      status: "proved"
+    - source: "Standalone comparison predicates"
+      lean: "BoltzmannBlowup.Fluid.Registry.flow"
+      module: "BoltzmannBlowup.ChallengeStatement.Fluid.Inputs"
+      status: "proved"

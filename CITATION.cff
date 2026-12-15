@@ -1,0 +1,23 @@
+cff-version: "1.2.0"
+type: software
+message: "Please cite the Lean formalisation with the Git commit used."
+title: "Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile — Lean 4 formalisation"
+abstract: >-
+  A Lean 4 proof of Theorem 1 and Remarks 2–4 for Maxwell molecules.
+  Three families of positive Boltzmann solutions have the same
+  incompressible limit before a prescribed time. Two develop singularities
+  while tracking a prescribed current profile. The third remains smooth.
+  Only the application to the viscosity-one flow assumes the external
+  Alpöge–Buckmaster estimates.
+authors:
+  - name: "Open Math Common"
+repository-code: "https://github.com/lukasniebel/Boltzmann_blowup"
+license: "Apache-2.0"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "Boltzmann equation"
+  - "Maxwell molecules"
+  - "Navier–Stokes equations"
+  - "finite-time singularity"
+  - "incompressible limit"

@@ -1,0 +1,709 @@
+\chapter{Two limits for a single Boltzmann gas}
+\label{fluid:intro}
+
+This blueprint follows Theorem~1 and Remarks~2--4 of
+\emph{Finite-time singularities for the Boltzmann equation in the whole
+space: prescribing a Navier--Stokes blow-up profile},
+\href{https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex}{\texttt{manuscript/Boltzmann-singularity-fluid.tex}} (SHA-256 \texttt{adf5b09cfa0f}).
+Equation and section numbers refer to this version of the manuscript.
+The dependency graph connects each statement to the results used in
+its proof. The last chapter proves the global continuation and fluid
+limit of Remark~4 and assembles the standalone theorem in
+Theorem~\ref{fluid:registry}.
+
+The first limit fixes $S<T$ and sends $\eps$ to zero. It prescribes
+the density and the current of the gas on $[0,S]$. The second limit
+fixes one of these positive values of $\eps$ and lets $t$ increase to
+$T$. On this scale a small population with large velocities determines
+the current. The two limits can prescribe the same field or two
+independent fields. In particular, a singular current can occur with
+zero limiting fluid velocity.
+
+\section{Kinetic and fluid equations}
+
+\begin{definition}[Maxwell molecules and their observables]
+  \label{fluid:kinetic}
+  \lean{BoltzmannBlowup.Fluid.Phase,
+    BoltzmannBlowup.Fluid.M,
+    BoltzmannBlowup.Fluid.QplusTerm,
+    BoltzmannBlowup.Fluid.Qplus,
+    BoltzmannBlowup.Fluid.Q,
+    BoltzmannBlowup.Fluid.rho,
+    BoltzmannBlowup.Fluid.current,
+    BoltzmannBlowup.Fluid.phaseWeight,
+    BoltzmannBlowup.Fluid.phaseNorm,
+    BoltzmannBlowup.Fluid.entropyTerm,
+    BoltzmannBlowup.Fluid.entropy,
+    BoltzmannBlowup.Fluid.freeX,
+    BoltzmannBlowup.Fluid.Y,
+    BoltzmannBlowup.Fluid.ell,
+    BoltzmannBlowup.Fluid.current_moment}
+  \leanok
+  Position and velocity are in $\R^3$. For a uniform direction
+  $\sigma\in\mathbb S^2$, write
+  $v',w'=(v+w\pm|v-w|\sigma)/2$. With probability measure
+  $\dd\bar\sigma=\dd\sigma/(4\pi)$ define
+  \[
+   Q^+(F,F)(v)=\int F(v')F(w')\dd w\dd\bar\sigma,\qquad
+   Q(F,F)=Q^+(F,F)-F\rho_F.
+  \]
+  Here $\rho_F=\int F\dd v$ and $J_F=\eps^{-1}\int vF\dd v$.
+  Set $M(v)=(2\pi)^{-3/2}e^{-|v|^2/2}$ and $V=(1+|v|^2)^{1/2}$.
+  The entropy and phase norm are
+  \[
+   \mathcal H(F\mid M)=\int (F\log(F/M)-F+M)\dd x\dd v,\qquad
+   \|f\|_{1,j}=\int V^j |f|\dd x\dd v.
+  \]
+  Write $\ell=\sqrt{T-t}$. The position at time $T$ on the
+  characteristic through $(t,x,v)$ is $Y=x+(T-t)v/\eps$.
+\end{definition}
+
+The equilibrium has infinite total mass on the whole space. Lean
+integrates the relative entropy density as a single expression.
+The current contains the full first moment, including its potential
+part. Finiteness of an integral is specified separately from its
+real value.
+
+\begin{definition}[The data, classical solution and trace]
+  \label{fluid:solution}
+  \lean{BoltzmannBlowup.Fluid.Initial,
+    BoltzmannBlowup.Fluid.ClassicalSolution,
+    BoltzmannBlowup.Fluid.SmoothThrough,
+    BoltzmannBlowup.Fluid.Continued,
+    BoltzmannBlowup.Fluid.Moments.Trace,
+    BoltzmannBlowup.Fluid.Moments.production,
+    BoltzmannBlowup.Fluid.Moments.dissipation}
+  \uses{fluid:kinetic}
+  \leanok
+  An initial datum is strictly positive, smooth in phase space and
+  bounded together with its first three derivatives. On each bounded
+  set of positions every phase derivative decreases faster than any
+  power of $V$. A classical solution is positive, bounded and jointly
+  $C^1$ on $0\le t<T$, is smooth in phase on each slice and satisfies
+  \[
+   \frac{\dd}{\dd t} F(t,y+tv/\eps,v)
+     =\eps^{-2}Q(F,F)(t,y+tv/\eps,v).
+  \]
+  A strong mild trace requires continuity of $F-M$ in the weighted
+  $L^1$ norm with $j=2$, the integrated equation along every flight
+  and the entropy identity up to and including $T$. The solution
+  continues locally when these properties persist on a longer slab
+  with positive values and a time-integrable bound on the density.
+\end{definition}
+
+\begin{lemma}[Classical and unscaled equations]
+  \label{fluid:eulerian}
+  \lean{BoltzmannBlowup.Fluid.Mild.Q_self,
+    BoltzmannBlowup.Fluid.Eulerian.characteristic_iff,
+    BoltzmannBlowup.Fluid.ClassicalSolution.pde,
+    BoltzmannBlowup.Fluid.ClassicalSolution.pde_zero,
+    BoltzmannBlowup.Fluid.ClassicalSolution.unscaled,
+    BoltzmannBlowup.Fluid.ClassicalSolution.unscaled_pde,
+    BoltzmannBlowup.Fluid.ClassicalSolution.unscaled_pde_zero}
+  \uses{fluid:solution}
+  \leanok
+  For $\eps>0$ the characteristic equation is equivalent, under the
+  stated $C^1$ assumption, to (1.1),
+  \[
+   \partial_t F+\eps^{-1}v\cdot\nabla_x F=\eps^{-2}Q(F,F).
+  \]
+  The equation holds with a right derivative at zero.
+  The function $(t,x,v)\mapsto F(\eps^2t,\eps x,v)$ solves
+  the unscaled equation on $[0,T/\eps^2)$.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:solution}
+  \leanok
+  The chain rule along a flight splits its tangent into a time
+  direction and a spatial direction $v/\eps$. At any given point set
+  $y=x-tv/\eps$ to recover the partial time derivative. At zero the
+  same computation uses a one-sided derivative. Under the change
+  of units both terms on the left acquire the factor $\eps^2$.
+  The collision integral acts only on velocity.
+\end{proof}
+
+\begin{definition}[The viscosity-two flow]
+  \label{fluid:flow}
+  \lean{BoltzmannBlowup.Fluid.Field,
+    BoltzmannBlowup.Fluid.SobolevSlab,
+    BoltzmannBlowup.Fluid.ClassicalFlow,
+    BoltzmannBlowup.Fluid.WeakNS.Interior,
+    BoltzmannBlowup.Fluid.WeakNS.Laws,
+    BoltzmannBlowup.Fluid.DistributionalFlow,
+    BoltzmannBlowup.Fluid.HydroComponent,
+    BoltzmannBlowup.Fluid.NavierStokes,
+    BoltzmannBlowup.Fluid.StrongFlow,
+    BoltzmannBlowup.Fluid.NS}
+  \uses{fluid:kinetic}
+  \leanok
+  The trajectory $u$ has a compactly supported smooth initial value
+  and is continuous into each $H^m(\R^3)$ on every slab $[0,S]$
+  with $S<T$. Equation (1.2) is
+  \[
+   \partial_t u+u\cdot\nabla u+\nabla p=2\Delta u,\qquad
+   \operatorname{div} u=0 .
+  \]
+  The classical formulation allows an arbitrary differentiable
+  pressure. The velocity-only formulation tests divergence on
+  scalar tests and momentum on solenoidal vector tests compactly
+  supported in the open spacetime domain.
+\end{definition}
+
+Lean works with smooth spatial representatives and continuity
+in $L^2$ of every coordinate derivative. It also uses a stronger
+looking collection of estimates on the velocity and a canonical
+pressure. The next proposition establishes the equivalence.
+
+\begin{proposition}[Pressure reconstruction and regularity]
+  \label{fluid:pressure}
+  \lean{BoltzmannBlowup.Fluid.Pressure.pressure,
+    BoltzmannBlowup.Fluid.Pressure.Velocity.poisson,
+    BoltzmannBlowup.Fluid.Pressure.Velocity.rate_div,
+    BoltzmannBlowup.Fluid.Pressure.harmonic_zero,
+    BoltzmannBlowup.Fluid.Pressure.canonical,
+    BoltzmannBlowup.Fluid.classicalFlow_iff_strongFlow,
+    BoltzmannBlowup.Fluid.classicalFlow_iff_NS,
+    BoltzmannBlowup.Fluid.WeakNS.Laws.evolves,
+    BoltzmannBlowup.Fluid.distributionalFlow_iff_classicalFlow,
+    BoltzmannBlowup.Fluid.NS_iff_distributional}
+  \uses{fluid:flow}
+  \leanok
+  With the stated spatial regularity and $T>0$, the classical and
+  distributional equations are equivalent. They give a choice of
+  pressure and continuous time derivatives for which all spatial
+  derivatives have uniform $L^2$ and pointwise bounds on each
+  $[0,S]$. The result applies also at viscosity one.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:flow}
+  \leanok
+  Apply the multipliers $-k_i k_j/|k|^2$ to the products $u_i u_j$
+  and sum over $i,j$. The symbol is bounded. Products and their
+  spatial derivatives are integrable by Cauchy--Schwarz. Taking
+  extra derivatives controls the high frequency tail and permits
+  inversion. The resulting pressure satisfies the Poisson equation,
+  so the predicted velocity derivative is solenoidal.
+
+  For a weak solution, separated tests in time recover the integral
+  in time of this predicted derivative on divergence-free test
+  fields. The difference from the actual velocity increment is
+  divergence free and curl free, by testing against curls. It is
+  harmonic and square integrable on $\R^3$, hence zero. This gives
+  the time derivative up to the slab endpoints. Applying the same
+  multipliers to differentiated products gives the pressure
+  derivative. Integration by parts against moving tests proves the
+  converse.
+\end{proof}
+
+This argument justifies all the estimates used in the preparation
+step without placing an integrability or normalisation condition
+on the pressure in (1.2).
+
+\begin{lemma}[Regular comparison on a longer slab]
+  \label{fluid:scale}
+  \lean{BoltzmannBlowup.Fluid.changeScale,
+    BoltzmannBlowup.Fluid.changeVelocity,
+    BoltzmannBlowup.Fluid.StrongFlow.extend,
+    BoltzmannBlowup.Fluid.Parabolic.b,
+    BoltzmannBlowup.Fluid.Parabolic.S,
+    BoltzmannBlowup.Fluid.Parabolic.U,
+    BoltzmannBlowup.Fluid.Parabolic.rescaled,
+    BoltzmannBlowup.Fluid.Parabolic.extend,
+    BoltzmannBlowup.Fluid.Parabolic.uniform,
+    BoltzmannBlowup.Fluid.Parabolic.energy_eq,
+    BoltzmannBlowup.Fluid.Parabolic.energy_limit,
+    BoltzmannBlowup.Fluid.Parabolic.discrepancy_limit}
+  \uses{fluid:pressure}
+  \leanok
+  There are $b_n\uparrow1$ with $0<b_n<1$ and times
+  $S_n=b_n^2T<T<U_n<T/b_n^2$ such that
+  \[
+   u_n(t,x)=b_n u(b_n^2t,b_n x)
+  \]
+  is a regular viscosity-two trajectory on $[0,U_n]$. It converges
+  to $u$ uniformly on every earlier slab, including all positions.
+  At time zero, $\|u_n(0)\|_2^2=b_n^{-1}\|u(0)\|_2^2$.
+  The corresponding first-order Maxwellian terms converge in the
+  weighted phase norm of part~(i).
+\end{lemma}
+\begin{proof}
+  \uses{fluid:pressure}
+  \leanok
+  Take $b_n=(n+1)/(n+2)$ and the smaller of $T+1$ and
+  $(T+T/b_n^2)/2$ for $U_n$. Scale pressure by $b_n^2$ and use
+  the derivative identities for dilation. On a fixed compact
+  spatial set the uniform limit follows from continuity. Uniform
+  decay from the Sobolev path controls the complement. The initial
+  claims follow by change of variables, common compact support of
+  the rescaled data and integrability of Gaussian moments.
+\end{proof}
+
+\section{The path space in hypothesis (H)}
+
+\begin{definition}[Velocity and weak derivatives]
+  \label{fluid:space}
+  \lean{BoltzmannBlowup.Fluid.spatialDerivative,
+    BoltzmannBlowup.Fluid.solenoidal,
+    BoltzmannBlowup.Fluid.MemX,
+    BoltzmannBlowup.Fluid.gradNorm,
+    BoltzmannBlowup.Fluid.xNorm,
+    BoltzmannBlowup.Fluid.Rough.Columns,
+    BoltzmannBlowup.Fluid.Rough.FiniteX,
+    BoltzmannBlowup.Fluid.Rough.Weak,
+    BoltzmannBlowup.Fluid.Rough.DivFree,
+    BoltzmannBlowup.Fluid.CompactProfile.tensor,
+    BoltzmannBlowup.Fluid.CompactProfile.homogeneous,
+    BoltzmannBlowup.Fluid.CompactProfile.MatrixX}
+  \uses{fluid:kinetic}
+  \leanok
+  In $\mathcal X=\dot H^1(\R^3)\cap L^6(\R^3)$ a velocity $a$ and
+  three weak derivative columns $D_i$ have
+  \[
+   \|a\|_{\mathcal X}=\|a\|_6+
+   \left(\sum_{i=1}^3\|D_i\|_2^2\right)^{1/2}.
+  \]
+  For each smooth compactly supported scalar $\phi$,
+  $\int\phi D_i=-\int(\partial_i\phi)a$. A target is solenoidal
+  when the trace of its gradient vanishes almost everywhere.
+\end{definition}
+
+\begin{lemma}[A complete realisation of the sum norm]
+  \label{fluid:graph}
+  \lean{BoltzmannBlowup.Fluid.CompactProfile.mem_graph,
+    BoltzmannBlowup.Fluid.CompactProfile.value_injective,
+    BoltzmannBlowup.Fluid.CompactProfile.matrixGraph_closed,
+    BoltzmannBlowup.Fluid.CompactProfile.completeMatrixX,
+    BoltzmannBlowup.Fluid.CompactProfile.matrix_norm,
+    BoltzmannBlowup.Fluid.CompactProfile.homogeneous_sq,
+    BoltzmannBlowup.Fluid.CompactProfile.homogeneous_le_grad,
+    BoltzmannBlowup.Fluid.CompactProfile.grad_le_homogeneous,
+    BoltzmannBlowup.Fluid.CompactProfile.changeNorm}
+  \uses{fluid:space}
+  \leanok
+  The derivative graph is closed and complete. Projection onto its
+  velocity component is injective. Replacing the matrix norm by the
+  sum of the three column norms yields an equivalent norm, with
+  comparison constants $1$ and $\sqrt{3}$.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:space}
+  \leanok
+  Each test identity is the kernel condition for a continuous linear
+  map on the product of the four Lebesgue spaces, by Hölder's
+  inequality. Take the intersection of these closed kernels.
+  Uniqueness of distributional derivatives identifies all columns
+  from the velocity. The squared norm of the matrix is the sum
+  of the squared column norms by finite additivity of the integral.
+  Cauchy--Schwarz gives the comparison.
+\end{proof}
+
+\begin{definition}[Compact trajectories and a nonzero lower limit]
+  \label{fluid:hypothesis}
+  \lean{BoltzmannBlowup.Fluid.rescale,
+    BoltzmannBlowup.Fluid.profilePath,
+    BoltzmannBlowup.Fluid.profileWindow,
+    BoltzmannBlowup.Fluid.scaleRange,
+    BoltzmannBlowup.Fluid.Rough.derivative,
+    BoltzmannBlowup.Fluid.CompactProfile.MatrixCompact,
+    BoltzmannBlowup.Fluid.CompactProfile.H}
+  \uses{fluid:space,fluid:graph}
+  \leanok
+  For a target $w$ the rescaled paths
+  \[
+   s\longmapsto r w(T-r^2s,r\,\cdot),\qquad
+   0<r<\sqrt T/2
+  \]
+  have compact closure in $C([1/4,4],\mathcal X)$, and
+  \[
+   \liminf_{t\uparrow T} \sqrt{\ell}\,\|\nabla w(t)\|_2>0.
+  \]
+  These are the two clauses of (H). A weak target may specify
+  its derivative columns separately.
+\end{definition}
+
+\begin{proposition}[Finite nets for the profile paths]
+  \label{fluid:profile}
+  \lean{BoltzmannBlowup.Fluid.Profile,
+    BoltzmannBlowup.Fluid.RoughProfile,
+    BoltzmannBlowup.Fluid.Profile.norm_bound,
+    BoltzmannBlowup.Fluid.CompactProfile.uniform_net_iff,
+    BoltzmannBlowup.Fluid.CompactProfile.weak_iff,
+    BoltzmannBlowup.Fluid.CompactProfile.matrix_compact_iff,
+    BoltzmannBlowup.Fluid.CompactProfile.RelativeCompact.liminf_iff,
+    BoltzmannBlowup.Fluid.Profile.iff_compact,
+    BoltzmannBlowup.Fluid.RoughProfile.iff_compact,
+    BoltzmannBlowup.Fluid.StrongFlow.profile_iff_compact}
+  \uses{fluid:hypothesis,fluid:pressure}
+  \leanok
+  For a trajectory solving (1.2), hypothesis (H) is equivalent to the
+  profile condition used in the construction. For an independent
+  target, specify also membership of each slice in $\mathcal X$ and
+  solenoidality. In either case the compactness clause becomes
+  continuity of every path and existence, for each accuracy, of a
+  finite uniform net drawn from the paths themselves. The second
+  clause becomes an eventual positive lower bound.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:hypothesis,fluid:pressure}
+  \leanok
+  The graph description represents each path in a complete
+  space with the uniform metric. Relative compactness here is
+  total boundedness. Moving any occupied centre to a path in its
+  ball costs at most a factor of two. Evaluating at $s=1$ with
+  $r=\ell$ bounds the rescaled gradients near $T$. Consequently
+  the real lower limit is positive exactly when a positive
+  lower bound holds on a final interval. For a fluid solution the
+  slice and divergence conditions already follow from (1.2).
+\end{proof}
+
+The standalone statement uses compact closure and the actual lower
+limit. The proof can use sums of column norms and finite nets
+without changing the class of profiles.
+
+\begin{lemma}[Size of a rescaled current]
+  \label{fluid:scaling}
+  \lean{BoltzmannBlowup.Fluid.MemX.rescale,
+    BoltzmannBlowup.Fluid.xNorm_rescale,
+    BoltzmannBlowup.Fluid.gradNorm_rescale,
+    BoltzmannBlowup.Fluid.rescale_sub,
+    BoltzmannBlowup.Fluid.solenoidal_rescale,
+    BoltzmannBlowup.Fluid.sobolev_X,
+    BoltzmannBlowup.Fluid.exists_compact_X}
+  \uses{fluid:space}
+  \leanok
+  The field $x\mapsto r a(rx)$ has $\mathcal X$ norm
+  $r^{1/2}\|a\|_{\mathcal X}$ for $r>0$. On smooth representatives
+  the $L^6$ norm is controlled by the homogeneous derivative norm.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:space}
+  \leanok
+  A derivative contributes an additional factor $r$. The volume
+  element changes by $r^{-3}$. For the Sobolev estimate first cut
+  the field off in a large ball. The gradient of the cutoff costs
+  the inverse radius, compensated by the volume of its annulus
+  and the $L^6$ tail. Pass from the compactly supported inequality
+  to the limit.
+\end{proof}
+
+\begin{proposition}[Smoothing an independent weak profile]
+  \label{fluid:weak-target}
+  \lean{BoltzmannBlowup.Fluid.Rough.regularise,
+    BoltzmannBlowup.Fluid.Rough.moll_deriv,
+    BoltzmannBlowup.Fluid.Rough.regular_div,
+    BoltzmannBlowup.Fluid.Rough.path_eq,
+    BoltzmannBlowup.Fluid.Rough.regular_profile,
+    BoltzmannBlowup.Fluid.Rough.gap_limit,
+    BoltzmannBlowup.Fluid.Rough.local_of_x,
+    BoltzmannBlowup.Fluid.Rough.transfer_matches,
+    BoltzmannBlowup.Fluid.Rough.transfer_bounded}
+  \uses{fluid:profile,fluid:scaling}
+  \leanok
+  A solenoidal weak target satisfying (H) has a smooth spatial
+  replacement satisfying the same hypothesis. The error after
+  rescaling by $\ell$ tends to zero in $\mathcal X$ and in $H^1$
+  on every fixed ball. Hence the matching claims transfer to the
+  original target.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:profile,fluid:scaling}
+  \leanok
+  Convolve in space at radius $T-t$. On the path indexed by $r$
+  this becomes convolution at radius $rs$. Differentiation commutes
+  with convolution of the weak gradient. On the compact family
+  of paths the approximation is uniform as $r\to0$, by first taking
+  a finite net. Along any sequence of radii bounded away from zero,
+  use continuity of convolution in its scale. At $s=1$ the rescaled
+  error tends to zero. On balls the $L^6$ error controls the $L^2$
+  error as well.
+\end{proof}
+
+The first part of the construction uses smooth spatial slices.
+This step removes that restriction on the independent profile in
+Remark~2. It does not smooth the fluid trajectory in (1.2).
+
+\section{The two limits and the two alternatives}
+
+\begin{definition}[A prepared family and its fixed-scale limit]
+  \label{fluid:targets}
+  \lean{BoltzmannBlowup.Fluid.PreparedFamily,
+    BoltzmannBlowup.Fluid.Matches,
+    BoltzmannBlowup.Fluid.LocalH1,
+    BoltzmannBlowup.Fluid.bulk,
+    BoltzmannBlowup.Fluid.BoundedDensity,
+    BoltzmannBlowup.Fluid.Concentrates,
+    BoltzmannBlowup.Fluid.AxisUnbounded,
+    BoltzmannBlowup.Fluid.SecondDerivativeRate,
+    BoltzmannBlowup.Fluid.FluidConclusion,
+    BoltzmannBlowup.Fluid.RoughMatches,
+    BoltzmannBlowup.Fluid.RoughBoundedDensity,
+    BoltzmannBlowup.Fluid.RoughConclusion}
+  \uses{fluid:solution,fluid:hypothesis}
+  \leanok
+  A family indexed by $\eps\downarrow0$ satisfies the initial
+  conditions and trace property above. A trajectory $u$ prescribes
+  the preparation and compact-interval limits
+  \[
+   \begin{aligned}
+   \eps^{-2}\mathcal H(F^\eps(0)\mid M)&\longrightarrow
+       \tfrac12\|u(0)\|_2^2,\\
+   \|\eps^{-1}(F^\eps(0)-M)-M v\cdot u(0)\|_{1,2}
+      &\longrightarrow0,\\
+   (\rho_{F^\eps},J_{F^\eps})&\longrightarrow(1,u)
+         \quad\text{uniformly on }[0,S]\times\R^3,\quad S<T .
+   \end{aligned}
+  \]
+  At each fixed $\eps$ the singular family matches $w$ if
+  \[
+   \|\ell(J_F-w)(t,\ell\,\cdot)\|_{\mathcal X}\longrightarrow0,
+   \qquad \|\nabla J_F(t)\|_2\asymp(T-t)^{-1/4}.
+  \]
+  Here and below the limit is from the left at $T$. For the first
+  alternative require $\rho_F(t,0)\to+\infty$ and
+  $\partial_tF(t,0,0)\to-\infty$. For the second require bounded
+  density, $\rho_F(t,\ell\,\cdot)\to1$ locally uniformly,
+  \[
+   \ell(J_F/\rho_F-w)(t,\ell\,\cdot)
+     \longrightarrow0\quad\text{in }H^1(B_R)\text{ for every }R>0,
+  \]
+  and unbounded $\partial_{x_1}^3F(t,x,0)$ near $(T,0)$.
+\end{definition}
+
+\begin{theorem}[Theorem 1 of the manuscript]
+  \label{fluid:main}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.fluid_statement,
+    BoltzmannBlowup.Fluid.GaussianPulse.global_classical_compact,
+    BoltzmannBlowup.Fluid.FluidStatement,
+    BoltzmannBlowup.Fluid.fluidStatement_holds,
+    BoltzmannBlowup.Fluid.global_classical_compact,
+    BoltzmannBlowup.Fluid.GlobalStatement,
+    BoltzmannBlowup.Fluid.globalStatement_holds}
+  \uses{fluid:targets,fluid:profile}
+  \leanok
+  Suppose $T>0$ and $u$ solves (1.2) and satisfies (H).
+  There are strictly decreasing positive Knudsen numbers
+  $\eps_n\to0$ and three prepared families. Two realise the
+  fixed-scale limit with $w=u$, one for each density alternative.
+  The third family remains smooth through $T$.
+\end{theorem}
+\begin{proof}
+  \uses{fluid:gaussian-selection,fluid:diagonal,fluid:profile}
+  \leanok
+  Apply the Gaussian construction of \S 6 with $w=u$.
+  The companion compact construction also suffices. The regular
+  gas gives the smooth comparison family. The incoming packets
+  give the prescribed current at every fixed scale and yield opposite
+  density behaviours according to the sign of the packet mass
+  exponent. The fourth-order error budget preserves the limits as
+  $\eps\to0$.
+\end{proof}
+
+The common sequence and the mild continuations are retained in
+the formal statement. The later continuation chapter proves the
+additional claims of Remark~4 for these families.
+
+\begin{theorem}[Remark 2 with independent fields]
+  \label{fluid:independent}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.global_independent,
+    BoltzmannBlowup.Fluid.independent,
+    BoltzmannBlowup.Fluid.independent_rough,
+    BoltzmannBlowup.Fluid.global_independent_compact,
+    BoltzmannBlowup.Fluid.global_rough_compact}
+  \uses{fluid:targets,fluid:profile,fluid:weak-target}
+  \leanok
+  One may choose $u$ solving (1.2) and an independent solenoidal
+  target $w$ satisfying (H), even if the target has only a weak
+  gradient. The trajectory $u$ controls the first two limits and
+  $w$ the behaviour at fixed $\eps$.
+\end{theorem}
+\begin{proof}
+  \uses{fluid:gaussian-selection,fluid:diagonal,fluid:weak-target}
+  \leanok
+  Use the trajectory for the preparation and the target for the free
+  transport inverse. The diagonal argument uses only the respective
+  hypotheses on these two objects. For a weak target, apply the
+  smoothing proposition and transfer the conclusions using the
+  rescaled error.
+\end{proof}
+
+\begin{corollary}[Independent data on positive times]
+  \label{fluid:open-target}
+  \lean{BoltzmannBlowup.Fluid.Registry.window_time,
+    BoltzmannBlowup.Fluid.Registry.hypothesis_congr,
+    BoltzmannBlowup.Fluid.Registry.independent_open,
+    BoltzmannBlowup.Fluid.Registry.weak_open}
+  \uses{fluid:independent,fluid:hypothesis}
+  \leanok
+  In Remark~2 it suffices to specify the target and its spatial
+  derivatives on the open interval $(0,T)$. One can use the zero
+  representative at time zero. This applies both to smooth spatial
+  slices and to a prescribed weak gradient.
+\end{corollary}
+\begin{proof}
+  \uses{fluid:independent,fluid:hypothesis}
+  \leanok
+  For every admissible $r,s$ one has $0<r^2s\le 4r^2<T$.
+  Changing the target and its columns at zero leaves every path in
+  (H) unchanged. The same holds for the lower limit, since the two
+  fields and gradients agree on a left neighbourhood of $T$. The
+  zero slice and its zero gradient are solenoidal and belong to
+  the required spaces. Apply the independent prescription with
+  this convention. The fluid initial datum is unchanged.
+\end{proof}
+
+\begin{lemma}[Nonzero self-similar profiles]
+  \label{fluid:swirl}
+  \lean{BoltzmannBlowup.Fluid.Example.selfSimilar,
+    BoltzmannBlowup.Fluid.Example.selfSimilar_path,
+    BoltzmannBlowup.Fluid.Example.selfSimilar_rate,
+    BoltzmannBlowup.Fluid.Example.profile_of_memX,
+    BoltzmannBlowup.Fluid.Example.selfSimilar_profile,
+    BoltzmannBlowup.Fluid.Example.swirl,
+    BoltzmannBlowup.Fluid.Example.swirl_axis,
+    BoltzmannBlowup.Fluid.Example.swirl_profile,
+    BoltzmannBlowup.Fluid.Example.swirl_nonzero,
+    BoltzmannBlowup.Fluid.Example.ns_zero}
+  \uses{fluid:profile,fluid:scaling}
+  \leanok
+  Let $\Phi$ be nonzero, smooth, compactly supported and solenoidal.
+  Then $w(t,x)=\ell^{-1}\Phi(x/\ell)$ satisfies (H) at any $T>0$.
+  Such fields exist, including when the fluid trajectory is zero.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:profile,fluid:scaling}
+  \leanok
+  All rescaled paths equal $s^{-1/2}\Phi(\cdot/\sqrt{s})$.
+  The scaled gradient norm is constant and positive since a
+  constant field in $L^6$ vanishes. For a concrete field multiply
+  $(-x_2,x_1,0)$ by a smooth cutoff in $|x|^2$ equal to one on
+  the unit ball. Its divergence vanishes by skew symmetry and
+  its value at the first unit vector is the second unit vector.
+  The zero velocity with zero pressure solves (1.2).
+\end{proof}
+
+\begin{corollary}[Unconditional small entropy examples]
+  \label{fluid:small-entropy}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.global_unconditional,
+    BoltzmannBlowup.Fluid.unconditional,
+    BoltzmannBlowup.Fluid.global_unconditional,
+    BoltzmannBlowup.Fluid.SmallEntropyExamples,
+    BoltzmannBlowup.Fluid.PreparedFamily.entropy_tendsto,
+    BoltzmannBlowup.Fluid.Heavy.entropy_pos,
+    BoltzmannBlowup.Fluid.GlobalConclusion.small_entropy,
+    BoltzmannBlowup.Fluid.unconditional_small_entropy}
+  \uses{fluid:independent,fluid:swirl}
+  \leanok
+  For every $T>0$ and every $\delta>0$ both singular alternatives
+  are realised with $0<\eps<\delta$ and
+  $0<\mathcal H(F(0)\mid M)<\delta$. A smooth comparison solution
+  at the same $\eps$ also has initial entropy below $\delta$.
+  No singular solution of (1.2) is needed.
+\end{corollary}
+\begin{proof}
+  \uses{fluid:independent,fluid:swirl,fluid:diagonal}
+  \leanok
+  Use the zero trajectory and the self-similar swirl. The scaled
+  entropy limit is finite, so the unscaled entropy tends to zero.
+  A vanishing entropy would imply equality with the Maxwellian
+  almost everywhere, by the square-root inequality. Continuity
+  would give equality everywhere, contradicting divergence of
+  the first moment of the initial spatial supremum after subtraction
+  of the Maxwellian. Take the same sufficiently late index for all
+  three estimates.
+\end{proof}
+
+\section{The conditional same-field application}
+
+\begin{definition}[Whole-space input used after Remark 2]
+  \label{fluid:external}
+  \lean{BoltzmannBlowup.Fluid.RotatingProfile,
+    BoltzmannBlowup.Fluid.similarFlow,
+    BoltzmannBlowup.Fluid.AlpogeBuckmaster,
+    BoltzmannBlowup.Fluid.twice}
+  \uses{fluid:flow,fluid:space}
+  \leanok
+  The external input consists of a viscosity-one solution $u^{(1)}$
+  up to time one with the initial and spatial regularity above, and
+  a smooth spatial profile $W$. The profile and its spatial derivative
+  are jointly continuous. For some $P>0$ and orthogonal $R$ it obeys
+  \[
+   W(s+P,x)=R W(s,R^{-1}x),\qquad
+   |W(s,x)|\lesssim (1+|x|)^{-1},\quad
+   |\nabla W(s,x)|\lesssim (1+|x|)^{-2}.
+  \]
+  Put $r_1=\sqrt{1-t}$ and
+  $U(t,x)=r_1^{-1}W(-\log(1-t),x/r_1)$. For some $0<\theta<1/4$
+  and all $0\le t<1$, assume
+  \[
+   \|\nabla u^{(1)}(t)\|_2\asymp(1-t)^{-1/4},\qquad
+   \|\nabla(u^{(1)}-U)(t)\|_2\lesssim (1-t)^{\theta-1/4}.
+  \]
+\end{definition}
+
+These are the parts of the Alp\"oge--Buckmaster whole-space
+result cited in \S 1, Theorem~1.1 and (1.2)--(1.6) of that
+reference, used in the argument. The assumption is an explicit
+premise of this application. The bounds for mixed derivatives on
+earlier slabs in Appendix~A.2 of the cited work give the continuity
+in the spatial Sobolev spaces by integration in time. The rates
+are those of the cited paper. Verification of a numerical certificate
+is outside the scope of the manuscript.
+
+\begin{proposition}[Compactness of the transformed orbit]
+  \label{fluid:orbit}
+  \lean{BoltzmannBlowup.Fluid.AlpogeBuckmaster.ns,
+    BoltzmannBlowup.Fluid.RotatingProfile.orbit_limit,
+    BoltzmannBlowup.Fluid.RotatingProfile.reduce,
+    BoltzmannBlowup.Fluid.RotatingProfile.subsequence,
+    BoltzmannBlowup.Fluid.phaseTime,
+    BoltzmannBlowup.Fluid.similar_path,
+    BoltzmannBlowup.Fluid.RotatingProfile.compact,
+    BoltzmannBlowup.Fluid.similar_error,
+    BoltzmannBlowup.Fluid.AlpogeBuckmaster.lower,
+    BoltzmannBlowup.Fluid.AlpogeBuckmaster.compact,
+    BoltzmannBlowup.Fluid.AlpogeBuckmaster.profile,
+    BoltzmannBlowup.Fluid.AlpogeBuckmaster.compact_hypothesis}
+  \uses{fluid:external,fluid:profile,fluid:scaling}
+  \leanok
+  Set $u(t,x)=2u^{(1)}(2t,x)$ and $T=1/2$. Then $u$ solves
+  (1.2) and satisfies (H), including the positive lower limit.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:external,fluid:profile,fluid:scaling}
+  \leanok
+  The velocity and time factors double the viscosity. On the path
+  at radius $r$ the comparison solution has phase
+  $-\log(2r^2)-\log s$ and the spatial argument is divided by
+  $\sqrt{2s}$. Reduce the first term of the phase to one period.
+  The remaining changes of argument and value are orthogonal.
+  Extract convergent phases and convergent orthogonal maps.
+  The two decay estimates are integrable after raising to powers
+  six and two, respectively. They give convergence in $\mathcal X$
+  uniformly over the compact interval of $s$.
+
+  The comparison error is $O((2r^2s)^\theta)$ after rescaling,
+  by the Sobolev estimate. This treats $r\to0$. For radii bounded
+  away from zero use continuity of the fluid trajectory on earlier
+  slabs. The lower bound on the gradient gives the other clause of
+  (H) directly.
+\end{proof}
+
+\begin{corollary}[The same field at terminal time one half]
+  \label{fluid:application}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.global_application,
+    BoltzmannBlowup.Fluid.application,
+    BoltzmannBlowup.Fluid.conditional_example,
+    BoltzmannBlowup.Fluid.global_application}
+  \uses{fluid:orbit,fluid:main}
+  \leanok
+  Given the stated whole-space input, both limiting velocities can
+  be chosen to be $2u^{(1)}(2t,\cdot)$, with the two density choices
+  and the smooth comparison family at $T=1/2$.
+\end{corollary}
+\begin{proof}
+  \uses{fluid:orbit,fluid:main}
+  \leanok
+  Apply Theorem~1 to the transformed velocity. Both fluid
+  hypotheses have just been derived from the single external
+  premise.
+\end{proof}

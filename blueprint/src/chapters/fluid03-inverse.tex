@@ -1,0 +1,2571 @@
+\chapter{Prescribing the current by free transport}
+\label{fluid:inverse-section}
+
+Fix $\eps,T>0$. In this chapter $u$ denotes the target in (H).
+The first step is a signed construction. For $A(y,z)$ define
+\[
+  \mathcal P A(s,y)=\int A(y+sz,z)\dd z,\qquad
+  \mathcal J A(s,y)=\int z A(y+sz,z)\dd z .
+\]
+We prescribe $\mathcal J A$ while making $\mathcal P A$ vanish.
+A positive correction then allows us to choose the behaviour of
+the density at the focus. Its current has to be small even after
+rescaling. We will use the cancellation between opposite velocities
+to prove this.
+
+\begin{definition}[Transported weights]
+  \label{fluid:weights}
+  \lean{BoltzmannBlowup.Fluid.ell, BoltzmannBlowup.Fluid.Y,
+    BoltzmannBlowup.Fluid.transportB, BoltzmannBlowup.Fluid.decayP,
+    BoltzmannBlowup.Fluid.decayQ, BoltzmannBlowup.Fluid.narrow,
+    BoltzmannBlowup.Fluid.phaseWeight, BoltzmannBlowup.Fluid.phaseNorm}
+  \leanok
+  \uses{fluid:kinetic}
+  Write $\tau=T-t$, $\ell=\sqrt{\tau}$ for $t<T$,
+  $\langle a\rangle=(1+|a|^2)^{1/2}$ and $V=\langle v\rangle$.
+  The exponents and weights of (3.6) are
+  \[
+    b=\tfrac78,\qquad p=3-\tfrac1{128},\qquad q=2+\tfrac1{128},
+    \qquad Y=x+\tfrac{\tau}{\eps}v,\qquad
+    N_j=V^{-j}\langle V^bY\rangle^{-8}.
+  \]
+  Both $Y$ and $N_j$ are constant on each free flight. We write
+  $\|f\|_{1,j}=\int V^j|f(x,v)|\dd x\dd v$ and require
+  integrability whenever we estimate this norm.
+\end{definition}
+
+\section{A right inverse on a dense class}
+
+\begin{definition}[Packets]
+  \label{fluid:inverse-packet}
+  \lean{BoltzmannBlowup.Fluid.Lift.Packet,
+    BoltzmannBlowup.Fluid.Lift.transverse,
+    BoltzmannBlowup.Fluid.MemX, BoltzmannBlowup.Fluid.xNorm}
+  \leanok
+  \uses{fluid:profile}
+  For $z\ne0$ put $\Pi_z y=y-(y\cdot z)z/|z|^2$ and let
+  $\Pi_0$ be the identity.
+  A packet consists of a field $U$ with smooth spatial slices in
+  $\mathcal X$, a threshold $K_0\ge1$, and smooth real functions
+  $A_K$ for $K\ge K_0$ such that
+  \[
+    \operatorname{supp} A_K\subset\{K\le|z|\le3K\},\qquad
+    \mathcal P A_K=0,\qquad \mathcal J A_K=U .
+  \]
+  For each $j,L\ge0$ both the ordinary phase derivative of order
+  $j$ and the order $j$ derivative at $(M,h)=0$ of
+  \[
+    (M,h)\longmapsto A_K(y+My,z+Mz+h)
+  \]
+  have norm bounded by
+  $C_{j,L}K^{-4}\langle\Pi_z y\rangle^{-L}
+                 \langle y/K\rangle^{-L}$.
+  Here $M$ is a real $3\times3$ matrix and $h\in\R^3$.
+  We use $\|f\|_{\mathcal X}=\|f\|_6+\sum_i\|\partial_i f\|_2$.
+\end{definition}
+
+\textbf{Lean form (F-C3.2).}
+The last bracket uses all of $y/K$. The parameter derivatives
+cover simultaneous rotations and dilations in (3.2) by the chain
+rule, and also allow general linear changes and velocity shifts.
+
+\begin{lemma}[Central plane integral and velocity moments]
+  \label{fluid:inverse-shell}
+  \lean{BoltzmannBlowup.Fluid.Lift.shellBump,
+    BoltzmannBlowup.Fluid.Lift.cutoff,
+    BoltzmannBlowup.Fluid.Lift.shell_projection,
+    BoltzmannBlowup.Fluid.Lift.amplitude,
+    BoltzmannBlowup.Fluid.Lift.amplitude_moment,
+    BoltzmannBlowup.Fluid.Lift.cutoff_projection,
+    BoltzmannBlowup.Fluid.Lift.cutoff_deriv_support,
+    BoltzmannBlowup.Fluid.Lift.amplitude_shell,
+    BoltzmannBlowup.Fluid.Lift.amplitude_mass,
+    BoltzmannBlowup.Fluid.Lift.amplitude_current}
+  \leanok
+  \uses{fluid:inverse-packet}
+  Take the normalised smooth bump $\eta$ centred at $2$ with
+  inner radius $1/2$ and outer radius $1$. It has integral
+  one and vanishes outside $1<q<3$. Put
+  $\psi(w)=\eta(|w|^2)/\pi$.
+  For $K>0$, $k\ne0$ and continuous $G$ supported in
+  $[-K|k|,K|k|]$,
+  \[
+    \int\psi(z/K)G(k\cdot z)\dd z
+       =\frac{K^2}{|k|}\int G(\omega)\dd\omega .
+  \]
+  For a real solenoidal Schwartz field $f$, set
+  $B_f(y,w)=-f(y)\cdot\nabla\psi(w)$. For all $c,y$ and smooth $g$,
+  \[
+    \int B_f(y+cz,z/K)g(z)\dd z
+     =K\int\psi(z/K) f(y+cz)\cdot\nabla g(z)\dd z .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-packet}
+  In the variables $q=|w|^2$ and $a=k\cdot w/|k|$, integration
+  in the transverse angle gives $\pi\dd q\dd a$ on $q>a^2$.
+  Thus for $|a|\le1$ the plane integral is
+  $\int_{a^2}^\infty\eta(q)\dd q=1$. Set $z=Kw$ and
+  $\omega=K|k|a$. For the second formula integrate by parts in
+  $z$ using compact velocity support. The term in which the
+  derivative lands on $f$ contains $c\,\operatorname{div} f=0$.
+\end{proof}
+
+\begin{lemma}[Decay of the sheared time average]
+  \label{fluid:inverse-average}
+  \lean{BoltzmannBlowup.Fluid.Lift.average,
+    BoltzmannBlowup.Fluid.Lift.average_smooth,
+    BoltzmannBlowup.Fluid.Lift.average_support,
+    BoltzmannBlowup.Fluid.Lift.average_bound,
+    BoltzmannBlowup.Fluid.Lift.average_joint_bound,
+    BoltzmannBlowup.Fluid.Lift.smooth_integral,
+    BoltzmannBlowup.Fluid.Lift.average_deriv,
+    BoltzmannBlowup.Fluid.Lift.norm_shear,
+    BoltzmannBlowup.Fluid.Lift.joint_norm,
+    BoltzmannBlowup.Fluid.Lift.transverse_weight_le,
+    BoltzmannBlowup.Fluid.Lift.scaled_weight_le,
+    BoltzmannBlowup.Fluid.Lift.lineWeight_integral,
+    BoltzmannBlowup.Fluid.Lift.average_estimate}
+  \leanok
+  \uses{fluid:inverse-packet}
+  For a real Schwartz function $\varphi$ of time and a Schwartz
+  function $B$ on phase space supported in $1\le|w|\le3$, let
+  \[
+    A_K(y,z)=K^{-3}\int\varphi(a)B(y-az,z/K)\dd a .
+  \]
+  For every $K\ge1$ the smoothness, support and both derivative
+  bounds in the packet definition hold uniformly in $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-packet}
+  Set $Z=(y-az,z/K)$. The shear has norm at most $1+|a|$.
+  After the parameter variation its increment is
+  \[
+    \big(M(y-az)-ah,\ (Mz+h)/K\big).
+  \]
+  Its operator norm is at most $C(1+|a|)(1+|Z|)$.
+  The Schwartz bounds justify differentiation under the integral
+  at every order and absorb these factors. On the velocity shell,
+  $|\Pi_z y|\le|y-az|$ and $|y|/K\le |y-az|+3|a|$.
+  Extract both weights and retain the integrable factor
+  $(1+\big|\theta\cdot y-|z|a\big|)^{-2}$, where $\theta=z/|z|$.
+  Its integral in $a$ is $C/|z|\le C/K$, giving the fourth
+  inverse power of $K$.
+\end{proof}
+
+\textbf{Lean route (F-C3.2).}
+The extra power comes from integration along a line in physical
+space. This proves the analogue of (3.2) without differentiating
+the Fourier amplitude in a moving frame.
+
+\begin{proposition}[Right inverse of free transport]
+  \label{fluid:inverse}
+  \lean{BoltzmannBlowup.Fluid.Lift.Spectrum,
+    BoltzmannBlowup.Fluid.Lift.TimeProfile,
+    BoltzmannBlowup.Fluid.Lift.separated,
+    BoltzmannBlowup.Fluid.Lift.separated_current,
+    BoltzmannBlowup.Fluid.Lift.sum_packets,
+    BoltzmannBlowup.Fluid.Lift.threshold,
+    BoltzmannBlowup.Fluid.Lift.Spectrum.seed,
+    BoltzmannBlowup.Fluid.Lift.Spectrum.seed_incompressible,
+    BoltzmannBlowup.Fluid.Lift.average_mass,
+    BoltzmannBlowup.Fluid.Lift.average_current,
+    BoltzmannBlowup.Fluid.Lift.wave_average,
+    BoltzmannBlowup.Fluid.Lift.temporal_inverse,
+    BoltzmannBlowup.Fluid.Lift.scalar_exact,
+    BoltzmannBlowup.Fluid.Lift.combine}
+  \leanok
+  \uses{fluid:inverse-packet,fluid:inverse-shell,fluid:inverse-average}
+  Every finite sum of the following fields is the current of a
+  packet. For one summand take
+  \[
+    U(s,y)=\varphi(s)\operatorname{Re}\mathcal F^{-1}a(y),
+    \qquad k\cdot a(k)=0 ,
+  \]
+  where $a\in C_c^\infty(\R^3,\mathbb C^3)$ vanishes for
+  $|k|<r_0$ with $r_0>0$. The real Schwartz function $\varphi$
+  has Fourier support in $[-R,R]$. For this summand one can take
+  $K_0=\max(1,R/r_0)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-shell,fluid:inverse-average}
+  Use the Fourier transform with phase $-2\pi i k\cdot y$.
+  The field $f=\operatorname{Re}\mathcal F^{-1}(|k|a(k))$
+  is Schwartz and solenoidal. Use $B_f$ in the sheared average.
+  Fubini and the moment formula with $g=1,z_i$ give
+  $\mathcal P A_K=0$ and
+  \[
+    \mathcal J A_K(s,y)
+     =K^{-2}\int\varphi(t)\int\psi(z/K)
+                   f(y+(s-t)z)\dd z\dd t .
+  \]
+  Insert the Fourier integral for $f$. Integrating first in $t$
+  gives the factor $G(k\cdot z)$ with
+  $G(\omega)=e^{2\pi i s\omega}\widehat\varphi(\omega)$.
+  Whenever $a(k)\ne0$, we have $R\le K|k|$. The plane formula
+  then cancels $K^{-2}|k|$ and leaves
+  $\int G=\varphi(s)$ by inversion. The interchanges use the
+  compact velocity and frequency supports and integrability of
+  $\varphi$. For a finite sum add the lifts and take the maximum
+  threshold.
+\end{proof}
+
+\textbf{Lean route (F-C3.1).}
+The radial primitive and integration by parts give the two
+moment identities before Fourier inversion. Taking real parts
+allows arbitrary transverse complex amplitudes.
+
+\section{The joint space-time formula}
+
+The transverse construction gives (3.1) directly for a general
+joint spectrum. Its time integral will also give (3.2).
+
+\begin{definition}[Frequency conventions and joint data]
+  \label{fluid:inverse-joint-data}
+  \lean{BoltzmannBlowup.Fluid.JointLift.paperTransform,
+    BoltzmannBlowup.Fluid.JointLift.spatialTransform,
+    BoltzmannBlowup.Fluid.JointLift.transform,
+    BoltzmannBlowup.Fluid.JointLift.Transverse,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum}
+  \leanok
+  \uses{fluid:inverse-packet}
+  Write $\widetilde U$ for the transform with phase
+  $-i(\omega t+k\cdot x)$ and $\widehat A$ for the transform
+  in $y$ alone with phase $-ik\cdot y$. Both use Lebesgue measure.
+  In the proof put $E(a)=e^{2\pi i a}$ and use the normalised
+  frequencies $(\xi,m)$, so
+  \[
+     g(\xi,m)=\widetilde U(2\pi\xi,2\pi m).
+  \]
+  Joint data are a complex triple $g\in C_c^\infty(\R^4,\mathbb C^3)$
+  whose closed support misses $m=0$ and which satisfies
+  $m\cdot g(\xi,m)=0$. The dot product here is bilinear.
+\end{definition}
+
+\begin{lemma}[Preparation of the joint spectrum]
+  \label{fluid:inverse-joint-spectrum}
+  \lean{BoltzmannBlowup.Fluid.JointLift.spectrum_of_paper_transform,
+    BoltzmannBlowup.Fluid.JointLift.smooth_paper_schwartz,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.has_threshold,
+    BoltzmannBlowup.Fluid.JointLift.field_apply,
+    BoltzmannBlowup.Fluid.JointLift.field_mem,
+    BoltzmannBlowup.Fluid.JointLift.spectrum_eq_paper,
+    BoltzmannBlowup.Fluid.JointLift.inverse_apply,
+    BoltzmannBlowup.Fluid.JointLift.inverse_coordinate,
+    BoltzmannBlowup.Fluid.JointLift.transverse_of_solenoidal,
+    BoltzmannBlowup.Fluid.JointLift.time_transform,
+    BoltzmannBlowup.Fluid.Lift.divergence_fourier}
+  \leanok
+  \uses{fluid:inverse-joint-data}
+  Suppose $U$ is continuous, real and integrable on space-time,
+  each spatial slice is solenoidal, and $\widetilde U$ is smooth
+  with compact support away from $k=0$. Then $g$ gives joint data,
+  and
+  \[
+      U(s,y)=\int E(s\xi+m\cdot y)g(\xi,m)\dd\xi\dd m .
+  \]
+  The spatial slices belong to $\mathcal X$. For some $K_0\ge1$
+  we have $|\xi|\le K_0|m|$ throughout the support of $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-joint-data}
+  The change of frequency is a dilation in four variables.
+  Pointwise Fourier inversion applies since the field and its
+  transform are integrable and the field is continuous. The
+  inverse of the smooth compact spectrum is Schwartz, so we may
+  transform the spatial divergence on each time slice. This gives
+  the vanishing contraction with $2\pi i m$. Transforming in
+  time and applying Fubini gives $m\cdot g=0$. The function
+  $|\xi|/|m|$ is bounded on the compact union of the three
+  component supports.
+\end{proof}
+
+\begin{lemma}[A transverse profile and its plane integral]
+  \label{fluid:inverse-joint-profile}
+  \lean{BoltzmannBlowup.Fluid.JointLift.Plane.window,
+    BoltzmannBlowup.Fluid.JointLift.Plane.profile,
+    BoltzmannBlowup.Fluid.JointLift.Plane.profile_normalised,
+    BoltzmannBlowup.Fluid.JointLift.Plane.scaled_integral,
+    BoltzmannBlowup.Fluid.JointLift.Plane.window_integral,
+    BoltzmannBlowup.Fluid.JointLift.Plane.profile_smooth,
+    BoltzmannBlowup.Fluid.JointLift.Plane.profile_compact,
+    BoltzmannBlowup.Fluid.JointLift.Plane.profile_support,
+    BoltzmannBlowup.Fluid.JointLift.Plane.frame,
+    BoltzmannBlowup.Fluid.JointLift.Plane.axial_integral}
+  \leanok
+  \uses{fluid:inverse-packet}
+  There is a real smooth function $B$ supported in $[3/2,7/2]$
+  for which $\psi_\perp(r)=-2B'(r^2)$ on $r\ge0$, extended by
+  zero to $r<0$, belongs to $C_c^\infty((1,2))$ and satisfies
+  \[
+    \int_{\R^2}\eta_i^2\psi_\perp(|\eta|)\dd\eta=1
+    \qquad (i=1,2).
+  \]
+  For $m\ne0$, $K>0$ and integrable $f$ on $\R$,
+  \[
+    \int_{\R^3} B(|\Pi_m z/K|^2) f(m\cdot z)\dd z
+      =\frac{K^2}{|m|}\int_{\R} f(\xi)\dd\xi .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-packet}
+  Choose a nonzero nonnegative smooth bump $B_0$ supported in
+  $[3/2,7/2]$ and divide it by $\int_{\R^2}B_0(|\eta|^2)\dd\eta$.
+  Thus $\int_{\R^2}B(|\eta|^2)\dd\eta=1$. Integrating
+  $-\eta_i\partial_i[B(|\eta|^2)]$ by parts proves the
+  normalisation of $\psi_\perp$. In orthonormal coordinates with
+  axis $m/|m|$, set $\xi=m\cdot z$ and take the two
+  transverse coordinates of $z/K$ as $\eta$. The volume factor
+  is $K^2/|m|$.
+\end{proof}
+
+\begin{lemma}[Partial inversion and restriction to a free line]
+  \label{fluid:inverse-joint-line}
+  \lean{BoltzmannBlowup.Fluid.JointLift.Partial.Symbol,
+    BoltzmannBlowup.Fluid.JointLift.Partial.Symbol.schwartz,
+    BoltzmannBlowup.Fluid.JointLift.Partial.Symbol.transported,
+    BoltzmannBlowup.Fluid.JointLift.Partial.Symbol.moment,
+    BoltzmannBlowup.Fluid.JointLift.average,
+    BoltzmannBlowup.Fluid.JointLift.Partial.Symbol.hasFDerivAt,
+    BoltzmannBlowup.Fluid.JointLift.Partial.Symbol.ibp,
+    BoltzmannBlowup.Fluid.JointLift.Partial.Symbol.synth_decay,
+    BoltzmannBlowup.Fluid.JointLift.mixed_inverse,
+    BoltzmannBlowup.Fluid.JointLift.mixed_joint,
+    BoltzmannBlowup.Fluid.JointLift.ray_integral,
+    BoltzmannBlowup.Fluid.JointLift.Partial.Symbol.oscillation_int}
+  \leanok
+  \uses{fluid:inverse-joint-data}
+  Let $a(\xi,m,w)$ be a complex smooth compactly supported
+  function. Define
+  \[
+    \begin{aligned}
+    H(t,x,w)&=\int E(t\xi+m\cdot x)a(\xi,m,w)\dd\xi\dd m,\\
+    A_K(y,z)&=K^{-3}\operatorname{Re}\int H(t,y-tz,z/K)\dd t .
+    \end{aligned}
+  \]
+  Then $H$ is jointly Schwartz, and for $K>0$
+  \[
+    A_K(y+sz,z)=K^{-3}\operatorname{Re}\int
+       E(m\cdot y+sm\cdot z)a(m\cdot z,m,z/K)\dd m .
+  \]
+  The last integral can be interchanged with integration in $z$
+  against any continuous real observable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-joint-data}
+  Differentiating in $(t,x,w)$ replaces the amplitude by a
+  smooth compactly supported coefficient. Each space-time
+  derivative multiplies it by a linear frequency factor, and each
+  parameter derivative acts on $a$. Compactness supplies the
+  integrable majorants. Integration by parts in $(\xi,m)$
+  pays for arbitrary powers of $(t,x)$, uniformly in $w$,
+  and the support in $w$ remains compact.
+
+  For fixed $w$ write $h(t,m)$ for the spatial transform of
+  $H(t,\cdot,w)$ in the normalised convention. Its time transform
+  is $a(\xi,m,w)$ by Fubini. Temporal inversion localises $h$ in a
+  fixed compact set of $m$, and $|h(t,m)|\le\int |H(t,x,w)|\dd x$.
+  Thus $h$ is jointly integrable. Insert its spatial inverse
+  on the line $x=y+(s-t)z$ and integrate first in $t$.
+  The factor $E(-tm\cdot z)$ evaluates the temporal transform
+  at $\xi=m\cdot z$. Finally the sampled amplitude has compact
+  support in $(m,z)$ for fixed $K$, giving the assertion about
+  observables.
+\end{proof}
+
+\begin{lemma}[Moments of a transverse frequency line]
+  \label{fluid:inverse-joint-moments}
+  \lean{BoltzmannBlowup.Fluid.JointLift.Plane.Trace,
+    BoltzmannBlowup.Fluid.JointLift.Plane.Trace.density,
+    BoltzmannBlowup.Fluid.JointLift.Plane.Trace.mass,
+    BoltzmannBlowup.Fluid.JointLift.Plane.Trace.current,
+    BoltzmannBlowup.Fluid.JointLift.Plane.primitive_deriv,
+    BoltzmannBlowup.Fluid.JointLift.Plane.Trace.flux_compact,
+    BoltzmannBlowup.Fluid.JointLift.Plane.Trace.axial_cancel,
+    BoltzmannBlowup.Fluid.JointLift.Plane.Trace.divergence,
+    BoltzmannBlowup.Fluid.JointLift.Plane.Trace.test}
+  \leanok
+  \uses{fluid:inverse-joint-profile}
+  Fix $K>0$, $m\ne0$ and a smooth complex triple $f(\xi)$
+  supported in $|\xi|\le K|m|$, with $m\cdot f=0$.
+  For $v=\Pi_m z/K$ put
+  \[
+    D(z)=\psi_\perp(|v|)\,v\cdot f(m\cdot z).
+  \]
+  Then
+  \[
+     \int D(z)\dd z=0,\qquad
+     \int zD(z)\dd z=\frac{K^3}{|m|}\int f(\xi)\dd\xi .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-joint-profile}
+  The flux $B(|v|^2)f(m\cdot z)$ has compact support, since
+  $B$ bounds the transverse part of $z/K$ and the support of $f$
+  bounds its axial component. Its divergence is $-D(z)/K$.
+  Indeed, $\nabla_z B(|v|^2)=-v\psi_\perp(|v|)/K$ and the other
+  term vanishes by $m\cdot f'=0$. Integrating by parts
+  against $1$ and $z_i$ gives the two identities by the plane
+  integral of $B$.
+\end{proof}
+
+\begin{lemma}[Joint averages and ordered derivatives]
+  \label{fluid:inverse-joint-decay}
+  \lean{BoltzmannBlowup.Fluid.JointLift.average_smooth,
+    BoltzmannBlowup.Fluid.JointLift.average_support,
+    BoltzmannBlowup.Fluid.JointLift.average_bound,
+    BoltzmannBlowup.Fluid.JointLift.average_joint_bound,
+    BoltzmannBlowup.Fluid.PacketJets.generator,
+    BoltzmannBlowup.Fluid.PacketJets.word,
+    BoltzmannBlowup.Fluid.PacketJets.Mixed,
+    BoltzmannBlowup.Fluid.PacketJets.average_mixed,
+    BoltzmannBlowup.Fluid.JointLift.average_deriv,
+    BoltzmannBlowup.Fluid.JointLift.average_estimate,
+    BoltzmannBlowup.Fluid.PacketJets.variation_shear,
+    BoltzmannBlowup.Fluid.PacketJets.average_controlled,
+    BoltzmannBlowup.Fluid.PacketJets.pull_generator,
+    BoltzmannBlowup.Fluid.PacketJets.word_bound,
+    BoltzmannBlowup.Fluid.PacketJets.ordinary_le,
+    BoltzmannBlowup.Fluid.PacketJets.Controlled.mixed}
+  \leanok
+  \uses{fluid:inverse-packet,fluid:inverse-joint-line}
+  Let $H(t,x,w)$ be jointly Schwartz, supported in
+  $1\le|w|\le3$. For $K\ge1$ the line average of its real part
+  satisfies the smoothness, support and derivative requirements
+  of a packet. In addition, let $X$ be any finite ordered product
+  of the operators
+  \[
+    X_{M,a}=(My+a_y)\cdot\nabla_y+(Mz+a_z)\cdot\nabla_z ,
+    \qquad a=(a_y,a_z)\in\R^6 .
+  \]
+  For each $j,L$ there is a constant independent of $K,y,z$ with
+  \[
+     |\nabla_{y,z}^j X A_K(y,z)|
+      \le C_{X,j,L} K^{-4}\langle\Pi_z y\rangle^{-L}
+                                \langle y/K\rangle^{-L}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-average,fluid:inverse-joint-line}
+  Write $p=(y,z)$ and $Z=(y-tz,z/K)$. Use the parameter map
+  $p\mapsto p+Np+b$, where a matrix acts on both entries of
+  $p$ and $b\in\R^6$. After the shear its increment is
+  $NZ+(b_y-tb_z,b_z/K)$. Thus an order $n$ derivative costs at
+  most $C_n(1+|t|)^n(1+|Z|)^n$. The joint Schwartz bound of
+  weight order $2n+3L+2$ absorbs this and both spatial weights
+  while retaining $(1+|\theta\cdot y-|z|t|)^{-2}$, with
+  $\theta=z/|z|$. As for the separated average, the time integral
+  gives the additional $K^{-1}$ on the shell.
+
+  To iterate generators, put $F(N,b)=A_K(p+Np+b)$.
+  At the displaced point $X_{M,a}A_K$ is
+  $DF(N,b)[M+MN,Mb+a]$. These coefficients are affine and
+  independent of the base point $p$. The product rule bounds
+  the derivatives after one generator by parameter derivatives
+  through one order higher. Iterate in the specified order and
+  restrict the last derivatives to translations to obtain the
+  ordinary derivatives.
+\end{proof}
+
+\begin{theorem}[The joint right inverse, (3.1) and (3.2)]
+  \label{fluid:inverse-joint}
+  \lean{BoltzmannBlowup.Fluid.JointLift.planeFormula,
+    BoltzmannBlowup.Fluid.JointLift.PlaneIdentity,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.planePacket,
+    BoltzmannBlowup.Fluid.JointLift.joint_lift,
+    BoltzmannBlowup.Fluid.JointLift.joint_lift_schwartz,
+    BoltzmannBlowup.Fluid.JointLift.planePacket_of_synthesis,
+    BoltzmannBlowup.Fluid.PacketJets.joint_lift,
+    BoltzmannBlowup.Fluid.PacketJets.joint_lift_schwartz,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.symbol,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.symbol_shell,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.sample_eq,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.plane_density,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.plane_recovery,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.planePacket_inverse,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.planePacket_forward,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.planePacket_integrable,
+    BoltzmannBlowup.Fluid.JointLift.Spectrum.planePacket_formula,
+    BoltzmannBlowup.Fluid.PacketJets.plane_mixed,
+    BoltzmannBlowup.Fluid.JointLift.Plane.weight_le}
+  \leanok
+  \uses{fluid:inverse-joint-spectrum,fluid:inverse-joint-profile,
+    fluid:inverse-joint-decay}
+  Every field $U$ in the joint spectrum lemma has a packet
+  with $\mathcal P A_K=0$, $\mathcal J A_K=U$ and, for all
+  $K\ge K_0$,
+  \[
+    \widehat A_K(k,z)=\frac{|k|}{2\pi K^4}\,
+        \widetilde U(k\cdot z,k)\cdot\Pi_k z\,
+        \psi_\perp(|\Pi_k z|/K).
+  \]
+  The spatial transform converges absolutely at every $k,z$.
+  For any product $X$ as above, the same packet satisfies (3.2)
+  \[
+     |\nabla_{y,z}^j X A_K(y,z)|
+       \le C_{X,j,L}K^{-4}\langle\Pi_z y\rangle^{-L}
+              \langle\theta\cdot y/K\rangle^{-L},
+       \qquad \theta=z/|z|\quad(z\ne0).
+  \]
+  For a real Schwartz field it suffices to assume solenoidality
+  and the joint Fourier support condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-joint-spectrum,fluid:inverse-joint-profile,
+    fluid:inverse-joint-line,fluid:inverse-joint-moments,
+    fluid:inverse-joint-decay}
+  Choose a smooth $\rho$ equal to one on $|w|\le5/2$ and zero
+  for $|w|\ge3$. Use the compact symbol
+  \[
+    a(\xi,m,w)=\rho(w)|m|\,g(\xi,m)\cdot\Pi_m w\,
+                        \psi_\perp(|\Pi_m w|).
+  \]
+  This vanishes on a neighbourhood of $m=0$. Its velocity
+  support is in the unit shell, as is that of its partial
+  inverse. On $\xi=m\cdot z$, $w=z/K$, the spectral bound gives
+  $|m\cdot w|/|m|\le1$ whenever $g\ne0$. A nonzero profile
+  requires $|\Pi_m w|<2$, hence $|w|<\sqrt5<5/2$.
+  We may therefore drop $\rho$ from the restriction formula.
+
+  For fixed $m\ne0$ apply the frequency line moment identities to
+  $f(\xi)=E(m\cdot y+s\xi)|m|g(\xi,m)$. They give zero mass,
+  and the current after multiplication by $K^{-3}$ is
+  \[
+     \int E(m\cdot y+s\xi)g(\xi,m)\dd\xi .
+  \]
+  Integrating in $m$ recovers $U(s,y)$. The joint average
+  estimate and $|\theta\cdot y|\le |y|$ give (3.2).
+
+  Finally $g(-\xi,-m)=\overline{g(\xi,m)}$ and
+  $\Pi_{-m}=\Pi_m$, so the sampled spatial mode has conjugate
+  symmetry. Its inverse is already real. At fixed $z$ it is
+  Schwartz in $y$ because the sampled mode is smooth and
+  compactly supported in $m$. Spatial Fourier inversion now
+  gives $\widehat A_K(2\pi m,z)=K^{-3}a(m\cdot z,m,z/K)$.
+  Substituting $m=k/(2\pi)$ yields (3.1), including the factor
+  $K^{-1}$ from $\Pi_m(z/K)$ and $1/(2\pi)$ from $|m|$.
+\end{proof}
+
+\textbf{Lean form (F-C3.1 and F-C3.2).}
+The full joint formula and the ordered derivative bounds hold
+for one packet. For complex transverse data the real part of the
+joint synthesis also has a packet. The approximation below first
+works with finite sums of separated currents. The joint formula
+can then be imposed without changing their sum.
+
+\section{Approximation and superposition}
+
+\begin{lemma}[Uniform approximation on a time window]
+  \label{fluid:inverse-density}
+  \lean{BoltzmannBlowup.Fluid.Lift.Trajectory,
+    BoltzmannBlowup.Fluid.Lift.Approximation,
+    BoltzmannBlowup.Fluid.Lift.spatial_density,
+    BoltzmannBlowup.Fluid.Lift.time_density,
+    BoltzmannBlowup.Fluid.Lift.approximation,
+    BoltzmannBlowup.Fluid.exists_compact_X,
+    BoltzmannBlowup.Fluid.sobolev_X,
+    BoltzmannBlowup.Fluid.Lift.project,
+    BoltzmannBlowup.Fluid.Lift.divergence_bound,
+    BoltzmannBlowup.Fluid.Lift.projection_error,
+    BoltzmannBlowup.Fluid.Lift.residual_tendsto,
+    BoltzmannBlowup.Fluid.Lift.interpolate,
+    BoltzmannBlowup.Fluid.Lift.realPart_band,
+    BoltzmannBlowup.Fluid.Lift.finite_approximation}
+  \leanok
+  \uses{fluid:profile,fluid:inverse}
+  Suppose $W$ is continuous into $\mathcal X$ on $I=[1/4,4]$
+  with smooth solenoidal slices. If $\chi$ is smooth and vanishes
+  outside $(1/4,4)$, then for each $\delta>0$ there is a packet
+  satisfying
+  \[
+     (1+s^2)\|U(s)-\chi(s)W(s)\|_{\mathcal X}\le\delta
+          \qquad(s\in\R).
+  \]
+  The product is extended by zero off $I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:profile,fluid:inverse}
+  First approximate one solenoidal slice $w$ in $\mathcal X$
+  by a compactly supported smooth field $g$. The derivative of
+  the expanding spatial cutoff costs at most a constant times
+  the $L^6$ tail of $w$, by H\"older with the $L^3$ norm of the
+  cutoff gradient. In particular
+  $\|\operatorname{div}g\|_2\le\|g-w\|_{\mathcal X}$.
+  Take a smooth band cutoff $0\le b_R\le1$ removing
+  $|k|<1/R$ and $|k|>2R$, eventually one at each $k\ne0$.
+  Synthesis from $a=b_R\Pi_k\widehat g$ gives a solenoidal
+  Schwartz field $v$. For each pair $i,j$, Plancherel gives
+  \[
+    \|\partial_i(v_j-g_j)\|_2
+      \le \|(1-b_R)\widehat{\partial_i g_j}\|_2
+            +\|\operatorname{div}g\|_2 .
+  \]
+  Indeed the projection error has multiplier
+  $b_R k_i k_j/|k|^2$ on the transformed divergence.
+  Dominated convergence and the homogeneous Sobolev inequality
+  give the desired approximation in $\mathcal X$.
+
+  Cover $I$ by finitely many neighbourhoods on each of which
+  one spatial approximant works. Normalise smooth bumps on
+  this cover and multiply by $\chi$. The resulting coefficients
+  are smooth with compact support. For each coefficient approximate
+  its Fourier transform in the Schwartz topology by one with
+  compact support. Continuity of inverse Fourier transformation
+  controls the seminorms of orders zero and two in $s$.
+  Taking the real part preserves the symmetric frequency bound.
+  Sum the resulting packets, dividing the allowed error among
+  the finitely many terms.
+\end{proof}
+
+\textbf{Lean route (F-C3.3).}
+The first spatial cutoff puts the Fourier projection entirely
+in Schwartz space. This avoids an $L^2$ assumption on the
+original field.
+
+\begin{lemma}[The plane formula for the approximating currents]
+  \label{fluid:gaussian-plane}
+  \lean{BoltzmannBlowup.Fluid.PlaneApprox.Admissible,
+    BoltzmannBlowup.Fluid.PlaneApprox.Exact,
+    BoltzmannBlowup.Fluid.PlaneApprox.mixture,
+    BoltzmannBlowup.Fluid.Pulse.ApproximationIn,
+    BoltzmannBlowup.Fluid.PlaneApprox.approximation,
+    BoltzmannBlowup.Fluid.PlaneApprox.spatial_reflection,
+    BoltzmannBlowup.Fluid.PlaneApprox.spatialMode,
+    BoltzmannBlowup.Fluid.PlaneApprox.spatial_bounds,
+    BoltzmannBlowup.Fluid.PlaneApprox.separated_spectrum,
+    BoltzmannBlowup.Fluid.PlaneApprox.separated_support,
+    BoltzmannBlowup.Fluid.PlaneApprox.paper_separated,
+    BoltzmannBlowup.Fluid.PlaneApprox.separated_smooth,
+    BoltzmannBlowup.Fluid.PlaneApprox.separated_admissible,
+    BoltzmannBlowup.Fluid.PlaneApprox.paper_add,
+    BoltzmannBlowup.Fluid.PlaneApprox.Admissible.sum,
+    BoltzmannBlowup.Fluid.PlaneApprox.Admissible.packet,
+    BoltzmannBlowup.Fluid.PlaneApprox.finite_approximation}
+  \leanok
+  \uses{fluid:inverse-density,fluid:inverse-joint}
+  In Lemma~\ref{fluid:inverse-density} one may require that
+  $\widetilde U$ be smooth with compact support away from $k=0$
+  and that the packet itself satisfy (3.1) and (3.2) for every
+  $K\ge K_0$. In fact every finite sum of the separated currents
+  used there is the current of such a packet.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-density,fluid:inverse-joint}
+  Use the normalised frequencies $(\xi,m)$ and denote the
+  corresponding Fourier transform by $\mathcal F$. A separated
+  current is $\varphi(s)v(y)$ with $v=\Re\mathcal F^{-1}a$.
+  Taking the real part reflects the spatial spectrum, so
+  \[
+     \widetilde U(2\pi\xi,2\pi m)
+       =\mathcal F\varphi(\xi)\,
+          \frac{a(m)+\overline{a(-m)}}{2}.
+  \]
+  Both spatial terms vanish near $m=0$. This product is smooth
+  and compactly supported, and dilation back to the paper's
+  frequencies preserves both support conditions. Each summand is
+  integrable and continuous with solenoidal slices. The transform
+  of a finite sum has closed support contained in the union of
+  the individual closed supports.
+
+  For accuracy $\delta$ put $B=\max(1,\sup_s(1+s^2)|\chi(s)|)$.
+  Use the spatial interpolation with tolerance $\delta/(2B)$.
+  With $D=\sum_i\|v_i\|_{\mathcal X}$, approximate each time
+  coefficient to accuracy $\delta/(2(D+1))$ with weight $1+s^2$.
+  This costs at most $\delta/2$ in addition to the spatial error
+  of at most $\delta/2$. Apply Theorem~\ref{fluid:inverse-joint}
+  to the entire sum. The current is unchanged, so the weighted
+  estimate survives with the same $\delta$.
+\end{proof}
+
+\begin{lemma}[A slowly refined sequence of packets]
+  \label{fluid:inverse-net}
+  \lean{BoltzmannBlowup.Fluid.Pulse.χ_smooth,
+    BoltzmannBlowup.Fluid.Pulse.χ_nonneg,
+    BoltzmannBlowup.Fluid.Pulse.χ_support,
+    BoltzmannBlowup.Fluid.Pulse.χ_compact,
+    BoltzmannBlowup.Fluid.Pulse.χ_partition,
+    BoltzmannBlowup.Fluid.Pulse.approximation_within,
+    BoltzmannBlowup.Fluid.Pulse.exists_slow_packets_in,
+    BoltzmannBlowup.Fluid.Pulse.sc,
+    BoltzmannBlowup.Fluid.Pulse.κ,
+    BoltzmannBlowup.Fluid.Pulse.β,
+    BoltzmannBlowup.Fluid.Pulse.γ,
+    BoltzmannBlowup.Fluid.Pulse.densityPower,
+    BoltzmannBlowup.Fluid.Pulse.χ,
+    BoltzmannBlowup.Fluid.Pulse.clock,
+    BoltzmannBlowup.Fluid.Pulse.Packets,
+    BoltzmannBlowup.Fluid.Pulse.Tracks,
+    BoltzmannBlowup.Fluid.Pulse.liftConstant,
+    BoltzmannBlowup.Fluid.Pulse.Slow,
+    BoltzmannBlowup.Fluid.Pulse.exists_slow_packets,
+    BoltzmannBlowup.Fluid.Pulse.χ_zero,
+    BoltzmannBlowup.Fluid.Pulse.χ_sum,
+    BoltzmannBlowup.Fluid.Pulse.approximation_with,
+    BoltzmannBlowup.Fluid.Pulse.approx_eventually,
+    BoltzmannBlowup.Fluid.Pulse.price,
+    BoltzmannBlowup.Fluid.Pulse.Packets.uniform}
+  \leanok
+  \uses{fluid:gaussian-plane,fluid:profile,fluid:inverse-density}
+Write $r=r_n=2^{-n}$, $s_n=\tau/r_n^2$. For a smooth
+  transition $\Theta$ from zero on $(-\infty,0]$ to one on
+  $[1,\infty)$ put
+  \[
+     \chi(s)=\Theta(4s-3/2)-\Theta(s-3/2).
+  \]
+  This nonnegative smooth function has closed support in
+  $[3/8,5/2]$. For all $\tau>0$ we have
+  $\sum_{n\in\mathbb Z}\chi(4^n\tau)=1$.
+  For each fixed $N$ and $t$ sufficiently close to $T$ from
+  below, $\sum_{n\ge N}\chi(s_n)=1$.
+
+  Under the smooth profile hypothesis there are packets with
+  currents $U_n$ and numbers $\delta_n\to0$ such that for all
+  sufficiently large $n$ and all $s$,
+  \[
+    (1+s^2)\|U_n(s)-\chi(s)r u(T-r^2s,r\,\cdot)\|_{\mathcal X}
+       \le\delta_n .
+  \]
+  The thresholds and both constants in the packet estimates
+  have subpower growth. For each fixed pair of orders $j,L$
+  and every $\eta>0$, eventually
+  \[
+    \max\{K_{0,n},C_{j,L,n},C^{\rm joint}_{j,L,n}\}\le r_n^{-\eta}.
+  \]
+  We may require (3.1) on all admissible scales, in particular
+  at $K=r^{-1/64}$ for every sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-plane,fluid:profile,fluid:inverse-density}
+  The time sum telescopes since $s_{n+1}=4s_n$. At the two
+  ends the transition functions stabilise at zero and one.
+  Preserve the plane identity by Lemma~\ref{fluid:gaussian-plane}
+  in every choice of a packet. For accuracy
+  $\delta$, take a finite $\delta/34$ net of the profile paths
+  in the uniform norm on $I$. Approximate each centre to weighted
+  accuracy $\delta/2$. The transfer to a nearby path costs at
+  most $17\delta/34$ since $|\chi|\le1$ and $1+s^2\le17$ on $I$.
+  For $m\ge0$ use accuracy $\delta_m=1/(m+1)$. Since the net
+  is finite, eventually $r_n^{-\delta_m}$ dominates every
+  threshold and both constants for all $j,L\le m$. At scale
+  $n$ choose the largest $m\le n$ for which a packet meets
+  these bounds and the accuracy $\delta_m$. This index tends
+  to infinity, so eventually $m\ge\max(j,L)$ and
+$\delta_m\le\eta$. Taking $\eta=7/512$ suffices even for the
+  smaller velocity scale used in the companion construction.
+  Taking $\eta=1/1024$ gives a common upper bound
+  $R=r^{-1/1024}$ for the derivative estimates at each fixed
+  order, eventually in the shell index.
+\end{proof}
+
+\begin{lemma}[Mixed bounds along the same nets]
+  \label{fluid:inverse-mixed-net}
+  \lean{BoltzmannBlowup.Fluid.PacketJets.packet_mixed,
+    BoltzmannBlowup.Fluid.PacketJets.SlowMixed,
+    BoltzmannBlowup.Fluid.PacketJets.slow_mixed,
+    BoltzmannBlowup.Fluid.PacketJets.exists_slow_packets_mixed,
+    BoltzmannBlowup.Fluid.PacketJets.move,
+    BoltzmannBlowup.Fluid.PacketJets.weight_move,
+    BoltzmannBlowup.Fluid.PacketJets.pure_move,
+    BoltzmannBlowup.Fluid.PacketJets.Pure.linear,
+    BoltzmannBlowup.Fluid.PacketJets.Pure.translation,
+    BoltzmannBlowup.Fluid.PacketJets.directional_bound,
+    BoltzmannBlowup.Fluid.PacketJets.local_bound,
+    BoltzmannBlowup.Fluid.PacketJets.block_bound,
+    BoltzmannBlowup.Fluid.PacketJets.pull_bound,
+    BoltzmannBlowup.Fluid.PacketJets.finite_controlled,
+    BoltzmannBlowup.Fluid.PacketJets.finite_mixed}
+  \leanok
+  \uses{fluid:inverse-joint-decay,fluid:inverse-net}
+  Every packet satisfies the mixed bound of
+  Lemma~\ref{fluid:inverse-joint-decay}. For the packets in
+  Lemma~\ref{fluid:inverse-net}, for every fixed word $X$,
+  orders $j,L$ and $\eta>0$, one can take
+  $C_{X,j,L,n}=r_n^{-\eta}$ for all sufficiently large $n$.
+  This holds uniformly for $K\ge K_{0,n}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-packet,fluid:inverse-joint-decay,fluid:inverse-net}
+  Translate first, then apply $I+M$ to both variables. Set
+  $p'=(y',z')=(I+M)(p+a)$ for $p=(y,z)$ and
+  $\max(\|M\|,|a|)\le1/2$ in the product norm. Lines in $a$
+  give ordinary derivatives. Lines in $M$ with direction $N$
+  give joint derivatives with matrix $N(I+M)^{-1}$ at $p'$.
+  Both changes cost a bounded factor. Write
+  $W(p)=\langle\Pi_z y\rangle\langle y/K\rangle$.
+  On $|z'|\ge K$, the scalar
+  $s=(y'\cdot z')/|z'|^2$ has $|s|\le |y'|/K$. Thus
+  \[
+    |\Pi_z y|\le |y-sz|\le 2|\Pi_{z'} y'|+1+|s|,
+    \qquad |y|\le 2|y'|+1,
+    \qquad W(p)\le20W(p')^2 .
+  \]
+  Below the shell the derivatives vanish. Hence pure derivatives
+  of decay order $2L$ control decay order $L$ throughout the
+  parameter ball.
+
+  Multiply by a smooth bump equal to one near zero in Euclidean
+  coordinates on the parameter space of dimension $d_0=15$.
+  For each frequency $\xi$, one block admits a bounded direction
+  $w$ with $2|\xi\cdot w|\ge|\xi|$, by splitting the unit vector
+  parallel to $\xi$ into its two blocks. Pure derivatives up to
+  order $m+d_0+1$ bound the Fourier integral for the full
+  $m$th derivative, since the majorant outside the unit ball
+  is a constant times $|\xi|^{-d_0-1}$. The change
+  $a\mapsto(I+M)^{-1}a$ recovers the affine parameters, with
+  derivatives independent of $p$. Taking $m=j+\mathrm{length}(X)$
+  and applying the generator estimate gives a fixed multiple
+  of the maximum of the finitely many pure constants. Apply
+  Lemma~\ref{fluid:inverse-net} with $\eta/2$ and absorb that
+  multiple into the remaining factor $r_n^{-\eta/2}$.
+\end{proof}
+
+\section{The Gaussian superposition of the manuscript}
+
+The two choices of density share a single sequence of packets $A_n$.
+Take the transverse lift of Lemma~\ref{fluid:gaussian-plane} on the
+nets of Lemma~\ref{fluid:inverse-net}. This is the construction used
+in the joint theorem. We give the companion proof with a compact
+phase cutoff at the end of the chapter.
+
+\begin{definition}[The full Gaussian tail and its upper cuts]
+  \label{fluid:gaussian-formula}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.speedPower,
+    BoltzmannBlowup.Fluid.GaussianPulse.radius,
+    BoltzmannBlowup.Fluid.GaussianPulse.speed,
+    BoltzmannBlowup.Fluid.GaussianPulse.axialScale,
+    BoltzmannBlowup.Fluid.GaussianPulse.velocity,
+    BoltzmannBlowup.Fluid.GaussianPulse.exponent,
+    BoltzmannBlowup.Fluid.GaussianPulse.radialCutoff,
+    BoltzmannBlowup.Fluid.GaussianPulse.axial,
+    BoltzmannBlowup.Fluid.GaussianPulse.shape,
+    BoltzmannBlowup.Fluid.GaussianPulse.correction,
+    BoltzmannBlowup.Fluid.GaussianPulse.gaussian,
+    BoltzmannBlowup.Fluid.GaussianPulse.positivePart,
+    BoltzmannBlowup.Fluid.GaussianPulse.signedPart,
+    BoltzmannBlowup.Fluid.GaussianPulse.profile,
+    BoltzmannBlowup.Fluid.GaussianPulse.shell,
+    BoltzmannBlowup.Fluid.GaussianPulse.segment,
+    BoltzmannBlowup.Fluid.GaussianPulse.series}
+  \uses{fluid:weights,fluid:inverse-net,fluid:gaussian-plane}
+  \leanok
+  Set $r=r_n=2^{-n}$, $K=r^{-1/64}$, $B=r^{-1/12}$, with
+  $d=-1/256$ or $1/128$. For $\theta=z/|z|$ put
+  \[
+    P_n(y,z)=r^d K^{-3}\zeta(|z|/K)
+      \langle\Pi_\theta y\rangle^{-24}
+      \langle(\theta\cdot y)/B\rangle^{-24}.
+  \]
+  Use the velocity cutoff $\zeta(s)=\Theta(2s)\Theta(2s^2-1)\Theta(10-s^2)$.
+  For the free coordinate $Y=x+(T-t)v/\eps$ and $z=rv/\eps$ let
+  \[
+   H_n(t,x,v)=e^{-|Y|^2}(r/\eps)^3
+         (A_n+P_n)(Y/r,z).
+  \]
+  The full series is $H=\sum_{n\ge N}H_n$. An upper cut with $J$
+  terms retains $N\le n<N+J$.
+\end{definition}
+
+\begin{proposition}[Positivity and the literal formula (3.4)]
+  \label{fluid:gaussian-positive-data}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.scales,
+    BoltzmannBlowup.Fluid.GaussianPulse.radialCutoff_eq,
+    BoltzmannBlowup.Fluid.GaussianPulse.radialCutoff_properties,
+    BoltzmannBlowup.Fluid.GaussianPulse.correction_formula,
+    BoltzmannBlowup.Fluid.GaussianPulse.gaussian_chart,
+    BoltzmannBlowup.Fluid.GaussianPulse.series_formula,
+    BoltzmannBlowup.Fluid.GaussianPulse.series_free,
+    BoltzmannBlowup.Fluid.GaussianPulse.lift_shape,
+    BoltzmannBlowup.Fluid.GaussianPulse.signed_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.dominates,
+    BoltzmannBlowup.Fluid.GaussianPulse.lower,
+    BoltzmannBlowup.Fluid.GaussianPulse.speed_le_axialScale,
+    BoltzmannBlowup.Fluid.GaussianPulse.velocity_top}
+  \uses{fluid:gaussian-formula,fluid:inverse-mixed-net}
+  \leanok
+  The cutoff $\zeta$ is nonnegative and smooth with compact support
+  inside $(1/2,4)$, and equals one on $[1,3]$. For all sufficiently
+  large $N$, every $n\ge N$ has $|A_n|\le P_n/2$. The series is
+  locally finite in velocity and nonnegative, and
+  \[
+   H(t,x,v)=e^{-|Y|^2}\sum_{n\ge N}
+    (r_n/\eps)^3(A_n+P_n)(Y/r_n,r_nv/\eps).
+  \]
+  It is constant along each free flight, as is every finite upper cut.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:gaussian-formula,fluid:inverse-mixed-net}
+  \leanok
+  The transition factors localise the closed support to $[2/3,7/2]$.
+  The first factor is redundant for nonnegative arguments, so one
+  can differentiate the even extension of the other two factors.
+  On the support of $A_n$, $K\le |z|\le3K$. Use the two weights of
+  (3.2) with order $24$ and $B\ge K$. Relative to $P_n$, the lift
+  costs at most $r^{1/64-d-\eta}$ for every fixed $\eta>0$ once
+  $n$ is large. One may take $\eta=1/256$. A shell vanishes unless
+  $|v|\ge\eps K/(2r)$, which tends to infinity. Evaluating the
+  packet Gaussian at $Y/r$ gives the same factor for every shell.
+  Both $v$ and $Y$ are invariant under the free flow.
+\end{proof}
+
+\subsection{Phase derivatives of the Gaussian pulse}
+
+Use the packets of Lemma~\ref{fluid:inverse-net} with the
+scales of (3.4). Thus $r=2^{-n}$, $K=r^{-1/64}$, $B=r^{-1/12}$,
+$y=Y/r$, $z=rv/\eps$, and $-1/256\le d\le1/128$.
+Write $H_n$ for the $n$th summand of (3.4),
+$H=\sum_{n\ge N}H_n$ and $H^{(J)}=\sum_{N\le n<N+J}H_n$.
+
+\begin{lemma}[Ordinary derivatives after (3.6)]
+  \label{fluid:gaussian-jets}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.shell_smooth,
+    BoltzmannBlowup.Fluid.GaussianPulse.shell_jet_support,
+    BoltzmannBlowup.Fluid.GaussianPulse.profile_spatial,
+    BoltzmannBlowup.Fluid.GaussianPulse.shell_jet,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.model_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.geometry_le,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.across_eq,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.along_eq,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.radial_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.axial_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.gaussian_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.profile_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Jets.physical_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.InitialEstimates.uniform_shell}
+  \leanok
+  \uses{fluid:gaussian-positive-data,fluid:inverse-packet,fluid:inverse-net,fluid:weights}
+  For fixed $\eps,T>0$ and all sufficiently late shells,
+  $H_n(t)$ is smooth in phase. Every phase derivative vanishes
+  off $K/2\le|z|\le4K$. On this annulus, with $\theta=z/|z|$,
+  we have for each $m\ge0$, uniformly on $0\le t\le T$,
+  \[
+    \|D^m_{x,v}H_n\|
+    \le C_m r^{d-m}V^{-3} e^{-|Y|^2/2}
+      \langle\Pi_\theta y\rangle^{-12}
+      \langle\theta\cdot y/B\rangle^{-12}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-positive-data,fluid:inverse-packet,fluid:inverse-net,fluid:weights}
+  The radial cutoff removes the singularity at $z=0$.
+  Set $\lambda=(1+|Y|)^{-1}$ and perturb $(y,z)$ by
+  $(\lambda a,r\lambda h)$. The new velocity divided by $|z|$
+  is $u=\theta+\sigma h$ with $\sigma=r\lambda/|z|$.
+  The increments of $|u|^2y'-(y'\cdot u)u$ and $y'\cdot u$
+  for $y'=y+\lambda a$ involve the large position only through
+  $\sigma y$, of norm at most two. Clear the factors of $|u|$
+  in each angular denominator and divide by its value at zero.
+  The coefficients involving the original transverse or scaled
+  axial coordinate $w$ are bounded combinations of
+  $(1+|w|^2)^{-1}$ and $w/(1+|w|^2)$. Both normalised
+  denominators equal one at zero. A smooth extension of the
+  inverse twelfth power near one therefore gives uniform bounds
+  on every derivative by compactness of the parameter set.
+  The Gaussian ratio has bounded coefficients as $|\lambda Y|\le1$.
+
+  For the signed term, (3.2) with decay order $4096$ costs
+  at most $C_m r^{-1/1024}K^{-4}\le C_m r^d K^{-3}$.
+  Since $K\le B$, the lift bound also supplies both angular
+  weights of the positive correction.
+  Returning to phase derivatives costs at most
+  $C_{\eps,T}r^{-1}(1+|Y|)$ per derivative. Absorb the
+  polynomial in half the Gaussian and use $V\asymp_\eps K/r$.
+\end{proof}
+
+\begin{lemma}[Simultaneous bounds at the initial time]
+  \label{fluid:gaussian-initial}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.InitialBounds,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventually_initial_bounds,
+    BoltzmannBlowup.Fluid.GaussianPulse.initial_bounds,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventually_cb3,
+    BoltzmannBlowup.Fluid.GaussianPulse.segment_error,
+    BoltzmannBlowup.Fluid.GaussianPulse.InitialEstimates.ordinary_shell,
+    BoltzmannBlowup.Fluid.GaussianPulse.InitialEstimates.ordinary_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.InitialEstimates.segment_rapid,
+    BoltzmannBlowup.Fluid.GaussianPulse.InitialEstimates.local_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.InitialEstimates.three_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.eventually_segment_phase,
+    BoltzmannBlowup.Fluid.GaussianPulse.series_sub_segment}
+  \leanok
+  \uses{fluid:gaussian-jets,fluid:weights}
+  One lower cutoff suffices for all derivative orders and all
+  $d$ in the stated interval. For $P=H$ or any $H^{(J)}$,
+  \[
+    \|D^m_{x,v}P(0)\|\le C_m\langle x\rangle^m N_p(0).
+  \]
+  For each $m$ the norm of $D^m_{x,v}(H-H^{(J)})(0)$ divided by
+  the same weight tends uniformly to zero as $J\to\infty$.
+  At each $t<T$ in the slab, all phase derivatives decay rapidly
+  in $v$ on bounded sets of $x$. For each finite segment the
+  velocity decay is global. Moreover $\|P(t)\|_{C_b^3}=o(1)$
+  as $N\to\infty$, uniformly in $J$ and $0\le t\le T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-jets,fluid:weights}
+  At $t=0$, $r^{-1}\le(2/T)\langle x\rangle(1+|Y|)$ on the
+  annulus. Absorb $(1+|Y|)^m$ in the Gaussian and use $rBV^b\le1$.
+  This leaves $r^{d+(3-p)(1+1/64)}\le r^{1/1024}$ after
+  extracting the stated weight. The global bound for $m\le3$
+  leaves at most $r^{d+3/64}\le r^{1/1024}$. Both are summable.
+  At a fixed pre-focusing time the Gaussian absorbs arbitrary
+  powers of $V$ on bounded spatial sets. Every finite segment
+  has bounded velocity support. Each full series agrees locally
+  with a finite sum in phase space, and discarding the first
+  $J$ terms replaces $N$ by $N+J$.
+\end{proof}
+
+\subsection{Data estimates for the Gaussian series}
+
+Fix $\eps,T>0$ and slowly varying lifted packets as in (3.3).
+Use the scales of (3.4), $r=2^{-n}$, $K=r^{-\kappa}$, $B=r^{-\beta}$
+with $\kappa=1/64$, $\beta=1/12$. Let $H_n$ be its $n$th summand,
+$Y=x+(T-t)v/\eps$, $y=Y/r$ and $z=rv/\eps$.
+
+\begin{lemma}[Spatial integral of the axial profile]
+  \label{fluid:gaussian-data-volume}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.profile12,
+    BoltzmannBlowup.Fluid.GaussianPulse.profile12_mass,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.spatial_mass,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.compress,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.det_compress,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.compress_sq,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.profile_le}
+  \leanok
+  For $\theta=z/|z|$ put
+  \[
+    W_n(y,z)=\langle\Pi_\theta y\rangle^{-12}
+       \langle\theta\cdot y/B\rangle^{-12}.
+  \]
+  At $z=0$ take $W_n(y,0)=\langle y\rangle^{-12}$. Uniformly in
+  $n,t,v$ we have
+  \[
+    \int W_n(y,z)\,\dd y\le CB,\qquad
+    \int W_n(Y/r,z)\,\dd x\le Cr^3B .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $z\ne0$, contract the line through $z$ by $B^{-1}$ and
+  fix its orthogonal complement. The resulting map $L$ has
+  determinant $B^{-1}$ and $W_n(y,z)\le\langle Ly\rangle^{-12}$.
+  Change variables by $L$, then translate and dilate to return
+  to $x$. For $z=0$ use $B\ge1$.
+\end{proof}
+
+\begin{lemma}[Rates for one Gaussian shell]
+  \label{fluid:gaussian-data-rates}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.shell_narrow_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.shell_moment_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.shell_moments,
+    BoltzmannBlowup.Fluid.GaussianPulse.shell_jet,
+    BoltzmannBlowup.Fluid.GaussianPulse.shell_jet_support,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.jet_profile,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.weighted_speed,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.eventually_width,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.shape_narrow,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.moment,
+    BoltzmannBlowup.Fluid.PhasePulse.gradient_le_derivative}
+  \leanok
+  \uses{fluid:weights,fluid:inverse-net}
+  For fixed $d\le1/128$, $j\ge0$ integral and $m\ge0$, all
+  sufficiently large $n$ and all $0\le t\le T$,
+  \[
+    \|D^j_{x,v} H_n\|\le C r^{d-j}(K/r)^{m-3}N_m,\qquad
+    \|D^j_{x,v} H_n(t)\|_{1,m}\le C r^{3+d-j} B(K/r)^m .
+  \]
+  In particular the costs of $H_n$ in $L^1_2$ and of its full
+  Euclidean phase gradient in $L^1_{7/4}$ are respectively
+  $Cr^{3+d}B(K/r)^2$ and $Cr^{2+d}B(K/r)^{7/4}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-data-volume,fluid:weights,fluid:gaussian-jets}
+  The derivative estimate is $Cr^{d-j}V^{-3}e^{-|Y|^2/2}W_n(y,z)$
+  on $\eps K/(2r)\le |v|\le4\eps K/r$, with zero outside.
+  Since $\beta+b(1+\kappa)<1$, eventually $rBV^b\le1$ there.
+  Thus $|Ly|\ge |y|/B\ge V^b|Y|$, giving the spatial factor in
+  $N_m$. For the integral use the spatial volume estimate and
+  cancel $V^{-3}$ against the velocity volume. The norm of the
+  derivative for the maximum product norm dominates the Euclidean
+  length of the six partial derivatives.
+\end{proof}
+
+\begin{proposition}[Small Gaussian data, (3.6)]
+  \label{fluid:gaussian-data}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.eventually_estimate,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventually_nonnegative,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventually_data,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventually_bounds,
+    BoltzmannBlowup.Fluid.GaussianPulse.lower,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.exponents,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.improved_iff,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.Profile.narrow_sum,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.Profile.moment_sum,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.eventually_segment_phase,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.of_profiles,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.Estimate.bounds,
+    BoltzmannBlowup.Fluid.Pulse.phase_limit}
+  \leanok
+  \uses{fluid:weights,fluid:inverse-net}
+  Let $d\in\{-1/256,1/128\}$. For every $\delta>0$ and
+  $0<\eta<1/130$, all sufficiently large $N$ give, for
+  $H=\sum_{n\ge N}H_n$ and every $H=\sum_{N\le n<N+J}H_n$,
+  \[
+    0\le H\le\delta N_p,\qquad
+    |\nabla_{x,v}H|\le\delta N_q,\qquad
+    \|H(t)\|_{1,2}+\|\nabla_{x,v}H(t)\|_{1,7/4}\le\delta
+    \quad(0\le t\le T).
+  \]
+  When $d>0$ also $H\le\delta N_{3+\eta}$. The value estimates
+  and those for individual spatial derivatives hold for all real times.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-data-rates}
+  The positive correction dominates the signed term on every
+  sufficiently late shell. The pointwise estimates leave the powers
+  $d+(3-p)(1+\kappa)$ and $d-1+(3-q)(1+\kappa)$ of $r$.
+  Both are positive, as are the two moment exponents. The improved
+  value estimate uses $d-(1+\kappa)\eta>0$.
+  Sum these geometric bounds, reserving $\delta/2$ for each integral.
+  On bounded velocity sets the series locally agrees with a finite sum,
+  so the derivatives stabilize there. Fatou's lemma passes both moment
+  estimates to the series. Free transport preserves the spatial derivatives
+  and phase volume, yielding the all-time estimates.
+\end{proof}
+
+\subsection{Derivatives along similarities}
+
+\begin{lemma}[Uniform derivatives of the Gaussian data along similarities]
+  \label{fluid:gaussian-joint}
+  \lean{BoltzmannBlowup.Fluid.Classical.Motion,
+    BoltzmannBlowup.Fluid.Classical.Motion.Tame,
+    BoltzmannBlowup.Fluid.GaussianPulse.segment_joint,
+    BoltzmannBlowup.Fluid.GaussianPulse.series_joint,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.move_chart,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.model_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.inner_eq,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.Across.bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.Along.bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.gaussian_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.cutoff_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.signed_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.packet_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.shell_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Joint.exponent_neg}
+  \leanok
+  \uses{fluid:weights,fluid:inverse-net}
+  Fix $\eps>0$, $T$ and $-1/256\le d\le1/128$. Let $H$ be
+  the Gaussian sum (3.4) starting at $N$, or any finite initial
+  segment of that sum. Take smooth similarities $A_q=\lambda_q O_q$
+  and translations $b_q$ with $A_0=I$, $b_0=0$ and $\lambda_q>0$.
+  For every sufficiently large $N$ and every order $m$,
+  \[
+    \left\|D_q^m H(0,A_qx-(T/\eps)b_q,A_qv+b_q)
+              \big|_{q=0}\right\|\le C N_p(0,x,v).
+  \]
+  The constant is uniform in the upper cutoff and in motions with
+  common derivative bounds through order $m$ at zero for
+  $A_q-I,b_q,\lambda_q^3$. Here $q$ has six real coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-jets,fluid:gaussian-data-rates,fluid:inverse-joint}
+  Suppress $q$. In the packet variables $y=Y/r$, $z=rv/\eps$,
+  $Y=x+(T/\eps)v$, the action is $(Ay,Az+rb/\eps)$. Set
+  \[
+    D=(1+|Y|)^2,\quad Q=D(A-I,b/\eps),\quad
+    w=z/|z|,\quad t=r/(D|z|),\quad u=Aw+tQ_2.
+  \]
+  On the annulus $K/2\le|z|\le4K$ we have $t|y|\le2$.
+  Write $\alpha=w\cdot y$. The identities
+  \[
+    \Pi_u Ay=\Pi_u(A\Pi_w y-\alpha t Q_2),\qquad
+    Ay\cdot u=|Aw|^2\alpha+A(ty)\cdot Q_2
+  \]
+  follow by subtracting $\alpha u$ and by similarity, respectively.
+  Divide the transverse and axial brackets by their values at zero.
+  In the resulting expressions the coefficients
+  $\Pi_w y/\langle\Pi_w y\rangle$,
+  $\alpha/(B\langle\alpha/B\rangle)$ and $ty$ are bounded.
+  Since $|u|=1$ at zero, the ratios are smooth near $Q=0$ with
+  parameters in a compact set. The same holds for the annular cutoff
+  and the Gaussian relative to $e^{-|Y|^2}$, using $|Y|^2/D\le1$.
+  The chain rule for these four factors costs at most $C D^{4m}$,
+  absorbed by half the Gaussian.
+
+  For the signed lift use the joint packet estimate and
+  $r^{-1/1024}K^{-4}\le r^dK^{-3}$. Outside the annulus all jets
+  vanish. On it $rBV^b\le1$ for all sufficiently large $n$.
+  Returning to physical coordinates gives a bound
+  $C r^d(K/r)^{p-3}N_p(0,x,v)$ for each shell. The geometric
+  majorant is summable. Local finiteness in velocity transfers
+  the bound to the full series.
+\end{proof}
+
+\begin{lemma}[Two sufficient estimates for moving initial data]
+  \label{fluid:gaussian-moving-data}
+  \lean{BoltzmannBlowup.Fluid.Classical.Data,
+    BoltzmannBlowup.Fluid.Classical.motion_bound_of_joint,
+    BoltzmannBlowup.Fluid.Classical.Data.of_joint,
+    BoltzmannBlowup.Fluid.Classical.Data.moving,
+    BoltzmannBlowup.Fluid.Classical.Motion.initial,
+    BoltzmannBlowup.Fluid.Classical.Motion.Tame.mono,
+    BoltzmannBlowup.Fluid.Classical.chain_bound,
+    BoltzmannBlowup.Fluid.Classical.product_bound'}
+  \leanok
+  \uses{fluid:gaussian-joint}
+  Given rapid smooth approximations with the envelope convergence
+  and ordinary derivative estimates of \S 5, the remaining initial
+  estimate in the moving frame follows from either the full
+  simultaneous matrix derivative bounds or the bounds along
+  similarities and shifts just established. In both cases the
+  frame may include the factor $\lambda_q^3$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the full transformation by
+  $(M,h)=(A_q-I,b_q)$. At order $m$ the chain rule costs at most
+  $m! L^m$ times the largest input derivative through order $m$,
+  where $L\ge1$ bounds the motion derivatives. This gives the
+  similarity estimate directly required by the data hypothesis.
+  Multiplying by the Jacobian and applying the product rule costs
+  at most an additional $2^m L$.
+\end{proof}
+
+\begin{proposition}[Smooth preparation for the Gaussian datum (5.1)]
+  \label{fluid:gaussian-prepared}
+  \lean{BoltzmannBlowup.Fluid.Classical.Data,
+    BoltzmannBlowup.Fluid.GaussianPulse.initial_data,
+    BoltzmannBlowup.Fluid.GaussianPulse.prepared_of_rapid,
+    BoltzmannBlowup.Fluid.GaussianPulse.prepared,
+    BoltzmannBlowup.Fluid.GaussianPulse.compensated,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventually_nonnegative,
+    BoltzmannBlowup.Fluid.GaussianPulse.segment_approx,
+    BoltzmannBlowup.Fluid.GaussianPulse.segment_joint,
+    BoltzmannBlowup.Fluid.Classical.Rapid.combine,
+    BoltzmannBlowup.Fluid.Classical.Rapid.ordinary,
+    BoltzmannBlowup.Fluid.Classical.Rapid.joint,
+    BoltzmannBlowup.Fluid.Classical.motion_bound_of_joint,
+    BoltzmannBlowup.Fluid.Classical.combine_bound}
+  \leanok
+  \uses{fluid:gaussian-initial,fluid:gaussian-joint,fluid:background,fluid:gaussian-data}
+  For any regular background $G$ and $c>0$ put
+  $g_J=G(0)+cH^{(J)}(0)$, $g=G(0)+cH(0)$.
+  For sufficiently large $N$ these are admissible smooth
+  approximations to $g$ in \S 5.2, including $c=e^{T/\eps^2}$.
+  Both $g$ and every $g_J$ satisfy the positivity and
+  initial regularity conditions of Theorem~1.
+  All derivatives of each $g_J$ decay rapidly in velocity,
+  and $(g_J-g)/N_p(0)$ converges uniformly to zero.
+  With $W_*=N_p+V^{-11/2}$, the ordinary derivatives of order
+  $m$ are bounded uniformly in $J$ by
+  $C_m\langle x\rangle^m W_*(0)$. The corresponding derivatives
+  under simultaneous similarities and velocity translations
+  cost $C_m W_*(0)$ for bounded parameter derivatives.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-initial,fluid:gaussian-moving-data,fluid:background,fluid:gaussian-data}
+  Positivity follows from nonnegativity of the late shells
+  and strict positivity of the background. For the full datum
+  use the local velocity decay and the global bounds through
+  order three proved above.
+  The regular datum equals the Maxwellian outside a fixed
+  spatial ball. Inside an enlarged ball its rapid velocity
+  decay absorbs each factor introduced by the transformation.
+  Apply the chain rule along the similarities. The derivative
+  bounds add since $N_p\le W_*$. The regular summands cancel
+  in the error, leaving precisely $c$ times the Gaussian tail.
+\end{proof}
+
+\subsection{Spatial derivatives of the Gaussian moments}
+
+Use (3.4) with $r=r_n=2^{-n}$, $K=r^{-1/64}$, $B=r^{-1/12}$ and
+$d\in\{-1/256,1/128\}$. Write $s=(T-t)/r^2$, $y=x/r$ and
+$Q_n(a,z)=e^{-|ra|^2}(A_n+P_n)(a,z)$.
+
+\begin{lemma}[Angular decay of Gaussian moments]
+  \label{fluid:gaussian-angular-moments}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.rho_shell,
+    BoltzmannBlowup.Fluid.GaussianPulse.current_shell,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.SpatialBounds.mass,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.SpatialBounds.flux,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.SpatialBounds.term_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.density_shell_gradient,
+    BoltzmannBlowup.Fluid.GaussianPulse.profile_spatial,
+    BoltzmannBlowup.Fluid.GaussianPulse.profile_spatial_support,
+    BoltzmannBlowup.Fluid.GaussianPulse.angular,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.average_jet,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.mass_jet,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.term_jet,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.transverse_norm,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.flux_normalized,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.shell_current_jet}
+  \leanok
+  \uses{fluid:gaussian-jets,fluid:inverse-net,fluid:inverse-joint}
+  For each fixed order $k$, all sufficiently large $n$ and all $t,x$,
+  \[
+    \|D_x^k\rho_n(t,x)\|+\frac rK\|D_x^kJ_n(t,x)\|
+    \le C_k r^{d-k}\langle x/r\rangle^{-2}.
+  \]
+  A further factor $L$ is allowed on the right whenever
+  $e^{-|r(y+sz)|^2/2}\le L$ throughout $|z|\ge K/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-jets,fluid:inverse-net,fluid:inverse-joint}
+  Substituting $z=rv/\eps$ gives
+  \[
+    \rho_n=\int Q_n(y+s z,z)\dd z,\qquad
+    J_n=r^{-1}\int z\,Q_n(y+s z,z)\dd z .
+  \]
+  The support $K/2\le|z|\le4K$ permits differentiation under
+  each integral. Each spatial derivative costs $r^{-1}$. With
+  $\theta=z/|z|$, use
+  \[
+    |D_a^k Q_n(a,z)|\le C_k r^d K^{-3} e^{-|ra|^2/2}
+       \langle\Pi_\theta a\rangle^{-12}
+       \langle\theta\cdot a/B\rangle^{-12}.
+  \]
+  Since $\Pi_\theta(y+s z)=\Pi_\theta y$, the transverse
+  weight integrates to at most $C K^3\langle y\rangle^{-2}$
+  over the annulus. The current weight costs at most $4K$.
+\end{proof}
+
+\begin{lemma}[Moment series before focusing]
+  \label{fluid:gaussian-normal}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.Density.Normal,
+    BoltzmannBlowup.Fluid.GaussianPulse.rho_smooth,
+    BoltzmannBlowup.Fluid.GaussianPulse.density_representation,
+    BoltzmannBlowup.Fluid.GaussianPulse.current_normal,
+    BoltzmannBlowup.Fluid.GaussianPulse.current_smooth,
+    BoltzmannBlowup.Fluid.GaussianPulse.rho_series,
+    BoltzmannBlowup.Fluid.GaussianPulse.current_series,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.eventual_distance,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.eventual_exponential,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.eventual_decay,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.SpatialBounds.term_decay,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.SpatialBounds.current_decay,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.Normal.hasFDerivAt,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.Normal.contDiff}
+  \leanok
+  \uses{fluid:gaussian-angular-moments}
+  For all sufficiently large $N$ and each $t<T$, the moment series
+  $\sum_{n\ge N}\rho_n$ and $\sum_{n\ge N}J_n$ yield the physical
+  density and current of $H$. On each spatial ball the series and
+  all their spatial derivatives converge absolutely and uniformly.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-angular-moments}
+  When $|x|\le R$ and $|z|\ge K/2$,
+  $|r(y+s z)|\ge(T-t)K/(2r)-R$. At fixed $R,t$ with $t<T$,
+  this eventually exceeds $1/r$. Hence $L=e^{-1/r}$ works
+  for all late shells. It absorbs every fixed power of the inverse
+  radius, leaving at most $r_n$ per term. The remaining finite
+  terms have bounded derivatives on the closed ball. Differentiation
+  of the series on open balls now gives smoothness. Integrable
+  domination in velocity identifies both sums with the moments.
+\end{proof}
+
+\begin{proposition}[Critical density limit for the Gaussian pulse]
+  \label{fluid:gaussian-density-limit}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.density_gradient_global,
+    BoltzmannBlowup.Fluid.GaussianPulse.density_continuous,
+    BoltzmannBlowup.Fluid.GaussianPulse.density_values,
+    BoltzmannBlowup.Fluid.GaussianPulse.density_gradient,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.SpatialBounds.trace,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.recentered_uniform,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.recentered_values,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.SpatialBounds.derivative_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.SpatialBounds.global,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.Represents.gradient,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.Estimate.vanishes,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.series_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Density.Represents.limit}
+  \leanok
+  \uses{fluid:gaussian-normal}
+  For $d=1/128$ and all sufficiently large $N$,
+  \[
+    \sup_{t<T}\|\nabla\rho_H(t)\|_{L^3(\R^3)}
+        \le C r_N^d,\qquad
+    \rho_H(t,\ell\,\cdot)\longrightarrow\rho_H(T,0)
+      \quad(t\uparrow T)
+  \]
+  locally uniformly and in $W^{1,3}_{\rm loc}$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-angular-moments,fluid:gaussian-normal}
+  The bound $|\rho_n|\le C r^d$ gives joint continuity by uniform
+  convergence of the continuous mass terms. They agree with the
+  integrated shells even at $T$, since the late shells are
+  nonnegative and their integrals are summable. Thus the recentered
+  values converge uniformly on each ball and there in $L^3$.
+  For $\sigma=\ell/r$ the gradient of $\rho_n(t,\ell x)$ has size
+  at most $C r^d\sigma\langle\sigma x\rangle^{-2}$. Its global
+  $L^3$ norm is at most $C r^d$, also with $\ell=1$.
+  Minkowski's inequality and Fatou's lemma give the global tail
+  estimate. For each fixed shell $\sigma\to0$ at the focus, so
+  its recentered gradient tends to zero in $L^3$ on a fixed ball.
+  The summable majorant $C r_n^d$ yields the result for the series.
+\end{proof}
+
+\subsection{The signed current and the Gaussian cutoff}
+
+Use the packets of (3.3) with the parameters of (3.4). Write
+$r=2^{-n}$, $\kappa=1/64$, $K=r^{-\kappa}$, $\beta=1/12$ and
+$B=r^{-\beta}$. The two density exponents are $d=-1/256$ and
+$d=1/128$. We fix $\eps>0$. All claims about tails hold for
+every sufficiently large starting index $N$.
+
+\begin{lemma}[Signed Gaussian current]
+  \label{fluid:gaussian-signed}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.signed_flux_integrable,
+    BoltzmannBlowup.Fluid.GaussianPulse.signed_flux_sub,
+    BoltzmannBlowup.Fluid.GaussianPulse.signed_error,
+    BoltzmannBlowup.Fluid.GaussianPulse.signed_gradient_cost,
+    BoltzmannBlowup.Fluid.GaussianPulse.Signed.eventually_allowance,
+    BoltzmannBlowup.Fluid.GaussianPulse.Signed.Allowance.moment_bounds,
+    BoltzmannBlowup.Fluid.GaussianPulse.Signed.weight_integral,
+    BoltzmannBlowup.Fluid.GaussianPulse.Signed.Allowance.cutoff_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Signed.average_xNorm}
+  \uses{fluid:gaussian-positive-data,fluid:inverse-packet,fluid:inverse-net}
+  \leanok
+  Set $D_n(y,z)=(e^{-r^2|y|^2}-1)A_n(y,z)$.
+  For every $\eta>0$ and every sufficiently large $n$,
+  \[
+    \sup_{s\in\R}
+       \|\mathcal J(e^{-r^2|y|^2}A_n)(s)-U_n(s)\|_{\mathcal X}
+         \le C_\eta r^{2-\eta} K^{5/2},
+  \]
+  and the mixed norm in Section 3.3 satisfies
+  \[
+    r^{-1/2}\int |z|\,\|\nabla_y D_n(\cdot,z)\|_2\,\dd z
+      \le C_\eta r^{3/2-\eta}K^{5/2}.
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{fluid:gaussian-positive-data,fluid:inverse-packet,fluid:inverse-net}
+  \leanok
+  The error is $\mathcal J D_n$. Put $z=Kw$. Including the
+  Jacobian and velocity factor costs $K^4$, cancelled by (3.2).
+  The Gaussian increment and its gradient are bounded by
+  $r^2|y|^2$ and $2r^2|y|$. Using (3.2) with six powers of
+  decay and $|y|\le K\langle y/K\rangle$ bounds the transformed
+  integrand and its spatial derivative by
+  \[
+      C r^{2-\eta} K^2
+      \langle\Pi_w y\rangle^{-4}\langle y/K\rangle^{-4}
+      \quad (1\le |w|\le 3).
+  \]
+  This also holds with $y$ replaced by $y+sKw$. The weight
+  has supremum at most one and integral at most $C K$ in $y$,
+  by separating the axial line from its orthogonal plane.
+  Thus the $L^2_y$ cost is $C\sqrt K$, giving the second
+  estimate. For the current average, integration in $w$ retains
+  the same $L^\infty_y$ and $L^1_y$ bounds by translation
+  invariance and Fubini. Interpolation gives the $L^2_y$
+  estimates for the average and its derivatives. Sobolev's
+  inequality supplies the $L^6$ estimate.
+\end{proof}
+
+\subsection{Cancellation in the positive Gaussian current}
+
+Use the original scales of (3.4), $r=2^{-n}$, $K=r^{-\kappa}$ and
+$B=r^{-\beta}$ with $\kappa=1/64$ and $\beta=1/12$. Write $P_n$ for
+the positive correction before multiplication by the Gaussian.
+
+\begin{lemma}[Pairing the positive population]
+  \label{fluid:gaussian-pair}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.positive_flux_integrable,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.flux_eq,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.average_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.kernel_eq,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.paired_average,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.difference_eq,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.factor_slope,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.line_slope,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.line_endpoint,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.line_difference,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.difference_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.angular}
+  \leanok
+  \uses{fluid:gaussian-positive-data,fluid:weights,fluid:inverse-packet}
+  For $s\ge0$ put $L=sK$, $W=B+L$ and
+  \[
+     M_n(s,y)=\int z\,e^{-r^2|y+sz|^2} P_n(y+sz,z)\,\dd z.
+  \]
+  The current is smooth in $y$ and
+  \[
+     |M_n(s,y)|+\|D_yM_n(s,y)\|
+       \le C r^d K R_W(y),\qquad
+     R_W(y)=\langle y\rangle^{-2}
+          \min(1,\langle y\rangle/W).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $z=Kw$, $\theta=w/|w|$ and $\alpha=y\cdot\theta$.
+  The annular cutoff and the transverse factor are even under
+  $w\mapsto-w$. Pairing the velocities leaves half the difference
+  \[
+    F(L|w|+\alpha)-F(L|w|-\alpha),\qquad
+    F(u)=e^{-r^2u^2}\langle u/B\rangle^{-24}.
+  \]
+  Since $rB\le1$, $|F'(u)|\le26/(B(1+(u/B)^2))$. If
+  $4\langle y\rangle\le W$, every point $u$ of the segment satisfies
+  $u\ge L/2-\langle y\rangle$, hence $W\le2(B+2u)$ and
+  $|F'(u)|\le104/W$. Otherwise use the uniform bounds on $F,F'$.
+  The difference and its derivative therefore cost at most
+  $C\min(1,\langle y\rangle/W)$. The transverse factor and its
+  derivative are bounded by $C\langle\Pi_\theta y\rangle^{-24}$.
+  On $1/2\le|w|\le4$ we can differentiate inside the integral.
+  The angular integral with exponent $-12$ contributes
+  $C\langle y\rangle^{-2}$.
+\end{proof}
+
+\begin{lemma}[Sharp width bound in the current norm]
+  \label{fluid:gaussian-positive}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.positive_flux,
+    BoltzmannBlowup.Fluid.GaussianPulse.scaled_positive_flux,
+    BoltzmannBlowup.Fluid.GaussianPulse.positive_flux_power_neg,
+    BoltzmannBlowup.Fluid.GaussianPulse.positive_flux_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.radialBound_X,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.average_X,
+    BoltzmannBlowup.Fluid.sobolev_X}
+  \leanok
+  \uses{fluid:gaussian-pair}
+  For $s\ge0$ and all real $d$,
+  \[
+    \|M_n(s)\|_{\mathcal X}\le Cr^d K W^{-1/2},
+    \qquad
+    s^{1/4}\|M_n(s)\|_{\mathcal X}
+       \le C r^{d-3\kappa/4+\beta/4}.
+  \]
+  For $d\ge-1/256$ the rescaled current is also bounded in
+  $\mathcal X$ by $C r^{1/1024}\min(1,s^{1/4})$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-pair}
+  For $x\ne0$ we have
+  \[
+     W^2 R_W(Wx)\le 2/(|x|\langle x\rangle).
+  \]
+  The right side is square integrable in three dimensions. Dilation
+  gives the factor $W^{-1/2}$ for each column of the gradient.
+  The pointwise estimate gives membership in $L^6$ and the homogeneous
+  Sobolev inequality gives the same bound there. For the second
+  estimate use $sKB\le W^2$. Finally $W\ge B$ gives the extra
+  small-time factor, since $d-\kappa+\beta/2$ and
+  $d-3\kappa/4+\beta/4$ both exceed $1/1024$ when $d\ge-1/256$.
+\end{proof}
+
+\begin{proposition}[Full Gaussian current, (3.5)]
+  \label{fluid:gaussian-matching}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.moment_series,
+    BoltzmannBlowup.Fluid.GaussianPulse.rho_series,
+    BoltzmannBlowup.Fluid.GaussianPulse.current_series,
+    BoltzmannBlowup.Fluid.GaussianPulse.error_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.error_limit,
+    BoltzmannBlowup.Fluid.GaussianPulse.matching,
+    BoltzmannBlowup.Fluid.Pulse.shell_error,
+    BoltzmannBlowup.Fluid.Pulse.xNorm_closed,
+    BoltzmannBlowup.Fluid.Pulse.currentCost_small}
+  \uses{fluid:gaussian-normal,fluid:gaussian-signed,fluid:gaussian-positive,fluid:inverse-net}
+  \leanok
+  For either exponent and every sufficiently large $N$ the current
+  of the complete series belongs to $\mathcal X$ for every $t<T$ and
+  \[
+   \big\|\ell(J_H-u)(t,\ell\,\cdot)\big\|_{\mathcal X}
+     \longrightarrow 0\qquad(t\uparrow T).
+  \]
+\end{proposition}
+\begin{proof}
+  \uses{fluid:gaussian-normal,fluid:gaussian-signed,fluid:gaussian-positive,fluid:inverse-net}
+  \leanok
+  The Gaussian dominates every required power of velocity locally in
+  space before the focus. Integrating each shell and adding gives
+  the actual current, with pointwise convergence also for the first
+  derivative. Write $s_n=(T-t)/r_n^2$. The cost of the difference
+  between a shell and $\chi(s_n)u(t)$ after rescaling is bounded by
+  \[
+   \delta_n\frac{s_n^{1/4}}{1+s_n^2}
+   + C\sqrt{\ell}\,r_n^{1/1024}
+   + C\min(1,s_n^{1/4})\,r_n^{1/1024}.
+  \]
+  Here the second term uses the signed error at $\eta=1/4$,
+  and the third uses pairing of opposite velocities. The factor of
+  $\delta_n$ has uniformly bounded sum by geometric spacing on
+  each side of $s_n=1$. All fixed terms vanish. For finite partial
+  sums, the partition coefficient becomes constant after finitely
+  many indices at any given $t<T$. Its limiting value is one near
+  $T$. Apply Fatou's lemma separately to the value and the three
+  derivatives, and then take the limit in time.
+\end{proof}
+
+\subsection{Velocity tails of the Gaussian series}
+
+\begin{proposition}[Sharp velocity weights]
+  \label{fluid:gaussian-tail}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.shell_lower,
+    BoltzmannBlowup.Fluid.GaussianPulse.sharp,
+    BoltzmannBlowup.Fluid.GaussianPulse.thresholds,
+    BoltzmannBlowup.Fluid.GaussianPulse.small_weights,
+    BoltzmannBlowup.Fluid.GaussianPulse.peak,
+    BoltzmannBlowup.Fluid.GaussianPulse.maximum_moment,
+    BoltzmannBlowup.Fluid.GaussianPulse.central_moments,
+    BoltzmannBlowup.Fluid.GaussianPulse.trace_slices,
+    BoltzmannBlowup.Fluid.GaussianPulse.Tail.Controls.lower,
+    BoltzmannBlowup.Fluid.GaussianPulse.Tail.cover,
+    BoltzmannBlowup.Fluid.GaussianPulse.Tail.overlap,
+    BoltzmannBlowup.Fluid.GaussianPulse.Tail.Controls.weighted_series,
+    BoltzmannBlowup.Fluid.GaussianPulse.Tail.Controls.maximum,
+    BoltzmannBlowup.Fluid.GaussianPulse.Tail.peak_finite_iff}
+  \uses{fluid:weights,fluid:inverse-net,fluid:gaussian-data}
+  \leanok
+  Write $V=\langle v\rangle$, $\lambda=1+\kappa$,
+  $\Lambda_n=\eps K/r$ and $\nu=3+d/\lambda$.
+  For $Y=x+(T-t)v/\eps=0$ and $K\le r|v|/\eps\le 3K$,
+  every tail containing shell $n$, including each finite
+  truncation containing it, satisfies
+  \[
+       H(t,x,v)\ge \tfrac12 r^d\Lambda_n^{-3}
+         \ge \tfrac12 r^d V^{-3}.
+  \]
+  A finite cut has bounded velocity support. For the infinite
+  series the uniform bound on $V^m H$ holds exactly when $m\le\nu$.
+  This weighted supremum tends to zero as $N\to\infty$ exactly
+  when $m<\nu$. The spatial maximum exists for each velocity,
+  is measurable in $v$, and at every time
+  \[
+       \int V^m\max_x H(t,x,v)\,\dd v<\infty
+          \quad\Longleftrightarrow\quad m<d/\lambda .
+  \]
+  In particular the initial peak moment with $m=1$ is infinite.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:weights,fluid:inverse-net,fluid:gaussian-data}
+  \leanok
+  At $Y=0$ the two algebraic weights and Gaussian are one.
+  On the displayed annulus the velocity cutoff is one as well.
+  The signed part costs at most half the positive part.
+  Consecutive velocity scales have ratio $2^\lambda\in(2,3)$.
+  The plateau annuli therefore cover every sufficiently large
+  speed, while at most three enlarged annuli meet at a velocity.
+  Since $r^d=(\Lambda_n/\eps)^{-d/\lambda}$, this gives
+  \[
+      H(t,x,v)\le C_\eps V^{-\nu} e^{-|Y|^2},\qquad
+      H(t,-(T-t)v/\eps,v)\ge c_\eps V^{-\nu}
+          \quad (|v|\ \text{large}).
+  \]
+  The minimum contributing speed tends to infinity with $N$.
+  The upper bound tends to zero at spatial infinity for fixed
+  $v$, giving attainment by continuity and nonnegativity.
+  The supremum of continuous functions of $v$ is lower
+  semicontinuous. The integral criterion follows by comparison
+  with $V^{m-\nu}$, including divergence at exponent $-3$.
+\end{proof}
+
+\subsection{Sharp density estimates for the Gaussian series}
+
+For the free series $H$ of (3.4), write $r=r_n=2^{-n}$,
+$K=r^{-1/64}$, $B=r^{-1/12}$, $\tau=T-t$ and
+$\alpha=2+1/64-1/12=371/192$. Fix $\eps>0$ and the slowly
+varying packets of (3.3). All constants below work for every
+sufficiently large starting index $N$.
+
+\begin{lemma}[Central mass on a Gaussian shell]
+  \label{fluid:gaussian-central}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.Gap.mass_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.travel,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.flight_bounds,
+    BoltzmannBlowup.Fluid.GaussianPulse.profile_control,
+    BoltzmannBlowup.Fluid.GaussianPulse.Paired.kernel_eq,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.center_floor,
+    BoltzmannBlowup.Fluid.Pulse.transverse_mass}
+  \uses{fluid:inverse-net,fluid:gaussian-angular-moments}
+  \leanok
+  For either density exponent in (3.4), the mass of shell $n\ge N$
+  satisfies
+  \[
+    0\le\rho_n(t,0)\le C r^d\min(1,r^\alpha/\tau)
+    \quad(\tau>0),\qquad
+    \rho_n(t,0)\ge c r^d\quad(0\le\tau\le r^\alpha).
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{fluid:gaussian-angular-moments}
+  \leanok
+  Put $w=rv/(\eps K)$, $L=\tau K/r^2$ and
+  $q(a)=e^{-r^2a^2}\langle a/B\rangle^{-24}$.
+  At the centre the integrand in $\dd w$ lies between one half
+  and twice $r^d\zeta(|w|)q(L|w|)$. On the support,
+  $1/2\le|w|\le4$, so $(L/B)q(L|w|)\le2$.
+  Since $L/B=\tau/r^\alpha$, this gives the upper bound.
+  For $L\le B$ and $1\le|w|\le3$ the cutoff is one and
+  $q(L|w|)\ge e^{-9}10^{-12}$ by $rB\le1$.
+\end{proof}
+
+\begin{proposition}[Concentration with the printed exponents]
+  \label{fluid:gaussian-concentration}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.concentration,
+    BoltzmannBlowup.Fluid.GaussianPulse.concentration_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.series_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.concentration_lower,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.geometric,
+    BoltzmannBlowup.Fluid.GaussianPulse.center_upper,
+    BoltzmannBlowup.Fluid.GaussianPulse.concentration_upper}
+  \uses{fluid:gaussian-central,fluid:gaussian-normal}
+  \leanok
+  For $d=-1/256$, as $t\uparrow T$,
+  $\rho_H(t,0)\asymp\tau^{-3/1484}\to+\infty$.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:gaussian-central,fluid:gaussian-normal}
+  \leanok
+  Choose $k\ge N$ with $r_{k+1}^\alpha<\tau\le r_k^\alpha$.
+  Retain shell $k$ for the lower bound. For the upper bound,
+  sum $Cr_n^d$ through $k$ and $Cr_n^{d+\alpha}/\tau$
+  thereafter. Both geometric sums have order
+  $\tau^{d/\alpha}=\tau^{-3/1484}$.
+\end{proof}
+
+\begin{proposition}[Sharp free density difference in (6.3)]
+  \label{fluid:gaussian-gap}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.gap,
+    BoltzmannBlowup.Fluid.GaussianPulse.gap_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.axis_cusp,
+    BoltzmannBlowup.Fluid.GaussianPulse.density_holder,
+    BoltzmannBlowup.Fluid.GaussianPulse.no_strict_gap,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.drop_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.positive_variation,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.signed_variation,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.adjusted_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.series_drop,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.series_gap,
+    BoltzmannBlowup.Fluid.GaussianPulse.Gap.axis_before,
+    BoltzmannBlowup.Fluid.GaussianPulse.gap_upper}
+  \uses{fluid:gaussian-central,fluid:gaussian-density-limit}
+  \leanok
+  Let $d=1/128$ and $\Delta_h f=2f(0)-f(he_1)-f(-he_1)$.
+  For $h=r_k$, $k\ge N$ and $0\le\tau\le h^\alpha$,
+  \[
+    \Delta_h\rho_H(t)\asymp h^d.
+  \]
+  More generally $\rho_H(t,0)-\rho_H(t,he_1)\asymp |h|^d$
+  for $0<|h|\le r_N$ and $0\le\tau\le(|h|/2)^\alpha$.
+  The spatial $d$-Hölder seminorm is uniformly bounded in time.
+  In particular the strict margin over $h^d$ used for the compact
+  construction is impossible for this Gaussian series.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:gaussian-central,fluid:gaussian-angular-moments,fluid:gaussian-density-limit}
+  \leanok
+  Write $y=x/r$ and $\theta=w/|w|$. Split the Gaussian by
+  orthogonal projection and freeze the axial factor
+  $q(L|w|+\theta\cdot y)$ at $y=0$. The transverse factor
+  $e^{-r^2|\Pi_\theta y|^2}\langle\Pi_\theta y\rangle^{-24}$
+  then gives a nonnegative drop. On a fixed patch of the unit
+  annulus where $|\Pi_\theta e_1|\ge1/9$, its drop is at least
+  $1/82$ when $x=he_1$ and $|h|\ge r$.
+
+  Interpolate the uniform and first derivative bounds at exponent
+  $1/120$. The axial derivative costs $C/B$ and the signed part
+  has size and packet derivative at most $Cr^{1/64-1/256}$
+  after the velocity substitution. The two errors per shell are
+  bounded by
+  \[
+    C r^d (|h|/(rB))^{1/120}
+      + C r^{1/64-1/256}(|h|/r)^{1/120}
+      \le C r^{1/8192}|h|^{1/120}.
+  \]
+  Their sum is $o(|h|^d)$. Retain the matching shell for the
+  dyadic bound and the first shell with $r\le|h|$ for a general
+  step. Continuity extends both inequalities to $t=T$.
+  For the upper bound at any two points distance $u$ apart,
+  sum $C\min(r^d,ur^{d-1})$ on either side of $r=u$.
+  Thus every positive lower bound $D$ for the difference satisfies
+  $D\le C |h|^d$, precluding $|h|^d/D\to0$.
+\end{proof}
+
+\section{Companion proof with a compact phase cutoff}
+
+The preceding argument uses (3.1) and (3.4) with the printed
+powers. For a different proof, keep the time partition and the
+packet estimates, and now set
+\[
+  K=r^{-\kappa},\quad B=r^{-\beta},\quad R=r^{-\gamma},
+  \qquad \kappa=\tfrac7{512},\quad\beta=\tfrac1{12},
+  \quad\gamma=\tfrac1{1024}.
+\]
+Use $d=-1/256$ for concentration and $d=2045/262144$ for bounded
+density. This choice gives room for a transverse cutoff of
+width $R$ while retaining the time windows in (6.3).
+The rest of the chapter refers to this companion construction.
+
+\begin{proposition}[Nonnegative free superposition]
+  \label{fluid:inverse-superposition}
+  \lean{BoltzmannBlowup.Fluid.Pulse.wedge,
+    BoltzmannBlowup.Fluid.Pulse.annulus,
+    BoltzmannBlowup.Fluid.Pulse.gate,
+    BoltzmannBlowup.Fluid.Pulse.signed,
+    BoltzmannBlowup.Fluid.Pulse.core,
+    BoltzmannBlowup.Fluid.Pulse.cell,
+    BoltzmannBlowup.Fluid.Pulse.cut,
+    BoltzmannBlowup.Fluid.Pulse.pulse,
+    BoltzmannBlowup.Fluid.Pulse.pulse_free,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.pulse_nonneg,
+    BoltzmannBlowup.Fluid.Pulse.Ready.signed_le,
+    BoltzmannBlowup.Fluid.Pulse.eventually_core_lower,
+    BoltzmannBlowup.Fluid.Pulse.cell_free,
+    BoltzmannBlowup.Fluid.Pulse.Active.speed,
+    BoltzmannBlowup.Fluid.Pulse.Active.length,
+    BoltzmannBlowup.Fluid.Pulse.Active.width,
+    BoltzmannBlowup.Fluid.Pulse.cut_compact,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.pulse_smooth,
+    BoltzmannBlowup.Fluid.Pulse.pulse_velocity}
+  \leanok
+  \uses{fluid:weights,fluid:inverse-net}
+  In the $n$th shell use the coordinates
+  \[
+    y=Y/r,\qquad z=rv/\eps,\qquad
+    \Lambda=\eps K/r,\qquad w=z/K=v/\Lambda .
+  \]
+  Use the following smooth even cutoffs $a,D,Z$ valued in $[0,1]$.
+  The first equals one for $1\le|w|\le3$ and vanishes outside
+  $1/2\le|w|\le4$. The other two equal one on balls of radii
+  $1,4$ and vanish outside balls of radii $2,8$, respectively.
+  Set
+  \begin{align*}
+    W(w,y)&=|w|^2 y-(w\cdot y)w,\\
+    G_n(y,w)&=Z(y/B)\,a(w)\,D(W(w,y)/R),\\
+    H_n(t,x,v)&=\Lambda^{-3}G_n(y,w)
+                    \big(r^d+K^3 A_n(y,z)\big),\qquad
+    H=\sum_{n\ge N}H_n .
+  \end{align*}
+  For $N$ sufficiently large the summands are nonnegative, smooth
+  in phase and freely transported. Their sum has the same
+  properties. The initial data of each finite truncation have
+  compact support. For fixed $t<T$ and bounded $x$, the velocity
+  support of the entire sum is bounded uniformly in $x$.
+\end{proposition}
+
+\textbf{Lean form (F-C3.5).}
+In (3.4) the positive part has algebraic tails and both parts
+carry a Gaussian. The common compact cutoff here has a transverse
+width $R$ which grows slowly in packet coordinates. It gives
+local compact velocity support before the focus. We allow the
+closed velocity support to meet the boundary radii $1/2,4$.
+The cutoff itself is zero at both radii.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:weights,fluid:inverse-net}
+  The signed term has absolute value at most
+  $R/K=r^{\kappa-\gamma}\le r^d/2$ for large $n$. The variables
+  $Y,v$ are constant along flights. On the support we have
+  \[
+    \Lambda/2\le|v|\le4\Lambda,\qquad
+    |Y|\le8rB,\qquad |\Pi_v Y|\le8rR .
+  \]
+  Indeed $|W(w,y)|=|w|^2|\Pi_w y|$. Each shell thus has compact
+  support at time zero. As $\Lambda\to\infty$, the sum is
+  locally finite in velocity. At fixed $t<T$ the inequality
+  $\tau|v|/\eps\le|x|+8rB$ bounds the velocities on bounded
+  spatial sets and leaves only finitely many shells there.
+\end{proof}
+
+\subsection{Uniform control of the data}
+
+\begin{lemma}[Ordinary and simultaneous derivatives]
+  \label{fluid:inverse-derivatives}
+  \lean{BoltzmannBlowup.Fluid.Pulse.transform,
+    BoltzmannBlowup.Fluid.Pulse.DerivativeBounds,
+    BoltzmannBlowup.Fluid.Pulse.Packets.initial_bound,
+    BoltzmannBlowup.Fluid.Pulse.Packets.spatial_bound,
+    BoltzmannBlowup.Fluid.Pulse.Packets.joint_bound,
+    BoltzmannBlowup.Fluid.PhasePulse.cell_jet,
+    BoltzmannBlowup.Fluid.Pulse.shift,
+    BoltzmannBlowup.Fluid.Pulse.gate_jet,
+    BoltzmannBlowup.Fluid.Pulse.Packets.core_jet,
+    BoltzmannBlowup.Fluid.Pulse.chart_initial,
+    BoltzmannBlowup.Fluid.Pulse.chart_spatial,
+    BoltzmannBlowup.Fluid.Pulse.chart_joint,
+    BoltzmannBlowup.Fluid.Pulse.jet_linear}
+  \leanok
+  \uses{fluid:inverse-superposition}
+  Write $\mathcal T_{M,h} f(x,v)=
+  f(x+Mx-(T/\eps)h,v+Mv+h)$.
+  For each $m\ge0$ and $0\le t\le T$ we have
+  \begin{align*}
+    \|\nabla_{x,v}^m H_n(t,x,v)\|
+        &\le C_m r^{3(1+\kappa)+d-m},\\
+    \big\|\nabla_{M,h}^m
+            (\mathcal T_{M,h} H_n(0))(x,v)\big|_{M=h=0}\big\|
+        &\le C_m r^{3(1+\kappa)+d}.
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-packet,fluid:inverse-net,fluid:inverse-superposition}
+  In packet coordinates the common cutoff has uniformly bounded
+  derivatives at the origin in the parameters
+  \[
+    (y,z)\longmapsto(y+My+u',z+Mz+rh).
+  \]
+  To see this, replace $y/R$ inside the transverse factor by
+  $y/R-cw$ with $c=(y\cdot w)/(R|w|^2)$ fixed at the base
+  point. The identity $W(w,y-cw)=W(w,y)$ applies also to the
+  perturbed variables. On the support, $|y/R-cw|\le8$ and
+  $|cr/K|\le16$. The increment of this last argument is
+  $M(y/R-cw)+u'/R-crh/K$, with bounded coefficients. All
+  remaining arguments and their coefficients lie in fixed
+  bounded sets.
+
+  Apply the packet bounds separately to translations and to
+  simultaneous changes with $u'=0$. The signed term costs
+  $C_m R/K\le C_m r^d$ in either case. At time zero the
+  transformation $\mathcal T_{M,h}$ sends $Y$ to $Y+MY$.
+  Only ordinary derivatives incur a factor $C/r$ per order on
+  returning to physical coordinates. Composing with the free
+  shear $(x,v)\mapsto(x-tv/\eps,v)$ costs at most
+  $(1+T/\eps)^m$ on the closed slab. Spatial derivatives alone
+  have the same bound at every time by translation. Finally
+  $\Lambda^{-3}=\eps^{-3}r^{3(1+\kappa)}$.
+\end{proof}
+
+\begin{proposition}[Smallness in the transported weights]
+  \label{fluid:inverse-data}
+  \lean{BoltzmannBlowup.Fluid.Pulse.Bounds,
+    BoltzmannBlowup.Fluid.Pulse.Packets.cut_bounds,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.pulse_bounds,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.cut_converges,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.cut_derivatives,
+    BoltzmannBlowup.Fluid.Pulse.pulse_derivatives,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.pulse_three,
+    BoltzmannBlowup.Fluid.PhasePulse.gradient,
+    BoltzmannBlowup.Fluid.PhasePulse.GradientBounds,
+    BoltzmannBlowup.Fluid.PhasePulse.eventually_gradient,
+    BoltzmannBlowup.Fluid.PhasePulse.eventually_improved,
+    BoltzmannBlowup.Fluid.PhasePulse.Data,
+    BoltzmannBlowup.Fluid.PhasePulse.eventually_data,
+    BoltzmannBlowup.Fluid.Pulse.Active.narrow_bound,
+    BoltzmannBlowup.Fluid.Pulse.Active.initial,
+    BoltzmannBlowup.Fluid.Pulse.Packets.value_rate,
+    BoltzmannBlowup.Fluid.Pulse.Packets.dx_rate,
+    BoltzmannBlowup.Fluid.Pulse.Packets.three_rate,
+    BoltzmannBlowup.Fluid.Pulse.Packets.initial_rate,
+    BoltzmannBlowup.Fluid.Pulse.Packets.joint_rate,
+    BoltzmannBlowup.Fluid.Pulse.Packets.moment_rate,
+    BoltzmannBlowup.Fluid.Pulse.Packets.gradient_moment_rate,
+    BoltzmannBlowup.Fluid.Pulse.phase_limit,
+    BoltzmannBlowup.Fluid.PhasePulse.gradient_le_derivative,
+    BoltzmannBlowup.Fluid.PhasePulse.derivative_rate,
+    BoltzmannBlowup.Fluid.PhasePulse.derivative_moment_rate,
+    BoltzmannBlowup.Fluid.PhasePulse.cut_gradient,
+    BoltzmannBlowup.Fluid.PhasePulse.pulse_gradient,
+    BoltzmannBlowup.Fluid.PhasePulse.improved_margin,
+    BoltzmannBlowup.Fluid.PhasePulse.eventually_value}
+  \leanok
+  \uses{fluid:weights,fluid:inverse-derivatives}
+  For every $\delta>0$, all sufficiently large $N$ give (3.6)
+  on the closed interval $0\le t\le T$,
+  \[
+    0\le H\le\delta N_p,\qquad
+    |\nabla_{x,v}H|\le\delta N_q,\qquad
+    \|H(t)\|_{1,2}+\|\nabla_{x,v} H(t)\|_{1,7/4}\le\delta .
+  \]
+  For the value and each individual spatial derivative these
+  bounds hold at every real time. When $d>0$, for every fixed
+  $0<\eta<1/130$ and $N$ sufficiently large depending on $\eta$,
+  also $H\le\delta N_{3+\eta}$.
+  The initial phase derivatives through order three are bounded.
+  For each $m$ the ordinary and simultaneous derivatives at time
+  zero are bounded respectively by
+  \[
+       C_m\langle x\rangle^m N_p(0,x,v)
+       \quad\text{and}\quad C_m N_p(0,x,v).
+  \]
+  The same smallness and weighted derivative estimates hold
+  uniformly for the truncations $H^{(J)}=\sum_{n=N}^{N+J-1}H_n$.
+  These increase to $H$ and $(H-H^{(J)})/N_p\to0$ uniformly.
+\end{proposition}
+
+\textbf{Lean form (F-C3.6).}
+The collision estimates use the spatial derivatives and the
+fixed exponent $\eta=1/512$. The incoming pulse also retains
+the Euclidean norm bounds for all six derivatives. Every fixed
+$\eta$ in the printed range is available by choosing the
+starting shell sufficiently late.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:weights,fluid:inverse-superposition,fluid:inverse-derivatives}
+  On each shell $V$ is comparable to $K/r$ at fixed $\eps$.
+  We have $rBV^b\le C$ since $1-\beta-b(1+\kappa)>0$.
+  Thus $N_j$ is comparable to $V^{-j}$ on the support. The
+  Euclidean length of the phase gradient is bounded by the
+  operator norm of the derivative for the maximum product norm.
+  The powers of $r$ left for the value, first derivative and
+  third ordinary derivative are respectively
+  \[
+     d+(3-p)(1+\kappa),\quad
+     d-1+(3-q)(1+\kappa),\quad d+3\kappa .
+  \]
+  Each is at least $\gamma$, as is
+  $d-(1+\kappa)/512$ when $d>0$. In general the improved
+  exponent leaves $d-(1+\kappa)\eta>0$ since in the bounded
+  case $d/(1+\kappa)=2045/265728>1/130$. At time zero
+  $r^{-1}\le(18/T)\langle x\rangle$ on the support, accounting
+  for the loss in higher ordinary derivatives.
+
+  For fixed $v$, the support in $x$ has volume at most
+  $C r^3 B R^2$ by the length and transverse width estimates.
+  The velocity volume cancels $\Lambda^{-3}$. The two weighted
+  integrals therefore cost at most
+  \[
+      C r^{3+d} B R^2(K/r)^2,\qquad
+      C r^{2+d} B R^2(K/r)^{7/4}.
+  \]
+  Both are bounded by $C r^\gamma$. The geometric tails tend
+  to zero. Local finiteness passes derivatives to the limit,
+  and Fatou's lemma passes the integrated estimates. Allocate
+  $\delta/2$ to each integral.
+\end{proof}
+
+\subsection{The two contributions to the current}
+
+For the rest of this chapter write $y=x/r$ and $L=sK$,
+where $s=\tau/r^2$. Thus the first argument of the packet is
+$Y/r=y+Lw$. With the shell index understood, write
+\[
+  G_L(y,w)=Z((y+Lw)/B)a(w)D(W(w,y)/R),\qquad
+  S_L(y,w)=K^3 A_n(y+Lw,Kw).
+\]
+We used $W(w,y+Lw)=W(w,y)$.
+
+\begin{lemma}[Decomposition and error from truncating the lift]
+  \label{fluid:inverse-residual}
+  \lean{BoltzmannBlowup.Fluid.Pulse.Ready.current_split,
+    BoltzmannBlowup.Fluid.Pulse.cutoffCurrent,
+    BoltzmannBlowup.Fluid.Pulse.positiveCurrent,
+    BoltzmannBlowup.Fluid.Pulse.cutoff_norm,
+    BoltzmannBlowup.Fluid.Pulse.cutoff_rate,
+    BoltzmannBlowup.Fluid.Pulse.mask_eq,
+    BoltzmannBlowup.Fluid.Pulse.Ready.raw_current,
+    BoltzmannBlowup.Fluid.Pulse.Ready.residual_decay,
+    BoltzmannBlowup.Fluid.Pulse.residual_slope,
+    BoltzmannBlowup.Fluid.Pulse.average_flight,
+    BoltzmannBlowup.Fluid.Pulse.residual_norm,
+    BoltzmannBlowup.Fluid.Pulse.xNorm_decay}
+  \leanok
+  \uses{fluid:inverse,fluid:inverse-net,fluid:inverse-superposition}
+  For each sufficiently large $n$ and $t<T$,
+  \begin{align*}
+    J_{H_n}(t,x)&=r^{-1}(U_n(s,y)+E_n(L,y)+M_n(L,y)),\\
+    E_n(L,y)&=K\int w(G_L(y,w)-1)S_L(y,w)\dd w,\\
+    M_n(L,y)&=Kr^d\int wG_L(y,w)\dd w .
+  \end{align*}
+  The first error satisfies
+  $\|E_n(L)\|_{\mathcal X}\le C Kr$ uniformly for $L\ge0$.
+  In particular $r^{-1/2}\|E_n(L)\|_{\mathcal X}\le C r^\gamma$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse,fluid:inverse-net,fluid:inverse-superposition}
+  Substitute $v=\Lambda w$ into
+  $J_{H_n}=\eps^{-1}\int vH_n\dd v$.
+  The integral of $KwS_L$ is exactly $U_n(s,y)$ by $z=Kw$.
+  Put $X=y+Lw$. Wherever the discarded part $(G_L-1)S_L$
+  or its $y$ derivative is nonzero, at least one of
+  $\langle\Pi_w X\rangle,\langle X/K\rangle$ is at least
+  $R^{1/2}$. Indeed, otherwise $G_L$ equals one locally on
+  the lift's velocity shell once $9R^{1/2}\le R$ and
+  $KR^{1/2}\le B$.
+
+  Use $4092$ powers of the large bracket and keep four powers
+  of the second one. Since $R^{-4092/2}K^4\le r$, both the
+  discarded part and its derivative are bounded by
+  $Cr\langle y+Lw\rangle^{-4}$. On $16L\le\langle y\rangle$
+  the integral over $|w|\le4$ gives decay
+  $C\langle y\rangle^{-4}$. Otherwise the change of variables
+  $w\mapsto y+Lw$ gives $C L^{-3}\le C'\langle y\rangle^{-3}$.
+  Either decay lies in both $L^6$ and $L^2$.
+\end{proof}
+
+\textbf{Lean route (F-C3.7).}
+The estimate exploits the region where the compact cutoff equals
+one. It replaces the Gaussian error estimate following (3.4)
+and controls both terms in the $\mathcal X$ norm directly.
+
+\begin{lemma}[Cancellation in the positive correction]
+  \label{fluid:inverse-positive}
+  \lean{BoltzmannBlowup.Fluid.Pulse.pair,
+    BoltzmannBlowup.Fluid.Pulse.positive_norm,
+    BoltzmannBlowup.Fluid.Pulse.positive_rate,
+    BoltzmannBlowup.Fluid.Pulse.pair_average,
+    BoltzmannBlowup.Fluid.Pulse.pair_eq,
+    BoltzmannBlowup.Fluid.Pulse.pair_fine,
+    BoltzmannBlowup.Fluid.Pulse.pair_length,
+    BoltzmannBlowup.Fluid.Pulse.pair_derivative_length,
+    BoltzmannBlowup.Fluid.Pulse.pair_decay,
+    BoltzmannBlowup.Fluid.Pulse.integral_angular,
+    BoltzmannBlowup.Fluid.Pulse.pair_norm}
+  \leanok
+  \uses{fluid:inverse-residual}
+  For $L=sK$ and $s\ge0$ we have
+  \begin{align*}
+    \|M_n(L)\|_{\mathcal X}
+        &\le C r^d K R^2 (B+L)^{-49/100},\\
+    s^{1/4}\|M_n(L)\|_{\mathcal X}
+        &\le C r^\gamma\min(s^{1/4},1).
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-superposition,fluid:inverse-residual}
+  Replace $G_L(y,w)$ by half the difference at $w$ and $-w$.
+  The transverse and annular factors agree. Evenness of $Z$
+  leaves its difference at $(Lw+y)/B$ and $(Lw-y)/B$. The
+  difference and its $y$ derivative cost at most
+  $C\min(1,\langle y\rangle/B)$, including the derivative of
+  the transverse factor. Whenever either is nonzero,
+  $L\le16B+2|y|$. Hence both costs are bounded by
+  $C(\langle y\rangle/(B+L))^{49/100}$.
+
+  On the support, $|W(w,y)|\le2R$ and $1/2\le|w|\le4$.
+  For $|y|\ge1$ this confines $w$ to a tube about the line
+  through $y$ of radius $C R/|y|$. At all $y$ the available
+  volume is at most $C R^2\langle y\rangle^{-2}$.
+  The remaining spatial factor $\langle y\rangle^{-151/100}$
+  belongs to $L^2\cap L^6$, proving the first estimate.
+  Use $B+L\ge B$ for the short time bound and
+  $s\le(B+L)/K$ for the long time bound. The two exponents
+  \[
+      d-\kappa-2\gamma+\tfrac{49}{100}\beta,\qquad
+      d-\tfrac34\kappa-2\gamma+\tfrac{24}{100}\beta
+  \]
+  exceed $\gamma$ for both values of $d$.
+\end{proof}
+
+\textbf{Lean form (F-C3.8).}
+The paper obtains the power $1/2$ in $B+sK$ for the gradient
+with its algebraic positive correction. Here the cost $R^2$
+and the power $49/100$ still give a summable series. The strict
+inequality $151/100>3/2$ handles value and gradient together.
+
+\begin{proposition}[Free current matching]
+  \label{fluid:free}
+  \lean{BoltzmannBlowup.Fluid.Pulse.Tracks.error,
+    BoltzmannBlowup.Fluid.Pulse.Tracks.matching,
+    BoltzmannBlowup.Fluid.xNorm_rescale,
+    BoltzmannBlowup.Fluid.Pulse.clock_factor,
+    BoltzmannBlowup.Fluid.Pulse.timeCost_sum,
+    BoltzmannBlowup.Fluid.Pulse.currentCost_small,
+    BoltzmannBlowup.Fluid.Pulse.currentCost_bounded,
+    BoltzmannBlowup.Fluid.Pulse.eventually_current_cut,
+    BoltzmannBlowup.Fluid.Pulse.xNorm_series}
+  \leanok
+  \uses{fluid:profile,fluid:inverse-net,fluid:inverse-residual,fluid:inverse-positive}
+  For either value of $d$ and all sufficiently large $N$,
+  $J_H(t)\in\mathcal X$ for every $t<T$, and (3.5) holds,
+  \[
+      \big\|\ell(J_H-u)(t,\ell\,\cdot)\big\|_{\mathcal X}
+         \longrightarrow0\qquad(t\uparrow T).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-net,fluid:inverse-superposition,fluid:inverse-residual,fluid:inverse-positive}
+  A current $r^{-1}f(x/r)$ contributes
+  $\sqrt{\ell/r}\,\|f\|_{\mathcal X}=s_n^{1/4}\|f\|_{\mathcal X}$.
+  Thus the rescaled difference from $\chi(s_n)u(t)$ costs at most
+  \[
+    \delta_n\frac{s_n^{1/4}}{1+s_n^2}
+       +C\sqrt{\ell}\,r_n^\gamma
+       +C\min(s_n^{1/4},1)r_n^\gamma .
+  \]
+  The sum of $s_n^{1/4}/(1+s_n^2)$ is uniformly bounded by
+  geometric spacing, so $\delta_n\to0$ controls its tail.
+  The other tails are geometric near $T$ and each fixed term
+  vanishes. The truncated time partition stabilises for each
+  $t<T$ and equals one near $T$. At each fixed $t<T$ the
+  truncated current stabilises locally in space to the actual
+  velocity integral. Apply Fatou's lemma separately to the
+  $L^6$ norm and each derivative in $L^2$ to pass the finite
+  sum bounds to the limit.
+\end{proof}
+
+\subsection{Free density estimates for the singularity argument}
+
+\begin{proposition}[Concentration and local density gradients]
+  \label{fluid:inverse-density-limit}
+  \lean{BoltzmannBlowup.Fluid.Pulse.ReadyFrom.rho_pulse_smooth,
+    BoltzmannBlowup.Fluid.Pulse.Packets.rho_cell_lower,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.concentration,
+    BoltzmannBlowup.Fluid.Pulse.rescaledDensityDerivative,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.density_gradient,
+    BoltzmannBlowup.Fluid.Pulse.transverseSet,
+    BoltzmannBlowup.Fluid.Pulse.transverse_mass,
+    BoltzmannBlowup.Fluid.Pulse.short_displacement,
+    BoltzmannBlowup.Fluid.Pulse.mask_zero,
+    BoltzmannBlowup.Fluid.Pulse.averaged_slope,
+    BoltzmannBlowup.Fluid.Pulse.density_derivative_rate,
+    BoltzmannBlowup.Fluid.Pulse.critical_norm,
+    BoltzmannBlowup.Fluid.Pulse.densityCost_rate}
+  \leanok
+  \uses{fluid:inverse-superposition,fluid:inverse-data,fluid:inverse-positive}
+  For $t<T$ the free density $\rho_H(t,x)=\int H(t,x,v)\dd v$
+  is smooth in $x$. When $d<0$, $\rho_H(t,0)\to+\infty$ as
+  $t\uparrow T$. When $d>0$ the density is bounded and
+  \[
+    \nabla_x\big[\rho_H(t,\ell x)\big]\longrightarrow0
+          \quad\text{in }L^3_{\rm loc}(\R^3)\quad(t\uparrow T).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-superposition,fluid:inverse-data,fluid:inverse-positive}
+  Local finiteness and compact velocity support allow arbitrary
+  spatial derivatives. Set $\alpha_0=2+\kappa-\beta$.
+  If $0<\tau\le r^{\alpha_0}$, then $L\le B$.
+  At $x=0$ we have $G_L(0,w)=1$ on
+  \[
+      E=\{1\le|w|\le3,\quad |W(w,e_1)|\ge1\}.
+  \]
+  This set contains a neighbourhood of $2e_2$. After $v=\Lambda w$,
+  positivity gives $\rho_{H_n}(t,0)\ge c r^d$ for each sufficiently
+  large shell in this window. For $d<0$ choose a single shell
+  giving any prescribed lower bound, then take $t$ close to $T$.
+
+  For $d>0$ integrate the improved velocity weight to bound the
+  density. The same angular estimate as for the positive current
+  gives, with $\sigma=\ell/r$,
+  \[
+     |\nabla_x[\rho_{H_n}(t,\ell x)]|
+       \le C r^\gamma\sigma\langle\sigma x\rangle^{-2}.
+  \]
+  Indeed the cost before rescaling is bounded by
+  $C(r^d+R/K)R^2/r$ times the spatial decay. The $L^3$ norm
+  after rescaling costs $C r^\gamma$ independently of $\sigma$.
+  On a fixed ball each fixed shell tends to zero since
+  $\sigma\to0$. Sum using the uniform tail bound.
+\end{proof}
+
+\textbf{Lean form (F-C3.9).}
+The free estimates used around (6.2) are proved together with
+the construction. The explicit summable rate $r^\gamma$ in the
+gradient estimate includes the transverse volume loss.
+
+\begin{proposition}[A density difference on shrinking time windows]
+  \label{fluid:difference}
+  \lean{BoltzmannBlowup.Fluid.Pulse.diff,
+    BoltzmannBlowup.Fluid.Pulse.DensityGap,
+    BoltzmannBlowup.Fluid.Pulse.testStep,
+    BoltzmannBlowup.Fluid.Pulse.focusWindow,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.diff_estimate,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.gap,
+    BoltzmannBlowup.Fluid.Pulse.frozen,
+    BoltzmannBlowup.Fluid.Pulse.mainDrop_nonneg,
+    BoltzmannBlowup.Fluid.Pulse.mainDrop_lower,
+    BoltzmannBlowup.Fluid.Pulse.frozen_error,
+    BoltzmannBlowup.Fluid.Pulse.signed_error,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.pulse_drop,
+    BoltzmannBlowup.Fluid.Pulse.separated_of_testStep_le,
+    BoltzmannBlowup.Fluid.Pulse.tendsto_sc_zero}
+  \leanok
+  \uses{fluid:inverse-density-limit}
+  In the bounded case put
+  $\Delta_h f=2f(0)-f(he_1)-f(-he_1)$.
+  For each sufficiently large $k$ use the dyadic radius
+  $h_k=2^{-k}$ and $\tau_k=h_k^{371/192}$. There are positive
+  $D_k$ such that throughout $\tau_k/2\le T-t\le\tau_k$,
+  \[
+    \Delta_{h_k}\rho_H(t)\ge D_k,\qquad
+    \frac{h_k^{1/128}}{D_k}\longrightarrow0,\qquad
+    \frac{h_k^2}{\tau_kD_k}\longrightarrow0,\qquad
+    \frac{h_k\tau_k^{-1/16}}{D_k}\longrightarrow0 .
+  \]
+\end{proposition}
+
+\textbf{Lean form (F-C3.10).}
+This is the free contribution to (6.3) on every sufficiently
+small dyadic window of the paper. The strict margin over the
+printed power $1/128$ is useful in Remark~3. The last two
+ratios compare the difference with bounded curvature and the
+error gradient in (6.2). The passage to the collisional density
+belongs to the proof of the main theorem.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-superposition,fluid:inverse-density-limit}
+  Freeze $Z((y+Lw)/B)$ at $Z(Lw/B)$ in the positive part of
+  each density. Each frozen value is maximal at the origin.
+  At shell $n$ and $x=\pm h e_1$ with $h\ge4r_n R_n$, the
+  transverse factor vanishes on $E$, since
+  $|W(w,x/r_n)|\ge4R_n$ there. Its value at zero is one.
+  When $\tau\le r_n^{\alpha_0}$ the frozen length cutoff
+  also equals one on $E$, giving a drop at least $c r_n^d$.
+
+  At a physical step $h>0$ the freezing error in shell $j$ costs
+  at most $C r_j^d\min(1,h/(r_j B_j))$. The signed difference
+  costs at most $C r_j^{\kappa-\gamma}\min(1,h/r_j)$.
+  Use $\min(1,a)\le a^{1/120}$ for $a\ge0$. Both estimates
+  are bounded by $C h^{1/120}r_j^{1/8192}$, because
+  \[
+      d-\tfrac{1-\beta}{120}\ge\tfrac1{8192},\qquad
+      \kappa-\gamma-\tfrac1{120}\ge\tfrac1{8192}.
+  \]
+  Summing at both signs gives
+  $\Delta_h\rho_H(t)\ge 2c r_n^d-2C h^{1/120}$ under the
+  two conditions on $h,\tau$ above.
+
+  Now set $\lambda=1001/1000$ and take the shell
+  $n=k+\lfloor k/1000\rfloor$. We have
+  $h_k^\lambda\le r_n\le2h_k^\lambda$ and
+  \[
+     \lambda(1-\gamma)>1,\qquad
+     \lambda\alpha_0<371/192,\qquad
+     \lambda d<1/128 .
+  \]
+  Consequently $4r_nR_n\le h_k$ eventually and
+  $\tau_k\le r_n^{\alpha_0}$. The main term dominates
+  $2c h_k^{\lambda d}$ and $h_k^{1/120}=o(h_k^{\lambda d})$.
+  Take $D_k=c h_k^{\lambda d}$. The last two ratios vanish
+  since $371/192+1/128=745/384<2$ and
+  $(371/192)/16+1/128<1$.
+\end{proof}
+
+\subsection{The incoming population at high velocities}
+
+\begin{proposition}[Lower bound on the central annulus]
+  \label{fluid:inverse-tail}
+  \lean{BoltzmannBlowup.Fluid.VelocityTail.Shell,
+    BoltzmannBlowup.Fluid.VelocityTail.superposition_lower,
+    BoltzmannBlowup.Fluid.VelocityTail.shell_lower,
+    BoltzmannBlowup.Fluid.VelocityTail.exponent,
+    BoltzmannBlowup.Fluid.VelocityTail.cut_upper,
+    BoltzmannBlowup.Fluid.VelocityTail.pulse_upper,
+    BoltzmannBlowup.Fluid.VelocityTail.pulse_lower,
+    BoltzmannBlowup.Fluid.VelocityTail.transverse_failure,
+    BoltzmannBlowup.Fluid.VelocityTail.shell_iff,
+    BoltzmannBlowup.Fluid.VelocityTail.gate_one,
+    BoltzmannBlowup.Fluid.VelocityTail.eventually_cell_nonneg,
+    BoltzmannBlowup.Fluid.VelocityTail.cell_lower,
+    BoltzmannBlowup.Fluid.VelocityTail.lower_le,
+    BoltzmannBlowup.Fluid.VelocityTail.next_speed,
+    BoltzmannBlowup.Fluid.VelocityTail.cover,
+    BoltzmannBlowup.Fluid.VelocityTail.overlap,
+    BoltzmannBlowup.Fluid.VelocityTail.cell_upper}
+  \leanok
+  \uses{fluid:weights,fluid:inverse-net,fluid:inverse-superposition}
+  For every sufficiently large $n$, whenever
+  $Y=0$ and $K_n\le r_n|v|/\eps\le3K_n$, we have
+  \[
+     H(t,x,v)\ \ge\ \frac{r_n^d}{2\Lambda_n^3}\
+       \ge\ \tfrac12 r_n^d V^{-3},
+       \qquad \Lambda_n=\eps K_n/r_n .
+  \]
+  This holds for every starting shell $N\le n$ and also for each
+  truncation $H^{(J)}$ with $N\le n<N+J$.
+
+  Put $\nu=3+d/(1+\kappa)$. Once $N$ is admissible,
+  \[
+     0\le V^\nu H(t,x,v)\le 6(1+4\eps)^\nu\eps^{-3}
+  \]
+  everywhere, with the same upper bound for the truncations.
+  For fixed $N$, at $Y=0$ and every sufficiently large $|v|$,
+  the infinite sum satisfies
+  $V^\nu H(t,x,v)\ge \eps^\nu/(2\eps^3)$.
+
+  The order-zero bound on an individual shell with
+  the transverse weight from the proof of (3.6) fails for this
+  compact correction. For every fixed $C>0$ and all sufficiently
+  large $n$ there are $x,v$ with
+  \[
+    H_n(t,x,v)>C r_n^d V^{-3}
+       \langle\Pi_v(Y/r_n)\rangle^{-12}.
+  \]
+\end{proposition}
+
+\textbf{Lean form (F-C3.11).}
+The lower bound after (3.6) holds on the full central annulus
+with constant $1/2$. Bounded overlap and the absence of gaps between
+central annuli give the exact uniform velocity exponent.
+
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-net,fluid:inverse-superposition}
+  The annulus is $\Lambda_n\le |v|\le3\Lambda_n$. All three
+  cutoff factors are one there when $Y=0$. The signed term costs
+  at most $r_n^d/2$ for large $n$. At these speeds even a sum
+  starting before the admissibility threshold has no negative
+  contributions, since the finitely many earlier shells have
+  bounded velocity support. Retain shell $n$ and use
+  $V\ge\Lambda_n$.
+
+  Consecutive speeds have ratio $2^{1+\kappa}<3$. Every
+  sufficiently large speed therefore lies in a central annulus
+  with $n\ge N$. The identity
+  \[
+    \Lambda_n^\nu\,r_n^d/\Lambda_n^3=\eps^\nu/\eps^3
+  \]
+  proves the uniform lower bound. On the enlarged support
+  $V\le(1+4\eps)r_n^{-1-\kappa}$ and
+  $H_n\le2r_n^d/\Lambda_n^3$. At most three shells contribute at
+  a given speed, since $\Lambda_{n+3}>8\Lambda_n$ and the
+  enlarged velocity intervals are $[\Lambda_n/2,4\Lambda_n]$.
+  Summing gives the upper bound.
+
+  Finally take $v=\Lambda_n e_2$ and choose $x$ so that
+  $Y/r_n=(R_n/2)e_1$. All cutoff factors still equal one, since
+  $R_n\le B_n$ and $W(e_2,(R_n/2)e_1)=(R_n/2)e_1$. Thus
+  $H_n\ge r_n^d V^{-3}/2$, whereas
+  $\langle\Pi_v(Y/r_n)\rangle^{-12}\to0$. The data estimates
+  above use the transverse area $O(R_n^2)$ in packet coordinates.
+\end{proof}
+
+\begin{theorem}[Existence of the free pulse]
+  \label{fluid:pulse}
+  \lean{BoltzmannBlowup.Fluid.Pulse.Output,
+    BoltzmannBlowup.Fluid.Pulse.exists_output,
+    BoltzmannBlowup.Fluid.peakMoment,
+    BoltzmannBlowup.Fluid.Pulse.exists_output_peak,
+    BoltzmannBlowup.Fluid.PhasePulse.exists_output,
+    BoltzmannBlowup.Fluid.PhasePulse.exists_family,
+    BoltzmannBlowup.Fluid.Incoming,
+    BoltzmannBlowup.Fluid.exists_incoming,
+    BoltzmannBlowup.Fluid.VelocityTail.eventually_incoming,
+    BoltzmannBlowup.Fluid.Pulse.Tracks.output,
+    BoltzmannBlowup.Fluid.Pulse.Packets.ready_from,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.cut_mono,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.cut_le,
+    BoltzmannBlowup.Fluid.Pulse.ReadyFrom.peak,
+    BoltzmannBlowup.Fluid.PhasePulse.eventually_output,
+    BoltzmannBlowup.Fluid.Incoming.shell_lower,
+    BoltzmannBlowup.Fluid.Incoming.sharp,
+    BoltzmannBlowup.Fluid.VelocityTail.pulse_sharp}
+  \leanok
+  \uses{fluid:profile,fluid:inverse-data,fluid:free,fluid:inverse-density-limit,
+    fluid:difference,fluid:inverse-tail}
+  Fix $\eps,T,\delta>0$, $0<\eta<1/130$ and a target
+  satisfying the smooth profile hypothesis. For either choice
+  of density behaviour there exists a nonnegative freely
+  transported $H$ satisfying the data bounds at tolerance
+  $\delta$, with the monotone compactly supported initial
+  truncations and all initial derivative bounds above.
+  It has locally bounded velocity support before $T$, smooth
+  density, current in $\mathcal X$ and the matching limit (3.5).
+  In the concentrating case its density diverges at the focus.
+  In the bounded case it satisfies the velocity bounds at
+  $3+1/512$ and $3+\eta$, the local rescaled gradient limit and
+  the density difference estimate.
+
+  This same $H$ is a tail of the packets with subpower constants.
+  It satisfies the central annulus and two-sided velocity estimates
+  above, and
+  \[
+      \int V\sup_x H(0,x,v)\dd v=+\infty .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{fluid:inverse-net,fluid:inverse-superposition,fluid:inverse-data,fluid:free,
+    fluid:inverse-density-limit,fluid:difference,fluid:inverse-tail}
+  Choose the packets from the finite nets before specifying
+  $\eps,\delta,\eta$ or the branch. Intersect the eventual
+  conditions on $N$ for admissibility, the full data bounds at
+  both improvements, and current matching. The density and
+  velocity lower bounds use arbitrarily late shells and apply
+  for this same $N$.
+
+  For the final assertion take $t=T-r_n^{\alpha_0}$. At each
+  velocity the supremum dominates the value at $x=-tv/\eps$,
+  which by free transport dominates $H_n(t,0,v)$. On that
+  shell $V\ge\Lambda_n/2$. The integral is thus at least
+  $(\Lambda_n/2)\rho_{H_n}(t,0)\ge c\eps r_n^{d-1-\kappa}$
+  for all large $n$, and this tends to infinity.
+\end{proof}
+
+\textbf{Lean form (F-C3.6).}
+The incoming pulse retains its representation by a single
+sequence and a single lower cutoff. This includes (3.6) for
+every finite upper truncation and the moment estimates at
+the origin developed in the concluding chapter.
+
+\begin{corollary}[Algebraic decay of the perturbed datum]
+  \label{fluid:inverse-initial}
+  \lean{BoltzmannBlowup.Fluid.VelocityTail.ray,
+    BoltzmannBlowup.Fluid.VelocityTail.Sharp,
+    BoltzmannBlowup.Fluid.VelocityTail.SingularData,
+    BoltzmannBlowup.Fluid.VelocityTail.initial,
+    BoltzmannBlowup.Fluid.VelocityTail.truncated_initial,
+    BoltzmannBlowup.Fluid.VelocityTail.SingularData.lower,
+    BoltzmannBlowup.Fluid.VelocityTail.SingularData.fourth,
+    BoltzmannBlowup.Fluid.VelocityTail.SingularData.not_rapid,
+    BoltzmannBlowup.Fluid.VelocityTail.ray_zero,
+    BoltzmannBlowup.Fluid.VelocityTail.exponent_range,
+    BoltzmannBlowup.Fluid.VelocityTail.Sharp.combine,
+    BoltzmannBlowup.Fluid.VelocityTail.Sharp.diverges,
+    BoltzmannBlowup.Fluid.VelocityTail.Sharp.no_faster,
+    BoltzmannBlowup.Fluid.VelocityTail.Sharp.uniform_iff,
+    BoltzmannBlowup.Fluid.VelocityTail.Sharp.not_rapid}
+  \leanok
+  \uses{fluid:background,fluid:pulse,fluid:inverse-tail}
+  Let $F(0)=G_a(0)+e^{T/\eps^2}H(0)$ as in (5.1), with any
+  allowed $a$. For every sufficiently late shell, at
+  $x=-Tv/\eps$ and $\Lambda_n\le|v|\le3\Lambda_n$,
+  \[
+     F(0,x,v)\ge F(0,x,v)-M(v)
+       \ge \tfrac12 e^{T/\eps^2}r_n^d V^{-3}.
+  \]
+  The lower bound holds also with the pulse truncated at any
+  upper index retaining that shell.
+
+  For $f=F(0)$ and for $f=F(0)-M$, the uniform bound
+  $\sup_{x,v}V^m |f(x,v)|<\infty$ holds exactly for
+  $m\le\nu$. For every $m>\nu$ we have
+  \[
+     V^m f(-Tv/\eps,v)\longrightarrow+\infty
+       \qquad (|v|\to\infty).
+  \]
+  In particular $m=4$ rules out uniform rapid velocity decay.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{fluid:background,fluid:pulse,fluid:inverse-tail}
+  At time zero the condition $Y=0$ fixes the position
+  $x=-Tv/\eps$. Its length tends to infinity with the speed.
+  Outside a fixed ball $G_a(0,x,v)=M(v)$, so the lower bounds
+  pass to the fluctuation with the compensating factor.
+  Both regular terms $G_a(0)$ and $G_a(0)-M$ have a uniform
+  fourth velocity weight. Since $0<\nu<4$, this gives the
+  upper bound at $\nu$. Along the indicated line every
+  additional factor $V^{m-\nu}$ diverges when $m>\nu$.
+\end{proof}
+
+\textbf{Lean form (F-C3.11).}
+The sharp decay statements concern the infinite sum. Each finite
+truncation retains the lower bound on its own late shells and
+has compactly supported pulse data. In the infinite sum the
+obstruction occurs at unbounded positions, consistent with rapid
+velocity decay locally in $x$. Both singular families of the
+common diagonal have these bounds.

@@ -1,0 +1,1713 @@
+\chapter{Proof of the current prescription theorem}
+\label{fluid:conclusion-section}
+
+We return to a regular family $G_a$ on $[0,U]$ with $T<U\le T+1$.
+For now $\eps>0$ is fixed. Write $w$ for the target in the limit
+$t\uparrow T$ and put
+\[
+  \tau=T-t,\qquad \ell=\sqrt{\tau},\qquad
+  L(t)=\exp(\tau/\eps^2),\qquad V=\langle v\rangle .
+\]
+The perturbed solution is $F=G_a+A+R$. The attenuation of $A$
+accounts for the exponential multiplier of the pulse at time zero.
+It will also explain why the entire current has the prescribed limit.
+The estimates for the current and the density error apply to both
+the compact packets and the Gaussian series of (3.4). We first
+prove the curvature estimate and choose parameters for compact
+packets. For the Gaussian series the exponent of the free density
+difference is sharp, so we keep the curvature coefficient explicit.
+
+\section{Attenuation of the fast particles}
+
+\begin{lemma}[The defect in the integrated collision frequency]
+  \label{fluid:attenuation}
+  \lean{BoltzmannBlowup.Fluid.Mild.action_defect,
+    BoltzmannBlowup.Fluid.Mild.density_profiles,
+    BoltzmannBlowup.Fluid.Mild.spatial_flight_integral,
+    BoltzmannBlowup.Fluid.Mild.narrow_flight_integral,
+    BoltzmannBlowup.Fluid.Mild.sharp_flight,
+    BoltzmannBlowup.Fluid.Mild.pulse_flight,
+    BoltzmannBlowup.Fluid.Mild.attenuation,
+    BoltzmannBlowup.Fluid.Perturb.action_derivative}
+  \uses{fluid:mass,fluid:perturb,fluid:control}
+  \leanok
+  Put $X_s=x+(s-t)v/\eps$ and
+  \[
+   I=\int_0^t(\rho_F(s,X_s)-1)\dd s .
+  \]
+  Then $A=L H\exp(-I/\eps^2)$ and, uniformly for $0\le t<T$,
+  \[
+    |I|\le C V^{-b},\qquad \|\nabla_x I\|\le C .
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{fluid:mass,fluid:perturb,fluid:control}
+  \leanok
+  Subtract the mass of $M$ from the integrated frequency. For
+  $G_a-M$ and $R$, project $X_s$ onto the line in direction $v$
+  and integrate $\langle X_s\rangle^{-b}$ in $s$. Since $b<1$,
+  the resulting bound is $C V^{-b}$. For the narrow packet,
+  interchange time and velocity integrals of a positive majorant.
+  The narrow factor at velocity $z$ travels with relative velocity
+  $(v-z)/\eps$. Integration along that line costs at most
+  $C\langle z\rangle^{-b}/|v-z|$. The bound
+  \[
+    \int_{\R^3}\frac{\langle z\rangle^{-p-b}}{|v-z|}\dd z
+     \le C V^{-1}
+  \]
+  uses $p+b>3$. The value on the diagonal $z=v$ is immaterial.
+  For the derivative, differentiate along the translated line,
+  using the time-integrable bound for increments of the density.
+\end{proof}
+
+\begin{lemma}[Decay retained after differentiation]
+  \label{fluid:fast-action}
+  \lean{BoltzmannBlowup.Fluid.UniformPerturb.Fast.critical,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.tails,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.localWeight,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.critical_mass,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.narrow_flight_q,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.narrow_gain,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.critical_gain,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.rate,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.rate_mass,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.collision,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.budget,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.Relation.bound,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.increments,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.majorant_flight,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.density,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.action_lipschitz,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.action_derivative,
+    BoltzmannBlowup.Fluid.UniformPerturb.Fast.coefficient_derivative}
+  \uses{fluid:attenuation,fluid:plane,fluid:gain-mixed,fluid:perturb-increments,fluid:control}
+  \leanok
+  The accumulated loss has spatial increments bounded by
+  $C|h|V^{-b}$ for $|h|\le1$ throughout the closed mild interval.
+  Before the focus both its derivative and that of the attenuation
+  multiplier have norm bounded by $CV^{-b}$.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:attenuation,fluid:plane,fluid:gain-mixed,fluid:perturb-increments,fluid:control}
+  \leanok
+  For the spatial increments of the solution take the weight
+  \[
+    Z=N_q+K(B_{3+b,1}+B_{9/2,b}).
+  \]
+  The first broad term has velocity integral bounded by
+  $C\langle x\rangle^{-b}$, by convolution with powers $1$ and
+  $2+b$. Use (4.3) on the two narrow profiles at nearby positions.
+  After division by $Z$, the new part of the coefficient costs
+  at most a constant times
+  \[
+    K^{-1}V^{1+b}\min\bigl(1,(|\lambda|V^{1+b})^{-2}\bigr).
+  \]
+  Its integral in time at fixed $v$ is uniformly bounded by $C/K$.
+  The remaining terms cost at most $C_K k(t)$. Choose $K$ first
+  and then an exponential weight in the integral of $k$ so each
+  cost uses at most one quarter of the bound in the comparison.
+  This controls the increments by the sum of the translated weights.
+  Integrating along the flight, the narrow derivative costs at most
+  $C V^{2-q-b}$ by the convolution with powers $1$ and $q+b$.
+  Both broad terms cost at most $C V^{-b}$. The difference estimate
+  passes to the derivative wherever the spatial differentiability
+  has been proved.
+\end{proof}
+
+\textbf{Additional estimate (F-E-Flight).}
+Only boundedness of the derivative is needed for (6.1). The
+increment bound itself continues across $T$.
+
+\begin{lemma}[The differentiated packet comparison (6.1)]
+  \label{fluid:error}
+  \lean{BoltzmannBlowup.Fluid.Perturb.coefficient_error,
+    BoltzmannBlowup.Fluid.Perturb.coefficient_derivative,
+    BoltzmannBlowup.Fluid.Perturb.pulse_estimates,
+    BoltzmannBlowup.Fluid.Perturb.Output,
+    BoltzmannBlowup.Fluid.Perturb.output}
+  \uses{fluid:attenuation,fluid:control}
+  \leanok
+  For $0\le t<T$ each spatial derivative $D$ satisfies
+  \[
+   |D(A-LH)|\le C(N_{q+b}+N_p).
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{fluid:attenuation,fluid:control}
+  \leanok
+  The mean value bound on the exponential gives an extra
+  $V^{-b}$ in the term multiplying $DH$. When the derivative
+  falls on the exponential, its coefficient is bounded by the
+  estimate on $\nabla_x I$. Multiply this by the bound on $H$.
+\end{proof}
+
+\begin{lemma}[Second moments of derivative errors in the spatial norm]
+  \label{fluid:current-square}
+  \lean{BoltzmannBlowup.Fluid.Current.defect,
+    BoltzmannBlowup.Fluid.Current.Control,
+    BoltzmannBlowup.Fluid.Current.defect_control,
+    BoltzmannBlowup.Fluid.Current.square,
+    BoltzmannBlowup.Fluid.Current.packet_square,
+    BoltzmannBlowup.Fluid.Current.controlled_square,
+    BoltzmannBlowup.Fluid.Current.controlled_moment}
+  \uses{fluid:error,fluid:integrated}
+  \leanok
+  For $f=D(F-LH)$ we have
+  \[
+   \iint V^{21/4}|f(x,v)|^2\dd x\dd v\le C,\qquad
+   \left\|\int v f(\cdot,v)\dd v\right\|_2\le C .
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{fluid:error,fluid:integrated}
+  \leanok
+  The part $g=D(G_a+R)$ has $|g|\le C V^{-7/2}$ and
+  uniformly bounded $L^1_{7/4}$ norm. Thus
+  $V^{21/4}|g|^2\le C V^{7/4}|g|$. The remaining part is
+  bounded by $C N_{q+b}$ since $q+b\le p$. Integrate the square
+  in space first. Translation and dilation leave a velocity
+  power with decay exponent
+  \[
+    2(q+b)+3b-21/4>3.
+  \]
+  Finally Cauchy--Schwarz in velocity uses
+  $\int |v|^2 V^{-21/4}\dd v<\infty$.
+\end{proof}
+
+The manuscript applies Minkowski to the narrow term and a separate
+Cauchy--Schwarz estimate to the remainder. The common square
+integral here also controls the full vector moment.
+
+\begin{proposition}[Transfer to the physical current (1.3)]
+  \label{fluid:matching}
+  \lean{BoltzmannBlowup.Fluid.Current.Slice.current_derivative,
+    BoltzmannBlowup.Fluid.Current.current_six,
+    BoltzmannBlowup.Fluid.Current.gradient_estimate,
+    BoltzmannBlowup.Fluid.Current.Output.rescaled,
+    BoltzmannBlowup.Fluid.Current.leading_limit,
+    BoltzmannBlowup.Fluid.Current.matching,
+    BoltzmannBlowup.Fluid.Current.comparison,
+    BoltzmannBlowup.Fluid.Profile.rate,
+    BoltzmannBlowup.Fluid.Current.Output.matches,
+    BoltzmannBlowup.Fluid.Matches.matrix_graph,
+    BoltzmannBlowup.Fluid.Matches.matrix_rate,
+    BoltzmannBlowup.Fluid.Matches.matrix_tendsto_atTop}
+  \uses{fluid:current-square,fluid:free,fluid:scaling,fluid:profile}
+  \leanok
+  For $J=J_F$ the estimates are
+  \[
+   \sup_{0\le t<T}\|\nabla(J-LJ_H)(t)\|_2<\infty,\qquad
+   \|\ell(J-w)(t,\ell\,\cdot)\|_{\mathcal X}\longrightarrow0 .
+  \]
+  For $t$ sufficiently close to $T$ there are constants $0<c<C$
+  with
+  \[
+   c\tau^{-1/4}\le\|\nabla J(t)\|_2\le C\tau^{-1/4}.
+  \]
+  The same current occurs in both estimates.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:current-square,fluid:free,fluid:scaling,fluid:profile}
+  \leanok
+  For $t<T$, differentiating the velocity integrals is legitimate
+  by local domination of spatial derivatives. Apply the preceding
+  bound to each column of the derivative, including the constant
+  $1/\eps$ in the definition of $J$. The $L^6$ condition for $J$
+  comes from a pointwise first moment estimate and its spatial
+  integrability after subtraction of $M$. Thus Sobolev and scaling
+  give
+  \[
+   \|\ell(J-LJ_H)(t,\ell\,\cdot)\|_{\mathcal X}
+   \le C\ell^{1/2}.
+  \]
+  The rescaled free current stays bounded by the profile hypothesis
+  and free matching. Since $L\to1$, the triangle inequality gives
+  the claim. The rescaled gradient has positive lower limit and
+  finite upper limit. Undo the rescaling to obtain the two powers.
+\end{proof}
+
+In Lean the first estimates sum the three column norms.
+Comparison with the $L^2$ norm of the Euclidean matrix gives
+the same convergence in the closed graph space and the same
+rate, with at most a factor $\sqrt{3}$ in the constants.
+No spatial projection occurs in the argument.
+
+\section{Loss of regularity at zero velocity}
+
+\begin{lemma}[The gain and the equation at zero velocity]
+  \label{fluid:gain-zero}
+  \lean{BoltzmannBlowup.Fluid.gainZero,
+    BoltzmannBlowup.Fluid.zero_velocity_equation,
+    BoltzmannBlowup.Fluid.gainZero_uniform,
+    BoltzmannBlowup.Fluid.gainZero_increment,
+    BoltzmannBlowup.Fluid.gainZero_gradient}
+  \uses{fluid:gain-polynomial,fluid:classical,fluid:control}
+  \leanok
+  Uniformly for $0<t<T$ and all positions,
+  \[
+   |Q^+(F,F)(t,x,0)|+\|\nabla_x Q^+(F,F)(t,x,0)\|\le C .
+  \]
+  The function $x\mapsto F(t,x,0)$ has a uniform positive lower
+  bound and a uniform Lipschitz constant. At zero velocity
+  \[
+   \eps^2\partial_t F(t,x,0)=Q^+(F,F)(t,x,0)-F(t,x,0)\rho_F(t,x).
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{fluid:gain-polynomial,fluid:classical,fluid:control}
+  \leanok
+  Values and spatial derivatives have a common polynomial
+  majorant $C V^{-q}$. The gain of two such profiles is finite at
+  zero for $q>2$. Apply this bound to the product rule under the
+  collision integral. Polarization also bounds finite increments.
+  Use the lower thermal bound and specialize the characteristic
+  equation to the constant spatial trajectory.
+\end{proof}
+
+\begin{proposition}[Loss drives the time derivative to negative infinity]
+  \label{fluid:concentrates}
+  \lean{BoltzmannBlowup.Fluid.density_lower,
+    BoltzmannBlowup.Fluid.retained_density,
+    BoltzmannBlowup.Fluid.concentration_derivative,
+    BoltzmannBlowup.Fluid.concentrates}
+  \uses{fluid:gain-zero,fluid:inverse-density-limit,fluid:perturb}
+  \leanok
+  For the concentrating choice of $d$,
+  \[
+   \rho_F(t,0)\longrightarrow+\infty,\qquad
+   \partial_t F(t,0,0)\longrightarrow-\infty .
+  \]
+\end{proposition}
+\begin{proof}
+  \uses{fluid:gain-zero,fluid:inverse-density-limit,fluid:perturb}
+  \leanok
+  A fixed positive fraction of the free pulse survives in $F$.
+  Integrate this inequality in velocity at the origin and use
+  the lower bound supplied by a single shell of $H$. In the
+  zero-velocity equation the gain stays bounded and the loss
+  diverges since $F(t,0,0)$ is bounded from below.
+\end{proof}
+
+\begin{lemma}[The rescaled density in the bounded case (6.2)]
+  \label{fluid:density-error}
+  \lean{BoltzmannBlowup.Fluid.bounded_majorant,
+    BoltzmannBlowup.Fluid.density_continuous,
+    BoltzmannBlowup.Fluid.Current.density_control,
+    BoltzmannBlowup.Fluid.Current.density_estimate,
+    BoltzmannBlowup.Fluid.Velocity.density_limit,
+    BoltzmannBlowup.Fluid.Velocity.density_gradient}
+  \uses{fluid:error,fluid:inverse-density-limit,fluid:control,fluid:mass}
+  \leanok
+  For the bounded choice of $d$, $\rho_F$ is continuous through
+  $T$. For $E=\rho_F-L\rho_H$ the derivative satisfies
+  \[
+   \|\nabla E(t)\|_\infty\le C\min(1,\tau)^{-1/16}.
+  \]
+  Consequently $\rho_F(t,\ell\,\cdot)$ tends to $\rho_F(T,0)$
+  uniformly on compact sets and in $W^{1,3}_{\rm loc}$.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:error,fluid:inverse-density-limit,fluid:control,fluid:mass}
+  \leanok
+  The improved velocity decay gives an integrable majorant for
+  the density at every time. Translate the continuity of $F$ to
+  continuity of $\rho_F$ by dominated convergence. Apply the mass
+  estimate to the narrow error with exponent $q+b$ and integrate
+  the broad $V^{-7/2}$ bound directly. The identity
+  \[
+   (3-q-b)/(1+b)=1/16
+  \]
+  gives the exponent. The rescaled error gradient is bounded on
+  each fixed ball by $C\ell\min(1,\tau)^{-1/16}$. For the free
+  density use the summable $L^3$ estimates and the vanishing of
+  every rescaled finite sum.
+\end{proof}
+
+\begin{corollary}[Velocity of the gas on bounded spatial sets]
+  \label{fluid:quotient}
+  \lean{BoltzmannBlowup.Fluid.Velocity.reciprocal_error,
+    BoltzmannBlowup.Fluid.Velocity.ScalarError.multiply,
+    BoltzmannBlowup.Fluid.Velocity.intrinsic_limit,
+    BoltzmannBlowup.Fluid.bulk_limit,
+    BoltzmannBlowup.Fluid.BoundedDensity.quotient_matrix,
+    BoltzmannBlowup.Fluid.BoundedDensity.quotient_graph,
+    BoltzmannBlowup.Fluid.RoughBoundedDensity.quotient_graph}
+  \uses{fluid:density-error,fluid:matching}
+  \leanok
+  When $\rho_F(T,0)=1$, the rescaled velocity
+  $\ell(J_F/\rho_F)(t,\ell\,\cdot)$ converges to the rescaled
+  target in the sense that their difference tends to zero in
+  $H^1$ on every fixed ball.
+\end{corollary}
+\begin{proof}
+  \uses{fluid:density-error,fluid:matching}
+  \leanok
+  For all late times the rescaled density on the ball exceeds
+  $1/2$. The reciprocal minus one tends to zero uniformly and
+  has gradient tending to zero in $L^3$. Multiply it by the
+  rescaled current. The product rule pairs $L^6$ and $L^3$ in
+  the derivative term and uses $L^\infty$ and $L^2$ in the other
+  term. The ball has finite measure, so $L^6$ controls $L^2$
+  there. Add the rescaled current error.
+\end{proof}
+
+The graph version uses the ordinary Euclidean norm of the
+nine matrix entries under the integral and weak derivatives
+for a target specified only as an element of $\mathcal X$.
+
+\begin{lemma}[Density difference for compact packets (6.3)]
+  \label{fluid:physical-difference}
+  \lean{BoltzmannBlowup.Fluid.Current.Output.gap,
+    BoltzmannBlowup.Fluid.Pulse.DensityGap}
+  \uses{fluid:difference,fluid:density-error}
+  \leanok
+  In the bounded case of the compact construction put
+  $h=2^{-k}$, $\tau_k=h^{371/192}$ and
+  $\Delta_h f=2f(0)-f(he_1)-f(-he_1)$. For every sufficiently
+  large $k$ there is a $D_k>0$ with
+  \[
+   \Delta_h\rho_F(t)\ge D_k,\qquad
+   \tau_k/2\le T-t\le\tau_k,\qquad h^{1/128}=o(D_k).
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{fluid:difference,fluid:density-error}
+  \leanok
+  On the indicated interval, the spatial Lipschitz estimate
+  on $E$ costs $C h\tau_k^{-1/16}$ in the second difference.
+  This is negligible compared with the free lower bound since
+  $1-(371/192)/16>1/128$. Also $L(t)\ge1$. Keep half the free
+  lower bound for all sufficiently large $k$.
+\end{proof}
+
+\textbf{Two density estimates (F-C6.2).}
+The neighbouring shell in the compact construction gives the strict
+margin $h^{1/128}=o(D_k)$ on the printed windows. For the Gaussian
+series the free difference is comparable to $h^{1/128}$, including
+at $t=T$. On the printed windows (6.2) still preserves half of any
+fixed positive lower coefficient for all sufficiently small $h$.
+
+\begin{theorem}[Dyadic curvature and the third derivative]
+  \label{fluid:curvature}
+  \lean{BoltzmannBlowup.Fluid.axisSlice,
+    BoltzmannBlowup.Fluid.secondSample,
+    BoltzmannBlowup.Fluid.central_derivative,
+    BoltzmannBlowup.Fluid.window_edge,
+    BoltzmannBlowup.Fluid.rate_of_windows,
+    BoltzmannBlowup.Fluid.AxisUnbounded.third,
+    BoltzmannBlowup.Fluid.spatial_breakdown,
+    BoltzmannBlowup.Fluid.bounded_density}
+  \uses{fluid:physical-difference,fluid:gain-zero,fluid:quotient}
+  \leanok
+  For the compact packets with bounded density, at every
+  sufficiently small dyadic $h=2^{-k}$ there is a time with
+  \[
+   T-t=h^{371/192}\quad\text{or}\quad T-t=h^{371/192}/2
+  \]
+  and a point $x$ on the first axis with $|x|\le h$ and
+  \[
+   |\partial_{x_1}^2F(t,x,0)|\ge h^{-23/384}.
+  \]
+  Both the second and the third derivatives are unbounded in
+  every pre-focusing neighborhood of the origin.
+\end{theorem}
+\begin{proof}
+  \uses{fluid:physical-difference,fluid:gain-zero,fluid:quotient}
+  \leanok
+  For the difference of the loss terms replace $F(t,x,0)$
+  by $F(t,0,0)$. The resulting cost and the difference of
+  the gains are $O(h)$ by the uniform bounds. The density
+  difference and the strict lower bound on $F$ therefore give
+  \[
+    -\Delta_h\partial_t F(t,\cdot,0)\ge c D_k .
+  \]
+  The signed second difference grows by at least
+  $c D_k\tau_k/2$ from one endpoint to the other. At one of
+  them its absolute value is at least $c D_k\tau_k/4$.
+  The central difference formula identifies this absolute value
+  with $h^2|\partial_{x_1}^2F(t,x,0)|$ at a point on the stated
+  axis segment. Since $h^{1/128}=o(D_k)$, eventually
+  $cD_k/4\ge h^{1/128}$, even though $c$ may depend on $\eps$.
+  Thus the coefficient is one, by
+  \[
+     h^{1/128}\tau_k=h^{745/384}=h^2 h^{-23/384}.
+  \]
+  Now fix a small radius $r>0$. At each such time, the same
+  formula at step $r$ and the bound $|F(t,\cdot,0)|\le B$
+  give a point of $[-r,r]$ where the second derivative has
+  magnitude at most $4B/r^2$. A uniform bound for the third
+  derivative would propagate a uniform bound for the second by
+  the mean value theorem, contradicting the estimate as $h\to0$.
+\end{proof}
+
+For (3.4), write $k_0 h^{1/128}$ for the free lower bound
+and let $l>0$ bound $F(t,0,0)$ from below on $[T/2,T)$.
+The corresponding curvature coefficient is $k_0l/(16\eps^2)$.
+This proves the lower bound of Remark~3 at fixed $\eps$.
+To reach coefficient one on the Gaussian sequence we choose
+$k_0,l$ independently of $\eps$ and then require
+$16\eps^2\le k_0l$. The sharp power here is that of the free
+density difference. No upper bound on the curvature is asserted.
+
+\subsection{A uniform lower bound at zero velocity}
+
+\begin{lemma}[Positive value on the final half of the slab]
+  \label{fluid:gaussian-floor}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.positive_floor,
+    BoltzmannBlowup.lintegral_postW_radial,
+    BoltzmannBlowup.Fluid.GaussianPulse.Floor.region_measure,
+    BoltzmannBlowup.Fluid.GaussianPulse.Floor.region_bounds,
+    BoltzmannBlowup.Fluid.GaussianPulse.Floor.error_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Floor.gain_comparison,
+    BoltzmannBlowup.Fluid.GaussianPulse.Floor.near_equilibrium,
+    BoltzmannBlowup.Fluid.GaussianPulse.Floor.scalar}
+  \leanok
+  \uses{fluid:perturb-kernel}
+  There are absolute constants $l,\eta>0$ with the following property.
+  Suppose $F$ is a mild solution in the transported envelope up to
+  $U\ge T$, $0<\eps$, $\eps^2\le T/2$, and for $0\le t<T$
+  \[
+      F(t,0,v)\ge0,\qquad
+      \int |F(t,0,v)-M(v)|\,\dd v\le\eta .
+  \]
+  Then $F(t,0,0)\ge l$ for $T/2\le t<T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gain-zero,fluid:perturb-kernel}
+  Write $f=F(t,0,\cdot)$, $s=|w|$ and $u=|w'|$ for collisions
+  with $v=0$. On $1/4<u<1/2$, $3u/2\le s\le2u$, the radial
+  integration factor is $(2/u)(2u-3u/2)=1$. This region thus has
+  the positive volume $V_0$ of the outgoing annulus.
+  Both outgoing speeds lie in $[s/2,1]$. Integrating
+  $g=|f-M|$ at either outgoing velocity costs at most $2\|g\|_1$
+  by the radial formula on $u\le s\le2u$ and angular symmetry.
+  With $m=\min_{|v|\le1}M(v)>0$, positivity gives
+  \[
+    Q^+(f,f)(0)\ge m^2V_0-4m\|g\|_1 .
+  \]
+  Choose $\eta$ so the right side is at least $a=m^2V_0/2$
+  and the mass is at most two. For $Y(t)=F(t,0,0)$ we have
+  $\eps^2Y'\ge a-2Y$. Hence $(Y-a/2)e^{2t/\eps^2}$ is
+  nondecreasing, giving $Y\ge a/4$ for $t\ge T/2$ before focus.
+\end{proof}
+
+\subsection{Uniform estimates before selecting the Knudsen number}
+
+The curvature estimate uses two constants whose dependence on $\eps$
+matters. We first choose the coefficient for the free density. We then
+keep a velocity-integral error bound for the same regular background
+that enters the perturbation argument.
+
+\begin{lemma}[A common coefficient in (6.3)]
+  \label{fluid:gaussian-gap-uniform}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.GapAt,
+    BoltzmannBlowup.Fluid.GaussianPulse.gapAt_uniform,
+    BoltzmannBlowup.Fluid.GaussianPulse.rho_series,
+    BoltzmannBlowup.Fluid.GaussianPulse.rho_clock}
+  \uses{fluid:gaussian-normal,fluid:gaussian-gap}
+  \leanok
+  For a fixed slowly varying packet sequence and $d=1/128$ there is
+  $k>0$ such that for every $\eps>0$ and $T$, every sufficiently
+  late Gaussian tail satisfies
+  \[
+    \Delta_h\rho_H(t)\ge k h^{1/128},
+    \qquad h^{371/192}/2\le T-t\le h^{371/192}
+  \]
+  at every sufficiently small dyadic $h$.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:gaussian-normal,fluid:gaussian-gap}
+  \leanok
+  The velocity Jacobian cancels the normalising prefactor, so each
+  shell mass depends on $\eps,T,t$ only through $T-t$. Uniqueness
+  of the sum identifies the density before focus with that for
+  $\eps=1$, focusing time zero and observation time $t-T$.
+  Choose the coefficient for this latter series once.
+\end{proof}
+
+\begin{lemma}[Velocity integral of the absolute error]
+  \label{fluid:gaussian-closeness}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Near,
+    BoltzmannBlowup.Fluid.Thermal.exact_evolution_near,
+    BoltzmannBlowup.Fluid.Thermal.approximate_near,
+    BoltzmannBlowup.Fluid.Thermal.background_near,
+    BoltzmannBlowup.Fluid.GaussianPulse.perturbation_near,
+    BoltzmannBlowup.Fluid.GaussianPulse.background_close,
+    BoltzmannBlowup.Fluid.Thermal.Corrected.compare,
+    BoltzmannBlowup.Fluid.Thermal.physical_near,
+    BoltzmannBlowup.Fluid.Regular.physical_expand,
+    BoltzmannBlowup.Fluid.Energy.SquareBound.integral_norm_mul,
+    BoltzmannBlowup.Fluid.bounded_difference,
+    BoltzmannBlowup.Fluid.integrable_differenceTail}
+  \uses{fluid:approx,fluid:background,fluid:perturb}
+  \leanok
+  At a fixed parabolic stage the background in
+  Theorem~\ref{fluid:background} can be chosen with
+  $\int |G_a-M|\dd v\le C\eps$ uniformly on $[0,S]\times\R^3$
+  for $|a|\le\sqrt\eps$, with $C$ independent of $\eps$.
+  For a bounded-branch perturbation of this family write
+  $D_B(v)=2B\langle v\rangle^{-3-1/512}$.
+  Whenever $\delta\int D_B\dd v\le\eps^2$ we have
+  \[
+    \int |F-M|\dd v\le C\eps+\eps^2
+  \]
+  throughout the same slab. This is below any fixed positive
+  tolerance for sufficiently small $\eps$.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:approx,fluid:background,fluid:perturb}
+  \leanok
+  Keep the uniform bound $\int g^2\dd v\le C_0$ on the fluctuation
+  $G_a=M+\eps\sqrt M g$ from the proof of (2.1). The pointwise
+  inequality $\sqrt M|g|\le M+g^2$ gives the first estimate with
+  constant $1+C_0$. For the second, integrate
+  $|F-G_a|\le\delta D_B$ and apply the triangle inequality.
+\end{proof}
+
+\subsection{From the Gaussian density difference to curvature}
+
+Keep $d=1/128$ and $\alpha=371/192$. Set $h=2^{-n}$, $w=h^\alpha$
+and $\Delta_h f=2f(0)-f(he_1)-f(-he_1)$. All differences below are
+in the spatial variable. We take $N$ sufficiently large to obtain
+the free pulse bounds at the chosen tolerance.
+
+\begin{lemma}[Transfer of the Gaussian density difference]
+  \label{fluid:gaussian-physical-gap}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.GapAt,
+    BoltzmannBlowup.Fluid.GaussianPulse.GapAt.of_mild,
+    BoltzmannBlowup.Fluid.GaussianPulse.regularity,
+    BoltzmannBlowup.Fluid.GaussianPulse.density_error,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.Valid.slices,
+    BoltzmannBlowup.Fluid.GaussianPulse.current_slice,
+    BoltzmannBlowup.Fluid.GaussianPulse.attenuation_small,
+    BoltzmannBlowup.Fluid.GaussianPulse.GapAt.transfer_of_gradient,
+    BoltzmannBlowup.Fluid.GaussianPulse.GapAt.perturbed}
+  \leanok
+  \uses{fluid:gaussian-gap,fluid:gaussian-prepared,fluid:gaussian-data,
+    fluid:classical,fluid:integrated,fluid:error}
+  Suppose $\Delta_h\rho_H(t)\ge k h^d$ with $k>0$ for
+  $w/2\le T-t\le w$ and all sufficiently small dyadic $h$.
+  For the mild perturbation $F$ of any regular background by
+  the compensated Gaussian series, on every sufficiently late window,
+  \[
+      \Delta_h\rho_F(t)\ge (k/2)h^d .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-initial,fluid:gaussian-prepared,fluid:classical,
+    fluid:integrated,fluid:attenuation,fluid:error,fluid:mass}
+  Propagate the finite-segment approximation to obtain the
+  pre-focusing classical bounds. On each fixed spatial ball the
+  free jets have a local velocity majorant $C\langle v\rangle^{-6}$,
+  sufficient even with two velocity weights. Thus we can
+  differentiate the densities. Integrating the derivative error
+  of the attenuated pulse, the background and the remainder gives
+  \[
+     \|\nabla_x(\rho_F-e^{(T-t)/\eps^2}\rho_H)\|_\infty
+         \le C\min(1,T-t)^{-1/16}.
+  \]
+  The exponential is at least one. On a late window the cost of
+  the second difference of this error is at most
+  $2Ch(w/2)^{-1/16}=o(h^d)$, since $1-\alpha/16-d=2677/3072$.
+\end{proof}
+
+\begin{proposition}[Gaussian curvature with its coefficient]
+  \label{fluid:gaussian-curvature}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.SecondDerivativeRateAt,
+    BoltzmannBlowup.Fluid.GaussianPulse.CurvatureRate,
+    BoltzmannBlowup.Fluid.GaussianPulse.GapAt.breakdown_of_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.perturbation_rate,
+    BoltzmannBlowup.Fluid.GaussianPulse.increment_small,
+    BoltzmannBlowup.Fluid.loss_sample,
+    BoltzmannBlowup.Fluid.central_derivative,
+    BoltzmannBlowup.Fluid.AxisUnbounded.third,
+    BoltzmannBlowup.Fluid.GaussianPulse.GapAt.loss_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.GapAt.breakdown_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.rate_of_windows_at,
+    BoltzmannBlowup.Fluid.GaussianPulse.SecondDerivativeRateAt.unbounded,
+    BoltzmannBlowup.Fluid.GaussianPulse.CurvatureRate.of_coefficient}
+  \leanok
+  \uses{fluid:gaussian-physical-gap,fluid:gain-zero,fluid:control}
+  If $F(t,0,0)\ge l>0$ on $[T/2,T)$ then for every sufficiently
+  small dyadic $h$ there exist $t$ with $T-t=w$ or $T-t=w/2$
+  and $|x|\le h$ such that
+  \[
+    |\partial_{x_1}^2 F(t,xe_1,0)|
+        \ge \frac{k l}{16\eps^2}\, h^{-23/384}.
+  \]
+  In particular $l=cM(0)$ is available from the mild lower bound.
+  The second and third derivatives are both unbounded in every
+  pre-focusing neighbourhood of the phase origin.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-physical-gap,fluid:gain-zero,fluid:control}
+  Put $Z(t)=-\Delta_h F(t,\cdot,0)$. In the equation at zero
+  velocity, the gain increment and the error from freezing the
+  factor $F(t,x,0)$ in the loss at $x=0$ are $O(h)$ by the
+  spatial increment bounds and bounded density. Hence
+  \[
+     \eps^2 Z'(t)\ge F(t,0,0)\Delta_h\rho_F(t)-Ch
+                      \ge (k l/4)h^d
+  \]
+  on late windows. Integrate over the window of length $w/2$.
+  One endpoint has $|Z(t)|\ge k l\,h^d w/(16\eps^2)$.
+  The central second difference formula on the axis yields the
+  bound since $d+\alpha-2=-23/384$. At a fixed small radius $r$,
+  the same formula and $|F|\le B$ give a point of $[-r,r]$
+  where the second derivative is at most $4B/r^2$ in magnitude.
+  A uniform local bound on the third derivative would propagate
+  this bound, up to an additive constant, throughout the interval.
+\end{proof}
+
+\begin{theorem}[Unit coefficient for the Gaussian series]
+  \label{fluid:gaussian-unit-rate}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.unit_rate_series,
+    BoltzmannBlowup.Fluid.GaussianPulse.rate_one_iff,
+    BoltzmannBlowup.Fluid.GaussianPulse.gapAt_uniform,
+    BoltzmannBlowup.Fluid.GaussianPulse.GapAt.unit_rate_of_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.curvature_cutoff,
+    BoltzmannBlowup.Fluid.GaussianPulse.unit_rate_series_of_floor,
+    BoltzmannBlowup.Fluid.GaussianPulse.SecondDerivativeRateAt.mono}
+  \leanok
+  \uses{fluid:gaussian-curvature,fluid:gaussian-floor,fluid:gaussian-gap-uniform}
+  Fix the slow sequence of lifted packets and $T>0$.
+  There are $\eta,\eps_0>0$ such that for $0<\eps<\eps_0$
+  and every sufficiently late Gaussian series the curvature
+  estimate holds with coefficient one whenever
+  \[
+      \int |F(t,0,v)-M(v)|\,dv\le\eta
+      \qquad(0\le t<T).
+  \]
+  The thresholds precede the choice of background and its parameter.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-curvature,fluid:gaussian-floor,fluid:gaussian-gap-uniform}
+  At fixed time to focus the velocity substitution cancels the
+  dependence of the free density on $\eps$. Choose $k$ from the
+  density gap at unit Knudsen number. The velocity $L^1$ bound
+  gives a fixed $l>0$ for $t\ge T/2$ when $\eps^2\le T/2$.
+  Taking $\eps_0=\sqrt{\min(T/2,k l/16)}$ ensures this condition
+  and $k l/(16\eps^2)\ge1$.
+\end{proof}
+
+\section{Choice of the parameters}
+
+\begin{proposition}[Simultaneous estimates for the exact truncations]
+  \label{fluid:uniform}
+  \lean{BoltzmannBlowup.Fluid.UniformPerturb.Family,
+    BoltzmannBlowup.Fluid.UniformPerturb.Family.initial,
+    BoltzmannBlowup.Fluid.UniformPerturb.Family.increments,
+    BoltzmannBlowup.Fluid.UniformPerturb.Family.profiles,
+    BoltzmannBlowup.Fluid.UniformPerturb.Family.attenuation,
+    BoltzmannBlowup.Fluid.UniformPerturb.Family.action_gradient,
+    BoltzmannBlowup.Fluid.UniformPerturb.Family.remainder_gradient,
+    BoltzmannBlowup.Fluid.UniformPerturb.Family.estimates,
+    BoltzmannBlowup.Fluid.UniformPerturb.uniform,
+    BoltzmannBlowup.Fluid.UniformPerturb.compact_classical,
+    BoltzmannBlowup.Fluid.UniformMoment.Bounds,
+    BoltzmannBlowup.Fluid.UniformMoment.uniform_from_bounds,
+    BoltzmannBlowup.Fluid.UniformMoment.uniform,
+    BoltzmannBlowup.Fluid.Current.Free.of_cut,
+    BoltzmannBlowup.Fluid.Current.Free.of_output,
+    BoltzmannBlowup.Fluid.Current.Estimates,
+    BoltzmannBlowup.Fluid.Current.estimates,
+    BoltzmannBlowup.Fluid.Current.Controlled,
+    BoltzmannBlowup.Fluid.Current.uniform,
+    BoltzmannBlowup.Fluid.Current.Truncations,
+    BoltzmannBlowup.Fluid.Current.truncations}
+  \uses{fluid:background,fluid:pulse,fluid:perturb,fluid:perturb-stability,fluid:classical,fluid:control,fluid:integrated,fluid:error,fluid:current-square,fluid:density-error}
+  \leanok
+  Use the compact packets. Fix $\eps>0$, $0<T\le U\le T+1$
+  and the background family.
+  There are positive constants $B,c,K,L_0,C,D$ with the following
+  property. Given $0<\delta\le D$ and a tracking sequence for a
+  target satisfying (H), take any sufficiently late starting index
+  $N$. On either density branch and for every allowed temperature
+  amplitude $a$, the full series and every finite initial segment
+  give exact perturbations with the bounds $B,c$ of the construction.
+  All of them satisfy (5.3), (5.5), (6.1) and (6.2) with the same
+  constants. In (5.3) the two value bounds have coefficient
+  $K\delta$, and $L_0$ bounds the four integrals of (5.5).
+  In fact, for $0\le t<T$,
+  \[
+    |\nabla A|\le K\delta N_q,\qquad
+    |\nabla(A-LH)|\le K\delta N_{q+b}.
+  \]
+  The comparison of currents takes the form
+  \[
+   \|\ell(J_F-LJ_H)(t,\ell\,\cdot)\|_{\mathcal X}
+   \le C\sqrt{\ell}\qquad(0\le t<T).
+  \]
+  For fixed $N,a$ the exact solutions for the finite series
+  converge to the full solution in the transported weighted norm
+  on $[0,U]$.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:background,fluid:pulse,fluid:perturb,fluid:perturb-stability,fluid:classical,fluid:control,fluid:integrated,fluid:error,fluid:current-square,fluid:density-error}
+  \leanok
+  Choose the size of the perturbation and its admissible
+  tolerance by the contraction estimate. The translated equations
+  have a common initial increment bound. Their integral estimates
+  give uniform bounds for the derivatives of the accumulated loss,
+  the attenuated packet and the remainder. This fixes $K$. Apply
+  the phase moment comparison with the same constants for the
+  entire family, including the integral of the spatial supremum
+  of the velocity mass of each spatial derivative. This fixes $L_0$.
+
+  The derivative square estimates then use only $K,L_0$ and the
+  background bounds. Applying the dilation inequality to the
+  current error fixes $C$. For the infinite sum use the regularity
+  of the pulse solution. For a finite sum the datum has compact
+  packet support and satisfies the hypotheses of the same
+  regularity argument. The weight bounds hold for both sums once
+  $N$ is large. Stability gives convergence without taking a
+  subsequence. The comparison here is with the free current of
+  each sum. Only the infinite sum has to reproduce the terminal
+  profile.
+\end{proof}
+
+\textbf{Lean form (F-C5.4, F-C6.1).}
+The estimate is proved at the level of arbitrary families before
+applying it to the exact truncations. The constants may depend on
+$\eps$. Since $p\ge q+b$, (6.1) needs just one narrow weight. The number of retained shells may be zero.
+
+\begin{lemma}[Three simultaneous error bounds]
+  \label{fluid:small}
+  \lean{BoltzmannBlowup.Fluid.Small,
+    BoltzmannBlowup.Fluid.small_local,
+    BoltzmannBlowup.Fluid.Small.combined,
+    BoltzmannBlowup.Fluid.Small.initial_square,
+    BoltzmannBlowup.Fluid.Small.moments,
+    BoltzmannBlowup.Fluid.uniform_perturbation}
+  \uses{fluid:pulse,fluid:perturb,fluid:perturb-short,fluid:trace,fluid:background}
+  \leanok
+  Fix a time $0\le S<T$ and the entire regular family.
+  Choose the incoming pulse $H$ independently of the parameter
+  $|a|\le\sqrt{\eps}$. For the corresponding solutions,
+  writing $P=F-G_a$, we have
+  \[
+   \begin{aligned}
+    &\|P(0)\|_{1,2}
+     +|\mathcal H(F(0)|M)-\mathcal H(G_a(0)|M)|\\
+    &\qquad+\sup_{t\le S,\,x}\int V^2|P(t,x,v)|\dd v
+      \le\eps^4 .
+   \end{aligned}
+  \]
+  For the bounded choice we can also ensure
+  $|\rho_F-\rho_{G_a}|\le\eps^2$ throughout $[0,U]$.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:pulse,fluid:perturb,fluid:perturb-short,fluid:trace,fluid:background}
+  \leanok
+  First choose a smallness threshold for the pulse. On the
+  shorter interval the improved tail of the remainder has a
+  second velocity moment. The transported part has one there by
+  the narrow mass estimate. The logarithm bound and the thermal
+  lower bound control the entropy difference by the initial
+  weighted moment. Choose the threshold so that each cost is at
+  most $\eps^4/3$, then take a sufficiently late pulse tail.
+  For the bounded case also impose the density budget coming
+  from the integrable velocity majorant.
+\end{proof}
+
+\begin{lemma}[A single choice which normalizes the density]
+  \label{fluid:parameter}
+  \lean{BoltzmannBlowup.Fluid.Thermal.Prepared.margin,
+    BoltzmannBlowup.Fluid.densityMargin,
+    BoltzmannBlowup.Fluid.densityMargin_pos,
+    BoltzmannBlowup.Fluid.parameter_continuous,
+    BoltzmannBlowup.Fluid.parameter_density,
+    BoltzmannBlowup.Fluid.bounded_density_difference,
+    BoltzmannBlowup.Fluid.select_parameter,
+    BoltzmannBlowup.Fluid.choose_perturbation}
+  \uses{fluid:small,fluid:approx,fluid:perturb-stability}
+  \leanok
+  The concentrating family may use $a=0$. For the bounded
+  family there exists $a\in[-\sqrt{\eps},\sqrt{\eps}]$ with
+  $\rho_F(T,0)=1$.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:small,fluid:approx,fluid:perturb-stability}
+  \leanok
+  Put $m=\theta(T,0)>0$. At $a=-\sqrt{\eps}$ the regular
+  density at the origin exceeds one, while at $a=\sqrt{\eps}$
+  it is less than one. Each separation is at least
+  $3m\eps^{3/2}/4$ once the regular approximation error is small
+  enough. In choosing the pulse also require that the perturbation
+  of the density be at most the smaller separation.
+  Continuous dependence at fixed velocities and the common
+  integrable tail give continuity of $a\mapsto\rho_F(T,0)$.
+  Apply the intermediate value theorem.
+\end{proof}
+
+The proof keeps both the actual endpoint margin and a uniform
+$\eps^2$ bound. For fixed $m>0$ the latter is at most
+$m\eps^{3/2}/4$ once $\sqrt{\eps}\le m/4$.
+For the bounded Gaussian branch, the same integrable majorant
+bounds $\int |F-G_a|\dd v$ by $\eps^2$. Adding the regular
+family's velocity error gives
+$\int |F-M|\dd v\le C\eps+\eps^2$ uniformly in $t,x,a$
+at each fixed parabolic stage. This absolute error estimate
+supplies the smallness needed for a lower bound at the origin
+independent of $\eps$.
+
+\begin{proposition}[Three solutions at fixed parameters]
+  \label{fluid:fixed}
+  \lean{BoltzmannBlowup.Fluid.Incoming,
+    BoltzmannBlowup.Fluid.exists_incoming,
+    BoltzmannBlowup.Fluid.perturbed_initial,
+    BoltzmannBlowup.Fluid.heavy_of_pulse,
+    BoltzmannBlowup.Fluid.perturbed_classical,
+    BoltzmannBlowup.Fluid.perturbed_continued,
+    BoltzmannBlowup.Fluid.Ready,
+    BoltzmannBlowup.Fluid.ready,
+    BoltzmannBlowup.Fluid.Focused,
+    BoltzmannBlowup.Fluid.focused_perturbation,
+    BoltzmannBlowup.Fluid.through_zero}
+  \uses{fluid:parameter,fluid:classical,fluid:trace,fluid:matching,fluid:concentrates,fluid:curvature}
+  \leanok
+  For the compact packets at each admissible $\eps$, both
+  singular choices are available
+  with strictly positive smooth initial data, the required
+  velocity decay locally in space, a classical solution for
+  $t<T$, and a mild solution up to $U$. The incoming datum is
+  \[
+    F(0)=G_a(0)+\exp(T/\eps^2)H(0)
+  \]
+  and its fluctuation satisfies
+  \[
+   \int_{\R^3}\sup_x\langle v\rangle
+         |F(0,x,v)-M(v)|\dd v=\infty .
+  \]
+  All traces and comparison bounds hold for these same solutions.
+  The gas $G_0$ gives a third choice smooth through $T$.
+\end{proposition}
+\begin{proof}
+  \uses{fluid:parameter,fluid:classical,fluid:trace,fluid:matching,fluid:concentrates,fluid:curvature}
+  \leanok
+  Use the parameter and pulse just selected. At the initial
+  time transport moves the compact packets at high velocity away
+  from each fixed spatial ball. The spatial supremum
+  still captures a large shell for each index. An integrable
+  regular background cannot cancel the divergent first moment.
+  Apply the classical regularity and entropy results to the
+  mild solution, then the matching estimate and the respective
+  breakdown argument. For the third solution all three comparison
+  errors are zero.
+\end{proof}
+
+\begin{theorem}[A common sequence for all three families]
+  \label{fluid:diagonal}
+  \lean{BoltzmannBlowup.Fluid.Stage,
+    BoltzmannBlowup.Fluid.eventual_stage,
+    BoltzmannBlowup.Fluid.accuracy,
+    BoltzmannBlowup.Fluid.decreasing_selection,
+    BoltzmannBlowup.Fluid.prepared,
+    BoltzmannBlowup.Fluid.Diagonal,
+    BoltzmannBlowup.Fluid.diagonal_with_seed,
+    BoltzmannBlowup.Fluid.exists_diagonal,
+    BoltzmannBlowup.Fluid.Diagonal.singular,
+    BoltzmannBlowup.Fluid.Diagonal.regular,
+    BoltzmannBlowup.Fluid.Diagonal.conclusion}
+  \uses{fluid:fixed,fluid:small,fluid:scale,fluid:background}
+  \leanok
+  Given the fluid velocity $u$ and the independently prescribed
+  target $w$, there is a strictly decreasing sequence of positive
+  Knudsen numbers $\eps_n\to0$ realizing the three families in
+  Theorem~1. They use one common temperature seed and the same
+  regular comparison family at each stage. The two singular
+  choices have prescribed current $w$ at the focus. All three
+  satisfy the initial limits and converge to $(1,u)$ on each
+  strictly shorter time interval.
+\end{theorem}
+\begin{proof}
+  \uses{fluid:fixed,fluid:small,fluid:scale,fluid:background}
+  \leanok
+  Set $b_n=(n+1)/(n+2)$,
+  \[
+   S_n=b_n^2T,\qquad U_n=\min(T+1,(T+T/b_n^2)/2).
+  \]
+  At each stage prepare the regular family for
+  $u_n(t,x)=b_n u(b_n^2 t,b_n x)$ on $[0,U_n]$, with tolerance
+  $\eta_n=1/(n+1)$. For every sufficiently small $\eps$ the
+  previous construction works for all three choices. Take one
+  such $\eps_n$ below $\eta_n$ and below the previous value
+  when there is one. The Gaussian construction uses the same
+  selection rule after imposing the additional smallness
+  conditions for the velocity error and curvature coefficient
+  at each stage.
+
+  The three costs of the perturbation contribute at most
+  $\eps_n^3$ to the scaled initial fluctuation norm,
+  $\eps_n^2$ to the scaled entropy error, $\eps_n^4$ to the
+  density error and $\eps_n^3$ to the current error on $[0,S_n]$.
+  These vanish together with the tolerance. Use the initial
+  rescaling identities and uniform convergence of $u_n$ on each
+  shorter interval, which is eventually contained in $[0,S_n]$.
+\end{proof}
+
+\subsection{Uniform current estimates for the Gaussian truncations}
+
+Fix $\eps>0$ and $0<T\le U\le T+1$. Write $H_N$ for (3.4)
+starting at index $N$, and $H_N^{(j)}$ for its first $j$ terms.
+
+\begin{lemma}[Currents of finite Gaussian segments]
+  \label{fluid:gaussian-segment-current}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.Uniform.segment_current,
+    BoltzmannBlowup.Fluid.GaussianPulse.Uniform.free,
+    BoltzmannBlowup.Fluid.GaussianPulse.series_sub_segment,
+    BoltzmannBlowup.Fluid.GaussianPulse.Data.Valid.slices,
+    BoltzmannBlowup.Fluid.GaussianPulse.matching,
+    BoltzmannBlowup.Fluid.Current.Slice.momentum_integrable}
+  \leanok
+  \uses{fluid:gaussian-normal,fluid:gaussian-signed,fluid:gaussian-positive}
+  For a slowly varying sequence of packets tracking a profile satisfying
+  (H), take $N$ sufficiently large. On either density branch, for every
+  $0\le t<T$ and every $j\ge0$,
+  \[
+     J_{H_N^{(j)}}(t)=J_{H_N}(t)-J_{H_{N+j}}(t)\in\mathcal X .
+  \]
+  The local velocity majorants with two moments hold for all phase
+  derivatives of both the series and the finite segments.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{fluid:gaussian-normal,fluid:gaussian-jets,fluid:inverse-net}
+  Choose $N$ so that the current membership in the proof of (3.5)
+  holds for every tail starting at $m\ge N$. The local Gaussian
+  bounds on the phase derivatives justify the momentum integral
+  at every $x$. Thus one may integrate the pointwise identity
+  $H_N^{(j)}=H_N-H_{N+j}$ against $v/\eps$ and subtract in
+  $\mathcal X$.
+\end{proof}
+
+\begin{proposition}[Common constants for the Gaussian solutions]
+  \label{fluid:gaussian-uniform}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.Uniform.Result,
+    BoltzmannBlowup.Fluid.GaussianPulse.Uniform.estimates,
+    BoltzmannBlowup.Fluid.GaussianPulse.uniform_truncations,
+    BoltzmannBlowup.Fluid.Mild.perturb,
+    BoltzmannBlowup.Fluid.Current.uniform,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventually_bounds,
+    BoltzmannBlowup.Fluid.GaussianPulse.Truncations.segment_data,
+    BoltzmannBlowup.Fluid.Classical.propagation,
+    BoltzmannBlowup.Fluid.GaussianPulse.Truncations.result}
+  \leanok
+  \uses{fluid:gaussian-segment-current,fluid:gaussian-truncations,
+    fluid:gaussian-data,fluid:uniform}
+  Given a regular background family, choose $B,c,K,L_0,C,D>0$.
+  These constants can be fixed so that for any $0<\delta\le D$
+  and any slowly varying tracking sequence as above, every sufficiently
+  large $N$ works on both density branches and for every allowed
+  temperature amplitude. The solutions from Theorem~\ref{fluid:gaussian-truncations}
+  have perturbation constants $B,c$ and satisfy (5.3), (5.5), (6.1)
+  and (6.2) with the same $K,L_0,C$, including every upper cut.
+
+  More precisely, let $(H,F)$ denote the full pair or any of the
+  truncated pairs, and put $L(t)=\exp((T-t)/\eps^2)$.
+  For $0\le t<T$,
+  \[
+     |\nabla_x A|\le K\delta N_q,\qquad
+     |\nabla_x(A-LH)|\le K\delta N_{q+b}.
+  \]
+  Each of the four integrals in (5.5) is at most $L_0$,
+  and for each coordinate $i$,
+  \[
+     |\partial_{x_i}(\rho_F-L\rho_H)|\le C\tau_*^{-1/16},
+     \qquad
+     \|\ell(J_F-LJ_H)(t,\ell\,\cdot)\|_{\mathcal X}
+       \le C\sqrt{\ell}.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{fluid:perturb,fluid:uniform,fluid:gaussian-data,
+    fluid:gaussian-truncations,fluid:gaussian-segment-current}
+  First use the perturbation theorem to fix $B,c,D$. The family
+  estimate of Proposition~\ref{fluid:uniform} then fixes $K,L_0,C$.
+  The free bounds at tolerance $\delta$ hold for all upper cuts.
+  Apply Lemma~\ref{fluid:gaussian-segment-current} for the required
+  velocity integrals. The full solution has the regularity in
+  Theorem~\ref{fluid:gaussian-truncations}. For each finite cut, its
+  own compensated datum, repeated as a constant sequence, supplies
+  the hypotheses of classical propagation at the reference time $T$.
+  The common comparison therefore applies to the very solutions
+  converging in every pre-focusing phase derivative norm.
+  Only the infinite series uses the terminal matching limit.
+\end{proof}
+
+\subsection{A common sequence for the Gaussian solutions}
+
+We now make the parameter choice for (3.4). The sharp density
+difference requires us to decide in which order to choose the
+constants, the Knudsen number and the first index of the series.
+
+\begin{lemma}[The two branches at one scale]
+  \label{fluid:gaussian-realization}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.Realizes,
+    BoltzmannBlowup.Fluid.GaussianPulse.Realization,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventually_realizes,
+    BoltzmannBlowup.Fluid.GaussianPulse.Suitable,
+    BoltzmannBlowup.Fluid.GaussianPulse.suitable,
+    BoltzmannBlowup.Fluid.uniform_perturbation_of,
+    BoltzmannBlowup.Fluid.choose_perturbation_of,
+    BoltzmannBlowup.Fluid.Current.comparison_of_free,
+    BoltzmannBlowup.Fluid.Current.matching_of_free,
+    BoltzmannBlowup.Fluid.Current.Output.rescaled_of_free,
+    BoltzmannBlowup.Fluid.concentrates_of_free,
+    BoltzmannBlowup.Fluid.bounded_density_of_rate}
+  \uses{fluid:gaussian-matching,fluid:gaussian-gap,fluid:gaussian-concentration,fluid:gaussian-unit-rate,fluid:gaussian-closeness,fluid:gaussian-data,fluid:gaussian-prepared,fluid:gaussian-cuts,fluid:gaussian-uniform,fluid:gaussian-tail,fluid:trace,fluid:small,fluid:parameter,fluid:quotient}
+  \leanok
+  Fix one parabolic stage, the heat seed and the packets of (3.3).
+  For all sufficiently small $\eps>0$, take the regular family
+  at that $\eps$. Both choices of $d$ then give solutions with
+  the full current limit, the required density behaviour,
+  and the initial and earlier-slab error budget. Their actual data have
+  the form
+  \[
+   F(0)=G_a(0)+e^{T/\eps^2}H(0).
+  \]
+  The starting index can be required to exceed any fixed threshold,
+  independently of the trial value of $a$. The same $a$ occurs in
+  all nonlinear upper cuts of a selected solution.
+\end{lemma}
+\begin{proof}
+  \uses{fluid:gaussian-matching,fluid:gaussian-gap,fluid:gaussian-concentration,fluid:gaussian-unit-rate,fluid:gaussian-closeness,fluid:gaussian-data,fluid:gaussian-prepared,fluid:gaussian-cuts,fluid:gaussian-uniform,fluid:gaussian-tail,fluid:trace,fluid:small,fluid:parameter,fluid:quotient}
+  \leanok
+  First fix the lower bound for the free density difference and
+  the positive lower bound at zero velocity in the bounded case.
+  Take $\eps$ small enough for the curvature bound after (6.3), for the
+  uniform background estimates and for the endpoint signs.
+  The common perturbation theorem supplies a tolerance. Decrease
+  it to enforce the fourth-order error budget and the additional
+  $\eps^2$ bound in velocity $L^1$.
+
+  For each branch take a single starting index satisfying all late
+  shell conditions. These include (3.5), (3.6), the central lower
+  bound, the estimates on the finite cuts and the density estimates.
+  Choose $a=0$ on the concentrating branch. On the bounded branch
+  use continuity and the endpoint signs to get $\rho_F(T,0)=1$.
+  The short-time comparison and entropy identity apply to this
+  solution. In the current estimate the rescaled error made by
+  the collisions vanishes, so the limit is the one in (3.5).
+  The same solution has the required density behaviour by the
+  estimates above. Its local velocity moments and the divergence
+  of the peak moment follow from the free tail and the comparison
+  with the attenuation along free flights.
+\end{proof}
+
+\begin{theorem}[One sequence from the exact plane packets]
+  \label{fluid:gaussian-selection}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.AtScale,
+    BoltzmannBlowup.Fluid.GaussianPulse.eventual_scale,
+    BoltzmannBlowup.Fluid.GaussianPulse.Selection,
+    BoltzmannBlowup.Fluid.GaussianPulse.selection_with,
+    BoltzmannBlowup.Fluid.GaussianPulse.selection,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.of_scales,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.background_initial,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.conclusion,
+    BoltzmannBlowup.Fluid.GaussianPulse.Selection.families,
+    BoltzmannBlowup.Fluid.GaussianPulse.Selection.conclusion}
+  \uses{fluid:gaussian-plane,fluid:gaussian-realization,fluid:inverse-net,fluid:scale,fluid:background}
+  \leanok
+  There is one strictly decreasing sequence $\eps_n\to0$ of positive
+  Knudsen numbers with all three families from Theorem~1 and
+  Remark~2. The two series can use a common sequence of exact
+  plane packets and a common heat seed. All upper cuts use the
+  same thermal parameter as their limiting gas at each stage.
+\end{theorem}
+\begin{proof}
+  \uses{fluid:gaussian-plane,fluid:gaussian-realization,fluid:inverse-net,fluid:scale,fluid:background}
+  \leanok
+  Fix the seed and the packets first. On the $n$th rescaled
+  trajectory one may impose tolerance $1/(n+1)$ and require the
+  lower cutoff to be at least $n$. The regular family exists up
+  to a time $U_n>T$. The preceding lemma applies for all positive
+  $\eps$ sufficiently small for this stage. Choose $\eps_n$
+  recursively below the required threshold, below $1/(n+1)$
+  and strictly below the previous value. Keep the zero-parameter
+  background for the third family. The two solution choices and
+  their upper cuts refer to the same regular family. Parabolic
+  rescaling gives the prescribed limits on earlier slabs and at
+  time zero.
+\end{proof}
+
+\section{Local continuation and uniqueness}
+
+\begin{theorem}[Uniqueness in the class of Remark 3]
+  \label{fluid:uniqueness}
+  \lean{BoltzmannBlowup.Fluid.Uniqueness.DensityBound,
+    BoltzmannBlowup.Fluid.Uniqueness.Admissible,
+    BoltzmannBlowup.Fluid.Uniqueness.Same,
+    BoltzmannBlowup.Fluid.Uniqueness.of_trace,
+    BoltzmannBlowup.Fluid.Uniqueness.of_perturbation,
+    BoltzmannBlowup.Fluid.Uniqueness.signed_difference,
+    BoltzmannBlowup.Fluid.Uniqueness.distance_estimate,
+    BoltzmannBlowup.Fluid.Uniqueness.gronwall_zero,
+    BoltzmannBlowup.Fluid.Uniqueness.unique,
+    BoltzmannBlowup.Fluid.Uniqueness.perturbation_unique}
+  \uses{fluid:perturb,fluid:trace,fluid:integrated}
+  \leanok
+  Let $F_1,F_2$ be nonnegative mild solutions on $[0,U]$
+  with the same initial value almost everywhere. Suppose
+  \[
+   F_i-M\in C([0,U],L^1_{x,v}),\qquad
+   \rho_{F_i}\in L^1([0,U],L^\infty_x).
+  \]
+  Then the solutions coincide almost everywhere in phase
+  space at every time. The local continuations just constructed
+  belong to this comparison class.
+\end{theorem}
+\begin{proof}
+  \uses{fluid:perturb,fluid:trace,fluid:integrated}
+  \leanok
+  Take measurable integrable majorants $a_i$ of the essential
+  suprema in space. Transport preserves phase measure.
+  Polarize the collision difference and use its order-zero
+  estimate in the characteristic integral. The continuous
+  distance $d(t)=\|F_1(t)-F_2(t)\|_1$ satisfies
+  \[
+   d(t)\le\int_0^t\frac{2(a_1(s)+a_2(s))}{\eps^2}\,d(s)\dd s .
+  \]
+  The factor two comes from the gain and loss estimates and
+  applies to any such majorants. The integral Gronwall estimate
+  yields $d=0$. For both the compact and the Gaussian perturbations
+  the strong trace gives the continuity assertion,
+  and the time majorant for the transported weight is integrable
+  also on the far side of $T$.
+\end{proof}
+
+\subsection{Velocity moments and time regularity at the focus}
+
+The strong trace in Theorem~\ref{fluid:trace} controls an integral
+over both phase variables. A velocity integral at a single spatial
+point can nevertheless be infinite. We locate that point, determine
+the growth of the two lowest absolute moments and identify the
+velocity profile of the time singularity. Throughout this subsection
+$\eps>0$ is fixed. All estimates refer to the compact packets used
+for the two singular solutions.
+
+\begin{definition}[Absolute moments and growth orders]
+  \label{fluid:trace-origin}
+  \lean{BoltzmannBlowup.Fluid.FocusTrace.weighted,
+    BoltzmannBlowup.Fluid.FocusTrace.moment,
+    BoltzmannBlowup.Fluid.FocusTrace.Infinite,
+    BoltzmannBlowup.Fluid.FocusTrace.growth,
+    BoltzmannBlowup.Fluid.FocusTrace.exponent,
+    BoltzmannBlowup.Fluid.FocusTrace.Law,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed}
+  \uses{fluid:kinetic,fluid:inverse-net,fluid:trace}
+  \leanok
+  For $P\ge0$ and an integer $j\ge0$ put
+  \[
+      m_j[P](t,x)=\int_{\R^3}|v|^j P(t,x,v)\dd v,\qquad
+      s_j=(1+\kappa)j-d,\qquad p_j=s_j/\alpha_0 .
+  \]
+  Here $m_0[P]=\rho_P$ on integrable slices. We use the extended
+  nonnegative integral when recording divergence at $(T,0)$.
+  The shell time exponent is
+  $\alpha_0=2+\kappa-\beta=2965/1536$, with
+  $\kappa=7/512$, $\beta=1/12$. The two choices of $d$ are
+  $-1/256$ and $2045/262144$. Write $\tau=T-t$.
+  A law $f(t)\asymp\tau^{-p}$ with $p>0$ means that
+  $c\tau^{-p}\le f(t)\le C\tau^{-p}$ for some $c,C>0$
+  throughout a left neighbourhood of $T$.
+\end{definition}
+
+\begin{lemma}[The last active shells]
+  \label{fluid:trace-shells}
+  \lean{BoltzmannBlowup.Fluid.FocusTrace.cell_mass_le,
+    BoltzmannBlowup.Fluid.FocusTrace.cell_mass_final,
+    BoltzmannBlowup.Fluid.FocusTrace.cell_moment_lower,
+    BoltzmannBlowup.Fluid.FocusTrace.cell_moment_upper,
+    BoltzmannBlowup.Fluid.FocusTrace.pulse_integrable,
+    BoltzmannBlowup.Fluid.FocusTrace.pulse_infinite,
+    BoltzmannBlowup.Fluid.FocusTrace.pulse_law,
+    BoltzmannBlowup.Fluid.FocusTrace.cell_le,
+    BoltzmannBlowup.Fluid.FocusTrace.window_index,
+    BoltzmannBlowup.Fluid.FocusTrace.active_window,
+    BoltzmannBlowup.Fluid.FocusTrace.pulse_at_origin,
+    BoltzmannBlowup.Fluid.FocusTrace.moment_upper}
+  \uses{fluid:trace-origin,fluid:inverse-superposition,fluid:inverse-density-limit}
+  \leanok
+  Let $H=\sum_{n\ge N} H_n$ be an admissible tail of the free
+  superposition. For $0\le t\le T$ every natural moment of $H$
+  is finite away from $(T,0)$. Whenever $s_j>0$,
+  \[
+    m_j[H](T,0)=+\infty,\qquad m_j[H](t,0)\asymp\tau^{-p_j}.
+  \]
+\end{lemma}
+
+\textbf{Additional estimates (F-C6.6, F-C6.7).}
+Section 6.2 uses the lower bound from one shell for $d<0$.
+The compact support also supplies a matching upper bound. The
+shell width $r^{\alpha_0}$ here is distinct from the prescribed
+time window of order $h^{371/192}$ in (6.3).
+
+\begin{proof}
+  \uses{fluid:inverse-superposition,fluid:inverse-density-limit}
+  \leanok
+  For $r=r_m=2^{-m}$ the velocity lies between $\Lambda/2$ and
+  $4\Lambda$ in modulus, where $\Lambda=\eps r^{-1-\kappa}$.
+  The substitution $v=\Lambda w$ gives an upper bound $Cr^d$
+  for the mass at the centre. For every sufficiently large $m$
+  the lower bound $cr^d$ holds when $0\le\tau\le r^{\alpha_0}$,
+  since the cutoff equals one on the same fixed set of positive
+  measure even at $\tau=0$. Multiplication by $|v|^j$ thus gives
+  upper and lower bounds of order $\eps^j r^{-s_j}$ in this
+  window. At $\tau=0$ a single shell exceeds any given bound
+  when $s_j>0$.
+
+  For small $\tau>0$ take $n\ge N$ with
+  $r_{n+1}^{\alpha_0}<\tau\le r_n^{\alpha_0}$. If shell $m$
+  meets the centre, its support satisfies
+  \[
+      \tfrac12\tau r_m^{-1-\kappa}
+       \le \tau |v|/\eps \le 8r_m^{1-\beta},
+      \qquad \tau\le16 r_m^{\alpha_0}.
+  \]
+  Since $\alpha_0>1$, this forces $m<n+5$. Retain shell $n$
+  for the lower bound and sum the geometric upper bounds through
+  $n+4$. Both have order $r_n^{-s_j}\asymp\tau^{-p_j}$
+  at fixed $\eps$. Finally, at $t<T$ only finitely many shells
+  occur at any fixed position. At $t=T$ the bound
+  $|x|\le8r_m^{1-\beta}$ gives the same conclusion if $x\ne0$.
+\end{proof}
+
+\begin{proposition}[An isolated failure of velocity integrability]
+  \label{fluid:trace-moments}
+  \lean{BoltzmannBlowup.Fluid.FocusTrace.Result,
+    BoltzmannBlowup.Fluid.FocusTrace.result,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.mass_top,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.first_top,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.current_integrable_iff,
+    BoltzmannBlowup.Fluid.FocusTrace.Result.density_integrable_iff,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.speed_rate,
+    BoltzmannBlowup.Fluid.FocusTrace.Result.concentration_rates,
+    BoltzmannBlowup.Fluid.FocusTrace.majorant,
+    BoltzmannBlowup.Fluid.FocusTrace.Infinite.of_dominates,
+    BoltzmannBlowup.Fluid.FocusTrace.Law.transfer,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.transfer,
+    BoltzmannBlowup.Fluid.FocusTrace.loss_law,
+    BoltzmannBlowup.Fluid.FocusTrace.concentration_exponent}
+  \uses{fluid:trace-shells,fluid:perturb,fluid:parameter}
+  \leanok
+  Let $F=G_a+A+R$ be the corresponding perturbation, normalised
+  by $\rho_F(T,0)=1$ if $d>0$. On $0\le t\le T$ the vector
+  $vF(t,x,v)$ is integrable in $v$ exactly when $(t,x)\ne(T,0)$.
+  The same equivalence holds for $F(t,x,v)$ if $d<0$, whereas
+  for $d>0$ its mass is finite everywhere. Every moment with
+  $s_j>0$ is infinite at $(T,0)$. In particular
+  \[
+    m_1[F](t,0)\asymp
+      \begin{cases}
+        \tau^{-1563/2965} & d<0,\\
+        \tau^{-791049/1518080} & d>0.
+      \end{cases}
+  \]
+  For $d<0$ we also have
+  $\rho_F(t,0)\asymp-\partial_t F(t,0,0)\asymp\tau^{-6/2965}$.
+\end{proposition}
+
+\textbf{Additional estimates (F-C6.6, F-C6.7).}
+The first moment here is absolute. The failure of Bochner
+integrability at the focus makes no assertion about cancellation in
+a conditional integral. One exceptional position has zero measure
+in the phase-space trace and the entropy balance.
+
+\begin{proof}
+  \uses{fluid:trace-shells,fluid:perturb-positive,fluid:perturb,fluid:gain-zero}
+  \leanok
+  The retained pulse and the estimates on $G_a,R$ give
+  \[
+      cH\le F\le e^{T/\eps^2}H+C\big(\sqrt M+V^{-9/2}\big).
+  \]
+  The lower bound transfers every infinite terminal moment.
+  The last term has an integrable first absolute moment, so for
+  $j=0,1$ the two-sided laws of positive order survive the bounded
+  additive error. Positivity gives $|vF|=|v|F$.
+  The stated powers are $p_1$ on each branch and $p_0$ for $d<0$.
+  At $v=0$ use the bounded gain and the positive lower and upper
+  bounds for $F(t,0,0)$ in the equation.
+\end{proof}
+
+\begin{corollary}[Divergence along every approach]
+  \label{fluid:trace-approach}
+  \lean{BoltzmannBlowup.Fluid.FocusTrace.approach,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.divergence,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.density_diverges,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.speed_diverges}
+  \uses{fluid:trace-moments,fluid:perturb}
+  \leanok
+  As $(t,x)\to(T,0)$ in the punctured slab
+  $([0,T]\times\R^3)\setminus\{(T,0)\}$, the first absolute
+  moment tends to $+\infty$ on both branches. The density tends
+  to $+\infty$ on the concentrating branch.
+\end{corollary}
+
+\textbf{Additional limit (F-C6.6).}
+This includes paths with $t=T$ and $x\to0$. The power laws
+above concern the central line $x=0$.
+
+\begin{proof}
+  \uses{fluid:trace-moments,fluid:perturb}
+  \leanok
+  For each fixed velocity the integrand is continuous through
+  $(T,0)$. Fatou's inequality bounds the lower limit of the
+  integrals from below by the infinite terminal moment.
+  On the punctured slab the integrals are finite, so this gives
+  divergence of the ordinary real-valued moments there.
+\end{proof}
+
+\begin{lemma}[Density loss at all velocities]
+  \label{fluid:trace-loss}
+  \lean{BoltzmannBlowup.Fluid.FocusTrace.speedWeight,
+    BoltzmannBlowup.Fluid.FocusTrace.gain_bound,
+    BoltzmannBlowup.Fluid.FocusTrace.time_differentiable,
+    BoltzmannBlowup.Fluid.FocusTrace.partial_estimate,
+    BoltzmannBlowup.Fluid.FocusTrace.before,
+    BoltzmannBlowup.Fluid.FocusTrace.LossProfile,
+    BoltzmannBlowup.Fluid.FocusTrace.Observed.uniform_loss,
+    BoltzmannBlowup.Fluid.FocusTrace.solution_tail,
+    BoltzmannBlowup.Fluid.FocusTrace.Result.loss_ratio}
+  \uses{fluid:trace-approach,fluid:classical,fluid:control}
+  \leanok
+  Put $q=2+1/128$ and $W_v=V^{q-1}=V^{129/128}$. Throughout
+  $0<t<T$ we have on both branches
+  \[
+      \sup_{x,v} W_v
+        \left|-\partial_t F(t,x,v)
+                  -\eps^{-2}\rho_F(t,x)F(t,x,v)\right|\le C .
+  \]
+  In the concentrating case, as $(t,x)\to(T,0)$ with $0<t<T$,
+  \[
+      \sup_v W_v\left|
+          \frac{-\partial_t F(t,x,v)}{\rho_F(t,x)}
+           -\frac{F(T,0,v)}{\eps^2}\right|\longrightarrow0 .
+  \]
+\end{lemma}
+
+\textbf{Additional estimates (F-C6.8, F-C6.9).}
+The manuscript uses the equation at $v=0$, where the spatial
+transport term vanishes. Here the derivative is taken at a fixed
+phase point for every velocity.
+
+\begin{proof}
+  \uses{fluid:trace-approach,fluid:gain-polynomial,fluid:gain-convolution,
+    fluid:perturb-increments,fluid:classical}
+  \leanok
+  The bound $F\le CV^{-q}$ and the two speed orderings give
+  \[
+      Q^+(F,F)(v)\lesssim V^{1-q}
+          \int_{\R^3}\frac{\langle z\rangle^{-q}}{|z-v|}\dd z
+          \lesssim V^{1-q},
+  \]
+  since the integral is $O(V^{2-q})$ and $q>2$.
+  At fixed $t,x,v$ the spatial increment estimate gives
+  \[
+    |F(s,x,v)-F(s,x+(s-t)v/\eps,v)|
+       \lesssim |s-t|\,|v| V^{-q}/\eps .
+  \]
+  Divide by $|s-t|$ and pass to $s=t$. The first expression has
+  the partial time derivative, the second the characteristic
+  derivative prescribed by the equation. Their difference costs at
+  most $C V^{1-q}$, giving the first estimate.
+
+  Divide by $\rho_F(t,x)$ and use its joint divergence. The remaining
+  term $W_v F(t,x,v)$ tends uniformly in $v$ to $W_v F(T,0,v)$.
+  Indeed it is continuous on compact sets including the trace and
+  has a uniform tail bounded by $C/V$.
+\end{proof}
+
+\begin{proposition}[Sharp time increment and its velocity profile]
+  \label{fluid:trace-cusp}
+  \lean{BoltzmannBlowup.Fluid.FocusTrace.Cusp,
+    BoltzmannBlowup.Fluid.FocusTrace.Cusp.sharp,
+    BoltzmannBlowup.Fluid.FocusTrace.Result.cusp,
+    BoltzmannBlowup.Fluid.FocusTrace.LossProfile.rate,
+    BoltzmannBlowup.Fluid.FocusTrace.LossProfile.cusp,
+    BoltzmannBlowup.Fluid.FocusTrace.IncrementProfile,
+    BoltzmannBlowup.Fluid.FocusTrace.LossProfile.increment,
+    BoltzmannBlowup.Fluid.FocusTrace.before_centre,
+    BoltzmannBlowup.Fluid.FocusTrace.Law.increment}
+  \uses{fluid:trace-loss,fluid:trace-moments}
+  \leanok
+  In the concentrating case write $f_v(t)=F(t,0,v)$ and
+  $D_v(t)=f_v(t)-f_v(T)$. For each fixed $v$,
+  \[
+      -f_v'(t)\asymp\tau^{-6/2965},\qquad
+      D_v(t)\asymp\tau^{2959/2965}.
+  \]
+  Thus $D_v(t)/\tau^a\to+\infty$ for each $a>2959/2965$.
+  Furthermore,
+  \[
+       \sup_v W_v\left|\frac{D_v(t)}{D_0(t)}
+                    -\frac{f_v(T)}{f_0(T)}\right|
+        \longrightarrow0\qquad (t\uparrow T).
+  \]
+\end{proposition}
+
+\textbf{Additional limits (F-C6.8, F-C6.9).}
+The constants in the two-sided comparisons can depend on $v$.
+The normalised increment has a uniform limit with the stated weight.
+Its proof requires no limiting coefficient for the density power law.
+
+\begin{proof}
+  \uses{fluid:trace-loss,fluid:trace-moments,fluid:perturb-positive}
+  \leanok
+  The leading coefficient $f_v(T)/\eps^2$ is positive. Apply the
+  derivative limit at $x=0$ and the density law with $p=6/2965$.
+  By Cauchy's mean value theorem, for some $s\in(t,T)$,
+  \[
+      \frac{D_v(t)}{(T-t)^{1-p}}
+          =\frac{-f_v'(s)}{(1-p)(T-s)^{-p}} .
+  \]
+  Both sides are bounded above and below by positive constants
+  for $t$ close to $T$. This proves the sharp increment order.
+
+  The derivative divided by the density at $v=0$ tends to a
+  nonzero limit. Since $W_v f_v(T)$ is uniformly bounded, taking
+  ratios gives $f_v'(s)/f_0'(s)\to f_v(T)/f_0(T)$ uniformly with
+  weight $W_v$. For $t$ close enough to $T$ the denominator
+  $D_0(t)$ is positive and $f_0'(s)<0$ for all $s\in(t,T)$.
+  Apply Cauchy's theorem again to $f_v,f_0$. The ratio of their
+  increments equals the derivative ratio at a time in $(t,T)$.
+  That time may depend on $v$, which the uniform estimate allows.
+\end{proof}
+
+\begin{proposition}[Transport across the bounded-density focus]
+  \label{fluid:trace-transport}
+  \lean{BoltzmannBlowup.Fluid.FocusTrace.Through,
+    BoltzmannBlowup.Fluid.FocusTrace.through,
+    BoltzmannBlowup.Fluid.FocusTrace.Through.line,
+    BoltzmannBlowup.Fluid.FocusTrace.Through.zero,
+    BoltzmannBlowup.Fluid.FocusTrace.polynomial_bound}
+  \uses{fluid:perturb,fluid:trace-moments}
+  \leanok
+  In the bounded-density case the signed source
+  $\eps^{-2}Q(F,F)$ is jointly continuous on the full slab
+  $[0,U]\times\R^6$. Each $t\mapsto F(t,y+tv/\eps,v)$ is
+  $C^1$ on $[0,U]$ and has derivative equal to the source on
+  this flight, including at $T$.
+\end{proposition}
+
+\textbf{Additional regularity (F-C6.10).}
+At $v=0$ this gives the partial time derivative on the focusing
+slice when $0<T<U$. Regularity along free flights is compatible
+with the unbounded spatial derivatives of Remark~3.
+
+\begin{proof}
+  \uses{fluid:perturb,fluid:kinetic}
+  \leanok
+  The improved bound for $A$ and the estimates on $G_a,R$ give
+  $F\le CV^{-m}$ with $m=3+1/512$. Conservation of energy gives
+  $\langle v'\rangle\langle w'\rangle\ge\langle w\rangle$.
+  The gain integrand is therefore bounded by
+  $C^2\langle w\rangle^{-m}$ for all times, positions and
+  observed velocities. Dominated convergence gives continuity
+  of the gain and density on the closed slab. Differentiate
+  the mild identity on each flight using this continuity.
+\end{proof}
+
+\begin{corollary}[One choice for the profile and the trace]
+  \label{fluid:trace-endpoint}
+  \lean{BoltzmannBlowup.Fluid.FocusTrace.Endpoint,
+    BoltzmannBlowup.Fluid.FocusTrace.Endpoint.density_rate,
+    BoltzmannBlowup.Fluid.FocusTrace.endpoint,
+    BoltzmannBlowup.Fluid.Pulse.Tracks.eventually_endpoint,
+    BoltzmannBlowup.Fluid.FocusTrace.observed,
+    BoltzmannBlowup.Fluid.Pulse.exists_output_trace}
+  \uses{fluid:pulse,fluid:perturb,fluid:trace-approach,fluid:trace-cusp,
+    fluid:trace-transport}
+  \leanok
+  For either branch and every sufficiently late starting index
+  of a packet family tracking the prescribed current, the same
+  pulse satisfies the free estimates and the preceding terminal
+  moment laws. Every perturbation on the regular background
+  satisfying the bounds of \S 5 and the indicated density
+  normalisation satisfies all the corresponding conclusions for
+  $F$ above.
+\end{corollary}
+\begin{proof}
+  \uses{fluid:pulse,fluid:trace-shells,fluid:trace-moments,fluid:trace-approach,
+    fluid:trace-loss,fluid:trace-cusp,fluid:trace-transport}
+  \leanok
+  The shell argument applies to every admissible tail. Choose
+  the starting index large enough for the free estimates and
+  current matching. The bounds on the perturbation then transfer
+  the moment laws. Apply the derivative and increment estimates
+  for $d<0$ and the transport result for $d>0$.
+\end{proof}
+
+In particular these conclusions apply at each fixed scale in
+the construction of Proposition~\ref{fluid:fixed}. The normalisation
+at $d>0$ is the one supplied there by the intermediate value
+argument. The same Knudsen numbers give the two limits in
+Theorem~1.
+
+\section{Central moments of the Gaussian solutions}
+
+\subsection{Two time scales for the Gaussian moments}
+
+\begin{theorem}[All real orders of the free central moment]
+  \label{fluid:gaussian-moment-laws}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.Trace.OrderLaw,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.timePower,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.LogLaw,
+    BoltzmannBlowup.Fluid.GaussianPulse.moment_laws,
+    BoltzmannBlowup.Fluid.GaussianPulse.moment_rates,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.sample_compare,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.envelope,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.finite,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.infinite,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.continuous_limit,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.power_law,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.logarithms,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.transition}
+  \uses{fluid:gaussian-tail,fluid:gaussian-central}
+  \leanok
+  Set $\tau=T-t$, $\lambda=65/64$ and
+  $\alpha=2+\kappa-\beta=371/192$. For $m\ge0$ put
+  $g=\lambda m-d$ and $M_m(t)=\int |v|^m H(t,0,v)\,\dd v$.
+  This integral is finite for $t<T$ and finite at $T$ exactly
+  for $g<0$. As $\tau\downarrow0$,
+  \[
+     M_m(t)\asymp
+     \begin{cases}
+       1 & g<0,\\
+       \log(1/\tau) & g=0,\\
+       \tau^{-g/\alpha} & 0<g<24\alpha,\\
+       \tau^{-24}\log(1/\tau) & g=24\alpha,\\
+       \tau^{-24-(g-24\alpha)/\lambda} & g>24\alpha .
+     \end{cases}
+  \]
+  The first case has a strictly positive limit $M_m(T)$.
+  For growing natural orders through $45$ the exponent is
+  $g/\alpha$. From order $46$ on, the last formula applies.
+\end{theorem}
+\begin{proof}
+  \uses{fluid:gaussian-central,fluid:gaussian-tail}
+  \leanok
+  With $v=\Lambda_n w$ put $X_n=\tau 2^{\alpha n}$ and
+  $Y_n=\tau 2^{\lambda n}$. At $x=0$ the transverse displacement
+  is zero. The shell integral $u_n$ is comparable to
+  \[
+     \eps^m 2^{g n}\int |w|^m\zeta(|w|)
+        e^{-(Y_n |w|)^2}\langle X_n|w|\rangle^{-24}\,\dd w .
+  \]
+  The comparison constants are independent of $\tau,n$.
+  The Gaussian makes the series summable for each $\tau>0$.
+  At $\tau=0$ the shell size is comparable to $2^{g n}$,
+  so Tonelli gives the terminal criterion. For $g<0$ these
+  bounds give uniform convergence of the continuous summands.
+
+  For $a=\alpha,\lambda$ take $n_a$ with
+  $2^{-a(n_a+1)}<\tau\le 2^{-a n_a}$. Up to $n_\alpha$,
+  the shell sizes are comparable to $2^{gn}$. From
+  $n_\alpha+1$ through $n_\lambda$ they are comparable to
+  $\tau^{-24}2^{(g-24\alpha)n}$. The lower estimates follow
+  by restricting to $1\le |w|\le3$. After $n_\lambda$, the
+  latter upper bound gains $C_k Y_n^{-2k}$ for arbitrary $k$,
+  so this last tail costs at most the size at $n_\lambda$.
+  Summing the two geometric progressions proves the power laws.
+  Both $n_\alpha-N+1$ and $n_\lambda-n_\alpha$ grow like
+  $\log(1/\tau)$ because $\lambda<\alpha$. They give the
+  respective logarithms when a progression is constant.
+\end{proof}
+
+\begin{proposition}[Rates for the selected nonlinear gases]
+  \label{fluid:gaussian-moment-transfer}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.perturbed_rates,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.Rates,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.Rates.terminal,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.moment_rates,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.central,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.increment_bound,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.compare_initial,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.dominated,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.Linked.order,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.selected,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.Rates.loss_ratio,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.Rates.cusp}
+  \uses{fluid:gaussian-selection,fluid:gaussian-moment-laws,fluid:gaussian-truncations,fluid:perturb}
+  \leanok
+  At every selected scale the actual gas $F$ obeys the same
+  moment laws for $0\le m<3/2$. For every $m\ge0$ its extended
+  central moment dominates a fixed positive multiple of the
+  free one, and the terminal criterion remains exact.
+  In particular the first absolute moment grows with exponent
+  $783/1484$ for concentration and $387/742$ for bounded density.
+  In the concentrating case, writing $f(t)=F(t,0,0)$,
+  \[
+     \rho_F(t,0)\asymp -f'(t)\asymp \tau^{-3/1484},
+     \qquad
+     \frac{-f'(t)}{\rho_F(t,0)}
+        \longrightarrow \frac{f(T)}{\eps^2},
+     \qquad
+     f(t)-f(T)\asymp\tau^{1481/1484}.
+  \]
+\end{proposition}
+\begin{proof}
+  \uses{fluid:gaussian-selection,fluid:gaussian-moment-laws,fluid:gaussian-truncations,fluid:perturb-kernel,
+    fluid:perturb-positive,fluid:gain-zero,fluid:trace-cusp}
+  \leanok
+  The chosen cutoffs carry the pointwise domination used in the
+  free proof. Along a flight the integrating factor is bounded
+  and the gain is nonnegative. Conversely, dropping the loss
+  bounds the increment by the integral of the gain, at most
+  $C V^{-9/2}\int_0^T k(s)\,\dd s$. Using (5.1) gives
+  \[
+       c H(t,0,v)\le F(t,0,v)
+          \le C V^{-9/2}+e^{T/\eps^2}H(t,0,v).
+  \]
+  The error is uniformly integrable against $|v|^m$ for $m<3/2$.
+  A bounded additive error preserves all divergent rates in
+  this range. For the finite limit, the free central slice is
+  bounded by four times its terminal slice, since the positive
+  Gaussian kernel is maximal there. Dominated convergence applies.
+  Finally $\eps^2 f'=Q^+(F,F)(t,0,0)-f\rho_F(t,0)$.
+  Bounded gain and continuity give the ratio limit. Cauchy's
+  mean value theorem against $\tau^{1481/1484}$ gives the
+  increment estimate.
+\end{proof}
+
+\begin{corollary}[Moment laws on the mild continuation]
+  \label{fluid:gaussian-moment-across}
+  \lean{BoltzmannBlowup.Fluid.GaussianPulse.Trace.Both,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.Across,
+    BoltzmannBlowup.Fluid.GaussianPulse.moment_across,
+    BoltzmannBlowup.Fluid.GaussianPulse.ChosenFamilies.moment_across,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.even_kernel,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.reflected,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.free_after,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.compare_on,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.selected_after,
+    BoltzmannBlowup.Fluid.GaussianPulse.Trace.across}
+  \uses{fluid:gaussian-moment-laws,fluid:gaussian-moment-transfer,fluid:gaussian-truncations}
+  \leanok
+  For $T>0$ the central moment estimates hold on both sides of
+  the focus with $\tau=|T-t|$. This includes every $m\ge0$ for
+  the free pulse and $0\le m<3/2$ for each selected gas on
+  the mild continuation of Remark 3. A finite terminal moment
+  in these ranges is continuous at $T$. The assertions about
+  the derivative and the increment above concern $t<T$.
+\end{corollary}
+\begin{proof}
+  \uses{fluid:gaussian-moment-laws,fluid:gaussian-moment-transfer,fluid:perturb-kernel}
+  \leanok
+  On a continuation of length $0<D\le1$ put $s=D-(t-T)$.
+  Then $D-s=t-T$. At $x=0$ the positive kernel in each shell
+  is even in the flight time. The uniform bound on the signed
+  part compares the outgoing free pulse at $t$ to the incoming
+  one focused at $D$ and evaluated at $s$, within a factor
+  four in each direction. The flight comparison for the gas
+  holds up to $T+D$ since the time kernel is integrable on
+  the whole interval. The previous moment argument now applies
+  as $s$ increases to $D$. Taking the smaller lower constant
+  and the larger upper constant combines the two estimates.
+\end{proof}

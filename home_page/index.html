@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <meta name="description" content="A standalone Lean 4 proof for the Palomar challenge. Explore how a Boltzmann gas can reproduce a prescribed blow-up profile even when its incompressible limit is at rest.">
+  <title>Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile · Lean 4</title>
+  <style>
+    :root {
+      --paper: #f9f8f3;
+      --ink: #132e36;
+      --muted: #465f63;
+      --teal: #006455;
+      --deep: #0c3039;
+      --rule: #c7d3cf;
+      --copper: #93461f;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: .22em }
+    a:hover { text-decoration-thickness: 2px }
+    a:focus-visible { outline: 3px solid var(--copper); outline-offset: 5px }
+    :where(h1,h2,h3,p,figure,dl,dd) { margin: 0 }
+    :where(h1,h2,h3) { font: 400 1em/1.1 var(--serif); text-wrap: balance }
+    code, .eyebrow, .num { font-family: var(--mono) }
+    code { overflow-wrap: anywhere; font-size: .94em }
+    .wrap { width: min(89%, 76rem); margin-inline: auto }
+    .skip { position: fixed; left: 1rem; top: -10rem; padding: .8rem; background: white; z-index: 2 }
+    .skip:focus { top: 1rem }
+    header { border-bottom: 1px solid var(--rule) }
+    header .wrap, .brand, nav, .actions, .caption, footer .wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    header .wrap, .caption, footer .wrap { justify-content: space-between }
+    header .wrap { padding-block: 1.2rem }
+    .brand { gap: .7rem; color: var(--ink); font-weight: 650; letter-spacing: -.02em }
+    .brand svg { width: 2.6rem; height: 1.9rem }
+    nav { column-gap: clamp(1.2rem, 3vw, 2.5rem); font-size: .92rem }
+    nav a { text-decoration: none; font-weight: 550; color: var(--ink) }
+    nav a:hover { text-decoration: underline; color: var(--teal) }
+    .external { display: inline-block; transform: rotate(-45deg); line-height: 1 }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: center;
+      padding-block: clamp(3rem, 7vw, 6.5rem);
+    }
+    .hero > *, .resources > * { min-width: 0 }
+    .eyebrow {
+      display: block;
+      color: var(--teal);
+      text-transform: uppercase;
+      font-size: .76rem;
+      font-weight: 650;
+      letter-spacing: .12em;
+      line-height: 1.4;
+    }
+    h1 {
+      font-size: clamp(3rem, 5.25vw, 4.85rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      margin-block: 1.1rem 1.4rem;
+    }
+    h1 em { display: block; color: var(--teal); font-weight: 400; white-space: nowrap }
+    .lead { color: var(--muted); font-size: clamp(1.05rem, 1.44vw, 1.22rem); max-width: 48ch }
+    .actions { gap: .7rem; margin-top: 2rem }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      justify-content: center;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      padding: .76rem 1.15rem;
+      border-radius: .35rem;
+      text-decoration: none;
+      font-size: .96rem;
+      font-weight: 620;
+      line-height: 1.35;
+      min-height: 2.95rem;
+    }
+    .primary, .button:hover { color: white; background: var(--teal) }
+    .primary:hover { background: var(--deep) }
+    .figure-body { background: var(--deep); border-radius: .7rem; overflow: hidden }
+    figure svg { display: block; width: 100%; height: auto }
+    .caption {
+      align-items: baseline;
+      gap: .4rem 1rem;
+      padding: .92rem 1.2rem;
+      border-top: 1px solid #406068;
+      color: #e9f4f0;
+      font-size: .93rem;
+    }
+    .time-control:not([hidden]) {
+      display: grid;
+      grid-template-columns: auto minmax(0,1fr) auto;
+      gap: .9rem;
+      align-items: center;
+      color: #e9f4f0;
+      font-size: .88rem;
+      padding: 0 1.2rem 1rem;
+    }
+    #time { width: 100%; min-height: 2rem; margin: 0; cursor: pointer; accent-color: #77d9c0 }
+    #time:focus-visible { outline: 2px solid #f4b38b; outline-offset: 2px }
+    #time-value, .readout { font: .93rem var(--mono); color: #a0efdb }
+    .math { font: italic 1.16em var(--serif); white-space: nowrap }
+    figcaption { color: var(--muted); margin-top: .92rem; font-size: .94rem; max-width: 57ch }
+    figcaption strong { color: var(--ink); font-weight: 650 }
+    .results {
+      border-block: 1px solid var(--rule);
+      padding-block: clamp(2.7rem, 5vw, 4.8rem);
+      display: grid;
+      grid-template-columns: .85fr 2fr;
+      gap: 3rem;
+    }
+    h2 { font-size: clamp(2.2rem, 3.7vw, 3.5rem); letter-spacing: -.035em }
+    .results .eyebrow { color: var(--copper); margin-bottom: .8rem }
+    .results p { max-width: 72ch; font-size: 1.04rem; color: var(--muted) }
+    .results p + p { margin-top: 1rem }
+    .results strong { color: var(--ink); font-weight: 620 }
+    .reading { padding-block: clamp(2.8rem, 5vw, 4.8rem) }
+    .guide { margin-top: .85rem; color: var(--muted) }
+    .resources { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; margin-top: 2.3rem }
+    .resource {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 1rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.25rem;
+    }
+    .num { color: var(--copper); font-size: .78rem; letter-spacing: .08em; padding-top: .24rem }
+    h3 { font-size: 1.6rem; letter-spacing: -.026em }
+    h3 a { color: var(--teal); text-decoration: none }
+    h3 a:hover { text-decoration: underline }
+    h3 span { font: 1.05rem var(--sans) }
+    .resource p { color: var(--muted); margin-top: .55rem; max-width: 48ch }
+    footer { background: #eaf0eb; border-top: 1px solid var(--rule) }
+    footer .wrap { padding-block: 2.2rem; gap: 1rem 3rem }
+    footer .eyebrow { margin-bottom: .52rem }
+    cite { font: italic 1.33rem/1.4 var(--serif) }
+    cite a { color: var(--ink) }
+    .source { max-width: 55ch }
+    .revision { color: var(--muted); font-size: .92rem; max-width: 46ch }
+    @media (max-width: 58rem) {
+      .hero, .results { grid-template-columns: 1fr }
+      .hero { gap: 2.65rem }
+      .hero > div, figure { width: min(100%, 40rem); margin-inline: auto }
+      h1 { font-size: clamp(2.8rem, 8vw, 4.5rem) }
+      .results { gap: 1.15rem }
+      .resources { column-gap: 2rem }
+    }
+    @media (max-width: 50rem) {
+      header .wrap { position: relative }
+      nav { width: 100%; justify-content: space-between; gap: .6rem }
+      nav a:last-child { position: absolute; top: 1.42rem; right: 0 }
+    }
+    @media (max-width: 41rem) {
+      .resources { grid-template-columns: 1fr; gap: 1.65rem }
+      .wrap { width: min(100% - 2.6rem, 37rem) }
+      .brand { font-size: .92rem; gap: .5rem }
+      .brand svg { width: 2rem }
+      nav { gap: .4rem; font-size: clamp(.79rem, 3.8vw, .87rem) }
+      .hero { padding-top: 2.5rem }
+      .caption { font-size: .85rem; padding: .8rem 1rem }
+      .button { font-size: .92rem; padding-inline: .95rem }
+      h1 { font-size: clamp(2.1rem, 10.4vw, 3.65rem) }
+      .time-control:not([hidden]) { gap: .65rem; padding-inline: 1rem }
+    }
+    @media (max-width: 19.99rem) {
+      nav a:last-child { position: static }
+      h1 em { white-space: normal }
+      .caption { padding-inline: .8rem; gap: .4rem .8rem }
+    }
+    @media (max-width: 22rem) {
+      .button { padding-inline: .7rem; gap: .6rem }
+    }
+    @media print {
+      header nav, .skip, .actions, #controls { display: none }
+      body, footer { background: white }
+      .hero, .results, .reading { padding-block: 1.5rem }
+      .hero { display: block }
+      figure { width: 25rem; margin: 1.2rem auto; print-color-adjust: exact }
+      figure, .resource { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 44 32" fill="none" aria-hidden="true">
+          <path d="M2 16H42" stroke="#93461f" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M2 16C11 16 10 29 15 29S24 3 29 3S33 16 42 16" stroke="#006455" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        Boltzmann singularities
+      </div>
+      <nav aria-label="Main">
+        <a href="#result">Result</a>
+        <a href="#proof">Proof files</a>
+        <a href="./blueprint/dep_graph_document.html">Proof graph</a>
+        <a href="./docs/find/index.html">Lean index</a>
+        <a href="https://github.com/lukasniebel/Boltzmann_blowup">GitHub <span class="external" aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <span class="eyebrow">Palomar challenge &nbsp; / &nbsp; Lean 4</span>
+        <h1 id="headline">Prescribing a <em>Navier–Stokes</em> blow-up profile</h1>
+        <p class="lead">A gas can develop a singular current at a prescribed time even when its fluid limit is at rest. The proof constructs such solutions of the Boltzmann equation for Maxwell molecules in the whole space, with arbitrarily small initial relative entropy.</p>
+        <div class="actions">
+          <a class="button primary" href="./blueprint/index.html">Read the blueprint <span aria-hidden="true">→</span></a>
+          <a class="button" href="./blueprint.pdf">PDF <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure>
+        <div class="figure-body">
+          <svg viewBox="0 0 560 366" role="img" aria-labelledby="plot-title plot-desc">
+            <title id="plot-title">A shrinking cross section of the prescribed swirl</title>
+            <desc id="plot-desc">The vertical axis gives the second component of the target on the first spatial axis. The dashed curve shows the target at time zero. As time approaches one, the two peaks of the solid curve grow in magnitude and move towards the origin.</desc>
+            <rect width="560" height="366" fill="#0c3039"/>
+            <defs>
+              <!-- Remark 2 allows any smooth compactly supported solenoidal profile.
+                   Here Φ(y) = C (−y₂,y₁,0) exp(−1/(1−|y|²)) inside the unit ball,
+                   zero outside, with C chosen to give unit peak magnitude.
+                   The positive half of its axial section is drawn at 224 pixels
+                   per unit of position and 24 per unit of field. Its maximum
+                   occurs at x₁ = sqrt(2−sqrt(3)). Reflect for the negative half. -->
+              <path id="lobe" vector-effect="non-scaling-stroke" d="M0 0
+                C16.427 -4.903 32.853 -9.818 49.28 -13.979
+                C61.227 -17.006 73.173 -19.637 85.12 -21.46
+                C95.397 -23.029 105.674 -24 115.951 -24
+                C124.341 -24 132.73 -23.344 141.12 -21.811
+                C147.093 -20.72 153.067 -19.176 159.04 -17.176
+                C164.267 -15.427 169.493 -13.316 174.72 -11.028
+                C179.2 -9.067 183.68 -6.971 188.16 -5.111
+                C191.147 -3.871 194.133 -2.748 197.12 -1.9
+                C199.733 -1.159 202.347 -0.64 204.96 -0.357
+                C206.827 -0.155 208.693 -0.068 210.56 -0.032
+                C212.053 -0.003 213.547 -0.002 215.04 -0.001
+                C218 0 221 0 224 0"/>
+              <g id="swirl">
+                <use href="#lobe"/>
+                <use href="#lobe" transform="rotate(180)"/>
+              </g>
+            </defs>
+            <g stroke="#34545c" fill="none">
+              <path d="M56 72H504M56 132H504M56 252H504M56 312H504"/>
+              <path d="M56 72V312M168 72V312M392 72V312M504 72V312"/>
+            </g>
+            <path d="M56 192H504M280 72V312" stroke="#89a8a9" stroke-width="1.3"/>
+            <g transform="translate(280 192)">
+              <use href="#swirl" fill="none" stroke="#f4b38b" stroke-width="2" stroke-dasharray="6 5"/>
+              <path id="zero-part" d="M-224 0H-89.6M89.6 0H224" stroke="#77d9c0" stroke-width="2.6"/>
+              <g id="target" transform="scale(0.4 2.5)">
+                <use href="#swirl" fill="#77d9c0" fill-opacity=".16" stroke="#77d9c0" stroke-width="2.6"/>
+              </g>
+              <g fill="#f9f8f3" stroke="#0c3039" stroke-width="2">
+                <circle id="positive-peak" cx="46.38" cy="-60" r="5.5"/>
+                <circle id="negative-peak" cx="-46.38" cy="60" r="5.5"/>
+              </g>
+            </g>
+            <g font-family="Georgia, serif" font-size="23" fill="#eaf4f1">
+              <g text-anchor="end">
+                <text x="42" y="80">5</text>
+                <text x="42" y="200">0</text>
+                <text x="42" y="320">−5</text>
+              </g>
+              <g text-anchor="middle">
+                <text x="56" y="345">−1</text>
+                <text x="280" y="345">0</text>
+                <text x="504" y="345">1</text>
+              </g>
+              <text x="20" y="37" font-style="italic">w₂</text>
+              <text x="522" y="200" font-style="italic">x₁</text>
+            </g>
+            <g font-family="system-ui, sans-serif" font-size="20" fill="#eaf4f1">
+              <path d="M100 30H138" stroke="#77d9c0" stroke-width="3.2"/>
+              <text x="148" y="37" id="target-time">Target at t = 0.84</text>
+              <path d="M350 30H388" stroke="#f4b38b" stroke-width="2.6" stroke-dasharray="6 5"/>
+              <text x="398" y="37">At t = 0</text>
+            </g>
+          </svg>
+          <div class="caption">
+            <span>Scale <span class="math">ℓ</span> = <span class="readout" id="length">0.400</span></span>
+            <span>Peak <span class="math">1/ℓ</span> = <span class="readout" id="amplitude">2.500</span></span>
+          </div>
+          <div class="time-control" id="controls" hidden>
+            <label for="time">Time</label>
+            <input type="range" min="0" max="0.96" step="0.01" value="0.84" id="time" aria-describedby="caption">
+            <output for="time" id="time-value" aria-hidden="true">t = 0.84</output>
+          </div>
+        </div>
+        <figcaption id="caption"><strong>A target from Remark 2.</strong> The graph shows one component of a prescribed swirl <span class="math">w(t, x) = ℓ⁻¹ Φ(x/ℓ)</span> along the first axis. As time approaches one, the scale <span class="math">ℓ = √(1 − t)</span> shrinks. Halving the width doubles the peak.</figcaption>
+      </figure>
+    </section>
+    <section class="results" id="result" aria-labelledby="result-title">
+      <div>
+        <span class="eyebrow">Theorem 1 &amp; Remark 2</span>
+        <h2 id="result-title">Two limits</h2>
+      </div>
+      <div>
+        <p><strong>Let the Knudsen number ε tend to zero.</strong> Along a common sequence, three families of gases approach the same incompressible Navier–Stokes flow. On every interval ending before the prescribed time <i>T</i>, their densities tend uniformly to one and their scaled currents <span class="math">J = ε⁻¹ ∫ v F dv</span> tend uniformly to the fluid velocity.</p>
+        <p><strong>Fix one ε in the sequence and let time approach <i>T</i>.</strong> In two of the families, the full current <i>J</i> reproduces a prescribed profile on the shrinking spatial scale <span class="math">ℓ = √(T − t)</span>. The <span class="math">L²</span> norm of the current gradient grows on the order of <span class="math">(T − t)<sup>−1/4</sup></span>.</p>
+        <p>Remark 2 allows an independent target satisfying the profile hypotheses. The swirl above works even with zero fluid velocity. A separate application uses the same singular field for both limits. It assumes the viscosity-one trajectory and estimates of Alpöge and Buckmaster. Lean proves the rescaling and profile bounds from that input.</p>
+      </div>
+    </section>
+    <section class="results" id="fluid" aria-labelledby="fluid-title">
+      <div>
+        <span class="eyebrow">Theorem 1 &amp; Remarks 3–4</span>
+        <h2 id="fluid-title">One flow, three outcomes</h2>
+      </div>
+      <div>
+        <p><strong>Density concentration.</strong> At the spatial origin the gas density tends to positive infinity. At that point and zero velocity, the time derivative of the particle distribution tends to negative infinity.</p>
+        <p><strong>Bounded density.</strong> The density stays bounded and equals one at the focus. Yet the third spatial derivative of the distribution along the first axis becomes unbounded near the focus at zero velocity.</p>
+        <p><strong>Smooth passage.</strong> A third family with the same fluid limit stays smooth through <i>T</i>.</p>
+        <p>Both singular families admit local mild continuations through <i>T</i>, unique in the class of Remark 3. They also admit global renormalised continuations. Along a common subsequence, the limiting Leray velocities agree with the prescribed flow before <i>T</i>.</p>
+      </div>
+    </section>
+    <section class="reading" id="proof" aria-labelledby="proof-title">
+      <h2 id="proof-title">Explore the formal proof</h2>
+      <p class="guide">Look up a result in the <a href="./docs/find/index.html">Lean index</a> or follow its proof in the <a href="./blueprint/dep_graph_document.html">dependency graph</a>.</p>
+      <div class="resources">
+        <div class="resource">
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/Challenge.lean">Palomar challenge <span class="external" aria-hidden="true">→</span></a></h3>
+            <p>Read the standalone statement of Theorem 1 and Remarks 2–4. It imports only Mathlib.</p>
+          </div>
+        </div>
+        <div class="resource">
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/Solution.lean">Lean solution <span class="external" aria-hidden="true">→</span></a></h3>
+            <p><code>Solution.lean</code> proves the challenge theorem <code title="BoltzmannBlowupChallenge.finite_time_singularities">BoltzmannBlowupChallenge.<wbr>finite_time_singularities</code>.</p>
+          </div>
+        </div>
+        <div class="resource">
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/CORRESPONDENCE.md">Paper to Lean <span class="external" aria-hidden="true">→</span></a></h3>
+            <p>Find the Lean declarations and files for a statement, estimate or equation in the manuscript.</p>
+          </div>
+        </div>
+        <div class="resource">
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/DEVIATIONS.md">Proof choices <span class="external" aria-hidden="true">→</span></a></h3>
+            <p>Compare the arguments and conventions in the formalisation with those in the manuscript.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="source">
+        <span class="eyebrow">Source manuscript</span>
+        <cite><a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex">Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile</a></cite>
+      </div>
+      <div class="revision">TeX <a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/manuscript/Boltzmann-singularity-fluid.tex"><code>SHA-256 adf5b09cfa0f</code></a></div>
+    </div>
+    <div class="wrap">
+      <div class="source">
+        <span class="eyebrow">Proofs and review</span>
+        <p>GPT-6.3 Astra obtained the mathematical proofs on <time datetime="2026-12-14">14 December 2026</time>.
+          Lukas Niebel reviewed the Lean formalisation, as did independent Codex and Claude agents.</p>
+      </div>
+      <div class="revision">Cite <a href="https://github.com/lukasniebel/Boltzmann_blowup/blob/fluid/CITATION.cff">Open Math Common</a> as the author of the Lean formalisation and include the commit you used.</div>
+    </div>
+  </footer>
+  <script>
+    const time = document.getElementById('time');
+    const target = document.getElementById('target');
+    const zeroPart = document.getElementById('zero-part');
+    const positive = document.getElementById('positive-peak');
+    const negative = document.getElementById('negative-peak');
+    const peakPosition = Math.sqrt(2 - Math.sqrt(3));
+
+    function drawTarget() {
+      // At T = 1 the profile is scaled horizontally by ℓ and vertically by 1/ℓ.
+      // The slider stops short of the singular time. Both axes stay fixed.
+      const t = time.valueAsNumber;
+      const scale = Math.sqrt(1 - t);
+      const peak = 1 / scale;
+      const edge = 224 * scale;
+      const x = peakPosition * edge;
+      const y = 24 * peak;
+      target.setAttribute('transform', 'scale(' + scale + ' ' + peak + ')');
+      zeroPart.setAttribute('d', 'M-224 0H-' + edge + 'M' + edge + ' 0H224');
+      positive.setAttribute('cx', x);
+      positive.setAttribute('cy', -y);
+      negative.setAttribute('cx', -x);
+      negative.setAttribute('cy', y);
+
+      const label = 't = ' + t.toFixed(2);
+      document.getElementById('target-time').textContent = 'Target at ' + label;
+      document.getElementById('time-value').value = label;
+      document.getElementById('length').textContent = scale.toFixed(3);
+      document.getElementById('amplitude').textContent = peak.toFixed(3);
+      time.setAttribute('aria-valuetext', t.toFixed(2) + ' of 1, length scale ' +
+        scale.toFixed(3) + ', peak magnitude ' + peak.toFixed(3));
+    }
+
+    drawTarget();
+    time.addEventListener('input', drawTarget);
+    document.getElementById('controls').hidden = false;
+  </script>
+</body>
+</html>
