@@ -34,6 +34,20 @@ jobs:
           use-mathlib-cache: "true"
       - name: Check declarations, linter, blueprint citations and axiom dependencies
         run: bash scripts/audit.sh
+      - name: Add swap for the kernel replay
+        if: inputs.comparator
+        # Without it the runner was lost after about an hour of replay, most
+        # likely out of memory. Replace the default swap with a larger file.
+        run: |
+          avail=$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)
+          size=$(( avail - 4 < 32 ? avail - 4 : 32 ))
+          sudo swapoff -a
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l "${size}G" /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
       - name: Replay the standalone proof in the sandbox
         if: inputs.comparator
         run: |
