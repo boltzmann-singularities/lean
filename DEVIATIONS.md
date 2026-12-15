@@ -77,7 +77,7 @@ operator acts in velocity at fixed position, the library's `gain`, `loss`
 and `collisionRhs` are used verbatim. With this kernel `loss` is the
 density ρ (`loss_kappa` in [Construction/Iteration](BoltzmannBlowup/Torus/Construction/Iteration.lean)). The angular measure is the
 probability measure of the library, see
-[A-Kernel of the whole-space log](https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/DEVIATIONS.md#a-kernel).
+[A-Kernel of the whole-space log](https://github.com/boltzmann-singularities/lean/blob/focusing/DEVIATIONS.md#a-kernel).
 The weights B, D and A in [Defs](BoltzmannBlowup/Torus/Defs.lean) are the library's `profile` and `width`
 at γ = 0. The datum `datum d` is the lattice periodisation of the
 whole-space datum.

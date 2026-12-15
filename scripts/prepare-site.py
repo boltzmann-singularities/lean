@@ -124,7 +124,7 @@ def prepare(site):
         new = old.replace(prefix + "#doc/", prefix + "index.html#doc/")
         if new != old:
             path.write_text(new, encoding="utf-8")
-        found.update(re.findall(r"docs/find/index\.html#doc/([\w.]+)", unescape(new)))
+        found.update(re.findall(r"docs/find/index\.html#doc/([\w.']+)", unescape(new)))
     if found != cited:
         raise SystemExit(f"Lean link mismatch in generated blueprint: {sorted(found ^ cited)}")
 

@@ -1,14 +1,14 @@
 # BoltzmannBlowup · the periodic box
 
 Lean 4 proofs of **Theorem 1** from
-[*Finite-time singularities for the Boltzmann equation in the periodic box: a kinetic focusing mechanism*](https://github.com/lukasniebel/Boltzmann_blowup/blob/torus/manuscript/Boltzmann-singularity-periodic.tex)
+[*Finite-time singularities for the Boltzmann equation in the periodic box: a kinetic focusing mechanism*](https://github.com/boltzmann-singularities/lean/blob/torus/manuscript/Boltzmann-singularity-periodic.tex)
 with SHA-256 `af699056705f8068a5e413969c618ca3e7fdd5c37d68b38788c5f67f11ffa076`.
 
 GPT-6.3 Astra obtained the proofs presented in the manuscript.
 
 - **52,780 lines of Lean** across 167 modules in [BoltzmannBlowup/Torus](BoltzmannBlowup/Torus).
   They build on the 40,630-line whole-space library released on the
-  branch [`focusing`](https://github.com/lukasniebel/Boltzmann_blowup/tree/focusing).
+  branch [`focusing`](https://github.com/boltzmann-singularities/lean/tree/focusing).
 - **No `sorry`, `admit` or custom axioms** in the library or [solution](Solution.lean).
 - The [axiom audit](BoltzmannBlowup/AxiomAudit.lean) covers **3,051 declarations**.
 - [Challenge.lean](Challenge.lean) states the result using only Mathlib imports.
@@ -223,7 +223,7 @@ pinned formalization.yaml v0.4 and CFF 1.2.0 schemas.
 ## Blueprint
 
 The [blueprint](blueprint/src) follows the manuscript section by section.
-On pushes to `torus`, [GitHub Actions](https://github.com/lukasniebel/Boltzmann_blowup/actions/workflows/blueprint.yml)
+On pushes to `torus`, [GitHub Actions](https://github.com/boltzmann-singularities/lean/actions/workflows/blueprint.yml)
 runs the Lean checks and packages the PDF, web blueprint, dependency graph
 and searchable declaration index in the private `documentation-site` artifact.
 Download and extract it, then open `index.html`. The graph is rendered at

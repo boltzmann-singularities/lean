@@ -36,7 +36,7 @@ sources:
   - title: "Finite-time singularities for the Boltzmann equation in the periodic box: a kinetic focusing mechanism"
     type: "paper"
     relationship: "formalizes"
-    id: "https://github.com/lukasniebel/Boltzmann_blowup/blob/torus/manuscript/Boltzmann-singularity-periodic.tex"
+    id: "https://github.com/boltzmann-singularities/lean/blob/torus/manuscript/Boltzmann-singularity-periodic.tex"
     location: "manuscript/Boltzmann-singularity-periodic.tex, SHA-256 af699056705f8068a5e413969c618ca3e7fdd5c37d68b38788c5f67f11ffa076"
     note: >-
       The source revision is preserved verbatim in the manuscript directory.
@@ -44,14 +44,14 @@ sources:
   - title: "Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism"
     type: "paper"
     relationship: "background"
-    id: "https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex"
+    id: "https://github.com/boltzmann-singularities/lean/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex"
     location: "manuscript/Boltzmann-singularity-focusing.tex, SHA-256 024251aff57f0c211d5713ca4295a90455dc6842b9562cfbab604a6f0f362f33"
     note: >-
       The periodic paper follows this construction. Its formalisation is the
       library on which the periodic development builds.
 
 related_formalizations:
-  - id: "https://github.com/lukasniebel/Boltzmann_blowup/tree/focusing"
+  - id: "https://github.com/boltzmann-singularities/lean/tree/focusing"
     relationship: "builds-on"
     note: >-
       The whole-space formalisation supplies the collision operator, its geometry
