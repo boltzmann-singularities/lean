@@ -1,0 +1,361 @@
+\section{Regularity before focusing}
+\label{reg:section}
+
+This section follows \S 3. Fix $0<S<1$. Constants may depend on $S$ and
+on the differentiation order. We use
+\[
+  Z=\nabla_v-\tau\nabla_x,\qquad P_*=V^{-13/3},\qquad W_*=H+P_* .
+\]
+Both $Z$ and $\nabla_x$ commute with free transport. The field $Z$
+differentiates in $v$ at fixed $x+\tau v$, and it acts on $Q$ by the
+product rule at fixed relative velocity. The signed iteration (2.9) is
+differentiated in this frame.
+
+\begin{definition}[Moving frame and weighted jets]
+  \label{reg:frame}
+  \lean{BoltzmannBlowup.Torus.Pstar, BoltzmannBlowup.Torus.Wstar,
+    BoltzmannBlowup.Torus.PhaseRegular, BoltzmannBlowup.Torus.collisionGas,
+    BoltzmannBlowup.Torus.iterDiff, BoltzmannBlowup.Torus.FamilyRegular,
+    BoltzmannBlowup.Torus.frameMap, BoltzmannBlowup.Torus.movingFrame,
+    BoltzmannBlowup.Torus.frameScale, BoltzmannBlowup.Torus.jetNorm,
+    BoltzmannBlowup.Torus.volterraTerm, BoltzmannBlowup.Torus.volterraNorm,
+    BoltzmannBlowup.Torus.volterraBil}
+  \leanok
+  \uses{count:weights,it:signed}
+  For $k\leq8$ set
+  \[
+    N_k(h)=\max_{|\alpha|+|\lambda|\leq k}\sup_{x,v}
+    \frac{|\partial_x^\alpha Z^\lambda h|}{D(V)^{|\alpha|}W_*}.
+  \]
+  A gas is phase regular if each slice before time one is $C^8$ in
+  $(x,v)$ with derivatives jointly continuous on $[0,1)\times\R^6$.
+\end{definition}
+
+\textbf{Lean form (C3a).}
+The norm is computed in the moving frame $y=x+\tau v$ as the operator
+norm of the $j$-th derivative with the position directions rescaled by
+$D(V)^{-1}$, divided by $W_*$. Up to constants depending on the order
+this is $N_k$. Only orders through eight are treated.
+
+\begin{lemma}[Jets]
+  \label{reg:jets}
+  \lean{BoltzmannBlowup.Torus.Pstar_pos, BoltzmannBlowup.Torus.Wstar_pos,
+    BoltzmannBlowup.Torus.jet_domination,
+    BoltzmannBlowup.Torus.volterra_norm_le_jetNorm,
+    BoltzmannBlowup.Torus.volterra_norm_eight,
+    BoltzmannBlowup.Torus.volterra_norm_add_le,
+    BoltzmannBlowup.Torus.volterra_Wstar_frame,
+    BoltzmannBlowup.Torus.volterra_movingFrame_contDiff,
+    BoltzmannBlowup.Torus.collReg_family_mul, BoltzmannBlowup.Torus.collReg_family_sub,
+    BoltzmannBlowup.Torus.collReg_compact_integral,
+    BoltzmannBlowup.Torus.collReg_limit_regular,
+    BoltzmannBlowup.Torus.integral_family_regular,
+    BoltzmannBlowup.Torus.frame_family_regular}
+  \leanok
+  \uses{reg:frame}
+  The norms $N_k$ increase with $k$, satisfy the triangle inequality and
+  dominate the ordinary Fr\'echet derivatives on $[0,2]\times B_r$. The
+  weight $W_*$ is constant along the moving frame. Phase regularity is
+  preserved by products, differences, time integrals, linear changes of
+  frame, integrals over compact sets and locally uniform limits of
+  derivatives.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{reg:frame}
+  The frame map is linear and $W_*$ depends on $x+\tau v$ and $v$ only.
+  The closure properties follow from differentiation under the integral
+  sign with jointly continuous derivatives.
+\end{proof}
+
+\begin{lemma}[The plane estimate for $W_*$]
+  \label{reg:planestar}
+  \lean{BoltzmannBlowup.Torus.planeStar_shell_Wstar,
+    BoltzmannBlowup.Torus.planeStar_plane, BoltzmannBlowup.Torus.jetEst_plane_star,
+    BoltzmannBlowup.Torus.jetEst_plane_fast_star,
+    BoltzmannBlowup.Torus.jetEst_mixed_gain, BoltzmannBlowup.Torus.collReg_Wstar_le_W,
+    BoltzmannBlowup.Torus.countTail_plane_weight, BoltzmannBlowup.Torus.countTail_moment}
+  \leanok
+  \uses{reg:frame,count:count,gain:energy}
+  On $[0,S]$ the plane estimate (2.4) holds for $W_*$ with $\delta$
+  replaced by $4/3$ and $K$ by $C_S$. In particular
+  \[
+    \int_{\R^3}\int_{\mathbb S^2}W(t,x,v_{\rm slow})W_*(t,x,v_{\rm fast})
+    \dd\bar\sigma\dd w\lesssim_SP_*(V).
+  \]
+\end{lemma}
+
+\textbf{Lean proof (C2.2b).}
+The estimate is proved directly, by counting lattice points near the
+image plane with an anisotropic Gaussian sum.
+
+\begin{proof}
+  \leanok
+  \uses{reg:frame,count:count,gain:energy}
+  Taking $a\geq1-S$ in (2.3) gives a volume fraction $O_S(D_R^{-d})$.
+  For the mixed gain bound the faster input by $W_*$ and the slower by
+  $W$, and use the improved plane estimate with the original potential
+  estimate.
+\end{proof}
+
+\begin{lemma}[Order zero and the datum in the moving frame]
+  \label{reg:orderzero}
+  \lean{BoltzmannBlowup.Torus.jetEst_volterra_term_zero,
+    BoltzmannBlowup.Torus.jetEst_collision_zero,
+    BoltzmannBlowup.Torus.volterra_collision_zero,
+    BoltzmannBlowup.Torus.jetEst_free_jet, BoltzmannBlowup.Torus.volterra_free_jet}
+  \leanok
+  \uses{reg:planestar,reg:jets,data:gauss}
+  For $|g|\leq R\,W$ on $[0,S]$, $N_0(Q(g,g))\leq C_SRN_0(g)$. The free
+  datum differentiated in the moving frame costs $C_\lambda\eps H$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{reg:planestar,reg:jets,data:gauss}
+  Bound the faster input by $N_0(g)W_*$ and the slower by $RW$. The
+  loss is bounded by $C_SRN_0(g)W_*$. In the $k$-th Gaussian of the datum
+  velocity derivatives at fixed $Y$ cost only a polynomial in
+  $D(V)|Y-k|$, absorbed by halving the exponent.
+\end{proof}
+
+\begin{lemma}[The density in the moving frame, (3.1)]
+  \label{reg:density}
+  \lean{BoltzmannBlowup.Torus.collRegShear, BoltzmannBlowup.Torus.collRegPhi,
+    BoltzmannBlowup.Torus.collRegPhi_eq, BoltzmannBlowup.Torus.collReg_moving_regular,
+    BoltzmannBlowup.Torus.collReg_loss_regular,
+    BoltzmannBlowup.Torus.bilinEst_density_iteratedFDeriv,
+    BoltzmannBlowup.Torus.bilinEst_density_bound,
+    BoltzmannBlowup.Torus.bilinEst_loss_bound}
+  \leanok
+  \uses{reg:jets,reg:planestar}
+  For phase regular $h$ with bounded jets,
+  \[
+    (-\tau)^{|\lambda|}\partial_x^\lambda\rho_h=\int Z^\lambda h\dd v .
+  \]
+  The density is phase regular, and the loss $h\rho_l$ satisfies (3.2)
+  with $W_*$ in place of $P_*$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{reg:jets,reg:planestar}
+  Write $\rho_h(t,x)=\int h(t,x,w-x/\tau)\dd w$, so position derivatives
+  are pure $Z$ derivatives. Equivalently translate $(x,v)$ by
+  $(-\tau b,b)$ before differentiating in $b$. The tails are uniform by
+  changing variables to $v+b$.
+\end{proof}
+
+\begin{lemma}[Carleman's representation with the faster velocity fixed]
+  \label{reg:carleman}
+  \lean{BoltzmannBlowup.Torus.carlemanRot, BoltzmannBlowup.Torus.carlemanFrame,
+    BoltzmannBlowup.Torus.carleman_lintegral_rep,
+    BoltzmannBlowup.Torus.carleman_integral_rep,
+    BoltzmannBlowup.Torus.carlemanTheta, BoltzmannBlowup.Torus.carlemanK_compact,
+    BoltzmannBlowup.Torus.carleman_geo_bound,
+    BoltzmannBlowup.Torus.carleman_iteratedFDeriv_integral,
+    BoltzmannBlowup.Torus.carleman_count_tail,
+    BoltzmannBlowup.Torus.carleman_piece_bound,
+    BoltzmannBlowup.Torus.carleman_fk_smooth, BoltzmannBlowup.Torus.carleman_core}
+  \leanok
+  \uses{gain:carleman,reg:planestar}
+  In (2.5) with $u=v+z$ fixed, take coordinates of $y$ in an orthonormal
+  frame of $(u-v)^\perp$. Then $|\nabla_v^jy|\lesssim_j|y||u-v|^{-j}\lesssim_j1$
+  for $j\geq1$, the area element is unchanged, and derivatives of the
+  kernel are bounded by a multiple of the kernel itself.
+\end{lemma}
+
+\textbf{Lean proof (C3b).}
+Explicit rotations $R(a,b)$ of a fixed plane replace charts on the
+sphere. In scaled variables the kernel, the partition between the
+offsets and the slower offset are smooth on a compact set. Dyadic pieces
+in the faster velocity are bounded by $2^{-k/6}$ through a counting
+estimate.
+
+\begin{proof}
+  \leanok
+  \uses{gain:carleman,reg:planestar}
+  The rotation taking a fixed unit vector to $(u-v)/|u-v|$ is smooth
+  away from one direction. A partition of unity between two such frames
+  covers the sphere. Differentiate under the integral sign with
+  dominating functions from the plane estimate for $W_*$.
+\end{proof}
+
+\begin{lemma}[The distant part of the gain]
+  \label{reg:distant}
+  \lean{BoltzmannBlowup.Torus.gainRegCut, BoltzmannBlowup.Torus.gainRegTrunc,
+    BoltzmannBlowup.Torus.distant_rep, BoltzmannBlowup.Torus.distant_part_split,
+    BoltzmannBlowup.Torus.distant_jet, BoltzmannBlowup.Torus.distant_count,
+    BoltzmannBlowup.Torus.distantCount_pointwise,
+    BoltzmannBlowup.Torus.distant_lint_bound, BoltzmannBlowup.Torus.distant_bound,
+    BoltzmannBlowup.Torus.gainDeriv_distant_bound,
+    BoltzmannBlowup.Torus.gainReg_core_cauchy}
+  \leanok
+  \uses{reg:carleman,reg:planestar,reg:jets}
+  On $|g|\geq8V$, where $g=w-v$ is the relative velocity, the
+  derivatives $\partial_x^\alpha Z^\lambda$, $|\alpha|=m$, of the truncated
+  gain are bounded by $C_SD(V)^mP_*(V)\sum_{i+j\leq k}N_i(h)N_j(l)$,
+  uniformly in the truncation. The differentiated truncations are
+  locally uniformly Cauchy.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{reg:carleman,reg:planestar,reg:jets}
+  Take a smooth partition between the two offsets so that $|z|\geq|g|/2$.
+  Write $\partial_x^\alpha=\tau^{-m}(\nabla_v-Z)^\alpha$. With $u$ fixed no
+  ordinary velocity derivative hits the input at $u$. At $p=v+y$ use
+  $\nabla_v=Z+\tau\nabla_x$, at total extra cost $C_SD(\langle p\rangle)^m$.
+  On $\langle u\rangle\sim L_0$ the plane integral of $W_*(u)$ costs
+  $C_SL_0^{-7/3}$ and the kernel after coarea is at most $|p-v|^{-2}$, so
+  the bound is at most
+  \[
+    C_S\sum_{L_0\gtrsim V}L_0^{-7/3}\Bigl(V^{-2}D(V)^m+
+    \sum_{V\lesssim R\lesssim L_0}R^{-10/3}D_R^m\Bigr)\lesssim_SP_*(V)D(V)^m .
+  \]
+  Reversing the dyadic sums leaves $\sum_{R\gtrsim V}R^{-17/3}D_R^m$,
+  convergent since $2m<17$. In the tails $L_0\gtrsim M$, which gives the
+  Cauchy property.
+\end{proof}
+
+\begin{proposition}[The derivative estimate (3.2)]
+  \label{reg:dergain}
+  \lean{BoltzmannBlowup.Torus.gainDerivCut, BoltzmannBlowup.Torus.gainDerivPart,
+    BoltzmannBlowup.Torus.gainDeriv_part_split, BoltzmannBlowup.Torus.gainDeriv_near_bound,
+    BoltzmannBlowup.Torus.gainDerivTrunc, BoltzmannBlowup.Torus.gainDeriv_deriv_tendsto,
+    BoltzmannBlowup.Torus.gainDeriv_trunc_bound, BoltzmannBlowup.Torus.bilinEst_gain_sub,
+    BoltzmannBlowup.Torus.bilinEst_gain_bound,
+    BoltzmannBlowup.Torus.volterra_collision_bilinear,
+    BoltzmannBlowup.Torus.collReg_gain_regular, BoltzmannBlowup.Torus.collision_regular}
+  \leanok
+  \uses{reg:distant,reg:density,reg:jets}
+  For $m=|\alpha|$ and $m+|\lambda|=k\leq8$,
+  \[
+    |\partial_x^\alpha Z^\lambda Q^+(h,l)|\lesssim_SD(V)^mP_*(V)
+    \sum_{i+j\leq k}N_i(h)N_j(l).
+  \]
+  The loss satisfies the same estimate with $W_*$ in place of $P_*$. If
+  $g$ is phase regular with bounded $N_8$ on each $[0,S]$, then $Q(g,g)$
+  is phase regular.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{reg:distant,reg:density,reg:jets}
+  Work first with a smooth truncation in $|g|/M$ and split smoothly at
+  $|g|/V$ between $8$ and $16$. On $|g|\leq16V$ both input brackets are
+  $O(V)$, so direct spatial differentiation suffices. The distant part is
+  Lemma~\ref{reg:distant}. For the loss use (3.1). The bilinear form
+  follows by polarisation, $Q^+(f,f)-Q^+(g,g)=Q^+(f-g,f+g)$.
+\end{proof}
+
+\begin{proposition}[The Volterra inequalities]
+  \label{reg:volterra}
+  \lean{BoltzmannBlowup.Torus.volterra_signedSlabMap_regular,
+    BoltzmannBlowup.Torus.volterra_step, BoltzmannBlowup.Torus.signedIter_jet_volterra,
+    BoltzmannBlowup.Torus.volterra_factorial, BoltzmannBlowup.Torus.signedSlabMap_regular,
+    BoltzmannBlowup.Torus.signedIter_regular, BoltzmannBlowup.Torus.signedIter_factorial}
+  \leanok
+  \uses{reg:dergain,reg:orderzero,it:signed}
+  For the signed iterates, with $M_{k,n}=N_k(g^n)$ and
+  $d_{k,n}=N_k(g^{n+1}-g^n)$,
+  \begin{align*}
+    M_{k,n+1}(t)&\leq C_{S,k}\Bigl(1+\int_0^tM_{k,n}(u)\dd u\Bigr),\\
+    d_{k,n+1}(t)&\leq C_{S,k}\int_0^td_{k,n}(u)\dd u .
+  \end{align*}
+  Hence the iterates are bounded in $N_8$ on $[0,S]$, and the
+  differences satisfy factorial bounds.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{reg:dergain,reg:orderzero,it:signed}
+  Induct on $k$. In the moving frame the iteration is a time integral at
+  a fixed phase point and $W_*$ is transported. At order $k$ the terms
+  with fewer than $k$ derivatives on each factor are bounded by the
+  preceding orders, and the highest derivative enters linearly.
+  Bilinearity gives the inequality for the differences.
+\end{proof}
+
+\begin{theorem}[Regularity before focusing]
+  \label{reg:smooth}
+  \lean{BoltzmannBlowup.Torus.contDiff_of_tendstoLocallyUniformly_iteratedFDeriv,
+    BoltzmannBlowup.Torus.tendstoUniformlyOn_of_factorial,
+    BoltzmannBlowup.Torus.slab_limit_regular, BoltzmannBlowup.Torus.slab_phase_smooth,
+    BoltzmannBlowup.Torus.charDeriv, BoltzmannBlowup.Torus.contDiffOn_one_of_characteristic}
+  \leanok
+  \uses{reg:volterra,it:signed,it:equation,it:continuity}
+  For small $\eps$ the solution is $C^8$ in $(x,v)$ for $0\leq t<1$, with
+  phase derivatives through order eight jointly continuous on
+  $[0,1)\times\R^6$. It is $C^1$ in $(t,x,v)$ on $[0,1)\times\R^6$.
+\end{theorem}
+
+\textbf{Lean form (C3c).}
+The remark that pure $Z$ derivatives of every order converge, and the
+smoothness of the density in space, are not used and not formalised.
+
+\begin{proof}
+  \leanok
+  \uses{reg:volterra,it:signed,it:equation,it:continuity}
+  Factorial summability of the differences gives locally uniform
+  convergence of the phase derivatives of the signed iterates, and the
+  limit is the solution. The equation along characteristics supplies a
+  continuous time derivative for $t<1$. A function with $C^1$ slices,
+  continuous phase derivative and continuous derivative along
+  characteristics is $C^1$.
+\end{proof}
+
+\begin{lemma}[The gain at zero velocity]
+  \label{reg:origin}
+  \lean{BoltzmannBlowup.Torus.origin_integral, BoltzmannBlowup.Torus.origin_cubic_le,
+    BoltzmannBlowup.Torus.origin_gain_bound, BoltzmannBlowup.Torus.gain_origin_le}
+  \leanok
+  \uses{def:kernel,count:weightfacts}
+  At $v=0$ the gain of two inputs bounded by $V^{-3}$ is finite. In
+  particular $Q^+(f,f)(t,0,0)=O(\eps^2)$ on $[0,2]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:kernel,count:weightfacts}
+  At $v=0$ the squared input brackets are $1+r^2s$ and $1+r^2(1-s)$ with
+  $r=|w|$ and $s$ uniform on $[0,1]$. Bounding the larger on each half
+  interval and integrating the smaller gives
+  \[
+    \int_0^1\frac{\dd s}{(1+r^2s)^{3/2}(1+r^2(1-s))^{3/2}}\lesssim(1+r^2)^{-5/2},
+  \]
+  integrable against $r^2\dd r$. Use $f\leq2\eps W\lesssim\eps V^{-3}$.
+\end{proof}
+
+\begin{proposition}[The sign at zero velocity, (1.3)]
+  \label{reg:sign}
+  \lean{BoltzmannBlowup.Torus.wholeSpace_le_datum, BoltzmannBlowup.Torus.wholeSpace_free_le,
+    BoltzmannBlowup.Torus.wholeSpace_lintegral_atTop,
+    BoltzmannBlowup.Torus.density_atTop_of_lower,
+    BoltzmannBlowup.Torus.density_tendsto_atTop, BoltzmannBlowup.Torus.slab_density_atTop,
+    BoltzmannBlowup.Torus.collisionRhs_origin_atBot,
+    BoltzmannBlowup.Torus.slabSol_rhs_atBot, BoltzmannBlowup.Torus.slab_continuity,
+    BoltzmannBlowup.Torus.focusing_through_one}
+  \leanok
+  \uses{reg:origin,it:fixed,it:equation,it:continuity}
+  As $t\uparrow1$, $\rho_f(t,0)\to+\infty$ and $\partial_tf(t,0,0)\to-\infty$.
+\end{proposition}
+
+\textbf{Lean proof (C3d).}
+The periodic datum dominates its term $k=0$, the whole-space datum at
+$\gamma=0$. The divergence of the density is inherited from the critical
+tail argument of the whole-space library.
+
+\begin{proof}
+  \leanok
+  \uses{reg:origin,it:fixed,it:equation,it:continuity}
+  For $2\leq|w|\leq\tau^{-1/2}$ the central Gaussian at $x=0$ is bounded
+  below for small $\tau$. By (2.8),
+  \[
+    \rho_f(t,0)\gtrsim\eps\int_2^{\tau^{-1/2}}\frac{\dd r}{r(\log r)^q}
+    \longrightarrow\infty .
+  \]
+  Since $f(t,0,0)\gtrsim\eps$ and the gain is $O(\eps^2)$ by
+  Lemma~\ref{reg:origin}, $\partial_tf(t,0,0)=Q(f,f)(t,0,0)\to-\infty$.
+\end{proof}

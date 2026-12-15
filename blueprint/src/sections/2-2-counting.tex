@@ -1,0 +1,139 @@
+\section{Counting translates}
+\label{count:section}
+
+This section follows \S 2.2. For $0\leq t\leq2$ write $\tau=1-t$ and
+$a=|\tau|$. The weight $H$ concentrates on lattice translates of the
+transported packets. The two inputs of a collision may sit near
+different translates, and the counting estimate (2.3) controls the
+weight on every affine plane, uniformly in its orientation and offset.
+
+\begin{definition}[The transported weights (2.2)]
+  \label{count:weights}
+  \lean{BoltzmannBlowup.Torus.τ, BoltzmannBlowup.Torus.K,
+    BoltzmannBlowup.Torus.δ, BoltzmannBlowup.Torus.H, BoltzmannBlowup.Torus.P,
+    BoltzmannBlowup.Torus.W, BoltzmannBlowup.Torus.shell}
+  \leanok
+  \uses{def:datum}
+  Set $\delta=1/6$, $K=a^{-1/3}$ and
+  \[
+    H=B(V)\sum_{k\in\Z^3}e^{-D(V)^2|x+\tau v-k|^2/4},\qquad
+    P=V^{-3-\delta},\qquad W=H+P .
+  \]
+  For dyadic $R\geq1$ let $\Sigma_R$ be the shell $R\leq\langle u\rangle<2R$
+  and $D_R=D(R)$.
+\end{definition}
+
+\textbf{Lean convention (A-Exceptional).}
+Estimates involving $K$ are stated for $t\in[0,2]$ with $t\neq1$. At
+$t=1$ the Lean definition gives $K=0$, and time integrals are over
+closed intervals, of which $\{1\}$ is a null set.
+
+\begin{lemma}[Properties of the weights]
+  \label{count:weightfacts}
+  \lean{BoltzmannBlowup.Torus.H_eq_theta, BoltzmannBlowup.Torus.H_transported,
+    BoltzmannBlowup.Torus.W_transported, BoltzmannBlowup.Torus.H_periodic,
+    BoltzmannBlowup.Torus.H_pos, BoltzmannBlowup.Torus.P_pos,
+    BoltzmannBlowup.Torus.W_pos, BoltzmannBlowup.Torus.H_le,
+    BoltzmannBlowup.Torus.H_continuous, BoltzmannBlowup.Torus.P_continuous,
+    BoltzmannBlowup.Torus.W_continuous, BoltzmannBlowup.Torus.W_borel,
+    BoltzmannBlowup.Torus.datum_le_H, BoltzmannBlowup.Torus.free_le_H,
+    BoltzmannBlowup.Torus.datum_le_W, BoltzmannBlowup.Torus.P_le_B,
+    BoltzmannBlowup.Torus.W_le_B,
+    BoltzmannBlowup.Torus.W_le_cubic, BoltzmannBlowup.Torus.W_bounded}
+  \leanok
+  \uses{count:weights,data:lattice,data:basic}
+  The weights $H$ and $W$ are positive, continuous, periodic in $x$ and
+  constant along free characteristics. We have $H\lesssim B(V)$,
+  $W\lesssim V^{-3}$, $P\leq 12B$ and hence $W\lesssim B(V)$ at all
+  times, with constants independent of $\eps$. The datum and its free transport
+  satisfy $f^{\rm fr}\leq\eps H\leq\eps W$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{count:weights,data:lattice,data:basic}
+  Along $(x+sv,v)$ the centre $x+\tau v$ does not move. Apply
+  Lemma~\ref{data:lattice} with $c=D^2/4\geq1/4$. Since $A\geq D^2/4$
+  the datum is dominated term by term.
+\end{proof}
+
+\begin{lemma}[Time integrals of $K$]
+  \label{count:scalar}
+  \lean{BoltzmannBlowup.Torus.K_nonneg, BoltzmannBlowup.Torus.integral_K,
+    BoltzmannBlowup.Torus.integral_K_sq, BoltzmannBlowup.Torus.K_integrableOn,
+    BoltzmannBlowup.Torus.K_sq_integrableOn, BoltzmannBlowup.Torus.one_le_K,
+    BoltzmannBlowup.Torus.K_one, BoltzmannBlowup.Torus.dyadic_tail}
+  \leanok
+  \uses{count:weights}
+  On $[0,2]$ we have $\int_0^2K\dd t=3$ and $\int_0^2K^2\dd t=6$, and
+  $K\geq1$ for $t\neq1$. Dyadic sums of $R^{-a}$ over $R\geq R_0$ are
+  bounded by $R_0^{-a}/(1-2^{-a})$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{count:weights}
+  On each side of $t=1$ integrate $|1-t|^{-1/3}$ and $|1-t|^{-2/3}$.
+  The dyadic sum is geometric.
+\end{proof}
+
+\begin{lemma}[Counting on affine planes, (2.3)]
+  \label{count:count}
+  \lean{BoltzmannBlowup.Torus.gaussSum, BoltzmannBlowup.Torus.ofReal_theta,
+    BoltzmannBlowup.Torus.gaussSum_anti, BoltzmannBlowup.Torus.gaussSum_le_small,
+    BoltzmannBlowup.Torus.counting_lintegral_gauss,
+    BoltzmannBlowup.Torus.counting_lintegral_two_gauss,
+    BoltzmannBlowup.Torus.counting_lintegral_ball_le,
+    BoltzmannBlowup.Torus.counting_lintegral_ball_gaussSum,
+    BoltzmannBlowup.Torus.shell_subset_ball, BoltzmannBlowup.Torus.shell_measurable}
+  \leanok
+  \uses{count:weights,count:weightfacts}
+  For any affine $d$-plane $\Pi$, $d=2,3$, and ball $B_r$,
+  \[
+    \int_{\Pi\cap B_r\cap\Sigma_R}H(t,x,u)\dd\mathcal H^d(u)
+    \lesssim B(R)\min\Bigl\{r^d,\frac{(1+ar)^d}{(aD_R)^d}\Bigr\}.
+  \]
+\end{lemma}
+
+\textbf{Lean proof (C2.2a).}
+Instead of covering by unit balls, the ball is dominated by a Gaussian.
+The product of two Gaussians on a subspace is bounded by a Gaussian in
+the distance of their centres, and the resulting lattice sum with a
+small exponent is compared with an integral by tiling with unit cells.
+
+\begin{proof}
+  \leanok
+  \uses{count:weights,count:weightfacts}
+  The Gaussian sum is bounded, which gives the first bound. For the
+  second, cover the image of $\Pi\cap B_r$ under $u\mapsto x+\tau u$ by
+  $O((1+ar)^d)$ unit balls in its plane. The boundedly many centres
+  within distance two of a ball cost $O(D_R^{-d})$ by projection onto
+  the plane. The centres at distance in $[n,n+1)$, $n\geq2$, cost
+  $C(n+1)^2e^{-cD_R^2n^2}$ in total.
+\end{proof}
+
+\begin{proposition}[Plane, density and potential estimates, (2.4)]
+  \label{count:plane}
+  \lean{BoltzmannBlowup.Torus.plane_estimate, BoltzmannBlowup.Torus.density_estimate,
+    BoltzmannBlowup.Torus.potential_estimate, BoltzmannBlowup.Torus.density_tail}
+  \leanok
+  \uses{count:count,count:scalar}
+  For $t\in[0,2]$, $t\neq1$, every affine plane $\Pi$ and $R\geq1$,
+  \[
+    \int_{\Pi\cap\Sigma_R}W\dd\mathcal H^2\lesssim KR^{-1-\delta},\qquad
+    \rho_W\lesssim K,\qquad
+    \int_{\R^3}\frac{W(t,x,v+z)}{|z|^2}\dd z\lesssim KV^{-2}.
+  \]
+  The mass of $W(t,x,\cdot)$ above the bracket level $r$ is
+  $O(Kr^{-\delta})$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{count:count,count:scalar}
+  With $r=2R$ the fraction of volume in (2.3) is at most
+  $C[D_R^{-d}+\min(1,(aRD_R)^{-d})]$, and the minimum is at most
+  $KR^{-5/9}$. Add the radial weight $P$. Sum over the shells for the
+  density. For the potential use the density on $|z|\geq V/2$ and
+  $W(v+z)\lesssim V^{-3}$ inside.
+\end{proof}

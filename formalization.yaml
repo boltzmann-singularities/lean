@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-time singularities for the Boltzmann equation in the periodic box: a kinetic focusing mechanism"
+  description: >-
+    This Lean 4 formalisation constructs a strictly positive, real analytic datum of
+    finite energy on the three-dimensional torus for which the solution of the
+    Boltzmann equation with constant (pseudo-Maxwellian) collision kernel loses
+    classical regularity in finite time. Particles starting near x = −v modulo the
+    lattice meet at the origin at time one. As that time approaches, the density at
+    the origin tends to positive infinity and the time derivative of the solution at
+    zero velocity tends to negative infinity. The datum lies in H^{15/4}. The
+    solution is global, strictly positive, bounded, conservative, mild along every
+    characteristic and unique among nonnegative conservative mild solutions up to
+    almost-everywhere equality. It has finite absolute entropy and is continuous in
+    L¹(V² dx dv). Before time one it is C¹, with continuous phase derivatives
+    through order eight and absolutely convergent collision integrals. On [0,2] it
+    is continuous with values in H^{15/4}, C² and uniformly C^{2,1/2} in position
+    and, after a smooth cutoff, continuous in H⁴. The local C^{2,α} norm at zero
+    velocity for 1/2 < α < 1 and the localised L²_v H^s_x norm for 4 < s ≤ 8 tend to
+    infinity at time one.
+  # These fields concern the Lean project alone.
+  authors: ["Open Math Common"]
+  responsible_maintainers: ["Lukas Niebel"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.AP", "math-ph"]
+  msc2020: ["35Q20", "35B44", "76P05"]
+
+sources:
+  - title: "Finite-time singularities for the Boltzmann equation in the periodic box: a kinetic focusing mechanism"
+    type: "paper"
+    relationship: "formalizes"
+    id: "https://github.com/lukasniebel/Boltzmann_blowup/blob/torus/manuscript/Boltzmann-singularity-periodic.tex"
+    location: "manuscript/Boltzmann-singularity-periodic.tex, SHA-256 af699056705f8068a5e413969c618ca3e7fdd5c37d68b38788c5f67f11ffa076"
+    note: >-
+      The source revision is preserved verbatim in the manuscript directory.
+      Its title and SHA-256 checksum identify the version formalised here.
+  - title: "Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism"
+    type: "paper"
+    relationship: "background"
+    id: "https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex"
+    location: "manuscript/Boltzmann-singularity-focusing.tex, SHA-256 024251aff57f0c211d5713ca4295a90455dc6842b9562cfbab604a6f0f362f33"
+    note: >-
+      The periodic paper follows this construction. Its formalisation is the
+      library on which the periodic development builds.
+
+related_formalizations:
+  - id: "https://github.com/lukasniebel/Boltzmann_blowup/tree/focusing"
+    relationship: "builds-on"
+    note: >-
+      The whole-space formalisation supplies the collision operator, its geometry
+      and measures, the comparison inequality behind uniqueness and the divergence
+      of the free density at the focus.
+
+status:
+  scope: >-
+    The compared statement is Theorem 1 with all its clauses for one solution at
+    each admissible amplitude. It includes the properties of the datum, the global
+    conservative mild solution, uniqueness on every finite time interval, joint
+    continuity, finite absolute entropy, continuity in L¹(V² dx dv), the profile and
+    density bounds, the uniform bound, C¹ regularity, phase derivatives through
+    order eight and convergent collision integrals and the pointwise equation before
+    time one, the integrated equation along every characteristic, continuity in
+    H^{15/4} on [0,2], the limits (1.3), the losses (1.4) and (1.5) with finiteness
+    before and divergence at time one, and the endpoint bounds in C^{2,1/2} and
+    local H⁴. The threshold ε₀ and the constants of the uniform, profile and
+    C^{2,1/2} bounds do not depend on the amplitude. Remarks 2 and 3, the converse
+    global Sobolev assertion of §4.4 and the discussion of earlier results provide
+    context and are not formalised. The project extends the whole-space Lean
+    development in this repository. Novelty relative to other formalisations has not
+    been established.
+  # The sole intentional challenge placeholder is excluded under v0.4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BoltzmannBlowupTorusChallenge.periodic_focusing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Parallel coding agents worked on the Lean proofs and documentation.
+        They used Lean 4, Lake and Mathlib to check declarations and inspected
+        axiom dependencies with Lean.
+  notes: >-
+    The project builds on the whole-space Lean development in this repository.
+    Claude agents formalised the proofs of the periodic paper and prepared the
+    standalone statement, its proof and the documentation. Lean and Mathlib are
+    pinned to v4.36.0. Local checks and GitHub Actions ran the Lean builds.
+
+fidelity:
+  divergences: >-
+    A function on the torus is a ℤ³-periodic function on ℝ³ × ℝ³, and integrals over
+    the torus are over the unit cell. Sobolev norms are sums over Fourier
+    coefficients on the unit cell with 2π in the character, and they and the local
+    C^{2,α} norms take values in the extended nonnegative reals. The threshold ε₀ is
+    asserted to exist without a numerical value; that it is computable from the
+    proof is not formalised. The bound on the density in
+    L¹_t L^∞_x is stated off the focusing time, where the density is infinite at the
+    lattice points, and the velocity integrals of the mild equation are required at
+    almost every time. Derivatives at time zero are one-sided. Competitors in the
+    uniqueness clause are jointly Borel, periodic and nonnegative. Neighbourhoods in
+    (1.4) are open sets of ℝ³ containing the origin, and cutoffs are periodic in
+    position and compactly supported in velocity. In the proofs, lattice translates
+    are counted with Gaussian weights, the derivative estimate (3.2) uses
+    Carleman's representation with explicit rotations, and the localisation in §4.5
+    uses a centred fourth difference instead of a smooth multiplier, with rates once
+    1 − t ≲ N^{−5} and the Sobolev loss proved for 4 < s ≤ 5 and extended by
+    monotonicity. The continuation of §5 proceeds by time steps of uniform length,
+    with the first Gronwall bound in the weight V^{−3}.
+    CORRESPONDENCE.md maps the claims to Lean and DEVIATIONS.md describes
+    the choices of formulation and changes in the proofs.
+
+review:
+  status: "human-and-agent-reviewed"
+  reviewers:
+    - "Lukas Niebel"
+    - "Independent Codex agents"
+    - "Independent Claude agents"
+  notes: >-
+    GPT-6.3 Astra obtained the mathematical proofs.
+    Lukas Niebel reviewed the Lean formalisation, as did independent Codex and
+    Claude agents. The reviewers compared the statements, quantifiers and proof
+    arguments with the TeX manuscript.
+
+alignment:
+  statements:
+    - source: "Theorem 1 (theo:main)"
+      lean: "BoltzmannBlowupTorusChallenge.periodic_focusing"
+      module: "Solution"
+      status: "proved"
+      note: "The statement in Challenge.lean is the Comparator target."
+    - source: "Theorem 1 (theo:main), translation of the standalone statement"
+      lean: "BoltzmannBlowup.torus_challenge_statement"
+      module: "BoltzmannBlowup.TorusChallenge.Main"
+      status: "proved"
+    - source: "Theorem 1 (theo:main)"
+      lean: "BoltzmannBlowup.Torus.torusTheorem"
+      module: "BoltzmannBlowup.Torus.Main"
+      status: "proved"
+    - source: "Theorem 1, properties of the datum (1.2) (eq:data)"
+      lean: "BoltzmannBlowup.Torus.datum_properties"
+      module: "BoltzmannBlowup.Torus.Datum.Properties"
+      status: "proved"
+    - source: "Equation (2.4) (eq:plane), the plane estimate"
+      lean: "BoltzmannBlowup.Torus.plane_estimate"
+      module: "BoltzmannBlowup.Torus.Construction.Counting"
+      status: "proved"
+    - source: "Equation (2.5) (eq:carl), Carleman's representation"
+      lean: "BoltzmannBlowup.Torus.carleman"
+      module: "BoltzmannBlowup.Torus.Construction.Carleman"
+      status: "proved"
+    - source: "Equation (2.6) (eq:gain), the gain of the weight"
+      lean: "BoltzmannBlowup.Torus.gain_estimate"
+      module: "BoltzmannBlowup.Torus.Construction.GainBound"
+      status: "proved"
+    - source: "Section 2 (sec:core), construction through time one with (2.8) (eq:sandwich) and (1.3) (eq:sing)"
+      lean: "BoltzmannBlowup.Torus.focusing_through_one"
+      module: "BoltzmannBlowup.Torus.Construction.Core"
+      status: "proved"
+    - source: "Section 2.5, conservation and continuity in L¹(V² dx dv)"
+      lean: "BoltzmannBlowup.Torus.slab_conservation"
+      module: "BoltzmannBlowup.Torus.Conservation.Laws"
+      status: "proved"
+    - source: "Section 2.5, entropy"
+      lean: "BoltzmannBlowup.Torus.slab_entropy"
+      module: "BoltzmannBlowup.Torus.Conservation.Entropy"
+      status: "proved"
+    - source: "Section 2.5, uniqueness"
+      lean: "BoltzmannBlowup.Torus.unique_of_density"
+      module: "BoltzmannBlowup.Torus.Conservation.Uniqueness"
+      status: "proved"
+    - source: "Theorem 1, continuity and the equation along characteristics before time one"
+      lean: "BoltzmannBlowup.Torus.slab_continuity"
+      module: "BoltzmannBlowup.Torus.Conservation.Continuity"
+      status: "proved"
+    - source: "Equation (3.2) (eq:dergain), uniformly in the truncation"
+      lean: "BoltzmannBlowup.Torus.gainDeriv_trunc_bound"
+      module: "BoltzmannBlowup.Torus.Regularity.GainDerivative"
+      status: "proved"
+    - source: "Section 3 (sec:reg), phase derivatives through order eight"
+      lean: "BoltzmannBlowup.Torus.slab_phase_smooth"
+      module: "BoltzmannBlowup.Torus.Regularity.BeforeFocus"
+      status: "proved"
+    - source: "Equation (4.1) (eq:bob), Bobylev's formula for one time slice"
+      lean: "BoltzmannBlowup.Torus.fourierBobylev_core"
+      module: "BoltzmannBlowup.Torus.Fourier.BobylevSlice"
+      status: "proved"
+    - source: "Equation (4.3) (eq:four)"
+      lean: "BoltzmannBlowup.Torus.slab_fourierBounds"
+      module: "BoltzmannBlowup.Torus.Fourier.Estimates"
+      status: "proved"
+    - source: "Theorem 1, continuity in H^{15/4} and the endpoint bounds"
+      lean: "BoltzmannBlowup.Torus.slab_fourier_endpoints"
+      module: "BoltzmannBlowup.Torus.Fourier.Endpoints"
+      status: "proved"
+    - source: "Equation (4.7) (eq:leading)"
+      lean: "BoltzmannBlowup.Torus.leadSign_expansion"
+      module: "BoltzmannBlowup.Torus.Losses.SignExpansion"
+      status: "proved"
+    - source: "Equations (1.4) (eq:holder) and (1.5) (eq:sob)"
+      lean: "BoltzmannBlowup.Torus.slab_losses"
+      module: "BoltzmannBlowup.Torus.Losses.Assembly"
+      status: "proved"
+    - source: "Section 5 (sec:global), global conservative continuation"
+      lean: "BoltzmannBlowup.Torus.global_continuation"
+      module: "BoltzmannBlowup.Torus.Global.Continuation"
+      status: "proved"
+    - source: "Section 5.1, local extension"
+      lean: "BoltzmannBlowup.Torus.localCauchyStatement"
+      module: "BoltzmannBlowup.Torus.Global.Main"
+      status: "proved"
+    - source: "Sections 5.1–5.3, a priori bounds"
+      lean: "BoltzmannBlowup.Torus.aPrioriStatement"
+      module: "BoltzmannBlowup.Torus.Global.Main"
+      status: "proved"

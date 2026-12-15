@@ -1,0 +1,235 @@
+\section{The leading spatial singularity}
+\label{lead:section}
+
+This section follows \S 4.5. The expansion (4.7) of the spatial
+coefficients in the moving frame, the slice bound (4.8) and the sign (4.9)
+give a lower bound for a localised fourth difference of $f(t,\cdot,v)$
+near the origin. It yields the rates (4.10), hence the losses (1.4) and
+(1.5) of Theorem~\ref{thm:main}. Write $\tau=1-t$, let $F_k$ be the free
+coefficient (2.1) divided by $\eps$, and let $K_k=2\pi k$.
+
+\begin{definition}[Leading term and stencil]
+  \label{lead:defs}
+  \lean{BoltzmannBlowup.Torus.leadSignJ, BoltzmannBlowup.Torus.lossL,
+    BoltzmannBlowup.Torus.lossD, BoltzmannBlowup.Torus.lossChar,
+    BoltzmannBlowup.Torus.lossCoeff, BoltzmannBlowup.Torus.lossFourth,
+    BoltzmannBlowup.Torus.lossStep, BoltzmannBlowup.Torus.lossM,
+    BoltzmannBlowup.Torus.lossMain}
+  \leanok
+  \uses{four:vars,def:norms}
+  For $j\in\Z^3$, $0\le t\le1$ and $v\in\R^3$ let
+  \[
+    J_j(t,v)=\int_\tau^1\int_{\R^3}e^{\mathrm{i}rK_j\cdot(w-v)}F_j(w)\dd w\dd r .
+  \]
+  The Lean statement writes $J_j$ as the free density coefficient
+  integrated along the backward characteristic in the moving frame. For
+  $N\ge1$ the stencil step is $h_N=e_0/(8N)$, the centred fourth difference
+  of $g$ is $\Delta^4_hg(x)=\sum_{i=0}^4\binom4i(-1)^ig(x+(i-2)h)$, its symbol
+  on the character $e^{2\pi\mathrm{i}k\cdot x}$ is
+  $m_N(k)=16\sin^4(\pi k_0/(8N))$, and the main term is
+  $\mathrm{main}(N)=N^3(4N)^{-11/2}L(4N)^{-67/80}$.
+\end{definition}
+
+\begin{proposition}[The expansion (4.7)]
+  \label{lead:expansion}
+  \lean{BoltzmannBlowup.Torus.LeadSignSetting,
+    BoltzmannBlowup.Torus.leadSign_coef_comp,
+    BoltzmannBlowup.Torus.leadSign_bk_le_one,
+    BoltzmannBlowup.Torus.leadSign_sup_le,
+    BoltzmannBlowup.Torus.leadSign_expansion,
+    BoltzmannBlowup.Torus.leadSign_J_bounds}
+  \leanok
+  \uses{lead:defs,four:estimates,four:volume,four:time,four:free}
+  For small $\eps$, in the moving spatial coordinate $x+\tau v$,
+  \[
+    e^{-\mathrm{i}\tau K_k\cdot v}f_k(t,v)
+    =\eps F_k(v)-\eps^2\sum_{p+j=k}F_p(v)J_j(t,v)
+    +O\big(\eps^2(\eps+n_k^{-3/10})d_k\big).
+  \]
+  Moreover $|J_j(t,v)|\lesssim b_j$ and
+  $|J_j(1,v)-J_j(t,v)|\lesssim\tau b_j$ for $t\in[0,1]$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lead:defs,four:estimates,four:volume,four:time,four:free}
+  The gain estimate in volume gives the last error by inversion. In the
+  loss replace both factors by their free values. The integrated error
+  before multiplication by $\eps$ is $O(\eps d_k)$ by (4.6), the volume
+  estimate for the difference and $d*d\lesssim d$. Free transport along
+  the output characteristic gives the sum. The bounds on $J_j$ follow from
+  (4.6) and the size of the integrand on $[0,\tau]$.
+\end{proof}
+
+\begin{lemma}[The slice bound (4.8)]
+  \label{lead:slice}
+  \lean{BoltzmannBlowup.Torus.lossSlice_gauss_G,
+    BoltzmannBlowup.Torus.lossSlice_trunc,
+    BoltzmannBlowup.Torus.lossSlice_plane_lower,
+    BoltzmannBlowup.Torus.lossSlice_main, BoltzmannBlowup.Torus.leadSign_slice}
+  \leanok
+  \uses{lead:defs,four:free,data:gauss}
+  There are $c>0$ and $K$ such that $\Re J_j(1,v)\ge c\,d_j$ for $|j|\ge K$
+  and $|v|\le1$.
+\end{lemma}
+
+\textbf{Lean proof (C4g).}
+A Gaussian regularisation $e^{-\varepsilon r^2}$ with
+$\varepsilon=|K_j|^2/4$ replaces one-dimensional Fourier inversion
+(\texttt{lossSlice\_gauss\_G}). The truncation error is $O(b_j/R_j^2)$
+(\texttt{lossSlice\_trunc}), and the regularised integral localises to a
+slab of unit width about the plane (\texttt{lossSlice\_plane\_lower}).
+The lower bound is $(c-Cn_j/R_j)d_j$.
+
+\begin{proof}
+  \leanok
+  \uses{lead:defs,four:free,data:gauss}
+  At $t=1$ extend the $r$ integral to infinity for $j\neq0$; the error is
+  rapidly decreasing in $|j|$ by (4.4). Since $F_j$ is real, the real part
+  is half the full line integral, and one-dimensional Fourier inversion
+  gives
+  \[
+    \Re J_j(1,v)=\frac1{2|j|}\int_{j\cdot(w-v)=0}F_j\dd\mathcal H^2+O_N(n_j^{-N}).
+  \]
+  The part $|w|\sim R_j$ of the plane has area comparable to $R_j^2$, and
+  there $F_j(w)\gtrsim R_j^{-3}L_j^{-9/10}n_j^{-3}$, whence the bound
+  $\gtrsim d_j$.
+\end{proof}
+
+\begin{proposition}[The sign (4.9)]
+  \label{lead:sign}
+  \lean{BoltzmannBlowup.Torus.LossGapSign, BoltzmannBlowup.Torus.leadSign_tau_bk,
+    BoltzmannBlowup.Torus.leadSign_amp_bounds,
+    BoltzmannBlowup.Torus.leadSign_exp_small,
+    BoltzmannBlowup.Torus.leadSign_rpow_small,
+    BoltzmannBlowup.Torus.leadSign_lat_zero, BoltzmannBlowup.Torus.loss_sign}
+  \leanok
+  \uses{lead:expansion,lead:slice}
+  There are numerical $c_0,c_1>0$ such that for small $\eps$ and $|k|$
+  large
+  \[
+    \Re\big(e^{-\mathrm{i}\tau K_k\cdot v}f_k(t,v)\big)\le-c_1\eps^2d_k
+    \qquad\text{if } |v|\le1,\ 0\le\tau\le c_0|k|^{-5/2}L(|k|)^{1/16}.
+  \]
+\end{proposition}
+
+\textbf{Lean form (C4h).}
+The condition on the time is stated per mode, with $N=|k|$, instead of
+for the dyadic block $N\le|k|\le2N$.
+
+\begin{proof}
+  \leanok
+  \uses{lead:expansion,lead:slice}
+  Insert the slice bound into the expansion. For $|p|\le|k|/2$ the real
+  parts of $J_{k-p}(t,v)$ stay positive with the same lower bound up to a
+  factor two by choosing $c_0$ small, since deleting $[0,\tau]$ costs
+  $C\tau b_j$. Keep $p=0$, since $F_0$ is bounded below on the unit ball.
+  The remaining $|p|>|k|/2$ cost exponentially little at bounded velocity.
+  Choose $\eps$ small compared with the numerical coefficient of the first
+  loss, then take $|k|$ large.
+\end{proof}
+
+\begin{lemma}[The stencil]
+  \label{lead:stencil}
+  \lean{BoltzmannBlowup.Torus.loss_xCoeff_eq, BoltzmannBlowup.Torus.loss_summable,
+    BoltzmannBlowup.Torus.loss_char_fourth, BoltzmannBlowup.Torus.loss_m_nonneg,
+    BoltzmannBlowup.Torus.loss_m_le, BoltzmannBlowup.Torus.loss_m_le_low,
+    BoltzmannBlowup.Torus.loss_main_ge, BoltzmannBlowup.Torus.loss_stencil_lower}
+  \leanok
+  \uses{lead:defs}
+  The fourth difference of a character is the character times $m_N(k)$,
+  and $0\le m_N(k)\le\min(16,(\pi|k|/(4N))^4)$. If coefficients $a_k$
+  satisfy $|a_k|\le Cd_k$ and $\Re a_k\le-c\,d_k$ for $K_0\le|k|\le4N^2$,
+  then for $N$ large
+  \[
+    \sum_km_N(k)\Re a_k\le-\frac{c}{32}\,\mathrm{main}(N),
+    \qquad \mathrm{main}(N)\ge\frac1{14336\,N^{3}\sqrt N}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lead:defs}
+  The symbol is at least $1/16$ on the box $N\le k_i\le2N$, which gives
+  the main term. Frequencies below $K_0$ cost $O(N^{-4})$ since the symbol
+  is $O((|k|/N)^4)$, and frequencies above $4N^2$ cost $O(N^{-4})$ by the
+  decay of $d_k$.
+\end{proof}
+
+\begin{lemma}[Upper bounds for the fourth difference]
+  \label{lead:holder}
+  \lean{BoltzmannBlowup.Torus.loss_fourth_le_holder,
+    BoltzmannBlowup.Torus.loss_holderNorm_lt_top,
+    BoltzmannBlowup.Torus.loss_slice_bound}
+  \leanok
+  \uses{lead:defs,def:norms}
+  If $g$ is $C^2$ and the segment $x_0+[-2,2]h$ lies in $U$, then
+  $|\Delta^4_hg(x_0)|\le32\,\|g\|_{C^{2,\alpha}(U)}|h|^{2+\alpha}$. The
+  $C^{2,\alpha}(U)$ norm of a periodic $C^3$ function is finite, and so is
+  the localised $L^2_vH^s_x$ norm of a $C^8$ function for $s\le8$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lead:defs,def:norms}
+  Taylor's formula with integral remainder of order two along the
+  segment: the fourth difference annihilates quadratic polynomials, and
+  the remainder is controlled by the H\"older seminorm of $D^2g$. The
+  finiteness statements follow from periodicity and the bounds on
+  derivatives of order three, respectively eight, on a compact cell.
+\end{proof}
+
+\begin{theorem}[The losses (1.4) and (1.5)]
+  \label{lead:rate}
+  \lean{BoltzmannBlowup.Torus.LossGapSmooth,
+    BoltzmannBlowup.Torus.LossGapContinuous, BoltzmannBlowup.Torus.LossGapCoeff,
+    BoltzmannBlowup.Torus.LossInputs, BoltzmannBlowup.Torus.loss_inputs_exists,
+    BoltzmannBlowup.Torus.loss_sign_sum, BoltzmannBlowup.Torus.loss_holder_rate,
+    BoltzmannBlowup.Torus.loss_sobolev_rate, BoltzmannBlowup.Torus.slab_losses_of,
+    BoltzmannBlowup.Torus.slab_losses}
+  \leanok
+  \uses{lead:sign,lead:stencil,lead:holder,thr:inversion,thr:holder,
+    reg:smooth,reg:sign}
+  For small $\eps$, every open $U\ni0$ and $1/2<\alpha<1$, the norm
+  $\|f(t,\cdot,0)\|_{C^{2,\alpha}(U)}$ is finite for $t<1$, tends to
+  infinity as $t\uparrow1$ and is infinite at $t=1$. For every cutoff
+  $\chi$ and $4<s\le8$, $\|\chi f(t)\|_{L^2_vH^s_x}$ is finite for $t<1$
+  and tends to infinity as $t\uparrow1$; it is infinite at $t=1$ for every
+  $s>4$. The rates (4.10)
+  \[
+    \|f(t,\cdot,0)\|_{C^{2,\alpha}(U)}\gtrsim N^{2+\alpha}\mathrm{main}(N),
+    \qquad
+    \|\chi f(t)\|^2_{L^2_vH^s_x}\gtrsim\mathrm{main}(N)^2N^{s+1}
+  \]
+  hold for $N$ large and $1-t\le\delta(N)$.
+\end{theorem}
+
+\textbf{Lean proof (C4i).}
+A centred fourth difference of step $e_0/(8N)$ replaces the Littlewood--Paley
+multiplier $\psi(k/N)$ of the paper: its kernel is local, so no moment
+condition or Poisson summation is needed. The Sobolev rate is proved for
+$4<s\le5$ and extended to larger $s$ by monotonicity in $s$. The rates
+hold for $t<1$ once $1-t\lesssim N^{-5}$; in terms of $1-t$ they are
+weaker than with $N\asymp\tau^{-2/5}$ but give the limits and the infinite
+values at $t=1$. The theorem is \texttt{slab\_losses\_of} with its five
+inputs discharged by Theorem~\ref{reg:smooth}, Proposition~\ref{reg:sign},
+Lemma~\ref{thr:inversion}, Proposition~\ref{thr:holder} and
+Proposition~\ref{lead:sign}.
+
+\begin{proof}
+  \leanok
+  \uses{lead:sign,lead:stencil,lead:holder,thr:inversion,thr:holder,
+    reg:smooth,reg:sign}
+  Sum the sign (4.9) against the stencil multiplier
+  (Lemma~\ref{lead:stencil}): at every $|v|\le1$ the moving-frame fourth
+  difference of $f(t,\cdot,v)$ is at most $-c\eps^2\mathrm{main}(N)$ when
+  $1-t$ is small depending on $N$. At $v=0$ Lemma~\ref{lead:holder}
+  bounds it by $|h_N|^{2+\alpha}$ times the H\"older norm, giving the
+  H\"older rate. For $|v|$ small the difference does not see $\chi$, and
+  Cauchy--Schwarz against the symbol gives the Sobolev rate. Since
+  $N^{2+\alpha}\mathrm{main}(N)\to\infty$ for $\alpha>1/2$ and
+  $\mathrm{main}(N)^2N^{s+1}\to\infty$ for $s>4$, letting $t\uparrow1$
+  and then $N\to\infty$ gives the limits, and taking $t=1$ with $N$
+  arbitrary gives the infinite values. Finiteness for $t<1$ follows from
+  the $C^8$ regularity of Theorem~\ref{reg:smooth}.
+\end{proof}

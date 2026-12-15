@@ -1,0 +1,325 @@
+\section{Fourier variables, lines and planes}
+\label{four:section}
+
+This section follows \S\S 4.1--4.3. We give a quantitative estimate valid
+up to the terminal time $t=2$. Set $g=f/\eps$, $K_k=2\pi k$ for
+$k\in\Z^3$, and
+\[
+  \phi_k(t,\eta)=\iint e^{-i(K_k\cdot x+\eta\cdot v)}g(t,x,v)\dd x\dd v,
+  \qquad\zeta=\eta-\tau K_k,\qquad\eta^\pm=\frac{\eta\pm|\eta|\sigma}2 .
+\]
+Free transport shifts the velocity frequency, so the coefficients are
+followed in the moving frequency $\zeta$.
+
+\begin{definition}[Fourier variables and the sequences (4.2)]
+  \label{four:vars}
+  \lean{BoltzmannBlowup.Torus.Kf, BoltzmannBlowup.Torus.phi,
+    BoltzmannBlowup.Torus.phaseCoeff_eq_phi, BoltzmannBlowup.Torus.coef,
+    BoltzmannBlowup.Torus.psi, BoltzmannBlowup.Torus.scale,
+    BoltzmannBlowup.Torus.nk, BoltzmannBlowup.Torus.Lk, BoltzmannBlowup.Torus.Rk,
+    BoltzmannBlowup.Torus.bk, BoltzmannBlowup.Torus.ck, BoltzmannBlowup.Torus.dk,
+    BoltzmannBlowup.Torus.ek, BoltzmannBlowup.Torus.bk_eq_bB,
+    BoltzmannBlowup.Torus.supWeight}
+  \leanok
+  \uses{def:norms,def:datum}
+  Write $n_k=\langle k\rangle$, $L_k=L(n_k)$ and
+  \begin{align*}
+    R_k&=n_k^{3/2}L_k^{-1/16},& b_k&=B(n_k),& c_k&=b_k/R_k,\\
+    d_k&=c_k/n_k=n_k^{-11/2}L_k^{-67/80},&
+    e_k&=b_k/R_k^{3/2}=n_k^{-21/4}L_k^{-129/160}.
+  \end{align*}
+  Then $D(R_k)\asymp n_k$ at large frequencies.
+\end{definition}
+
+\begin{definition}[The four estimates (4.3)]
+  \label{four:bounds}
+  \lean{BoltzmannBlowup.Torus.MajorantBounds, BoltzmannBlowup.Torus.Dominates,
+    BoltzmannBlowup.Torus.FourierBounds, BoltzmannBlowup.Torus.SignedClass,
+    BoltzmannBlowup.Torus.SliceBound, BoltzmannBlowup.Torus.source,
+    BoltzmannBlowup.Torus.bobylevGain, BoltzmannBlowup.Torus.bobylevLoss,
+    BoltzmannBlowup.Torus.bobylevRhs, BoltzmannBlowup.Torus.bobylevMajorant,
+    BoltzmannBlowup.Torus.sourceMajorant}
+  \leanok
+  \uses{four:vars,it:signed}
+  For $\Phi_k(\zeta)=\sup_{0\leq t\leq2}|\phi_k(t,\zeta+\tau K_k)|$ the
+  four estimates with constant $M$ are
+  \[
+    \Phi_k\leq Mb_k\langle\zeta\rangle^{-6},\quad
+    \sup_\ell\int_\ell\Phi_k\dd\mathcal H^1\leq Mc_k,\quad
+    \|\Phi_k\|_1\leq Md_k,\quad\|\Phi_k\|_2\leq Me_k ,
+  \]
+  where $\ell$ ranges over all affine lines.
+\end{definition}
+
+\textbf{Lean form (C4a).}
+The estimates are stated for measurable majorants of the moving
+coefficients, which avoids the measurability of the supremum over $t$.
+
+\begin{proposition}[Bobylev's formula, (4.1)]
+  \label{four:bobylev}
+  \lean{BoltzmannBlowup.Torus.fourierBobylevV, BoltzmannBlowup.Torus.fourierBobylev_velocity,
+    BoltzmannBlowup.Torus.fourierBobylev_gain_lintegral,
+    BoltzmannBlowup.Torus.fourierBobylevQ, BoltzmannBlowup.Torus.fourierBobylevQ_lintegral_le,
+    BoltzmannBlowup.Torus.fourierBobylev_torus_hasSum,
+    BoltzmannBlowup.Torus.fourierBobylev_torus_bound,
+    BoltzmannBlowup.Torus.fourierBobylev_core, BoltzmannBlowup.Torus.fourierBobylev_core_coef,
+    BoltzmannBlowup.Torus.psi_source, BoltzmannBlowup.Torus.fourierBobylev_psi_source,
+    BoltzmannBlowup.Torus.source_class, BoltzmannBlowup.Torus.psi_signedMap,
+    BoltzmannBlowup.Torus.free_class}
+  \leanok
+  \uses{four:bounds,intro:constant,cons:shear}
+  At fixed $\zeta$, in integrated form,
+  \[
+    \frac{\dd}{\dd t}\phi_k(t,\zeta+\tau K_k)=\eps\sum_{p+j=k}\Bigl(
+    \int_{\mathbb S^2}\phi_p(t,\eta^+)\phi_j(t,\eta^-)\dd\bar\sigma
+    -\phi_p(t,\eta)\phi_j(t,0)\Bigr).
+  \]
+  This holds for the solution and for the scaled signed iterates.
+\end{proposition}
+
+\textbf{Lean form (C4b).}
+The identity is proved for one time slice whose velocity mass is square
+integrable on the cell, with
+$\iint|Q(h,h)|\leq2\int\rho_h^2$. No periodicity is needed there.
+
+\begin{proof}
+  \leanok
+  \uses{four:bounds,intro:constant,cons:shear}
+  Exchange relative directions in the gain and use the equality of the
+  spherical averages of $e^{-i|v-w|\eta\cdot\sigma/2}$ and
+  $e^{-i|\eta|(v-w)\cdot\sigma/2}$. In position use the product formula
+  for Fourier coefficients of $L^2(\T^3)$ functions. At $t\neq1$ the
+  velocity transforms are bounded in $x$ by $\rho_{|g|}$, and Parseval and
+  Cauchy--Schwarz justify the convolutions, with time majorant $CK^2$.
+  Shift the cell along the free line.
+\end{proof}
+
+\begin{proposition}[The free term, (4.4)]
+  \label{four:free}
+  \lean{BoltzmannBlowup.Torus.fourierFree_xCoeff_free,
+    BoltzmannBlowup.Torus.fourierFree_psi_free,
+    BoltzmannBlowup.Torus.fourierFree_fourier_decay,
+    BoltzmannBlowup.Torus.fourierFree_amp_deriv_le,
+    BoltzmannBlowup.Torus.fourierFree_ampMajor_le, BoltzmannBlowup.Torus.free_decay,
+    BoltzmannBlowup.Torus.free_fourierBounds}
+  \leanok
+  \uses{four:bounds,data:gauss}
+  The free solution $g^{\rm fr}=f^{\rm fr}/\eps$ satisfies
+  $|\phi_k^{\rm fr}(t,\zeta+\tau K_k)|\lesssim b_k\langle R_k\zeta\rangle^{-6}$,
+  and hence the four estimates (4.3).
+\end{proposition}
+
+\textbf{Lean form (C4c).}
+Only $N=6$ is proved and used.
+
+\begin{proof}
+  \leanok
+  \uses{four:bounds,data:gauss}
+  The moving coefficient does not depend on $t$: it is the velocity
+  Fourier transform of the amplitude $F_k$ of (2.1). Its size is at most
+  $\int|F_k|\lesssim b_k$. Each derivative of the amplitude costs
+  $O(V^{-1})$ after weakening the exponential, and the amplitude
+  concentrates at $V\gtrsim R_k$. Integrate by parts six times.
+\end{proof}
+
+\begin{lemma}[The convolution bound (4.5)]
+  \label{four:conv}
+  \lean{BoltzmannBlowup.Torus.fourierBobylev_peetre,
+    BoltzmannBlowup.Torus.fourierBobylev_sphere_le,
+    BoltzmannBlowup.Torus.fourierBobylev_line_w, BoltzmannBlowup.Torus.fourierBobylev_conv}
+  \leanok
+  \uses{four:vars}
+  We have
+  $\sum_{p+j=k}b_pb_j(n_k^{-1/2}+n_j^{-1/2})\lesssim b_k$. Moreover
+  $\langle a\rangle^{-6}\langle b\rangle^{-6}\leq64\langle a+b\rangle^{-6}
+  (\langle a\rangle^{-6}+\langle b\rangle^{-6})$, the spherical average of $\langle c+r\sigma\rangle^{-6}$ is at most
+  $(1+r^2)^{-1}$, and on every line
+  $\int(1+|R(b+ru)|^2)^{-1}\dd r\leq\pi/R$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{four:vars}
+  Split at $|j|=|k|/2,2|k|$, using $\sum_{|j|\leq R}b_j\lesssim L(R)^{1-q}$
+  and summing the tail directly. A sphere meets a ball of radius $r$ in
+  area at most $Cr^2$.
+\end{proof}
+
+\begin{proposition}[The weighted supremum, \S 4.2]
+  \label{four:sup}
+  \lean{BoltzmannBlowup.Torus.fourierBobylev_bilinear_sup,
+    BoltzmannBlowup.Torus.bilinear_sup, BoltzmannBlowup.Torus.bobylevRhs_enorm_le}
+  \leanok
+  \uses{four:conv,four:bobylev}
+  If both inputs satisfy the first bound of (4.3) with constant one, the
+  source integrated over a time interval of length $0<h\leq2$ is at most
+  $C\sqrt h\,b_k\langle\zeta\rangle^{-6}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{four:conv,four:bobylev}
+  In both products the two shifted frequencies add up to $\zeta$, so
+  multiplication by $\langle\zeta\rangle^6$ costs $Cb_pb_j$ times the sum
+  of the inverse sixth powers of the two input brackets. In the gain the
+  spherical average of these is $O(\langle\eta\rangle^{-2})$. In the loss
+  the sum is $\langle\zeta+\tau K_j\rangle^{-6}+\langle\tau K_j\rangle^{-6}$.
+  Their time integrals are at most $C\sqrt hn_k^{-1/2}$ and
+  $C\sqrt hn_j^{-1/2}$, by the length bound combined with the integral on
+  a line. Apply (4.5).
+\end{proof}
+
+\begin{lemma}[Sequence lemmas]
+  \label{four:seq}
+  \lean{BoltzmannBlowup.Torus.freqLines_dk_eq, BoltzmannBlowup.Torus.FreqLinesQM,
+    BoltzmannBlowup.Torus.freqLines_qm, BoltzmannBlowup.Torus.freqLines_ck_summable,
+    BoltzmannBlowup.Torus.freqLines_dk_summable,
+    BoltzmannBlowup.Torus.freqLines_ek_summable,
+    BoltzmannBlowup.Torus.freqLinesBeta_summable,
+    BoltzmannBlowup.Torus.freqLinesGamma_summable,
+    BoltzmannBlowup.Torus.freqLines_dk_le_ck, BoltzmannBlowup.Torus.freqLines_dk_le_ek,
+    BoltzmannBlowup.Torus.freqLines_conv}
+  \leanok
+  \uses{four:vars}
+  The sequences $c$, $d$, $e$, $b_kn_k^{-1/2}$ and $(b_kc_k)^{1/2}$ are
+  summable, and $d_k\leq c_k$, $d_k\leq e_k$. Convolution of $d$ with
+  $c,d,e$ is bounded by $Cc,Cd,Ce$ respectively.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{four:vars}
+  The sequences $n^{-\alpha}L^{-\beta}$ are quasi-monotone. Split each
+  convolution according to the larger frequency, where the factor at
+  that index is comparable to its value at $k$, and sum the other factor.
+\end{proof}
+
+\begin{lemma}[The time integral of the loss, (4.6)]
+  \label{four:time}
+  \lean{BoltzmannBlowup.Torus.freqLines_loss_time,
+    BoltzmannBlowup.Torus.freqLines_loss_line, BoltzmannBlowup.Torus.freqLines_loss_l1,
+    BoltzmannBlowup.Torus.freqLines_loss_l2}
+  \leanok
+  \uses{four:bounds,four:seq}
+  If the four estimates hold with constant one, then for $j\neq0$
+  \[
+    \int_0^2|\phi_j(t,0)|\dd t\lesssim c_j/n_j=d_j ,
+  \]
+  and the time integral of the absolute loss at fixed $\zeta$ satisfies
+  the last three bounds of (4.3).
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{four:bounds,four:seq}
+  The point $\eta=0$ corresponds to $\zeta=-\tau K_j$, which moves along
+  a line with speed $|K_j|$. Use the line bound, the supremum bound for
+  $j=0$ and the convolutions of Lemma~\ref{four:seq}.
+\end{proof}
+
+\begin{lemma}[The projection representation of the angular average]
+  \label{four:reflection}
+  \lean{BoltzmannBlowup.Torus.reflection_scattering_le,
+    BoltzmannBlowup.Torus.reflection_freqLines,
+    BoltzmannBlowup.Torus.freqLines_reflection_le}
+  \leanok
+  \uses{four:bobylev}
+  The angular average of Bobylev's gain is at most twice the average
+  over $\omega$ with $\eta^+=\Pi_\omega\eta=\eta-(\eta\cdot\omega)\omega$
+  and $\eta^-=P_\omega\eta=(\eta\cdot\omega)\omega$.
+\end{lemma}
+
+\textbf{Lean proof (C4d).}
+Only the inequality is proved, through a homogeneous extension of the
+reflection $\omega\mapsto e-2(e\cdot\omega)\omega$ with Jacobian of
+modulus at most four. An inequality suffices for the estimates.
+
+\begin{proof}
+  \leanok
+  \uses{four:bobylev}
+  The cosine of the scattering angle is $1-2(\widehat\eta\cdot\omega)^2$
+  and is uniform on $[-1,1]$ for the measure
+  $2|\widehat\eta\cdot\omega|\dd\bar\omega$. This density is at most two.
+\end{proof}
+
+\begin{proposition}[Lines and planes in frequency space, \S 4.3]
+  \label{four:lines}
+  \lean{BoltzmannBlowup.Torus.freqLinesG, BoltzmannBlowup.Torus.freqLinesH,
+    BoltzmannBlowup.Torus.freqLines_sweep, BoltzmannBlowup.Torus.freqLines_interp,
+    BoltzmannBlowup.Torus.freqLines_angular_inner,
+    BoltzmannBlowup.Torus.freqLines_angular_perp,
+    BoltzmannBlowup.Torus.freqLines_H_line, BoltzmannBlowup.Torus.freqLines_H_l1,
+    BoltzmannBlowup.Torus.freqLines_H_l2, BoltzmannBlowup.Torus.freqLines_main,
+    BoltzmannBlowup.Torus.bilinear_lines, BoltzmannBlowup.Torus.sourceMajorant_bounds}
+  \leanok
+  \uses{four:time,four:reflection,four:seq,four:sup}
+  If the inputs satisfy (4.3) with constant $M$, the time-integrated
+  source at fixed $\zeta$ satisfies the line, $L^1$ and $L^2$ bounds of
+  (4.3) with constant $CM^2$.
+\end{proposition}
+
+\textbf{Lean proof (C4d).}
+The volume estimate here interpolates with powers $1/4$ and $3/4$, which
+suffices for (4.3). The strict improvement of
+Lemma~\ref{four:volume} uses $1/5$ and $4/5$.
+
+\begin{proof}
+  \leanok
+  \uses{four:time,four:reflection,four:seq,four:sup}
+  For the gain assume $|p|\geq|j|$ by symmetry. On a line in $\zeta$ of
+  direction $u$ the first factor integrates to at most
+  $c_p/|\Pi_\omega u|$ and the second is bounded by
+  $b_j\langle\tau\Pi_\omega K_j\rangle^{-6}$. Integration in time and angle
+  costs $Cc_pb_jn_j^{-1/2}$, using H\"older with exponents $3/2,3$ for
+  $j\neq0$. For the volume write $\eta=y+r\omega$ with $y\perp\omega$; the
+  factors separate, the second integrates to at most $c_j$ in $r$, and
+  the first to at most $C\min(b_p,d_p/|K_p\cdot\omega|)$ in $(y,t)$, since
+  the planes $y-\tau K_p$ sweep the volume with Jacobian $|K_p\cdot\omega|$.
+  For $L^2$ the line norm of the second input is at most $(b_jc_j)^{1/2}$
+  and the first costs $Ce_p|K_p\cdot\omega|^{-1/2}$, integrable in angle.
+  Sum with Lemma~\ref{four:seq}.
+\end{proof}
+
+\begin{lemma}[The gain in volume with a strict improvement]
+  \label{four:volume}
+  \lean{BoltzmannBlowup.Torus.volGain_H_l1, BoltzmannBlowup.Torus.volGain_gain_volume,
+    BoltzmannBlowup.Torus.leadSignGainMaj, BoltzmannBlowup.Torus.leadSign_gain_volume}
+  \leanok
+  \uses{four:lines}
+  If the inputs satisfy (4.3) with constant $M$, the time and volume
+  integral of the gain is $O(M^2d_kn_k^{-3/10})$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{four:lines}
+  Take powers $1/5$ and $4/5$ of the two plane bounds. After angular
+  integration for $p\neq0$ this gives
+  $Cc_jb_p^{1/5}(d_p/|p|)^{4/5}\lesssim c_jd_pn_p^{-3/10}$, and
+  $n_p\gtrsim n_k$.
+\end{proof}
+
+\begin{theorem}[The four estimates for the solution]
+  \label{four:estimates}
+  \lean{BoltzmannBlowup.Torus.MajorantBounds.add, BoltzmannBlowup.Torus.SignedClass.scale,
+    BoltzmannBlowup.Torus.psi_tendsto, BoltzmannBlowup.Torus.fourierBounds_of_tendsto,
+    BoltzmannBlowup.Torus.slab_fourierBounds, BoltzmannBlowup.Torus.fourier_uniform}
+  \leanok
+  \uses{four:free,four:sup,four:lines,it:signed}
+  For small $\eps$ the solution $g=f/\eps$ satisfies (4.3) with a constant
+  independent of $\eps$, and $g-g^{\rm fr}$ satisfies them with an extra
+  factor $C\eps$. In particular the weighted supremum bound holds at time
+  two uniformly in small amplitudes.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{four:free,four:sup,four:lines,it:signed}
+  The estimates bound the integral of the absolute source at fixed
+  $\zeta$, hence the supremum over the upper limit of integration. The
+  maximum $M_n$ of the four normalised bounds on the scaled signed
+  iterates satisfies $M_{n+1}\leq C_0+C\eps M_n^2$, $M_0=0$, which closes
+  for one numerical choice of $\eps_0$. Convergence in the physical
+  weight implies uniform $L^1_{x,v}$ convergence since $\iint W$ is
+  uniformly bounded, even at the focus. Conclude by Fatou's lemma.
+\end{proof}

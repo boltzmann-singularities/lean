@@ -1,0 +1,307 @@
+\chapter{Introduction}
+
+This blueprint follows the manuscript
+\emph{Finite-time singularities for the Boltzmann equation in the periodic box: a kinetic focusing mechanism}
+at \href{https://github.com/lukasniebel/Boltzmann_blowup/blob/torus/manuscript/Boltzmann-singularity-periodic.tex}{\texttt{manuscript/Boltzmann-singularity-periodic.tex}} (SHA-256 \texttt{af699056705f}).
+GPT-6.3 Astra obtained the mathematical proofs.
+Parenthesised equation numbers and section numbers refer to that text.
+The first chapter follows the introduction of the manuscript and the
+second chapter follows Sections~2--5, one section of the blueprint for
+each part of the argument.
+The graph records dependencies between mathematical statements.
+A node can reference several Lean declarations, including estimates
+used inside its proof. Names in the namespace
+\texttt{BoltzmannBlowup.Torus} belong to the periodic development. The
+collision geometry comes from the whole-space library of the companion
+paper on focusing in $\R^3$.
+
+\section{The problem at hand}
+
+Particles starting at $x=-v$ modulo $\Z^3$ meet at the origin at time
+one under free transport. The datum below narrows the packets about
+$-v$ at large speeds. It keeps finite energy while
+$\int f_{\rm in}(-v,v)\dd v=\infty$. The loss then dominates the gain
+at zero velocity. In the whole space a Gaussian weight is preserved in
+a translated frame. On the torus the two inputs of a collision can come
+from different lattice translates, so they are counted on affine planes.
+
+\begin{definition}[Functions on $\T^3\times\R^3$]
+  \label{def:torus}
+  \lean{BoltzmannBlowup.Vel, BoltzmannBlowup.Gas,
+    BoltzmannBlowup.Torus.Lattice, BoltzmannBlowup.Torus.lat,
+    BoltzmannBlowup.Torus.Periodic, BoltzmannBlowup.Torus.cell,
+    BoltzmannBlowup.Torus.phase, BoltzmannBlowup.Torus.slice,
+    BoltzmannBlowup.BorelGas}
+  \leanok
+  Let $\T^3=\R^3/\Z^3$, of volume one. A function on
+  $\T^3\times\R^3$ is a function $g(x,v)$ on $\R^3\times\R^3$ with
+  $g(x+k,v)=g(x,v)$ for all $k\in\Z^3$. Integrals over $\T^3$ are
+  integrals over the unit cell $[0,1)^3$, and $\dd x\dd v$ denotes the
+  product of Lebesgue measure on the cell with Lebesgue measure in
+  velocity. A gas is a function $f(t,x,v)$ of time, position and
+  velocity.
+\end{definition}
+
+\textbf{Lean convention (A-Torus).}
+The mild equation is imposed on free lines in $\R^3\times\R^3$, which
+project to the characteristics of the torus.
+
+\begin{definition}[The equation with constant kernel, (1.1)]
+  \label{def:kernel}
+  \lean{BoltzmannBlowup.Kernel.constant, BoltzmannBlowup.Torus.κ,
+    BoltzmannBlowup.postV, BoltzmannBlowup.postW,
+    BoltzmannBlowup.scattering, BoltzmannBlowup.collisionMeasure,
+    BoltzmannBlowup.gainTerm, BoltzmannBlowup.gain, BoltzmannBlowup.loss,
+    BoltzmannBlowup.collisionRhs, BoltzmannBlowup.density,
+    BoltzmannBlowup.Torus.ρ}
+  \leanok
+  \uses{def:torus}
+  For $\sigma\in\mathbb S^2$ put $v'=(v+w+|v-w|\sigma)/2$ and
+  $w'=(v+w-|v-w|\sigma)/2$, and let $\dd\bar\sigma=\dd\sigma/(4\pi)$.
+  Omitting $t,x$, set
+  \[
+    Q^+(g,h)(v)=\int_{\R^3}\int_{\mathbb S^2}g(v')h(w')\,\dd\bar\sigma\dd w,
+    \qquad \rho_h=\int_{\R^3}h(w)\dd w .
+  \]
+  Equation (1.1) on $\T^3\times\R^3$ is
+  \[
+    (\partial_t+v\cdot\nabla_x)f=Q(f,f),\qquad Q(g,h)=Q^+(g,h)-g\rho_h .
+  \]
+\end{definition}
+
+\begin{lemma}[The constant kernel]
+  \label{intro:constant}
+  \lean{BoltzmannBlowup.Torus.kappa_rpow, BoltzmannBlowup.Torus.loss_kappa,
+    BoltzmannBlowup.Torus.gainTerm_kappa,
+    BoltzmannBlowup.Torus.uniqueness_kappa_weight,
+    BoltzmannBlowup.Torus.uniqueness_gain_lintegral,
+    BoltzmannBlowup.Torus.lintegral_collision_swap}
+  \leanok
+  \uses{def:kernel}
+  With the pseudo-Maxwellian kernel the whole-space collision operator
+  of the library carries no relative speed factor. Its loss frequency
+  is the density $\rho_f(t,x)$. For $h\geq0$ the velocity integral of
+  $Q^+(h,h)$ is $\rho_h^2$. The gain is unchanged when the two
+  outgoing velocities are exchanged.
+\end{lemma}
+
+\textbf{Lean convention (A-Kernel).}
+The angular measure is the probability measure of the whole-space library.
+The weights and the datum below are the whole-space profiles at $\gamma=0$,
+periodised over the lattice.
+
+\begin{proof}
+  \leanok
+  \uses{def:kernel}
+  The zeroth power of the relative speed is one. The loss is then the
+  velocity integral of the partner. Exchange incoming and outgoing
+  pairs, which preserves $\dd v\dd w\dd\bar\sigma$, and use that the
+  angular measure has mass one. The antipodal map $\sigma\mapsto-\sigma$
+  exchanges $v'$ and $w'$.
+\end{proof}
+
+\begin{definition}[The datum (1.2)]
+  \label{def:datum}
+  \lean{BoltzmannBlowup.bracket, BoltzmannBlowup.Torus.B,
+    BoltzmannBlowup.Torus.D, BoltzmannBlowup.Torus.A,
+    BoltzmannBlowup.Torus.datum, BoltzmannBlowup.Torus.free,
+    BoltzmannBlowup.Torus.sStar}
+  \leanok
+  \uses{def:torus,def:kernel}
+  Write $V=(1+|v|^2)^{1/2}$, $L(R)=\log(e+R)$, $q=9/10$, $\beta=1/24$ and
+  \[
+    B(R)=R^{-3}L(R)^{-q},\qquad D(R)=R^{2/3}L(R)^\beta,\qquad A(R)=1+D(R)^2 .
+  \]
+  For $\eps>0$ the datum (1.2) and its free transport are
+  \[
+    f_{\rm in}(x,v)=\eps B(V)\sum_{k\in\Z^3}e^{-A(V)|x+v-k|^2},
+    \qquad f^{\rm fr}(t,x,v)=f_{\rm in}(x-tv,v).
+  \]
+  The critical Sobolev index is $s_*=15/4$.
+\end{definition}
+
+\begin{definition}[Conservative mild solutions]
+  \label{def:mild}
+  \lean{BoltzmannBlowup.Torus.ConservesMoment, BoltzmannBlowup.Torus.Conserved,
+    BoltzmannBlowup.Torus.MildLine, BoltzmannBlowup.Torus.ConservativeMildOn}
+  \leanok
+  \uses{def:kernel,def:datum}
+  A nonnegative jointly Borel periodic gas $f$ is a conservative mild
+  solution on $[0,T]$ if the following holds. On almost every free line
+  $(y+tv,v)$ both velocity integrals exist at almost every time, the gain
+  and the loss are separately integrable on $[0,T]$, and for $0\leq t\leq T$
+  \[
+    f(t,y+tv,v)=f_{\rm in}(y,v)+\int_0^t Q(f,f)(s,y+sv,v)\dd s .
+  \]
+  Moreover the integrals of $f(t)$ against $1$, each $v_i$ and $|v|^2$
+  over $\T^3\times\R^3$ converge absolutely and equal their initial values
+  for every $t\in[0,T]$.
+\end{definition}
+
+\textbf{Lean convention (A-Mild).}
+The velocity integrals are asked for at almost every time only, since at
+$t=1$ the density of the solution is infinite at the lattice points.
+Absolute continuity follows from the integrated equation.
+
+\section{Main result}
+
+\begin{definition}[Fourier coefficients and norms]
+  \label{def:norms}
+  \lean{BoltzmannBlowup.Torus.xCoeff, BoltzmannBlowup.Torus.phaseCoeff,
+    BoltzmannBlowup.Torus.mixedSobolevSq, BoltzmannBlowup.Torus.phaseSobolevSq,
+    BoltzmannBlowup.Torus.holderNorm, BoltzmannBlowup.Torus.Cutoff}
+  \leanok
+  \uses{def:torus}
+  Fourier coefficients on $\T^3\times\R^3$ use the character
+  $e^{-2\pi i(k\cdot x+\eta\cdot v)}$. The squared norms are
+  \begin{align*}
+    \|g\|_{H^s}^2&=\sum_{k\in\Z^3}\int_{\R^3}
+       (1+4\pi^2(|k|^2+|\eta|^2))^s|\widehat g_k(\eta)|^2\dd\eta,\\
+    \|g\|_{L^2_vH^s_x}^2&=\sum_{k\in\Z^3}\int_{\R^3}
+       (1+4\pi^2|k|^2)^s|g_k(v)|^2\dd v ,
+  \end{align*}
+  with values in $[0,\infty]$. The norm $\|g\|_{C^{2,\alpha}(U)}$ is the
+  sum of the suprema over $U$ of $|g|$, $|Dg|$ and $|D^2g|$ and of the
+  $\alpha$-H\"older seminorm of $D^2g$ on $U$. A cutoff is a smooth
+  function $\chi(x,v)$, periodic in $x$, vanishing for large $|v|$ and
+  equal to one near $(0,0)$.
+\end{definition}
+
+\textbf{Lean convention (A-Fourier).}
+The norms are equivalent to the usual ones and finiteness is literal.
+In \S 4 the coefficient $\phi_k(\eta)$ has no factor $2\pi$ in the
+velocity frequency.
+
+\begin{theorem}[Theorem 1]
+  \label{thm:main}
+  \lean{BoltzmannBlowup.Torus.DatumProperties, BoltzmannBlowup.Torus.Solution,
+    BoltzmannBlowup.Torus.TorusTheorem, BoltzmannBlowup.Torus.torusTheorem}
+  \leanok
+  \uses{def:datum,def:mild,def:norms}
+  There are $\eps_0>0$, a constant $C$ and for every $T<\infty$ a
+  constant $C_T$, none of them depending on $\eps$, such that for every
+  $0<\eps\leq\eps_0$ the following holds. The positive, periodic, real
+  analytic datum (1.2) has finite energy, lies in $H^{s_*}$ and gives a
+  global strictly positive conservative mild solution $f$, which
+  satisfies the integrated equation on every characteristic for all
+  times. It is unique up to equality almost everywhere among
+  nonnegative conservative mild solutions on every $[0,T]$. It is
+  continuous, has finite absolute entropy and belongs to
+  $C([0,\infty),L^1(V^2\dd x\dd v))$. For each $T<\infty$
+  \[
+    \sup_{0\leq t\leq T,\,x}f(t,x,v)\leq C_T\eps B(V),\qquad
+    \int_0^T\|\rho_f(t)\|_\infty\dd t<\infty,
+  \]
+  and $\sup f\leq C\eps$. Moreover $f\in C^1([0,1)\times\T^3\times\R^3)$,
+  all $(x,v)$ derivatives through order eight are continuous for
+  $0\leq t<1$, both collision integrals converge absolutely at every
+  point there, the equation holds pointwise there along every
+  characteristic, and $f\in C([0,2],H^{s_*})$. At the origin (1.3) holds,
+  \[
+    \lim_{t\uparrow1}\rho_f(t,0)=+\infty,\qquad
+    \lim_{t\uparrow1}\partial_tf(t,0,0)=-\infty .
+  \]
+  For every neighbourhood $U$ of $0$ and every cutoff $\chi$,
+  \begin{align*}
+    &\lim_{t\uparrow1}\|f(t,\cdot,0)\|_{C^{2,\alpha}(U)}=\infty
+      &&(1/2<\alpha<1),\\
+    &\lim_{t\uparrow1}\|\chi f(t)\|_{L^2_vH^s_x}=\infty &&(4<s\leq8).
+  \end{align*}
+  Both norms are finite at earlier times and infinite at $t=1$, the
+  latter for every $s>4$. Finally, for $0\leq t\leq2$ and every $v$ the
+  slice $f(t,\cdot,v)$ is $C^2$ on $\T^3$ with
+  $\|f(t,\cdot,v)\|_{C^{2,1/2}(\T^3)}\leq C\eps$, and
+  $\chi f\in C([0,2],H^4)$.
+\end{theorem}
+
+\textbf{Lean form (B1, B-Solution, B-Unique, B-Regular, B-Endpoint).}
+The threshold is asserted to exist; that it is computable from the
+proof is not formalised (D-Threshold). The constant $C$ and the function
+$T\mapsto C_T$ are chosen before $\eps$, and one constant $C$ serves
+both the supremum bound and the $C^{2,1/2}$ bound. The two collision
+integrals before time one are the integrability of the gain integrand
+against the collision measure and of $f(t,x,\cdot)$, which gives the
+loss. The bound on $\|\rho_f(t)\|_\infty$
+is imposed off the null set $\{t=1\}$, where the density is infinite
+at the lattice points. Competitors are jointly Borel, periodic and
+nonnegative on the slab.
+
+\begin{proof}
+  \leanok
+  \uses{data:sobolev,it:fixed,it:equation,cons:laws,cons:entropy,cons:unique,
+    reg:smooth,reg:sign,four:estimates,thr:endpoints,lead:rate,glob:continuation}
+  Proposition~\ref{data:sobolev} gives the properties of the datum.
+  On $[0,2]$ take the positive fixed point of
+  Proposition~\ref{it:fixed}; Proposition~\ref{cons:laws} gives the
+  collision integrals before time one. Section~\ref{reg:section} gives the
+  regularity before focusing and (1.3). Theorem~\ref{four:estimates}
+  supplies the Fourier bounds, from which Theorems~\ref{thr:endpoints}
+  and~\ref{lead:rate} give the endpoint bounds and the losses (1.4),
+  (1.5). The Fourier bound at time two starts the global continuation of
+  Theorem~\ref{glob:continuation}, which carries the integrated equation,
+  conservation, entropy, the weighted bounds and the density bound to all
+  times. All constants are chosen before $\eps$. Uniqueness
+  follows from Theorem~\ref{cons:unique} on every slab.
+\end{proof}
+
+\begin{corollary}[The standalone statement]
+  \label{intro:challenge}
+  \lean{BoltzmannBlowupTorusChallenge.latticePoint,
+    BoltzmannBlowupTorusChallenge.Periodic, BoltzmannBlowupTorusChallenge.cell,
+    BoltzmannBlowupTorusChallenge.torusMeasure, BoltzmannBlowupTorusChallenge.V,
+    BoltzmannBlowupTorusChallenge.B, BoltzmannBlowupTorusChallenge.D,
+    BoltzmannBlowupTorusChallenge.A, BoltzmannBlowupTorusChallenge.initialDatum,
+    BoltzmannBlowupTorusChallenge.scatteringMeasure,
+    BoltzmannBlowupTorusChallenge.gainFactor, BoltzmannBlowupTorusChallenge.gainAt,
+    BoltzmannBlowupTorusChallenge.sliceDensity,
+    BoltzmannBlowupTorusChallenge.collisionAt,
+    BoltzmannBlowupTorusChallenge.FiniteCollision,
+    BoltzmannBlowupTorusChallenge.Conserves, BoltzmannBlowupTorusChallenge.MildLine,
+    BoltzmannBlowupTorusChallenge.ConservativeMild,
+    BoltzmannBlowupTorusChallenge.xCoeff, BoltzmannBlowupTorusChallenge.phaseCoeff,
+    BoltzmannBlowupTorusChallenge.mixedSobolevSq,
+    BoltzmannBlowupTorusChallenge.phaseSobolevSq,
+    BoltzmannBlowupTorusChallenge.holderNorm, BoltzmannBlowupTorusChallenge.Cutoff,
+    BoltzmannBlowup.torusChallenge_B, BoltzmannBlowup.torusChallenge_D,
+    BoltzmannBlowup.torusChallenge_initialDatum_eq,
+    BoltzmannBlowup.torusChallenge_mildLine_iff,
+    BoltzmannBlowup.torusChallenge_finiteCollision,
+    BoltzmannBlowup.torusChallenge_conservativeMild_iff,
+    BoltzmannBlowup.torusChallenge_cutoff_iff,
+    BoltzmannBlowup.torus_challenge_statement,
+    BoltzmannBlowup.torusChallenge_exists_cutoff,
+    BoltzmannBlowup.torusChallenge_solution_conservativeMild,
+    BoltzmannBlowup.torusChallenge_initialDatum_pos}
+  \leanok
+  \uses{thm:main}
+  Theorem~1 holds with the definitions of \texttt{Challenge.lean}, which
+  use only Mathlib, with the same clauses and with $\eps_0$, $C$ and
+  $T\mapsto C_T$ chosen before $\eps$. The class of cutoffs is nonempty, the solution is
+  itself a competitor in the uniqueness clause, and the lattice sum
+  defining the datum converges.
+\end{corollary}
+
+\textbf{Lean form (B-Challenge).}
+The file \texttt{Solution.lean} proves the proposition
+\texttt{BoltzmannBlowupTorusChallenge.periodic\_focusing} of
+\texttt{Challenge.lean} by applying the library theorem
+\texttt{torus\_challenge\_statement}. The integrated equation on every
+characteristic is stated with \texttt{MildLine} and the collision
+integrals before time one with \texttt{FiniteCollision}.
+
+\begin{proof}
+  \leanok
+  \uses{thm:main}
+  The profiles, the datum and the collision operator of the standalone
+  file agree with those of the library after evaluating the constant
+  kernel. The two presentations of the mild equation and of the
+  conservation laws agree on every compact time interval for an
+  arbitrary density. Apply Theorem~\ref{thm:main}. A smooth bump in
+  velocity is a cutoff.
+\end{proof}
+
+The remarks after Theorem~1 concern the integrability of
+$\sup_xf_{\rm in}$, the global converse for $s>s_*$, hard potentials
+and the regularity before focusing in a companion note. They lie
+outside Theorem~1 and are not formalised. The same holds for the
+comparison with earlier work in \S 1.3.

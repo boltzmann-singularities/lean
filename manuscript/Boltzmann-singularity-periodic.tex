@@ -1,0 +1,1057 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[british]{babel}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=ForestGreen,citecolor=ForestGreen,
+ urlcolor=MidnightBlue,pdfstartview=Fit]{hyperref}
+\hypersetup{pdftitle={Finite-time singularities for the Boltzmann equation in the periodic box: a kinetic focusing mechanism}}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\la}{\lesssim}
+\newcommand{\ga}{\gtrsim}
+\newcommand{\p}{\partial}
+\newcommand{\var}{\varepsilon}
+\newcommand{\fin}{f_{in}}
+\newcommand{\fr}{f^{\mathrm{fr}}}
+\newcommand{\Qp}{Q^+}
+\newcommand{\db}{\dd\bar\sigma}
+\newcommand{\Dx}{\nabla_x}
+\newcommand{\fa}{\forall\,}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\M}{\mathcal M}
+\newcommand{\smax}{s_*}
+
+\title[Kinetic focusing in the periodic box]{Finite-time singularities for the Boltzmann equation\\
+in the periodic box: a kinetic focusing mechanism}
+\date{14 December 2026}
+\begin{document}
+\begin{abstract}
+We construct a strictly positive real analytic datum of finite energy
+on the three-dimensional torus for which the solution of the Boltzmann
+equation with constant (pseudo-Maxwellian) collision kernel loses
+classical regularity in finite time. The density tends to infinity at the origin
+and the time derivative of the distribution tends to minus infinity
+there at zero velocity. The solution stays bounded and has a unique
+global conservative mild continuation. We quantify the loss of spatial
+regularity at bounded velocities. The uniform velocity tail is algebraic.
+\par The proof was found by GPT-6.3 Astra. It is formalized  \href{https://github.com/boltzmann-singularities/lean}{here}.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\subsection{The problem at hand}
+We consider the Boltzmann equation with constant collision kernel
+(pseudo-Maxwellian molecules) on $\T^3\times\R^3$, where
+$\T^3:=\R^3/\Z^3$ has volume one,
+\begin{equation}\label{eq:boltz}
+ (\p_t+v\cdot\Dx)f=Q(f,f),\qquad
+ Q(g,h):=\Qp(g,h)-g\rho_h,\qquad \rho_h:=\int_{\R^3}h(w)\dd w ,
+\end{equation}
+where, omitting $t,x$, we set
+\begin{equation*}
+ \Qp(g,h)(v):=\int_{\R^3}\int_{\mathbb S^2}g(v')h(w')\db\dd w,
+ \qquad v',w':=\frac{v+w\pm|v-w|\sigma}{2},\qquad
+ \dd\bar\sigma:=\frac{\dd\sigma}{4\pi}.
+\end{equation*}
+Particles starting at $x=-v$ modulo $\Z^3$ meet at the origin at
+time one under free transport. Following~\cite{focus}, we narrow the
+packets about $-v$ at large speeds to keep finite energy and
+$\int\fin(-v,v)\dd v=\infty$. The loss then dominates the gain at
+zero velocity. In the whole space conservation of energy in a
+translated frame preserves a Gaussian weight. Here the two inputs
+can come from different lattice translates. We count them on affine
+planes. To continue globally we estimate the non-zero spatial modes
+along free characteristics in Fourier variables and use entropy to
+control the spatial average.
+
+Write $V:=\br v:=(1+|v|^2)^{1/2}$ and set
+\begin{align*}
+ L(R)&:=\log(e+R),\qquad q:=9/10,\qquad \beta:=1/24,\\
+ B(R)&:=R^{-3}L(R)^{-q},\qquad D(R):=R^{2/3}L(R)^\beta,\qquad
+ A(R):=1+D(R)^2.
+\end{align*}
+For a single parameter $\var>0$ take
+\begin{equation}\label{eq:data}
+ \fin(x,v):=\var B(V)\sum_{k\in\Z^3} e^{-A(V)|x+v-k|^2}.
+\end{equation}
+A mild solution is absolutely continuous on compact time intervals
+along almost all free characteristics, with gain and loss separately
+integrable there, and satisfies the integrated equation. We call it
+conservative if it preserves total mass, momentum and kinetic energy.
+
+\subsection{Main result}
+Denote by $H^s$ the inhomogeneous Sobolev space in $(x,v)$ and set
+$\smax:=15/4$. Here and below $\la$ denotes an inequality up to a numerical
+constant unless a dependence is indicated.
+\begin{theorem}\label{theo:main}
+There exists $\var_0>0$, computable from the proof, such that for
+any fixed $0<\var\le\var_0$ the positive real analytic datum
+\eqref{eq:data} belongs to $H^{\smax}$ and gives a global strictly
+positive conservative mild solution of~\eqref{eq:boltz}. It is
+unique up to equality almost everywhere among non-negative
+conservative mild solutions. It is continuous, has finite absolute
+entropy and belongs to $C([0,\infty),L^1(V^2\dd x\dd v))$. Moreover
+\begin{align*}
+ &\fa T<\infty,\quad \sup_{0\le t\le T,\,x} f(t,x,v)
+       \le C_T\var B(V),\qquad
+       \int_0^T\n{\rho_f(t)}_\infty\dd t<\infty,\\
+ & f\in C^1([0,1)\times\T^3\times\R^3),\qquad f\in C([0,2],H^{\smax}),\qquad
+ \sup_{t,x,v} f\le C\var.
+\end{align*}
+All derivatives in $(x,v)$ through order eight are continuous
+for $0\le t<1$. The equation holds pointwise there and in
+integrated form along every characteristic for all times.
+At the origin
+\begin{equation}\label{eq:sing}
+ \lim_{t\uparrow1}\rho_f(t,0)=+\infty,\qquad
+ \lim_{t\uparrow1}\p_t f(t,0,0)=-\infty .
+\end{equation}
+For any neighbourhood $U$ of $0$ in $\T^3$ and any smooth compactly
+supported $\chi(x,v)$ equal to one near $(0,0)$,
+\begin{align}
+ &\fa\,1/2<\alpha<1,\qquad
+   \lim_{t\uparrow1}\n{f(t,\cdot,0)}_{C^{2,\alpha}(U)}=\infty,
+       \label{eq:holder}\\
+ &\fa\,4<s\le8,\qquad
+   \lim_{t\uparrow1}\n{\chi f(t)}_{L^2_v H_x^s}=\infty .
+       \label{eq:sob}
+\end{align}
+Both norms are finite at each earlier time. The endpoint bounds
+are uniform, i.e.
+\begin{equation*}
+ \sup_{0\le t\le2}\sup_v\n{f(t,\cdot,v)}_{C^{2,1/2}(\T^3)}
+       \la\var,\qquad \chi f\in C([0,2],H^4).
+\end{equation*}
+At time one the local norms in~\eqref{eq:holder} and~\eqref{eq:sob}
+are infinite, the latter for all $s>4$.
+\end{theorem}
+
+\begin{remark}
+The supremum over $x$ of~\eqref{eq:data} is comparable to
+$\var B(V)$, hence is not integrable in $v$.
+For $s>\smax$ even $\n{f(t)}_{L^2_vH_x^s}$ is infinite for
+each $0\le t\le 2$. Localisation in velocity matters in~\eqref{eq:sob}.
+Sections~\ref{sec:core} and~\ref{sec:reg} suffice for the construction
+through time one and for~\eqref{eq:sing}.
+Here $V^3f$ stays bounded on finite time intervals but
+$V^{3+\eta}\fin$ is unbounded for every $\eta>0$. Compare the
+propagation of higher velocity weights in~\cite[Theorem~1.1]{GHS}.
+The question for rapidly decreasing data remains open.
+For hard potentials the contribution of a fixed mass at bounded
+speeds to the collision frequency grows at high speeds. The
+attenuation would then have no uniform positive lower bound.
+\end{remark}
+
+\begin{remark}[Regularity before focusing]
+The companion note~\cite{res} proves that $f$ is jointly $C^3$ in
+$(t,x,v)$ for $0\le t<1$ and locally $C^{11,1/2}\cap H^{13}$
+in $(x,v)$, uniformly up to any $T<1$. The same spatial bounds
+hold uniformly on bounded velocity sets. For $0<t<1$ and $|v|\le1$,
+$f(t,\cdot,v)$ belongs neither to $C^{11,\alpha}$, $1/2<\alpha<1$,
+nor to $H^s$, $s>13$, in any
+neighbourhood of $x=-(1-t)v$. The same spatial thresholds hold for
+$\p_t f(0,\cdot,v)$ at $x=-v$. Thus~\eqref{eq:sob} holds from
+finite values for $4<s\le13$, also in the full local $H^s$ norm.
+Orthogonal pairs of spatial frequencies in the first gain cause
+this immediate loss of regularity.
+\end{remark}
+
+\subsection{Previous results}
+The compression in~\cite[formula~(11)]{Nik}, see also~\cite{Nik2,Cerc},
+gives the local Maxwellian $e^{-|x+(1-t)v|^2}$ on $\R^3$ for $t<1$.
+Its mass is infinite and $Q=0$ although the density blows up everywhere.
+For density blow-up by Euler implosion on a Maxwellian background
+for $\sqrt3<\gamma\le2$ see~\cite{JSWZZ} and, for Landau,~\cite{BCGJVY}.
+The attenuation of slow particles by fast ones occurs in the
+ill-posedness construction of~\cite[Figure~1]{CH}, see
+also~\cite{CSZs,CGSZ}. Here one analytic datum loses regularity.
+For propagation of initial singularities see~\cite{BD,DLY}.
+
+For global renormalised solutions see~\cite{DL} and for perturbations
+of equilibrium see~\cite{Uk,DHWW,Cao}. Through the focus our solution
+stays in weighted Sobolev spaces covered by the periodic local theory
+of~\cite[Theorem~1.2 and Remark~1.3]{BSTW} and the uniqueness
+result of~\cite[Theorem~1.1]{CSZu}. We have $V^r f\in C([0,2],L_v^2H_x^s)$
+for $s,r\ge0$, $s+3r/2\le15/4$, for instance $(s,r)=(13/10,8/5)$.
+Indeed for $u=f(t)-f(t')$ we have
+$\|V^{5/2}u\|_2^2\le\|V^3u\|_\infty\|V^2u\|_1$.
+Apply H\"older in $(k,v)$ to interpolate with continuity in $H^{15/4}_xL^2_v$.
+
+\section{Construction through the focusing time}\label{sec:core}
+\subsection{The initial datum}
+The series in~\eqref{eq:data} converges normally in a complex
+neighbourhood of any real point. Indeed one can choose local
+branches with $\Re A(V)>0$, using the bilinear square. Unfolding
+in $x$ gives $\var\pi^{3/2}B(V)A(V)^{-3/2}$. The energy is finite
+since $q+3\beta=41/40>1$.
+
+In $Y:=x+v$ the Fourier coefficients in $Y$ are
+\begin{equation}\label{eq:gauss}
+ \var\pi^{3/2}B(V) A(V)^{-3/2} e^{-\pi^2|k|^2/A(V)} .
+\end{equation}
+For $s\ge0$ their squared $\ell^2_s$ norm is comparable to
+$\var^2 B(V)^2 D(V)^{2s-3}$ by summing on $|k|\sim D(V)$
+and using Gaussian decay above this scale. At $s=\smax$ the radial
+integrand behaves like $r^{-1}(\log r)^{-129/80}$. Larger $s$ give
+divergence. At fixed $Y$, velocity derivatives of any order cost
+only a polynomial in $D(V)|Y-k|$ in the $k$-th Gaussian in physical
+space, absorbed by halving its exponent. They belong to $L^2$.
+Plancherel's identity and the bounded linear shear on Fourier
+variables give the assertion on $H^{\smax}$.
+
+\subsection{Counting translates}
+For $0\le t\le2$ write $\tau:=1-t$, $a:=|\tau|$ and set
+\begin{equation}\label{eq:weights}
+ H:=B(V)\sum_{k\in\Z^3}e^{-D(V)^2|x+\tau v-k|^2/4},
+ \quad P:=V^{-3-\delta},\quad W:=H+P,\quad
+ \delta:=1/6,\quad K:=a^{-1/3}.
+\end{equation}
+Both $H$ and the radial weight $P(V)$ are transported. Estimates involving $K$ are
+understood away from $t=1$. Denote by $\Sigma_R$ the shell
+$R\le\br u<2R$ for $R\ge1$ dyadic and put $D_R:=D(R)$.
+For any affine $d$-plane $\Pi$, $d=2,3$, and ball $B_r$ of radius $r$,
+\begin{equation}\label{eq:count}
+ \int_{\Pi\cap B_r\cap\Sigma_R} H(t,x,u)\dd\HH^d(u)
+ \la B(R)\min\left\{r^d,\frac{(1+ar)^d}{(aD_R)^d}\right\}.
+\end{equation}
+The Gaussian sum is bounded. For the second estimate cover the
+image under $u\mapsto x+\tau u$ by $O((1+ar)^d)$ unit balls in
+its plane. In each ball the boundedly many centres within distance
+two of its centre cost $O(D_R^{-d})$ by projection onto the plane.
+The centres at distances in $[n,n+1)$, $n\ge2$, cost at most
+$C(n+1)^2 e^{-cD_R^2 n^2}$ in total by ambient lattice counting.
+The bound is independent of the orientation and offset.
+
+With $r=2R$, the fraction of volume in~\eqref{eq:count} is at most
+$C[D_R^{-d}+\min(1,(aRD_R)^{-d})]$. The minimum is bounded by
+$K R^{-5/9}$. We deduce
+\begin{equation}\label{eq:plane}
+ \int_{\Pi\cap\Sigma_R} W\dd\HH^d\la K R^{d-3-\delta},
+ \qquad \rho_W\la K,\qquad
+ \int_{\R^3}\frac{W(t,x,v+z)}{|z|^2}\dd z\la K V^{-2}.
+\end{equation}
+For the last bound use the density on $|z|\ge V/2$ and
+$W(v+z)\la V^{-3}$ inside.
+
+\subsection{The gain term}
+We use Carleman's representation~\cite{Carl}, see
+also~\cite[Appendix~C]{GPV} and~\cite[Lemma~6]{AC}. The law of $u=v'$ for fixed $v\ne w$ is
+$\delta_0((u-v)\cdot(u-w))\dd u/(\pi|v-w|)$, since the sphere
+has area $\pi|v-w|^2$ and the defining function has gradient of
+length $|v-w|$ there. Set $u=v+z$, $w=u+y$. Coarea in $y$ gives
+\begin{equation}\label{eq:carl}
+ \Qp(g,h)(v)=\frac1\pi\int_{\R^3}\frac{g(v+z)}{|z|}
+ \int_{z^\perp}\frac{h(v+y)}{\sqrt{|z|^2+|y|^2}}\dd\HH^2(y)\dd z.
+\end{equation}
+For identical inputs restrict to $|v+y|\ge|v+z|$ and double
+by symmetry, the tie having zero plane area for $z\ne0$.
+Then $\br{v+y}\ge V/\sqrt2$ by energy conservation. Bound the
+square root below by $|z|$, sum~\eqref{eq:plane} for $d=2$
+over $R\ga V$ and apply its last estimate. This gives
+\begin{equation}\label{eq:gain}
+ \Qp(W,W)(v)\la K^2 P(V),\qquad \int_0^2 K^2\dd t=6 .
+\end{equation}
+For $|v|\le A_0$ and $|w-v|>M>4(A_0+1)$ the faster bracket
+is $\ga M$. The corresponding tail is $O(K^2 M^{-1-\delta})$.
+On compact time intervals avoiding one this and the density tail
+$O(K M^{-\delta})$ give continuity for continuous inputs bounded
+by $W$, by truncation at fixed relative velocity.
+
+\subsection{Positive iteration}
+For transported weights see~\cite{IS,T}. We use the positive
+iteration of~\cite[Section~5.2]{DHWW}, see also~\cite{KS}. Along the characteristic through $(t,x,v)$ set
+\begin{equation*}
+ X_u:=x-(t-u)v,\qquad \fr:=\fin(X_0,v),\qquad
+ E_h(s,t):=\exp\left(-\int_s^t\rho_h(u,X_u)\dd u\right).
+\end{equation*}
+On non-negative Borel functions with $\sup(h/W)\le 2\var$ define
+\begin{equation}\label{eq:map}
+ \M h:=E_h(0,t)\fr+
+     \int_0^t E_h(u,t)\Qp(h,h)(u,X_u,v)\dd u .
+\end{equation}
+We omit $u=1$ in all time integrals. Since $\fr\le\var H$,
+the second term is at most $C\var^2P$ by~\eqref{eq:gain}.
+Moreover $|E_h-E_g|\le C\sup(|h-g|/W)$ and the set is complete for the
+pointwise weighted supremum norm. Bilinearity gives a contraction constant
+$C(\var+\var^2)$. Iteration from zero yields a fixed point with
+\begin{equation}\label{eq:sandwich}
+ e^{-C\var}\fr\le f\le\fr+C\var^2P .
+\end{equation}
+The iterates are continuous by truncation and removal of a small
+time interval about one, whose cost tends uniformly to zero by
+\eqref{eq:plane} and~\eqref{eq:gain}. The convergence is uniform.
+Variation of constants gives the integrated equation on every
+characteristic. The same estimates give a contraction on the signed
+ball for the iteration
+\begin{equation}\label{eq:signed}
+ g^0:=0,\qquad g^{n+1}:=\fr+\int_0^t Q(g^n,g^n)(u,X_u,v)\dd u .
+\end{equation}
+It converges to the same solution.
+
+\subsection{Conservation and uniqueness}
+The majorant $P$ has infinite energy. Instead, for the positive
+iterates $f^n$ of~\eqref{eq:map} take
+$A_n:=\iint V^2\sup_{0\le t\le2}f^n(t,x+tv,v)\dd x\dd v$.
+Exchange the incoming and outgoing relative directions at fixed
+centre and relative speed, then symmetrise. This gives
+$\int V^2\Qp(h,h)\dd v=\rho_h\int V^2h\dd v$
+for non-negative $h$. Dropping the damping and using Tonelli's
+theorem we get
+\begin{equation*}
+ A_{n+1}\le\iint V^2\fin\dd x\dd v+
+        \int_0^2\iint V^2 f^n\rho_{f^n}\dd x\dd v\dd t
+ \le A_1+C\var A_n .
+\end{equation*}
+The suprema are measurable by continuity. Fatou's lemma gives
+the same finiteness for $f$. Hence both collision terms are
+integrable against $V^2$ in time and phase space. Integration of
+the equation gives conservation also at time one by the collision
+identities for $1,v,|v|^2$. Dominated convergence along characteristics
+and strong continuity of translations give the stated weighted
+$L^1$ continuity.
+
+For later use note that the nearest lattice point gives
+$|\log f|\le C_\var V^2$ by~\eqref{eq:sandwich}. The entropy is
+absolutely convergent. The chain rule along characteristics gives
+that $\iint f\log f$ is non-increasing, since symmetrisation gives
+the negative of the integral of
+$(f'f_*'-ff_*)\log(f'f_*'/ff_*)/4$ with $f_*:=f(t,x,w)$.
+The preceding integrability and the collision change of variables
+justify this computation through the focus.
+
+Following Lu~\cite{Lu}, see also~\cite[Lemma~2.1]{HJKLP}, let $g$ be a non-negative conservative
+mild solution and set $k:=\min(f,g)$, $a_\pm:=(\pm(f-g))_+$.
+Expanding on $f>g$ along characteristics gives almost everywhere
+\begin{equation*}
+ (\p_t+v\cdot\Dx)a_+\le
+ 2\Qp(k,a_+)+\Qp(a_+,a_+)-a_+\rho_f+k\rho_{a_-}.
+\end{equation*}
+The right hand side is non-negative elsewhere. All its terms are
+integrable since $k,a_+\le f$ and $g$ has the same mass.
+The gain has velocity integral equal to the product of the masses
+at each $x$. Integrating and using $\n{a_-}_1=\n{a_+}_1$ yields
+\begin{equation*}
+ \n{a_+(t)}_1\le2\int_0^t\n{\rho_f(u)}_\infty\n{a_+(u)}_1\dd u .
+\end{equation*}
+Gronwall's lemma gives uniqueness on any interval of construction.
+
+\section{Regularity before focusing}\label{sec:reg}
+\subsection{Derivatives in the moving frame}
+Fix $0<S<1$. Constants in this section can depend on $S$
+and on the differentiation order. We use
+\begin{equation*}
+ Z:=\nabla_v-\tau\Dx,\qquad
+ P_*:=V^{-13/3},\qquad W_*:=H+P_* .
+\end{equation*}
+Taking $a\ge1-S$ in~\eqref{eq:count} gives a volume fraction
+$O_S(D_R^{-d})$. Hence~\eqref{eq:plane} holds for $W_*$ with
+$\delta$ replaced by $4/3$ and $K$ by $C_S$. In particular
+$\Qp(W_*,W_*)\la_S P_*$. In the gain of~\eqref{eq:signed}
+bound the faster input by $M_n W_*$ with
+$M_n(t):=\sup_{x,v}(|g^n|/W_*)$, the slower by $2\var W$.
+The improved plane estimate and the original potential estimate
+give $C_S\var M_n P_*$. The loss is bounded by $C_S\var M_n W_*$.
+Since $W_*$ is transported,
+$M_{n+1}(t)\le\var+C_S\var\int_0^t M_n(u)\dd u$,
+which bounds the sequence independently of $n$.
+
+Both $Z$ and $\Dx$ commute with free transport. The field $Z$
+differentiates in $v$ at fixed $x+\tau v$. It acts by the product
+rule on $Q$ by writing $w=v+g$ and holding $g$ fixed, see
+\cite{Chat} and~\cite[Section~3.1.1]{BCD}. In particular
+\begin{equation}\label{eq:density}
+ (-\tau)^{|\lambda|}\p_x^\lambda\rho_h=\int Z^\lambda h\dd v .
+\end{equation}
+This identity follows also by translating $(x,v)$ by $(-\tau b,b)$
+before differentiating in $b$. For $|b|\le1$ the tails are uniform
+by changing variables to $v+b$. The datum differentiated in this
+frame costs $C_\lambda\var H$ under transport. For any number
+of pure $Z$ derivatives the estimates with $W_*$ therefore persist
+by induction. Indeed truncation in $|g|$ gives locally uniform
+convergence of all the differentiated integrals by the same tail
+bounds as in Section~\ref{sec:core}. At each order the highest
+derivative enters linearly, giving the integral inequality below.
+In particular the density is smooth in space before time one.
+
+\subsection{Differentiating the distant part of the gain}
+Here the distinction between the two inputs matters. For $k\le8$ set
+\begin{equation*}
+ N_k(h):=\max_{|\alpha|+|\lambda|\le k}
+ \sup_{x,v}\frac{|\p_x^\alpha Z^\lambda h|}{D(V)^{|\alpha|} W_*}.
+\end{equation*}
+For $m:=|\alpha|$ and $m+|\lambda|=k$ we prove
+\begin{equation}\label{eq:dergain}
+ |\p_x^\alpha Z^\lambda\Qp(h,l)|
+ \la_S D(V)^m P_*(V)\sum_{i+j\le k}N_i(h)N_j(l).
+\end{equation}
+The loss satisfies the same estimate with $W_*$ in place of $P_*$
+by~\eqref{eq:density}. Work first with a smooth truncation in
+$|g|/M$. Apply $Z^\lambda$ and split smoothly at $|g|/V$
+between 8 and 16. On $|g|\le16V$ both input brackets are
+$O(V)$, so direct spatial differentiation suffices.
+
+On $|g|\ge8V$ take a smooth partition between the two offsets,
+interchanging them so that $|z|\ge |g|/2$, where
+$|g|^2=|z|^2+|y|^2$ in~\eqref{eq:carl}. Use
+$\p_x^\alpha=\tau^{-m}(\nabla_v-Z)^\alpha$, applying the
+additional $Z$'s first in relative variables. The derivatives
+on the cutoff in $|g|/V$ are bounded. For the remaining ordinary
+velocity derivatives use~\eqref{eq:carl} with $u=v+z$ fixed.
+In a local orthonormal frame on $(u-v)^\perp$ keep the coordinates
+of $y$ fixed. Use a smooth partition of unity on the sphere subordinate to
+finitely many frame charts with bounded derivatives on the supports. Then
+\begin{equation*}
+ |\nabla_v^j y|\la_j |y|\,|u-v|^{-j}\la_j1,\qquad j\ge1 .
+\end{equation*}
+The area element is unchanged. Derivatives of the kernel are
+bounded by a constant times the kernel itself. All cutoff derivatives are bounded
+independently of $M$. No ordinary velocity derivative hits the
+input at $u$. At $p:=v+y$ use $\nabla_v=Z+\tau\Dx$ on that input.
+The total extra weight is at most $C_S D(\br p)^m$.
+
+Return to the symmetric measure
+$\delta_0(z\cdot y)\dd z\dd y/\sqrt{|z|^2+|y|^2}$ and take $p$
+as outer variable. On $\br u\sim L_0$ we have
+$L_0\ga V$, $\br p\la L_0$. The plane integral of $W_*(u)$
+costs $C_S L_0^{-7/3}$. The kernel after coarea is
+$1/(|p-v|\sqrt{|u-v|^2+|p-v|^2})\le |p-v|^{-2}$. The required bound,
+apart from the norms, is therefore at most
+\begin{equation*}
+ C_S\sum_{L_0\ga V}L_0^{-7/3}
+ \left(V^{-2}D(V)^m+
+ \sum_{V\la R\la L_0}R^{-10/3}D_R^m\right)
+ \la_S P_*(V) D(V)^m .
+\end{equation*}
+Indeed use the potential for $\br p\le2V$ and the mass of
+$\Sigma_R$ otherwise. Reversing the dyadic sums leaves
+$\sum_{R\ga V}R^{-17/3}D_R^m$, convergent since $2m<17$.
+In the tails $L_0\ga M$, so the differentiated truncations
+are locally uniformly Cauchy, proving~\eqref{eq:dergain}.
+
+\subsection{Convergence}
+Induct on $k$. At order $k$ the terms with fewer than $k$
+derivatives on each factor are bounded by the preceding orders.
+Writing $M_{k,n}:=N_k(g^n)$ and $d_{k,n}:=N_k(g^{n+1}-g^n)$
+we get first the uniform bound and then, by bilinearity,
+\begin{align*}
+ M_{k,n+1}(t)&\le C_{S,k}\left(1+\int_0^t M_{k,n}(u)\dd u\right),\\
+ d_{k,n+1}(t)&\le C_{S,k}\int_0^t d_{k,n}(u)\dd u .
+\end{align*}
+The same argument applies to pure $Z$ derivatives of any order,
+using just the maximum over $|\lambda|\le k$ with $\alpha=0$.
+The suprema are measurable by continuity and restriction to a
+countable dense set. Iteration gives factorial summability for
+the differences. Hence the phase derivatives converge locally
+uniformly. The equation along characteristics supplies a continuous
+time derivative for $t<1$. We make no claim of eight time derivatives.
+
+\subsection{The sign at zero velocity}
+By~\eqref{eq:sandwich}, $f\la\var V^{-3}$. At $v=0$ the squared
+input brackets are $1+r^2s$ and $1+r^2(1-s)$ with $r:=|w|$
+and $s$ uniform on $[0,1]$. Bounding the larger on each half
+interval and integrating the smaller gives
+\begin{equation*}
+ \int_0^1\frac{\dd s}{(1+r^2s)^{3/2}(1+r^2(1-s))^{3/2}}
+ \la (1+r^2)^{-5/2}.
+\end{equation*}
+The right hand side is integrable against $r^2\dd r$, so the gain is $O(\var^2)$.
+The same bound with a constant depending on a velocity ball holds
+there by translating $w$ by $v$. For $2\le|w|\le\tau^{-1/2}$
+the central Gaussian at $x=0$ is bounded below for small $\tau$.
+Hence
+\begin{equation*}
+ \rho_f(t,0)\ga\var\int_2^{\tau^{-1/2}}
+        \frac{\dd r}{r(\log r)^q}\longrightarrow\infty .
+\end{equation*}
+Since $f(t,0,0)\ga\var$, this proves~\eqref{eq:sing}. At $t=1$
+the continuous representative has $\rho_f(1,0)=\infty$.
+We impose only the integrated equation there.
+
+\section{Spatial regularity at the focusing time}\label{sec:trace}
+\subsection{Fourier variables}
+We give a quantitative estimate valid up to the terminal time.
+The sign will come from a plane integral of the initial datum.
+Set $g:=f/\var$, $K_k:=2\pi k$ for $k\in\Z^3$ and write
+\begin{equation*}
+ \phi_k(t,\eta):=\iint e^{-\ii(K_k\cdot x+\eta\cdot v)}
+                   g(t,x,v)\dd x\dd v,\qquad
+ \zeta:=\eta-\tau K_k,\qquad
+ \eta^\pm:=\frac{\eta\pm|\eta|\sigma}{2}.
+\end{equation*}
+A subscript $k$ on a function of $x,v$ alone denotes its
+spatial Fourier coefficient. For related norms along free
+transport see~\cite[Section~4]{MV}. At fixed $\zeta$ the equation is
+\begin{equation}\label{eq:bob}
+ \frac{\dd}{\dd t}\phi_k(t,\zeta+\tau K_k)
+ =\var\sum_{p+j=k}\left(\int_{\mathbb S^2}
+ \phi_p(t,\eta^+)\phi_j(t,\eta^-)\db
+             -\phi_p(t,\eta)\phi_j(t,0)\right).
+\end{equation}
+Indeed exchange relative directions in the gain and use the
+equality of the spherical averages of
+$e^{-\ii|v-w|\eta\cdot\sigma/2}$ and
+$e^{-\ii|\eta|(v-w)\cdot\sigma/2}$. This proves Bobylev's formula~\cite{Bob}. At $t\ne1$ the Fourier transforms in velocity are
+bounded in $x$ by $\rho_{|g|}$. Parseval's identity and
+Cauchy--Schwarz justify the convolutions, with time majorant
+$C K^2$ on $[0,2]$, also for the scaled signed iterates.
+The identity is used in integrated form.
+
+Write $n_k:=\br k$, $L_k:=L(n_k)$ and put
+\begin{equation}\label{eq:sequences}
+ \begin{split}
+ R_k&:=n_k^{3/2}L_k^{-1/16},\qquad b_k:=B(n_k),\qquad
+ c_k:=b_k/R_k,\\
+ d_k&:=c_k/n_k=n_k^{-11/2}L_k^{-67/80},\qquad
+ e_k:=b_k/R_k^{3/2}=n_k^{-21/4}L_k^{-129/160}.
+ \end{split}
+\end{equation}
+In particular $D(R_k)\asymp n_k$ at large frequencies. For
+$\Phi_k(\zeta):=\sup_{0\le t\le2}|\phi_k(t,\zeta+\tau K_k)|$
+we prove
+\begin{equation}\label{eq:four}
+ \Phi_k\la b_k\br\zeta^{-6},\quad
+ \sup_{\ell}\int_\ell\Phi_k\dd\HH^1\la c_k,\quad
+ \n{\Phi_k}_1\la d_k,\quad \n{\Phi_k}_2\la e_k ,
+\end{equation}
+where $\ell$ ranges over all affine lines. The free solution
+$g^{\rm fr}:=\fr/\var$ satisfies the stronger bound
+\begin{equation}\label{eq:initfour}
+ |\phi_k^{\rm fr}(t,\zeta+\tau K_k)|\la_N b_k\br{R_k\zeta}^{-N}
+ \qquad(N\ge0).
+\end{equation}
+Indeed apply a smooth dyadic partition in $v$ to the amplitude
+in~\eqref{eq:gauss} divided by $\var$ and integrate by parts.
+The contribution on scale $R$ is at most
+$C_N L(R)^{-q}D_R^{-3}e^{-c|k|^2/D_R^2}\br{R\zeta}^{-N}$,
+since each amplitude derivative costs $O(R^{-1})$ after weakening
+the exponential. Summing on either side of $R_k$ gives the bound.
+
+\subsection{The weighted supremum}
+In both products in~\eqref{eq:bob} the two shifted frequencies
+add up to $\zeta$. If the first bound of~\eqref{eq:four} holds
+with constant one on both inputs, multiplication by $\br\zeta^6$
+costs at most $C b_p b_j$ times the sum of the inverse sixth
+powers of the two input brackets. In the gain the spherical
+average of the latter is $O(\br\eta^{-2})$, since any sphere
+meets a ball of radius $r$ in area at most $C r^2$. In the loss
+the sum is
+$\br{\zeta+\tau K_j}^{-6}+\br{\tau K_j}^{-6}$.
+On an interval of length $h\le2$ their respective time integrals
+at fixed $\zeta$ are bounded by
+$C\sqrt h\, n_k^{-1/2}$ and $C\sqrt h\, n_j^{-1/2}$.
+Indeed combine the length bound with the integral on a line
+when the corresponding mode is non-zero. We use
+\begin{equation}\label{eq:conv}
+ \sum_{p+j=k} b_p b_j (n_k^{-1/2}+n_j^{-1/2})\la b_k .
+\end{equation}
+Split at $|j|=|k|/2,2|k|$, using
+$\sum_{|j|\le R}b_j\la L(R)^{1-q}$ and summing the tail directly.
+This proves the bilinear estimate with factor $C\sqrt h$.
+In particular the first bound in~\eqref{eq:four} holds for all
+the signed iterates divided by $\var$ for $\var$ small enough.
+
+\subsection{Lines and planes in frequency space}
+Suppose now that the four estimates~\eqref{eq:four} hold with
+constant one for the inputs. For $j\ne0$ integration on a line gives
+\begin{equation}\label{eq:time}
+ \int_0^2|\phi_j(t,0)|\dd t\la c_j/n_j=d_j ,
+\end{equation}
+and the supremum estimate suffices for $j=0$. Hence the time
+integral of the absolute loss at fixed $\zeta$ satisfies the
+last three bounds of~\eqref{eq:four}. Indeed convolution of $d$
+with $c,d,e$ is bounded respectively by $C c,C d,C e$ by splitting
+according to the larger frequency and using summability.
+
+For the gain assume $|p|\ge|j|$ by symmetry. Write $P_\omega$
+for projection on $\R\omega$, $\Pi_\omega:=I-P_\omega$.
+The angular average is equivalently obtained with
+$\eta^+=\Pi_\omega\eta$, $\eta^-=P_\omega\eta$ and measure
+$2|\widehat\eta\cdot\omega|\dd\bar\omega$.
+Indeed the cosine of the scattering angle is
+$1-2(\widehat\eta\cdot\omega)^2$ and is uniform on $[-1,1]$
+with this measure. At $\eta=0$ take any unit vector for $\widehat\eta$.
+We bound the density by two.
+
+On a line in $\zeta$ of unit direction $u$ the first factor
+integrates to at most $c_p/|\Pi_\omega u|$.
+The second is bounded by $b_j\br{\tau\Pi_\omega K_j}^{-6}$.
+Integration in time and angle costs at most $C c_p b_j n_j^{-1/2}$.
+For $j\ne0$ use H\"older with exponents $3/2,3$ for
+$|\Pi_\omega u|^{-1}|\Pi_\omega\widehat j|^{-1/2}$.
+The sum is $O(c_k)$ since $n_p\ga n_k$.
+
+For the volume integral write $\eta=y+r\omega$ with $y\perp\omega$.
+The two factors separate. The integral of the second in $r$ is
+at most $c_j$. The integral of the first in $y,t$ is bounded by
+\begin{equation*}
+ C\min\left(b_p,\frac{d_p}{|K_p\cdot\omega|}\right).
+\end{equation*}
+The first bound follows by integrating the shifted supremum
+estimate on a plane. For the second, the planes
+$y-\tau K_p$ sweep the volume with Jacobian $|K_p\cdot\omega|$.
+Taking powers $1/5,4/5$ of the two bounds gives, after angular
+integration for $p\ne0$,
+\begin{equation*}
+ Cc_j b_p^{1/5}(d_p/|p|)^{4/5}
+ \la c_j d_p n_p^{-3/10}.
+\end{equation*}
+In particular the gain has a strict improvement over $d_k$.
+
+Finally take the $L^2$ norm before integration in time and angle.
+The line $L^2$ norm of the second input is at most $(b_j c_j)^{1/2}$.
+Cauchy--Schwarz in time and the same change of variables for the
+plane give a bound $C e_p |K_p\cdot\omega|^{-1/2}$ for the time
+integral of the plane $L^2$ norm of the first input. This is
+integrable in angle. The case $p=0$ in both computations uses
+the shifted supremum estimate. Since $c_j$ and $(b_j c_j)^{1/2}$
+are summable, the bounds after convolution are $C d_k n_k^{-3/10}$
+and $C e_k n_k^{-1/2}$ respectively.
+
+These estimates bound the integral of the absolute source at fixed
+$\zeta$, hence also the supremum over the upper limit of integration.
+By~\eqref{eq:initfour} the free term satisfies~\eqref{eq:four}.
+The maximum of the four normalised bounds on successive scaled
+iterates satisfies $M_{n+1}\le C_0+C\var M_n^2$, $M_0=0$.
+This closes for one numerical choice of $\var_0$.
+Convergence in the physical weight implies uniform $L^1_{x,v}$
+convergence since $\iint W$ is uniformly bounded, even at the
+focus. This proves~\eqref{eq:four} by Fatou's lemma, and the
+same bounds with an extra factor $C\var$ for $g-g^{\rm fr}$.
+
+\subsection{The two Sobolev thresholds}
+The sum $\sum_k n_k^{2\smax}e_k^2$ converges by the logarithmic
+power $-129/80$. Moreover
+$\sum_k\int\br\zeta^8\Phi_k(\zeta)^2\dd\zeta<\infty$
+by the first bound in~\eqref{eq:four}. This gives continuity
+in $H^{\smax}$ on $[0,2]$ by dominated convergence in the moving
+frame and strong continuity of the shear. Velocity Fourier
+inversion gives $|g_k(t,v)|\la d_k$ uniformly, using continuity
+to identify representatives. Since
+$\sum_k n_k^8 d_k^2<\infty$ by the logarithmic exponent $-67/40$,
+after a smooth compact velocity cutoff the spatial derivatives
+through order four are continuous in time with values in
+$L^2_{x,v}$ by domination. Together with $Z$ derivatives
+through order four from the $\zeta$ estimate this gives continuity
+in full local $H^4$ by Plancherel in the moving frame. For the
+H\"older endpoint sum instead
+\begin{equation*}
+ \sum_k |k|^2\min(1,h|k|) d_k
+ \la h^{1/2}L(1/h)^{-67/80}\qquad(0<h<1/2).
+\end{equation*}
+This bounds the modulus of the second spatial derivatives of $g$
+uniformly in velocity.
+
+For the converse global assertion, at fixed $t,v$ test
+$g(t,\cdot,v)$ against the periodisation of
+$\psi(D(V)(x+\tau v))$ with $\psi=\p_1^4\psi_0$,
+$\psi_0$ smooth, non-negative, non-zero and supported sufficiently
+near zero that $\int\psi(y)e^{-|y|^2}\dd y>0$. By
+\eqref{eq:sandwich} the pairing is $\ga B(V)D(V)^{-3}$ for
+large $V$. Indeed the relative error on this scale is
+$O(\var)+o_{V\to\infty}(1)$, using $P/B\to0$. For
+$\smax<s\le4$ the test has $H^{-s}$ norm at most
+$C_sD(V)^{-3/2-s}$ by summing its coefficients, using
+$\widehat\psi(\xi)=O(|\xi|^4)$ near zero and rapid decay at
+infinity. The resulting lower bound on the $H_x^s$ norm
+gives the same divergent radial integral as for the datum.
+Nesting gives all $s>\smax$.
+
+\subsection{The leading spatial singularity}
+Let $F_k(v)$ denote~\eqref{eq:gauss} divided by $\var$ and set
+\begin{equation*}
+ J_j(t,v):=\int_\tau^1\int_{\R^3}
+ e^{\ii r K_j\cdot(w-v)}F_j(w)\dd w\dd r,\qquad 0\le t\le1 .
+\end{equation*}
+In the moving spatial coordinate $x+\tau v$ we have
+\begin{equation}\label{eq:leading}
+ e^{-\ii\tau K_k\cdot v}g_k(t,v)
+ =F_k(v)-\var\sum_{p+j=k} F_p(v)J_j(t,v)
+       +O(\var^2 d_k+\var d_k n_k^{-3/10}).
+\end{equation}
+Indeed the gain estimate in volume gives the last error by
+inversion. In the loss replace both factors by their free values.
+The integrated error before multiplication by $\var$ is
+$O(\var d_k)$ by~\eqref{eq:time}, the volume estimate for the
+difference and $d*d\la d$. Free transport along the output
+characteristic gives the sum in~\eqref{eq:leading}.
+
+At $t=1$ extend the $r$ integral to infinity for $j\ne0$.
+The error is rapidly decreasing in $|j|$ by~\eqref{eq:initfour}.
+Taking the real part gives half the full line integral. By
+one-dimensional Fourier inversion we get, uniformly for $|v|\le1$,
+\begin{equation}\label{eq:slice}
+ \Re J_j(1,v)=\frac1{2|j|}
+  \int_{j\cdot(w-v)=0}F_j(w)\dd\HH^2(w)+O_N(n_j^{-N})
+ \ga d_j\qquad (|j|\ \text{large}).
+\end{equation}
+Indeed the part $|w|\sim R_j$ of the plane has area comparable
+to $R_j^2$ and $F_j(w)\ga R_j^{-3}L_j^{-q}n_j^{-3}$ there.
+Also $|J_j(t,v)|\la d_j$ by~\eqref{eq:time} and deleting $[0,\tau]$
+costs at most $C\tau b_j$.
+
+Consequently there are numerical $c_0,c_1>0$ such that for
+any sufficiently large $N$ depending on the fixed $\var$,
+\begin{equation}\label{eq:sign}
+ \Re\big(e^{-\ii\tau K_k\cdot v} f_k(t,v)\big)
+ \le -c_1\var^2 d_k
+ \quad\text{if}\quad
+ N\le |k|\le2N,\quad |v|\le1,\quad
+ 0\le\tau\le c_0 N^{-5/2}L(N)^{1/16}.
+\end{equation}
+In fact for $|p|\le N/2$ the real parts in~\eqref{eq:slice}
+stay positive with the same lower bound up to a factor two by
+choosing $c_0$ small. Keep $p=0$, since $F_0$ is bounded below.
+The remaining $|p|>N/2$ cost exponentially little at bounded
+velocity. Choose $\var_0$ small compared with the numerical
+coefficient of the first loss, then take $N$ large.
+
+To localise, take a non-negative, non-zero smooth multiplier
+$\psi$ supported in $1<|\xi|<2$. Sum~\eqref{eq:sign} with
+weights $\psi(k/N)$. This evaluates the multiplier at $x=-\tau v$
+and gives a lower bound in modulus
+$c\var^2N^{-5/2}L(N)^{-67/80}$. Its kernel is the periodisation
+of $N^3\check\psi(Nx)$, with all Euclidean moments zero.
+For $v=0$ subtract the Taylor polynomial of degree two in a ball
+about the origin. The upper bound is
+$C N^{-2-\alpha}\n{f(t,\cdot,0)}_{C^{2,\alpha}(U)}+O_M(N^{-M})$
+by rapid decay off the ball and the uniform $C^2_x$ bound.
+For $|v|\le r_0$ small, inserting
+$\chi$ changes the sum by $O_M(N^{-M})$ for the same reason.
+Cauchy--Schwarz bounds it by
+$C_s N^{3/2-s}\n{(\chi f)(t,\cdot,v)}_{H_x^s}$.
+Integrating the squared bound on this velocity ball yields
+\begin{align}
+ \n{f(t,\cdot,0)}_{C^{2,\alpha}(U)}
+   &\ga_{\alpha,U}\var^2 N^{\alpha-1/2}L(N)^{-67/80},\notag\\
+ \n{\chi f(t)}_{L_v^2 H_x^s}
+   &\ga_{s,\chi}\var^2 N^{s-4}L(N)^{-67/80}.\label{eq:rate}
+\end{align}
+For $t<1$ take $N$ a sufficiently small fixed multiple of
+$\tau^{-2/5}L(1/\tau)^{1/40}$. At $t=1$ take $N$ arbitrarily
+large. The same lower bound as in~\eqref{eq:sob} holds for the
+full local $H^s$ norm by domination, with finiteness at earlier
+times for $s\le8$. This proves~\eqref{eq:holder} and~\eqref{eq:sob} and
+the corresponding non-membership at the focusing time.
+
+\section{Global conservative continuation}\label{sec:global}
+\subsection{Local extension and a continuation criterion}
+For $t\ge2$ use the same signed centre $x+(1-t)v$ in $W$.
+Equations~\eqref{eq:plane} and~\eqref{eq:gain} hold with $K=1$
+since $|1-t|\ge1$. For $g=f/\var$ use the maximum of
+$\sup |g|/W$ and $\sup_{t,k,\zeta}\br\zeta^6
+|\phi_k(t,\zeta+\tau K_k)|/b_k$ on each interval of length $h\le1$.
+This space of continuous functions is complete since the first norm
+controls $L^\infty_t L^1_{x,v}$. Free transport preserves both norms.
+By~\eqref{eq:gain} and~\eqref{eq:conv} the signed integral map has
+bilinear bound $C\var\sqrt h$ in this space. It contracts on the
+ball of twice the incoming norm $A$ for $4C\var\sqrt h A<1$.
+Its limit agrees by local uniqueness in the physical norm with the
+positive iteration, reducing $h$ in terms of $A,\var$ if necessary.
+Conservation, the entropy inequality and uniqueness persist by the local
+arguments above, subdividing so the coefficient in the
+energy iteration is less than one. On each compact interval of existence
+$|\log g|\la_T V^2$ follows from the original transported lower
+bound with the integrated density on this interval.
+
+We show that a uniform Fourier bound suffices. It bounds the
+density for $t\ge2$ by summation at $\eta=0$. Put
+$A_B:=\sup_{x,v}(g/B)$, $A_W:=\sup_{x,v}(g/W)$ at a given time.
+We have
+\begin{equation*}
+ \Qp(g,g)(v)\la A_B B(V)\n{\rho_g}_\infty .
+\end{equation*}
+In~\eqref{eq:carl} restrict by symmetry to $|z|\ge|y|$.
+If $\br{v+y}\ge V/2$ integrate the weighted bound on the
+disc of radius $|z|$, absorbing $|z|^{-2}$. Otherwise $|y|\ge V/2$
+and $\br{v+z}\ge V/\sqrt2$. Exchange the two offsets and sum
+the plane bound for $B$ above $V/\sqrt2$, at cost $C V^2 B(V)$,
+absorbed after multiplication by $|y|^{-2}$.
+Gronwall's lemma bounds $A_B$ on finite intervals. Now
+$\int g(v+z)|z|^{-2}\dd z\la V^{-2}(A_B+\n{\rho_g}_\infty)$
+as in~\eqref{eq:plane}. Ordering by speed in~\eqref{eq:carl}
+gives $\Qp(g,g)\la A_W P(V)(A_B+\n{\rho_g}_\infty)$.
+Another application of Gronwall's lemma bounds $A_W$.
+
+\subsection{The spatial average}
+Let $m:=\iint g\dd x\dd v$, a positive constant independent of
+$\var$. Since $g(0)$ is fixed and its mass is conserved,
+the bound on $\iint g\log g$ is independent of $\var$ as well. Move the term $-\var m\phi_k$ in~\eqref{eq:bob} to
+the left, giving the damping $e^{-\var m(t-s)}$.
+Suppose on a compact interval from zero that
+$\br\zeta^6|\phi_k|\le M b_k$ for $k\ne0$.
+For $k=0$ the terms $j\ne0$ integrated against
+$\var e^{-\var m(t-s)}$ are bounded in modulus by
+$C M^2\br\eta^{-6}$. Indeed the shifted frequencies add up to
+$\eta$, $\sum_j b_j^2<\infty$ and the time kernel has mass at most $1/m$.
+
+For the homogeneous equation see~\cite{CGT,DFT}. We recall the
+characteristic function estimate of~\cite[Lemma~3]{ADVW}.
+There exists $\theta<1$ independent of time and $\var$ such that
+$|\phi_0(\eta)|\le\theta m$ for $|\eta|\ge1$. Indeed a fixed
+velocity ball contains at least $3m/4$ by conservation of energy.
+In this ball the set $\cos(\eta\cdot v-\lambda)>1-\delta'$
+has volume $O(\sqrt{\delta'})$ uniformly in the phase and
+$|\eta|\ge1$, by slicing parallel to $\eta$. Its mass is at most
+$m/4$ for $\delta'$ small. To see this, split at a large fixed
+value of $g$, using the uniform bound on $\iint g\log_+g$ from
+entropy and $(-g\log g)_+\le V^2g+e^{-1-V^2}$.
+Choosing the phase realising the modulus gives $\theta=1-\delta'/2$.
+
+Put $A_a:=\sup_{t,\eta}\br\eta^a|\phi_0(t,\eta)|$
+on this interval, finite by local construction. At $r:=|\eta|\ge2$ the larger of $|\eta^\pm|$
+is at least $r/\sqrt2$. The smaller is at least one except
+on a fraction $2/r^2$ of the sphere. In the term $j=0$ of the
+gain bound the larger argument with $A_a$ and use the preceding
+gap on the smaller one. Since the integrated damping with factor
+$\var$ is at most $1/m$, we obtain
+\begin{equation*}
+ \br\eta^a|\phi_0(t,\eta)|\le C(1+M^2)
+       +2^{a/2}(\theta+2/r^2)A_a,\qquad 0<a\le6 .
+\end{equation*}
+Choose $a>0$ small and then $r$ large to absorb, using the mass
+at bounded $r$. Hence $A_a\le C(M)$. Repeat at exponent six.
+The smaller argument now costs $A_a r^{-a/2}$ except on a
+fraction at most $2/r$ where it costs $m$. The coefficient
+of $A_6$ is at most $8(A_a r^{-a/2}/m+2/r)$, giving
+$A_6\le C(M)$.
+
+\subsection{Non-zero spatial modes}
+For $k\ne0$ the time integral at fixed $\zeta$ of
+$\br{\zeta+\tau K_k}^{-2}$ is $O(1/|k|)$ on the whole half-line.
+The corresponding integral for the loss with $j\ne0$ is
+$O(1/|j|)$. The weighted supremum computation and~\eqref{eq:conv}
+therefore give
+\begin{equation*}
+ \sup_{k\ne0,t,\eta}\br\zeta^6|\phi_k(t,\eta)|/b_k
+ \le C_{in}+\var C(M)
+\end{equation*}
+with $C_{in}$ the initial bound. On each compact interval of
+existence the undamped estimate~\eqref{eq:conv} bounds increments of
+the weighted moving profile by $C\var\sqrt h$ times the square of
+its norm there. Thus the running supremum is continuous. Fix
+$M>2C_{in}+1$ and reduce $\var_0$ once so that the right hand
+side stays below $M$. This proves the uniform Fourier estimate.
+If the maximal time were finite, the two Gronwall bounds would
+give a uniform lifespan on restarting arbitrarily close to it,
+a contradiction.
+
+Finally $\int_0^\infty\n{\rho_g-m}_\infty\dd t\la1$ by
+$\sum_{k\ne0}b_k/|k|<\infty$. The Fourier transform of the gain
+at mode $k$ is bounded by
+$C(b*b)_k\br\eta^{-2}\br\zeta^{-6}$.
+For $k\ne0$ integrate first in time at fixed $\zeta$, then in
+$\zeta$ and sum using $(b*b)_k/|k|\la b_k n_k^{-1/2}$ from~\eqref{eq:conv}.
+Thus $H_1(t):=\sum_{k\ne0}\|\widehat{\Qp(g,g)}_k(t,\cdot)\|_{L^1_\eta}$
+is integrable in time. The zero mode is uniformly bounded in $L^1_\eta$.
+For almost every $t$ Fourier inversion therefore gives
+$\|\Qp(g,g)(t)\|_\infty\la1+H_1(t)$, pointwise by continuity off
+the focus. The density estimate bounds the attenuation by
+$C e^{-\var m(t-s)}$. Hence
+\[
+ \|g(t)\|_\infty\la 1+\var\int_0^t
+ e^{-\var m(t-s)}(1+H_1(s))\dd s\la1 ,
+\]
+which concludes the proof.
+
+\begin{thebibliography}{99}
+\bibitem{Lu}
+\textsc{Lu, X.}
+A result on uniqueness of mild solutions of Boltzmann equations.
+\href{https://doi.org/10.1080/00411459708221784}{\emph{Transport Theory Statist. Phys.}} \textbf{26} (1997), 209--220.
+
+\bibitem{focus}
+\emph{Finite-time singularities for the Boltzmann equation in the whole
+space: a kinetic focusing mechanism}. Manuscript.
+
+\bibitem{res}
+\emph{Sharp spatial regularity before focusing in the periodic
+Boltzmann equation}. Companion note.
+
+\bibitem{GHS}
+\textsc{Golding, W., Henderson, C., and Silvestre, L.}
+Pointwise bounds and obstructions to blowup for the Landau and
+Boltzmann equations.
+\href{https://arxiv.org/abs/2605.20426}{arXiv:2605.20426} (2026).
+
+\bibitem{Nik}
+\textsc{Nikol'skii, A.~A.}
+\href{https://www.mathnet.ru/eng/dan28296}{The simplest exact solutions
+of Boltzmann's equation for rarefied gas motions}. \emph{Dokl. Akad. Nauk
+SSSR} \textbf{151} (1963), 299--301.
+
+\bibitem{Nik2}
+\textsc{Nikol'skii, A.~A.}
+\href{https://www.mathnet.ru/eng/dan28336}{Three-dimensional homogeneous
+expansion and compression of a rarefied gas with power functions of
+interaction}. \emph{Dokl. Akad. Nauk SSSR} \textbf{151} (1963), 522--524.
+
+\bibitem{Cerc}
+\textsc{Cercignani, C.}
+Existence of homoenergetic affine flows for the Boltzmann equation.
+\href{https://doi.org/10.1007/BF00281497}{\emph{Arch. Rational Mech. Anal.}} \textbf{105} (1989), 377--387.
+
+\bibitem{JSWZZ}
+\textsc{Jiang, N., Shao, F., Wei, D., Zhang, Z., and Zhou, K.}
+On blow-up for the cut-off Boltzmann equation with very hard
+potentials.
+\href{https://arxiv.org/abs/2611.02970}{arXiv:2611.02970} (2026).
+
+\bibitem{BCGJVY}
+\textsc{Bedrossian, J., Chen, J., Gualdani, M.~P., Ji, S., Vicol, V., and
+Yang, J.}
+Finite time singularities in the Landau equation with very hard
+potentials. \href{https://arxiv.org/abs/2602.05981}{arXiv:2602.05981} (2026).
+
+\bibitem{CH}
+\textsc{Chen, X., and Holmer, J.}
+Well/ill-posedness bifurcation for the Boltzmann equation with
+constant collision kernel. \href{https://doi.org/10.1007/s40818-024-00177-w}{\emph{Ann. PDE}} \textbf{10}, 2 (2024), 14.
+
+\bibitem{CSZs}
+\textsc{Chen, X., Shen, S., and Zhang, Z.}
+Well/ill-posedness of the Boltzmann equation with soft potential.
+\href{https://doi.org/10.1007/s00220-024-05157-6}{\emph{Comm. Math. Phys.}} \textbf{405} (2024), 283.
+
+\bibitem{CGSZ}
+\textsc{Chen, X., Guo, Y., Shen, S., and Zhang, Z.}
+Sharp $H_x^s$ ill-posedness of the hard-sphere Boltzmann equation.
+\href{https://arxiv.org/abs/2606.01331}{arXiv:2606.01331} (2026).
+
+\bibitem{BD}
+\textsc{Boudin, L., and Desvillettes, L.}
+On the singularities of the global small solutions of the full Boltzmann
+equation. \href{https://doi.org/10.1007/s006050070015}{\emph{Monatsh. Math.}} \textbf{131} (2000), 91--108.
+
+\bibitem{DLY}
+\textsc{Duan, R., Li, M.-R., and Yang, T.}
+Propagation of singularities in the solutions to the Boltzmann equation
+near equilibrium. \href{https://doi.org/10.1142/S0218202508002966}{\emph{Math. Models Methods Appl. Sci.}} \textbf{18}
+(2008), 1093--1114.
+
+\bibitem{DL}
+\textsc{DiPerna, R.~J., and Lions, P.-L.}
+On the Cauchy problem for Boltzmann equations: global existence and weak
+stability. \href{https://doi.org/10.2307/1971423}{\emph{Ann. of Math. (2)}} \textbf{130} (1989), 321--366.
+
+\bibitem{Uk}
+\textsc{Ukai, S.}
+On the existence of global solutions of mixed problem for non-linear
+Boltzmann equation. \href{https://doi.org/10.3792/pja/1195519027}{\emph{Proc. Japan Acad.}} \textbf{50} (1974),
+179--184.
+
+\bibitem{DHWW}
+\textsc{Duan, R., Huang, F., Wang, Y., and Yang, T.}
+Global well-posedness of the Boltzmann equation with large amplitude
+initial data. \href{https://doi.org/10.1007/s00205-017-1107-2}{\emph{Arch. Rational Mech. Anal.}} \textbf{225} (2017),
+375--424.
+
+\bibitem{Cao}
+\textsc{Cao, C.}
+Cutoff Boltzmann equation with polynomial perturbation near Maxwellian.
+\href{https://doi.org/10.1016/j.jfa.2022.109641}{\emph{J. Funct. Anal.}} \textbf{283} (2022), 109641.
+
+\bibitem{BSTW}
+\textsc{Ba\c{s}ako\u{g}lu, E., Sun, C., Tzvetkov, N., and Wang, Y.}
+Local well-posedness for the periodic Boltzmann equation with constant
+collision kernel. \href{https://doi.org/10.1016/j.jfa.2025.111288}{\emph{J. Funct. Anal.}}
+\textbf{290} (2026), 111288.
+
+\bibitem{CSZu}
+\textsc{Chen, X., Shen, S., and Zhang, Z.}
+$\ell^2$-decoupling and the unconditional uniqueness for the Boltzmann
+equation. \href{https://doi.org/10.1007/s00220-026-05614-4}{\emph{Comm. Math. Phys.}}
+\textbf{407} (2026), 115.
+
+\bibitem{Carl}
+\textsc{Carleman, T.} Sur la th\'eorie de l'\'equation
+int\'egrodiff\'erentielle de Boltzmann.
+\href{https://doi.org/10.1007/BF02398270}{\emph{Acta Math.}}
+\textbf{60} (1933), 91--146.
+
+\bibitem{GPV}
+\textsc{Gamba, I.~M., Panferov, V., and Villani, C.}
+Upper Maxwellian bounds for the spatially homogeneous Boltzmann equation.
+\href{https://doi.org/10.1007/s00205-009-0250-9}{\emph{Arch. Rational Mech. Anal.}}
+\textbf{194} (2009), 253--282.
+
+\bibitem{AC}
+\textsc{Alonso, R.~J., and Carneiro, E.} Estimates for the Boltzmann
+collision operator via radial symmetry and Fourier transform.
+\href{https://doi.org/10.1016/j.aim.2009.08.017}{\emph{Adv. Math.}}
+\textbf{223} (2010), 511--528.
+
+\bibitem{KS}
+\textsc{Kaniel, S., and Shinbrot, M.}
+The Boltzmann equation. I. Uniqueness and local existence. \href{https://doi.org/10.1007/BF01624788}{\emph{Comm. Math. Phys.}} \textbf{58} (1978), 65--84.
+
+\bibitem{IS}
+\textsc{Illner, R., and Shinbrot, M.}
+The Boltzmann equation: global existence for a rare gas in an
+infinite vacuum. \href{https://doi.org/10.1007/BF01468142}{\emph{Comm. Math. Phys.}} \textbf{95} (1984), 217--226.
+
+\bibitem{T}
+\textsc{Toscani, G.}
+On the nonlinear Boltzmann equation in unbounded domains.
+\href{https://doi.org/10.1007/BF00280788}{\emph{Arch. Rational Mech. Anal.}} \textbf{95} (1986), 37--49.
+
+\bibitem{HJKLP}
+\textsc{He, L., Jiang, J.-C., Kim, J.-I., Lee, D., and Park, S.}
+A kinetic concentration criterion for large-data Boltzmann dynamics.
+\href{https://arxiv.org/abs/2610.12093}{arXiv:2610.12093} (2026).
+
+\bibitem{Chat}
+\textsc{Chaturvedi, S.}
+Stability of vacuum for the Boltzmann equation with moderately soft
+potentials. \href{https://doi.org/10.1007/s40818-021-00103-4}{\emph{Ann. PDE}} \textbf{7} (2021), 15.
+
+\bibitem{BCD}
+\textsc{Bedrossian, J., Coti Zelati, M., and Dolce, M.}
+Taylor dispersion and phase mixing in the non-cutoff Boltzmann equation
+on the whole space. \href{https://doi.org/10.1112/plms.12616}{\emph{Proc. Lond. Math. Soc.}} \textbf{129} (2024),
+e12616.
+
+\bibitem{MV}
+\textsc{Mouhot, C., and Villani, C.}
+On Landau damping.
+\href{https://doi.org/10.1007/s11511-011-0068-9}{\emph{Acta Math.}}
+\textbf{207} (2011), 29--201.
+
+\bibitem{Bob}
+\textsc{Bobylev, A.~V.} Fourier transform method in the theory of the
+Boltzmann equation for Maxwellian molecules.
+\href{https://www.mathnet.ru/eng/dan39461}{\emph{Dokl. Akad. Nauk SSSR}}
+\textbf{225} (1975), 1041--1044.
+
+\bibitem{CGT}
+\textsc{Carlen, E.~A., Gabetta, E., and Toscani, G.}
+Propagation of smoothness and the rate of exponential convergence to
+equilibrium for a spatially homogeneous Maxwellian gas.
+\href{https://doi.org/10.1007/s002200050511}{\emph{Comm. Math. Phys.}}
+\textbf{199} (1999), 521--546.
+
+\bibitem{DFT}
+\textsc{Desvillettes, L., Furioli, G., and Terraneo, E.}
+Propagation of Gevrey regularity for solutions of the Boltzmann equation
+for Maxwellian molecules.
+\href{https://doi.org/10.1090/S0002-9947-08-04574-1}{\emph{Trans. Amer. Math. Soc.}}
+\textbf{361} (2009), 1731--1747.
+
+\bibitem{ADVW}
+\textsc{Alexandre, R., Desvillettes, L., Villani, C., and Wennberg, B.}
+Entropy dissipation and long-range interactions.
+\href{https://doi.org/10.1007/s002050000083}{\emph{Arch. Rational Mech. Anal.}}
+\textbf{152} (2000), 327--355.
+\end{thebibliography}
+\end{document}

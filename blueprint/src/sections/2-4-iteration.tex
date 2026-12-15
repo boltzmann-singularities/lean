@@ -1,0 +1,196 @@
+\section{Positive iteration}
+\label{it:section}
+
+This section follows \S 2.4. Along the characteristic through $(t,x,v)$
+set $X_u=x-(t-u)v$, $f^{\rm fr}=f_{\rm in}(X_0,v)$ and
+\[
+  E_h(s,t)=\exp\Bigl(-\int_s^t\rho_h(u,X_u)\dd u\Bigr).
+\]
+The positive map (2.7) uses only the density along the characteristic
+and the gain. Both are controlled through the focus by the line
+integrals of (2.4) and (2.6), although $K$ is unbounded near $t=1$.
+
+\begin{definition}[Line weights, weighted balls and the map (2.7)]
+  \label{it:ball}
+  \lean{BoltzmannBlowup.Torus.LineWeight, BoltzmannBlowup.Torus.WBall,
+    BoltzmannBlowup.Torus.WGap, BoltzmannBlowup.Torus.slabGainWeight,
+    BoltzmannBlowup.attenuation, BoltzmannBlowup.positiveMap,
+    BoltzmannBlowup.Torus.positiveMap, BoltzmannBlowup.Torus.slabMap,
+    BoltzmannBlowup.Torus.slabMap_eq, BoltzmannBlowup.Torus.slabMap_out,
+    BoltzmannBlowup.picard}
+  \leanok
+  \uses{def:kernel,def:datum,count:weights}
+  A line weight is a positive Borel gas $\omega$, constant along free
+  characteristics, with a majorant $\pi\leq\omega$ such that on $[0,2]$
+  the time integrals along every line of $\rho_\omega$ and of
+  $Q^+(\omega,\omega)$ are at most $C_\rho$ and $C_g\pi(v)$. On
+  nonnegative Borel $h$ with $\sup(h/\omega)\leq R$ define
+  \[
+    \mathcal M h=E_h(0,t)f^{\rm fr}
+      +\int_0^tE_h(u,t)Q^+(h,h)(u,X_u,v)\dd u
+  \]
+  for $t\in[0,2]$, and $\mathcal Mh=0$ for other $t$.
+\end{definition}
+
+\textbf{Lean form (C2.4a).}
+The construction is carried out on $[0,2]$ for any positive transported
+weight. Section~\ref{glob:section} continues the same function.
+
+\begin{lemma}[$W$ is a line weight]
+  \label{it:lineweight}
+  \lean{BoltzmannBlowup.Torus.W_lineWeight, BoltzmannBlowup.Torus.Cρ₀,
+    BoltzmannBlowup.Torus.Cg₀, BoltzmannBlowup.Torus.W_lineWeight₀}
+  \leanok
+  \uses{it:ball,count:weightfacts,count:plane,gain:gain}
+  The weight $W$ of (2.2) is a line weight with gain majorant $P$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{it:ball,count:weightfacts,count:plane,gain:gain}
+  $W$ is transported. Integrate $\rho_W\lesssim K$ and
+  $Q^+(W,W)\lesssim K^2P$ along the line and use $\int_0^2K\dd t=3$ and
+  $\int_0^2K^2\dd t=6$.
+\end{proof}
+
+\begin{lemma}[The map (2.7) contracts]
+  \label{it:contraction}
+  \lean{BoltzmannBlowup.Torus.wball_iteration,
+    BoltzmannBlowup.Torus.WBall.attenuation_lower,
+    BoltzmannBlowup.Torus.WBall.attenuation_lipschitz,
+    BoltzmannBlowup.Torus.WBall.integratedGain_le,
+    BoltzmannBlowup.Torus.WBall.integratedGain_diff,
+    BoltzmannBlowup.Torus.slabMap_measurable, BoltzmannBlowup.Torus.slabMap_ball,
+    BoltzmannBlowup.Torus.slabMap_contract, BoltzmannBlowup.Torus.slabMap_periodic}
+  \leanok
+  \uses{it:ball}
+  Let $\omega$ be a line weight and $0\leq a\leq\eps\omega(0)$. If
+  $16\eps(C_\rho+C_g+1)\leq1$, the map $\mathcal M$ with datum $a$ sends
+  the ball $\sup(h/\omega)\leq2\eps$ into itself and halves weighted
+  gaps there. It preserves periodicity.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{it:ball}
+  Since $f^{\rm fr}\leq\eps\omega$ and $E_h\leq1$, the first term is at
+  most $\eps\omega$, and the second at most $4\eps^2C_g\pi\leq\eps\omega$.
+  Moreover $|E_h-E_g|\leq C_\rho\sup(|h-g|/\omega)$, and bilinearity of
+  the gain gives a contraction constant $C(\eps+\eps^2)$. The weighted
+  ball is complete for pointwise weighted convergence, so iteration from
+  zero converges geometrically.
+\end{proof}
+
+\begin{proposition}[The positive fixed point and the sandwich (2.8)]
+  \label{it:fixed}
+  \lean{BoltzmannBlowup.Torus.exists_slab_solution,
+    BoltzmannBlowup.Torus.slab_solution_periodic, BoltzmannBlowup.Torus.ε₁,
+    BoltzmannBlowup.Torus.ε₁_pos, BoltzmannBlowup.Torus.Cs,
+    BoltzmannBlowup.Torus.slabIter, BoltzmannBlowup.Torus.slabSol,
+    BoltzmannBlowup.Torus.slabSol_spec, BoltzmannBlowup.Torus.focusing_construction,
+    BoltzmannBlowup.Torus.slabSol_zero, BoltzmannBlowup.Torus.slab_pos,
+    BoltzmannBlowup.Torus.slab_profile, BoltzmannBlowup.Torus.slab_density,
+    BoltzmannBlowup.Torus.slab_le_const, BoltzmannBlowup.Torus.slabSol_wball}
+  \leanok
+  \uses{it:lineweight,it:contraction,count:weightfacts}
+  For $0<\eps\leq\eps_1$ the Picard iterates of $\mathcal M$ from zero
+  converge to a periodic fixed point $f$ on $[0,2]$ with
+  $0\leq f\leq2\eps W$ and
+  \[
+    e^{-C\eps}f^{\rm fr}\leq f\leq f^{\rm fr}+C\eps^2P .
+  \]
+  In particular $f>0$, $f\leq C\eps B(V)$, $f\leq C\eps$ and
+  $\rho_f\lesssim\eps K$ off $t=1$, where $C$ does not depend on $\eps$.
+\end{proposition}
+
+\textbf{Lean form (E-Sandwich).}
+These bounds hold at every point of $[0,2]\times\R^6$, including $t=1$.
+In \texttt{slab\_profile} and \texttt{slab\_le\_const} the constant is
+chosen before $\eps$.
+
+\begin{proof}
+  \leanok
+  \uses{it:lineweight,it:contraction,count:weightfacts}
+  Apply Lemma~\ref{it:contraction} to $\omega=W$ and $a=f_{\rm in}$. The
+  lower bound follows from $E_f\geq e^{-2\eps C_\rho}$ and the upper one
+  from the gain bound. Use $P\leq12B$ and $H\lesssim B$, and
+  $\rho_W\lesssim K$.
+\end{proof}
+
+\begin{proposition}[Continuity]
+  \label{it:continuity}
+  \lean{BoltzmannBlowup.Torus.W_slice_integrable,
+    BoltzmannBlowup.Torus.tendsto_integral_of_tail,
+    BoltzmannBlowup.Torus.WBall.density_tendsto, BoltzmannBlowup.Torus.WBall.gain_tendsto,
+    BoltzmannBlowup.Torus.WBall.attenuation_tendsto',
+    BoltzmannBlowup.Torus.WBall.integratedGain_tendsto',
+    BoltzmannBlowup.Torus.slabMap_continuousOn,
+    BoltzmannBlowup.Torus.collisionRhs_continuousOn,
+    BoltzmannBlowup.Torus.slabIter_continuousOn,
+    BoltzmannBlowup.Torus.slabIter_tendstoUniformly,
+    BoltzmannBlowup.Torus.slabSol_continuousOn}
+  \leanok
+  \uses{it:fixed,gain:tail,count:plane}
+  The iterates are continuous on $[0,2]\times\R^6$ and converge
+  uniformly, so the fixed point is continuous. The right-hand side
+  $Q(f,f)$ is continuous on $[0,1)\times\R^6$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{it:fixed,gain:tail,count:plane}
+  Away from $t=1$ truncate at fixed relative velocity: the tails of the
+  density and of the gain are uniformly small by Lemma~\ref{gain:tail}.
+  The cost of a small time interval about one tends uniformly to zero by
+  the line integrals of (2.4) and (2.6). The weighted gaps of the
+  iterates decay geometrically and $W$ is bounded.
+\end{proof}
+
+\begin{proposition}[The integrated equation on every characteristic]
+  \label{it:equation}
+  \lean{BoltzmannBlowup.Torus.slab_mild_line, BoltzmannBlowup.Torus.slabSol_mildLine,
+    BoltzmannBlowup.Torus.slabSol_hasDerivWithinAt}
+  \leanok
+  \uses{it:fixed,it:continuity}
+  On every free line and every $t\in[0,2]$ the fixed point satisfies the
+  integrated equation, with the gain and the loss separately integrable
+  in time. Before time one it is differentiable along characteristics
+  with derivative $Q(f,f)$.
+\end{proposition}
+
+\textbf{Lean form (E-Lines).}
+The integrated equation holds on every line, not only almost every line.
+
+\begin{proof}
+  \leanok
+  \uses{it:fixed,it:continuity}
+  Variation of constants: differentiate $E_f(s,t)$ along the line, using
+  that the time integrals of $\rho_f$ and of $Q^+(f,f)$ are finite. The
+  continuity of $Q(f,f)$ gives the pointwise derivative for $t<1$.
+\end{proof}
+
+\begin{proposition}[The signed iteration (2.9)]
+  \label{it:signed}
+  \lean{BoltzmannBlowup.Torus.SBall, BoltzmannBlowup.Torus.signedSlabMap,
+    BoltzmannBlowup.Torus.signedIter, BoltzmannBlowup.Torus.collisionRhs_zero,
+    BoltzmannBlowup.Torus.collisionRhs_measurable,
+    BoltzmannBlowup.Torus.signedIter_ball, BoltzmannBlowup.Torus.signedIter_zero,
+    BoltzmannBlowup.Torus.slabSol_signed_fixed, BoltzmannBlowup.Torus.signedIter_gap,
+    BoltzmannBlowup.Torus.signedIter_tendsto, BoltzmannBlowup.Torus.signedMap,
+    BoltzmannBlowup.Torus.fSignedIter, BoltzmannBlowup.Torus.signed_iteration,
+    BoltzmannBlowup.Torus.fourierSigned_signedMap_eq}
+  \leanok
+  \uses{it:fixed,it:equation}
+  The iterates $g^0=0$,
+  $g^{n+1}=f^{\rm fr}+\int_0^tQ(g^n,g^n)(u,X_u,v)\dd u$ stay in the
+  signed ball $|g|\leq2\eps W$ and converge to the same solution.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{it:fixed,it:equation}
+  The estimates of Lemma~\ref{it:contraction} give a contraction on the
+  signed ball, since the loss is bounded by $\rho_{|g|}|g|$. The fixed
+  point $f$ is a fixed point of the signed map by
+  Proposition~\ref{it:equation}.
+\end{proof}

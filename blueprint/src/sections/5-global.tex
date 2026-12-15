@@ -1,0 +1,336 @@
+\section{Global conservative continuation}
+\label{glob:section}
+
+This section follows \S 5. The solution of
+Proposition~\ref{it:fixed} is continued from time two to a global
+conservative solution. A local extension by contraction, two Gronwall
+bounds and a uniform Fourier bound for $g=f/\eps$, obtained from the
+spatial average and the non-zero modes separately, give the
+continuation. A uniform supremum bound follows by Fourier inversion. In
+Lean the local extension and the a priori bounds are stated as
+propositions, \texttt{LocalCauchyStatement} and
+\texttt{APrioriStatement}, and \texttt{global\_continuation} takes them
+as hypotheses.
+
+\begin{definition}[Continuation data]
+  \label{glob:defs}
+  \lean{BoltzmannBlowup.Torus.fourierSlice, BoltzmannBlowup.Torus.bB,
+    BoltzmannBlowup.Torus.FourierBound, BoltzmannBlowup.Torus.FourierUniform,
+    BoltzmannBlowup.Torus.SlabFacts, BoltzmannBlowup.Torus.StartData,
+    BoltzmannBlowup.Torus.MildLineFrom, BoltzmannBlowup.Torus.SolBetween,
+    BoltzmannBlowup.Torus.LocalData, BoltzmannBlowup.Torus.datumEntropy,
+    BoltzmannBlowup.Torus.LocalCauchyStatement,
+    BoltzmannBlowup.Torus.APrioriStatement, BoltzmannBlowup.Torus.aprioriMass,
+    BoltzmannBlowup.Torus.aprioriNz}
+  \leanok
+  \uses{def:mild,four:vars,four:bounds}
+  For a phase slice $g$ let
+  $\phi_k(\eta)=\iint e^{-\mathrm{i}(K_k\cdot x+\eta\cdot v)}g\dd x\dd v$ and
+  $b_k=B(\langle k\rangle)$. The Fourier bound with constant $M$ at time
+  $t$ is $\langle\zeta\rangle^6|\phi_k(t,\zeta+\tau K_k)|\le Mb_k$ for all
+  $k$ and $\zeta$. A solution between times $a$ and $b$ is a conservative
+  mild solution on $[a,b]$ with prescribed value at time $a$ and entropy
+  at most that of the datum. The local extension statement asserts that
+  data at a time $t_0\ge2$ with a combined bound $A$ on $\sup g/W$ and the
+  Fourier norm have a solution on $[t_0,t_0+h]$ with $h$ depending only on
+  $A$ and $\eps$, with bounds $2A$. The a priori statement asserts that
+  solutions continuing the slice at time two satisfy the two weighted
+  bounds and a uniform Fourier bound. The mass of the datum is $\eps m$.
+\end{definition}
+
+\begin{lemma}[Plane estimates after time two]
+  \label{glob:late}
+  \lean{BoltzmannBlowup.Torus.localPlane_aniso_sum,
+    BoltzmannBlowup.Torus.localPlane_plane_late,
+    BoltzmannBlowup.Torus.localSol_plane_late,
+    BoltzmannBlowup.Torus.localSol_gain_late,
+    BoltzmannBlowup.Torus.localSol_density_late,
+    BoltzmannBlowup.Torus.localRescaled_density_tail,
+    BoltzmannBlowup.Torus.localRescaled_gain_tail}
+  \leanok
+  \uses{count:weights,count:count,count:plane,gain:gain,gain:tail}
+  For $t\ge2$, with the same signed centre $x+(1-t)v$ in $W$, the plane
+  and density estimates (2.4) and the gain estimate (2.6) hold with $K=1$, uniformly in $t$, together with the tails of
+  Lemma~\ref{gain:tail}.
+\end{lemma}
+
+\textbf{Lean proof (C2.2b).}
+The estimates are proved directly by counting lattice points near the
+image plane with an anisotropic Gaussian sum, compared with an integral in
+cylindrical coordinates (\texttt{localPlane\_aniso\_sum}).
+
+\begin{proof}
+  \leanok
+  \uses{count:weights,count:count,count:plane,gain:gain,gain:tail}
+  Since $|1-t|\ge1$, the counting of Lemma~\ref{count:count} holds with
+  $K=1$ and the arguments of \S 2.2 and \S 2.3 apply verbatim.
+\end{proof}
+
+\begin{proposition}[Local extension]
+  \label{glob:local}
+  \lean{BoltzmannBlowup.Torus.LocalSolSetup, BoltzmannBlowup.Torus.localSolution,
+    BoltzmannBlowup.Torus.localRescaled_setup,
+    BoltzmannBlowup.Torus.LocalRescaledLate.conserved,
+    BoltzmannBlowup.Torus.LocalRescaledLate.entropy_le,
+    BoltzmannBlowup.Torus.localSol_conserved, BoltzmannBlowup.Torus.localSol_continuous,
+    BoltzmannBlowup.Torus.localSol_entropy_le,
+    BoltzmannBlowup.Torus.localFourier_psi_source,
+    BoltzmannBlowup.Torus.localSol_fourier, BoltzmannBlowup.Torus.local_cauchy_proof,
+    BoltzmannBlowup.Torus.localCauchyStatement}
+  \leanok
+  \uses{glob:defs,glob:late,it:ball,it:contraction,it:fixed,it:signed,
+    four:sup,cons:laws,cons:entropy,cons:unique}
+  The local extension statement holds: data at time $t_0\ge2$ with
+  combined norm $A$ have a conservative mild solution on an interval of
+  length depending only on $A$ and $\eps$, which is continuous, positive,
+  satisfies the entropy inequality and has combined norm at most $2A$.
+\end{proposition}
+
+\textbf{Lean proof (C5a).}
+The local problem on $[t_0,t_0+2l]$ is reduced to the iteration of
+\S 2.4 on $[0,2]$ by the scaling $g(s,y,v)=l\,f(t_0+ls,ly,v)$ of (1.1);
+the rescaled amplitude $lA\eps$ is small for small $l$. The Fourier bound
+is propagated along the signed iterates of the rescaled problem. The
+physical weight and the Fourier bound are thus handled by separate
+iterations of the same solution.
+
+\begin{proof}
+  \leanok
+  \uses{glob:defs,glob:late,it:ball,it:contraction,it:fixed,it:signed,
+    four:sup,cons:laws,cons:entropy,cons:unique}
+  Use the maximum of $\sup|g|/W$ and the weighted Fourier norm on an
+  interval of length $h\le1$. Free transport preserves both norms. By
+  (2.6) and (4.5) the signed integral map has bilinear bound
+  $C\eps\sqrt h$ and contracts on the ball of radius $2A$ for
+  $4C\eps\sqrt hA<1$. Its limit agrees with the positive iteration by
+  local uniqueness. Conservation, the entropy inequality and uniqueness
+  persist by the local arguments of \S 2.5, and $|\log g|\lesssim_TV^2$
+  follows from the transported lower bound.
+\end{proof}
+
+\begin{lemma}[The two Gronwall bounds]
+  \label{glob:gronwall}
+  \lean{BoltzmannBlowup.Torus.gronwall_gain_b, BoltzmannBlowup.Torus.gronwall_gain_W,
+    BoltzmannBlowup.Torus.gronwall_density_bound,
+    BoltzmannBlowup.Torus.apriori_weighted}
+  \leanok
+  \uses{glob:defs,glob:late,gain:carleman}
+  For $t\ge2$ a Fourier bound with constant $N$ bounds
+  $\|\rho_g\|_\infty$ by summation at $\eta=0$. If
+  $0\le g\le\alpha\langle u\rangle^{-3}$ with $\int g\le\rho$ then
+  $Q^+(g,g)(v)\lesssim\alpha\rho\langle v\rangle^{-3}$, and if moreover
+  $g\le\beta W$ then $Q^+(g,g)\lesssim\beta P(V)(\alpha+\rho)$. Hence on
+  every finite interval a uniform Fourier bound bounds
+  $\sup g\langle v\rangle^3$ and $\sup g/W$, by constants that depend on
+  the interval but not on $\eps$.
+\end{lemma}
+
+\textbf{Lean form (C5c).}
+The first weight is $\langle v\rangle^{-3}$ instead of $B(V)$.
+
+\begin{proof}
+  \leanok
+  \uses{glob:defs,glob:late,gain:carleman}
+  In the Carleman representation (2.5) restrict by symmetry to
+  $|z|\ge|y|$. If $\langle v+y\rangle\ge V/2$ integrate the weighted bound
+  on the disc of radius $|z|$. Otherwise $|y|\ge V/2$ and
+  $\langle v+z\rangle\ge V/\sqrt2$; exchange the two offsets. Ordering by
+  speed gives the bound by $P$. Gronwall's lemma along free lines bounds
+  both weighted suprema.
+\end{proof}
+
+\begin{lemma}[Bobylev's formula after time two]
+  \label{glob:bobylev}
+  \lean{BoltzmannBlowup.Torus.bobylev_bobylev, BoltzmannBlowup.Torus.bobylevInt_bobylev,
+    BoltzmannBlowup.Torus.bobylev_duhamel, BoltzmannBlowup.Torus.bobylev_exp_lintegral,
+    BoltzmannBlowup.Torus.bobylev_halfline, BoltzmannBlowup.Torus.apriori_increment}
+  \leanok
+  \uses{glob:defs,four:bobylev,four:conv,four:sup}
+  For solutions after time two, Bobylev's formula (4.1) holds in
+  integrated form. Moving the loss term $j=k$ to the left gives the
+  damping $e^{-\eps m(t-s)}$, whose kernel has mass at most $1/m$. The
+  bilinear estimate (4.5) holds on the whole half-line, and the increments
+  of the weighted moving profile on an interval of length $h$ are bounded
+  by $C\eps\sqrt h$ times the square of its norm.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{glob:defs,four:bobylev,four:conv,four:sup}
+  For $k\neq0$ the time integral at fixed $\zeta$ of
+  $\langle\zeta+\tau K_k\rangle^{-2}$ is $O(1/|k|)$ on the whole half-line.
+  Variation of constants gives the damped form.
+\end{proof}
+
+\begin{lemma}[The characteristic function estimate]
+  \label{glob:charfn}
+  \lean{BoltzmannBlowup.Torus.char_volume_le, BoltzmannBlowup.Torus.char_core,
+    BoltzmannBlowup.Torus.apriori_char_fn}
+  \leanok
+  \uses{glob:defs,cons:laws,cons:entropy}
+  There is $\theta<1$ independent of time and $\eps$ such that
+  $|\phi_0(t,\eta)|\le\theta\eps m$ for $|\eta|\ge1$.
+\end{lemma}
+
+\textbf{Lean proof (C5d).}
+The volume of the set where $\cos(\eta\cdot v+\lambda)>1-1/N^2$ inside a
+ball is bounded using $N$ disjoint translates along $\eta$
+(\texttt{char\_volume\_le}), instead of slicing parallel to $\eta$.
+
+\begin{proof}
+  \leanok
+  \uses{glob:defs,cons:laws,cons:entropy}
+  A fixed velocity ball contains at least $3m/4$ of the mass of $g/\eps$
+  by conservation of energy. In this ball the set
+  $\cos(\eta\cdot v-\lambda)>1-\delta'$ has volume $O(\sqrt{\delta'})$
+  uniformly in the phase and $|\eta|\ge1$. Its mass is at most $m/4$ for
+  $\delta'$ small, splitting at a large value of $g$ and using the uniform
+  entropy bound. Choosing the phase realising the modulus gives
+  $\theta=1-\delta'/2$.
+\end{proof}
+
+\begin{proposition}[The spatial average]
+  \label{glob:zero}
+  \lean{BoltzmannBlowup.Torus.bobylev_zero_rest, BoltzmannBlowup.Torus.bobylev_zero_gain,
+    BoltzmannBlowup.Torus.bobylev_slice_le_mass,
+    BoltzmannBlowup.Torus.apriori_zero_duhamel,
+    BoltzmannBlowup.Torus.apriori_zero_bound}
+  \leanok
+  \uses{glob:bobylev,glob:charfn}
+  If $\langle\zeta\rangle^6|\phi_k|\le Mb_k$ for $k\neq0$ on $[2,s]$, then
+  $\langle\eta\rangle^6|\phi_0(t,\eta)|\le C(M)\eps$ there.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{glob:bobylev,glob:charfn}
+  For $k=0$ the terms $j\neq0$ integrated against the damping are
+  $O(M^2\langle\eta\rangle^{-6})$. At $r=|\eta|\ge2$ the larger of
+  $|\eta^\pm|$ is at least $r/\sqrt2$, and the smaller is at least one
+  except on a fraction $2/r^2$ of the sphere. With
+  $A_a=\sup\langle\eta\rangle^a|\phi_0|$ this gives
+  $A_a\le C(1+M^2)+2^{a/2}(\theta+2/r^2)A_a$; absorb for $a$ small, then
+  repeat at exponent six.
+\end{proof}
+
+\begin{proposition}[Non-zero spatial modes]
+  \label{glob:nonzero}
+  \lean{BoltzmannBlowup.Torus.apriori_nonzero}
+  \leanok
+  \uses{glob:bobylev,glob:zero,four:sup}
+  Under the bound of Proposition~\ref{glob:zero},
+  $\sup_{k\neq0,t,\eta}\langle\zeta\rangle^6|\phi_k(t,\eta)|/b_k\le
+  C_{in}+\eps C(M)$ with $C_{in}$ the bound at time two.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{glob:bobylev,glob:zero,four:sup}
+  Duhamel's formula in the moving frame with the damping
+  $e^{-\eps m(t-s)}\le1$; the weighted supremum computation and (4.5)
+  on the half-line bound the integral term.
+\end{proof}
+
+\begin{proposition}[The uniform supremum bound]
+  \label{glob:sup}
+  \lean{BoltzmannBlowup.Torus.BobylevSupSlice,
+    BoltzmannBlowup.Torus.bobylevSup_density_slice,
+    BoltzmannBlowup.Torus.BobylevSupSlice.gain_coef_L1,
+    BoltzmannBlowup.Torus.BobylevSupSlice.gain_inversion,
+    BoltzmannBlowup.Torus.bobylevSup_gain_bound,
+    BoltzmannBlowup.Torus.bobylev_gain_bound,
+    BoltzmannBlowup.Torus.bobylev_density_lower, BoltzmannBlowup.Torus.apriori_sup}
+  \leanok
+  \uses{glob:bobylev,glob:gronwall}
+  Under a uniform Fourier bound, $\int_2^\infty\|\rho_g-m\|_\infty\dd t
+  \lesssim1$ and $\sup_{t\ge2}\|g(t)\|_\infty<\infty$.
+\end{proposition}
+
+\textbf{Lean proof (C5e).}
+The density is bounded below by $m-CN/(t-1)^6$ through the continuous
+damped densities $\int g(x,w)e^{-|w|^2/4b}\dd w$, since the density need
+not be continuous. The gain is bounded at every point: it is lower
+semicontinuous, hence dominated by the limit of its Gaussian averages in
+velocity, whose Fourier series converge.
+
+\begin{proof}
+  \leanok
+  \uses{glob:bobylev,glob:gronwall}
+  The density bound follows from $\sum_{k\neq0}b_k/|k|<\infty$. The
+  Fourier transform of the gain at mode $k$ is bounded by
+  $C(b*b)_k\langle\eta\rangle^{-2}\langle\zeta\rangle^{-6}$, so
+  $H_1(t)=\sum_{k\neq0}\|\widehat{Q^+(g,g)}_k(t)\|_{L^1_\eta}$ is
+  integrable in time, and Fourier inversion gives
+  $\|Q^+(g,g)(t)\|_\infty\lesssim1+H_1(t)$. With the attenuation bounded
+  by $Ce^{-\eps m(t-s)}$,
+  $\|g(t)\|_\infty\lesssim1+\eps\int_0^te^{-\eps m(t-s)}(1+H_1(s))\dd s
+  \lesssim1$.
+\end{proof}
+
+\begin{proposition}[A priori bounds]
+  \label{glob:apriori}
+  \lean{BoltzmannBlowup.Torus.apriori_bootstrap, BoltzmannBlowup.Torus.a_priori_proof,
+    BoltzmannBlowup.Torus.aPrioriStatement}
+  \leanok
+  \uses{glob:gronwall,glob:zero,glob:nonzero,glob:sup,glob:bobylev}
+  For small $\eps$ the a priori statement holds: solutions continuing the
+  slice at time two satisfy a Fourier bound with a constant independent of
+  time, the two weighted bounds on finite intervals and the uniform
+  supremum bound. The constants do not depend on $\eps$; the weighted
+  bound on $[2,T_1]$ depends only on $T_1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{glob:gronwall,glob:zero,glob:nonzero,glob:sup,glob:bobylev}
+  Fix $M>2C_{in}+1$ and reduce $\eps$ once so that the right side of
+  Proposition~\ref{glob:nonzero} stays below $M$. The increments of
+  Lemma~\ref{glob:bobylev} make the bound propagate: on every $[2,s]$ a
+  bound $M$ on the non-zero modes improves to $M-1/2$, so it holds for all
+  times. Lemma~\ref{glob:gronwall} and Proposition~\ref{glob:sup} give
+  the remaining bounds.
+\end{proof}
+
+\begin{theorem}[Global conservative continuation]
+  \label{glob:continuation}
+  \lean{BoltzmannBlowup.Torus.ε₂, BoltzmannBlowup.Torus.ε₂_pos,
+    BoltzmannBlowup.Torus.ε₂_le, BoltzmannBlowup.Torus.slabSol_pos,
+    BoltzmannBlowup.Torus.slabFacts_of_fourier,
+    BoltzmannBlowup.Torus.collisionRhs_congr, BoltzmannBlowup.Torus.exists_chain,
+    BoltzmannBlowup.Torus.continuation_of_chain,
+    BoltzmannBlowup.Torus.cauchy_from_two,
+    BoltzmannBlowup.Torus.global_continuation}
+  \leanok
+  \uses{glob:local,glob:apriori,it:fixed,it:equation,four:estimates,
+    cons:laws,cons:entropy,cons:unique}
+  For small $\eps$ the solution on $[0,2]$ extends to a global conservative
+  mild solution which is strictly positive, satisfies the integrated
+  equation on every characteristic for all times, has entropy at most that
+  of the datum, is unique among solutions with locally bounded density, and
+  satisfies $f\leq C\eps$, $f\leq C_T\eps B(V)$ on $[0,T]$ and bounded
+  density away from $t=1$. The constants $C$ and $C_T$ do not depend on
+  $\eps$.
+\end{theorem}
+
+\textbf{Lean proof (C5b).}
+No maximal time and no continuity of the running supremum are used. The
+problem from time two is solved by a recursion over time steps of uniform
+length (\texttt{exists\_chain}), and the a priori bound is a bootstrap by
+induction over these steps. The density clause excludes the focusing time,
+where the density is unbounded near the lattice points. The constants of
+the supremum and profile bounds are chosen before $\eps$: on $[2,T]$ the
+profile constant is that of the step $\lceil T\rceil$, and on $[0,2]$ it
+comes from $W\lesssim B(V)$.
+
+\begin{proof}
+  \leanok
+  \uses{glob:local,glob:apriori,it:fixed,it:equation,four:estimates,
+    cons:laws,cons:entropy,cons:unique}
+  The a priori bounds give a uniform lifespan in
+  Proposition~\ref{glob:local}, so restarting at times $2,2+h,2+2h,\dots$
+  defines a consistent chain of solutions. Gluing with the slab solution
+  on $[0,2]$, which satisfies the Fourier bound at time two by
+  Theorem~\ref{four:estimates}, gives the continuation; the right side of
+  (1.1) at time $s$ depends only on the slice at time $s$. The weighted
+  bound $f\lesssim_T\eps W$ and $W\lesssim B(V)$ give the profile bound.
+\end{proof}

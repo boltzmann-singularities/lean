@@ -1,0 +1,147 @@
+\section{Conservation and uniqueness}
+\label{cons:section}
+
+This section follows \S 2.5. Let $f$ be the fixed point of
+Proposition~\ref{it:fixed}. The majorant $P$ has infinite energy, so the
+energy is controlled along the positive iterates instead. The free shear
+$(x,v)\mapsto(x-tv,v)$ preserves phase integrals of periodic functions.
+
+\begin{lemma}[Free transport on $\T^3\times\R^3$]
+  \label{cons:shear}
+  \lean{BoltzmannBlowup.Torus.conservation_lintegral_phase_unfold,
+    BoltzmannBlowup.Torus.conservation_lintegral_phase_shear,
+    BoltzmannBlowup.Torus.conservation_integrable_phase_shear_iff,
+    BoltzmannBlowup.Torus.conservation_integral_phase_shear,
+    BoltzmannBlowup.Torus.conservation_tendsto_shear_phase,
+    BoltzmannBlowup.Torus.entropy_cell_integral_add,
+    BoltzmannBlowup.Torus.entropy_shear_integral,
+    BoltzmannBlowup.Torus.uniqueness_shear}
+  \leanok
+  \uses{def:torus,data:moments}
+  For $g$ periodic in $x$ the free shear preserves integrability and the
+  integral of $g$ over $\T^3\times\R^3$, and it is strongly continuous in
+  $L^1(\T^3\times\R^3)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:torus,data:moments}
+  At fixed $v$ the cell integral of a periodic function is translation
+  invariant. Strong continuity follows from the whole space by
+  unfolding.
+\end{proof}
+
+\begin{lemma}[The energy of the iterates]
+  \label{cons:energy}
+  \lean{BoltzmannBlowup.Torus.ConservationInvariant,
+    BoltzmannBlowup.Torus.conservation_invariant_sq,
+    BoltzmannBlowup.Torus.conservation_phase_balance,
+    BoltzmannBlowup.Torus.conservation_phase_loss_le,
+    BoltzmannBlowup.Torus.conservationEnergy, BoltzmannBlowup.Torus.conservationE0,
+    BoltzmannBlowup.Torus.conservation_iter_step,
+    BoltzmannBlowup.Torus.conservation_iter_energy,
+    BoltzmannBlowup.Torus.conservation_sol_energy}
+  \leanok
+  \uses{it:fixed,cons:shear,intro:constant}
+  For nonnegative $h$ and a collision invariant $\psi\geq0$,
+  $\int\psi Q^+(h,h)\dd v=\rho_h\int\psi h\dd v$. The energies
+  $A_n=\sup_{0\leq t\leq2}\iint V^2f^n(t)$ of the positive iterates satisfy
+  \[
+    A_{n+1}\leq\iint V^2f_{\rm in}\dd x\dd v+C\eps A_n ,
+  \]
+  and the energy of $f$ is at most twice that of the datum.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{it:fixed,cons:shear,intro:constant}
+  Exchange the incoming and outgoing relative directions at fixed
+  centre and relative speed, then symmetrise. Drop the damping, use
+  Tonelli's theorem and the shear, and bound $\rho_{f^n}\lesssim\eps K$.
+  Fatou's lemma passes to the limit.
+\end{proof}
+
+\begin{proposition}[Conservation]
+  \label{cons:laws}
+  \lean{BoltzmannBlowup.Torus.EnergyIntegrable,
+    BoltzmannBlowup.Torus.conservation_sol_energyIntegrable,
+    BoltzmannBlowup.Torus.conservation_sol_conserved,
+    BoltzmannBlowup.Torus.conservation_sol_continuous,
+    BoltzmannBlowup.Torus.conservation_slice_integrable,
+    BoltzmannBlowup.Torus.slab_conservation}
+  \leanok
+  \uses{cons:energy,cons:shear,it:equation,it:continuity,gain:gain,count:plane}
+  Both collision terms are integrable against $V^2$ in time and phase
+  space. For $t\in[0,2]$ with $t\neq1$ and every $(x,v)$ the gain and loss
+  integrals of $Q(f,f)(t,x,v)$ converge absolutely. Mass, momentum and energy are conserved on $[0,2]$, also at
+  $t=1$, and $f\in C([0,2],L^1(V^2\dd x\dd v))$.
+\end{proposition}
+
+\textbf{Lean proof (C2.5a).}
+The proof uses the nonnegative invariants $1$, $V^2$ and $V^2+v_i$, which
+allow Tonelli's theorem throughout, and recovers the momentum by
+subtraction.
+
+\begin{proof}
+  \leanok
+  \uses{cons:energy,cons:shear,it:equation,it:continuity,gain:gain,count:plane}
+  On a slice with $0\leq f\leq2\eps W$ and $t\neq1$ the gain and the
+  density are finite by (2.6) and (2.4). Integrate the equation on every
+  characteristic over phase space with
+  the shear and use the collision identities for $1,v,|v|^2$. Dominated
+  convergence along characteristics and strong continuity of the shear
+  give the weighted continuity.
+\end{proof}
+
+\begin{proposition}[Entropy]
+  \label{cons:entropy}
+  \lean{BoltzmannBlowup.Torus.slab_log_bound, BoltzmannBlowup.Torus.entropy_chain,
+    BoltzmannBlowup.Torus.entropyT, BoltzmannBlowup.Torus.entropy_T_preserving,
+    BoltzmannBlowup.Torus.entropy_H_theorem, BoltzmannBlowup.Torus.slab_entropy}
+  \leanok
+  \uses{cons:laws,it:fixed,data:lattice}
+  On $[0,2]$ we have $|\log f|\leq C_\eps V^2$, the entropy $\iint f\log f$
+  converges absolutely and is at most its initial value.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{cons:laws,it:fixed,data:lattice}
+  The nearest lattice point and (2.8) give the logarithmic bound. The
+  chain rule along characteristics, integrated over phase space, gives
+  the change of entropy as $\int_0^t\iint(1+\log f)Q(f,f)$. By the
+  exchange of pre- and post-collisional pairs and symmetrisation this is
+  minus the integral of $(f'f_*'-ff_*)\log(f'f_*'/ff_*)/4\geq0$.
+\end{proof}
+
+\begin{theorem}[Uniqueness]
+  \label{cons:unique}
+  \lean{BoltzmannBlowup.Torus.uniqueness_gain_lintegral,
+    BoltzmannBlowup.Torus.uniqueness_gronwall, BoltzmannBlowup.Comparison.positive_rhs_le,
+    BoltzmannBlowup.Torus.unique_of_density}
+  \leanok
+  \uses{def:mild,cons:shear,intro:constant}
+  Let $f$ be a nonnegative conservative mild solution on $[0,T]$ with
+  $\rho_f(t,x)\leq M(t)$ for an integrable $M$. Then every nonnegative
+  conservative mild solution $g$ on $[0,T]$ with the same datum agrees
+  with $f$ almost everywhere.
+\end{theorem}
+
+\textbf{Lean form (C2.5c).}
+The argument applies on every $[0,T]$, including intervals through the
+focus.
+
+\begin{proof}
+  \leanok
+  \uses{def:mild,cons:shear,intro:constant}
+  Following Lu, let $k=\min(f,g)$ and $a_\pm=(\pm(f-g))_+$. Along almost
+  every characteristic
+  \[
+    (\partial_t+v\cdot\nabla_x)a_+\leq2Q^+(k,a_+)+Q^+(a_+,a_+)
+      -a_+\rho_f+k\rho_{a_-}.
+  \]
+  The gain has velocity integral equal to the product of the masses,
+  and $\|a_-\|_1=\|a_+\|_1$ by conservation of mass. Hence
+  $\|a_+(t)\|_1\leq2\int_0^t\|\rho_f(u)\|_\infty\|a_+(u)\|_1\dd u$, and
+  Gronwall's lemma concludes.
+\end{proof}

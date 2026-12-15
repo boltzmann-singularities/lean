@@ -1,0 +1,165 @@
+\section{The two Sobolev thresholds}
+\label{thr:section}
+
+This section follows \S 4.4. The estimates (4.3) of
+Theorem~\ref{four:estimates} hold up to time two. The first gives
+continuity in $H^{s_*}$. Velocity Fourier inversion of the $L^1$ bound
+gives $|g_k(t,v)|\lesssim d_k$, which controls spatial derivatives
+through order four uniformly in velocity and the H\"older modulus of the
+second derivatives.
+
+\begin{lemma}[Lattice sums]
+  \label{thr:sums}
+  \lean{BoltzmannBlowup.Torus.fourierSigned_summable_critical,
+    BoltzmannBlowup.Torus.fourierSigned_lattice_sums,
+    BoltzmannBlowup.Torus.lattice_sums_sobolev,
+    BoltzmannBlowup.Torus.phaseCutoff_wk_dk_summable,
+    BoltzmannBlowup.Torus.endpoint_lattice_holder}
+  \leanok
+  \uses{four:vars}
+  The sums $\sum_kn_k^{2s_*}e_k^2$ and $\sum_kn_k^8d_k^2$ converge, by the
+  logarithmic exponents $-129/80$ and $-67/40$. For $0<h<1/2$,
+  \[
+    \sum_k|k|^2\min(1,h|k|)d_k\lesssim h^{1/2}.
+  \]
+\end{lemma}
+
+\textbf{Lean proof (C4f).}
+The H\"older sum is proved without the logarithmic factor
+$L(1/h)^{-67/80}$ of the paper, by Gaussian subordination. The factor is
+not needed for the endpoint bound.
+
+\begin{proof}
+  \leanok
+  \uses{four:vars}
+  We have $n_k^{2s_*}e_k^2=n_k^{-3}L_k^{-129/80}$ and
+  $n_k^8d_k^2=n_k^{-3}L_k^{-67/40}$, and $\sum_kn_k^{-3}L_k^{-b}<\infty$ for
+  $b>1$ by comparison with a radial integral. For the H\"older sum split
+  at $|k|=1/h$.
+\end{proof}
+
+\begin{proposition}[Continuity in $H^{s_*}$]
+  \label{thr:hs}
+  \lean{BoltzmannBlowup.Torus.sobolev_weight_le,
+    BoltzmannBlowup.Torus.sobolev_lt_top_of_fourierBounds,
+    BoltzmannBlowup.Torus.endpoint_L1_tendsto,
+    BoltzmannBlowup.Torus.endpoint_phaseCoeff_continuous,
+    BoltzmannBlowup.Torus.endpoint_tsum_tendsto_zero,
+    BoltzmannBlowup.Torus.endpoint_slab_sobolev_continuous}
+  \leanok
+  \uses{four:estimates,thr:sums,cons:shear,it:continuity}
+  The solution belongs to $C([0,2],H^{s_*})$.
+\end{proposition}
+
+\textbf{Lean proof (C4e).}
+Continuity in time of each phase coefficient, from continuity of the
+slices in $L^1(\T^3\times\R^3)$, replaces strong continuity of the shear.
+
+\begin{proof}
+  \leanok
+  \uses{four:estimates,thr:sums,cons:shear,it:continuity}
+  In the moving frame the weight of the $H^{s_*}$ norm is at most a
+  constant times $\langle k\rangle^{2s_*}\langle\zeta\rangle^{2s_*}$. The
+  $L^2$ bound of (4.3) and $\sum_kn_k^{2s_*}e_k^2<\infty$ control the
+  large frequencies in $\zeta$, the first bound of (4.3) gives
+  $\sum_k\int\langle\zeta\rangle^8\Phi_k^2<\infty$. Dominated convergence
+  concludes.
+\end{proof}
+
+\begin{lemma}[Velocity Fourier inversion]
+  \label{thr:inversion}
+  \lean{BoltzmannBlowup.Torus.xCoeff_continuous, BoltzmannBlowup.Torus.fourier_xCoeff,
+    BoltzmannBlowup.Torus.xCoeff_bound_of_fourierBounds,
+    BoltzmannBlowup.Torus.slab_xCoeff_bound}
+  \leanok
+  \uses{four:estimates,it:continuity}
+  Uniformly in $t\in[0,2]$ and $v$, $|f_k(t,v)|\lesssim\eps d_k$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{four:estimates,it:continuity}
+  The velocity Fourier transform of $f_k(t,\cdot)$ is
+  $\eps\phi_k(t,2\pi\,\cdot)$, which is integrable with norm $O(\eps d_k)$.
+  Fourier inversion holds at every point, since $f_k(t,\cdot)$ is
+  continuous.
+\end{proof}
+
+\begin{proposition}[The H\"older endpoint]
+  \label{thr:holder}
+  \lean{BoltzmannBlowup.Torus.endpointChar, BoltzmannBlowup.Torus.endpointCoeff,
+    BoltzmannBlowup.Torus.endpoint_fourier_series,
+    BoltzmannBlowup.Torus.endpoint_holder_of_coeff, BoltzmannBlowup.Torus.loss_inversion,
+    BoltzmannBlowup.Torus.LossGapC2, BoltzmannBlowup.Torus.loss_C2}
+  \leanok
+  \uses{thr:inversion,thr:sums}
+  For $t\in[0,2]$ and every $v$, $f(t,\cdot,v)$ is $C^2$ and
+  $\|f(t,\cdot,v)\|_{C^{2,1/2}(\T^3)}\leq C\eps$, with $C$ independent
+  of $\eps$, $t$ and $v$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thr:inversion,thr:sums}
+  A continuous periodic function with absolutely summable coefficients
+  is the sum of its Fourier series. Since $\sum_k|k|^2d_k<\infty$ the
+  series may be differentiated twice term by term. Bound the increment
+  of the second derivatives over $h$ by the sum of Lemma~\ref{thr:sums}.
+\end{proof}
+
+\begin{proposition}[The local $H^4$ endpoint]
+  \label{thr:h4}
+  \lean{BoltzmannBlowup.Torus.PhaseCutoffChi, BoltzmannBlowup.Torus.phaseCutoff_chi,
+    BoltzmannBlowup.Torus.phaseCutoff_w_split, BoltzmannBlowup.Torus.phaseCutoff_young,
+    BoltzmannBlowup.Torus.phaseCutoff_phaseCoeff_mul_le,
+    BoltzmannBlowup.Torus.phaseCutoff_xCoeff_mul_le,
+    BoltzmannBlowup.Torus.phaseCutoff_E3,
+    BoltzmannBlowup.Torus.endpoint_slab_cutoff_sobolev}
+  \leanok
+  \uses{four:estimates,thr:inversion,thr:sums,thr:hs}
+  For every cutoff $\chi$, $\chi f\in C([0,2],H^4)$.
+\end{proposition}
+
+\textbf{Lean proof (C4f).}
+The coefficients of $\chi f$ are convolutions with the coefficients of
+$\chi$. They are bounded by Young's inequality on $\Z^3\times\R^3$, with
+a tail bound independent of the slice.
+
+\begin{proof}
+  \leanok
+  \uses{four:estimates,thr:inversion,thr:sums,thr:hs}
+  After a smooth compact velocity cutoff, spatial derivatives through
+  order four are continuous in time with values in $L^2_{x,v}$ by
+  $|g_k|\lesssim d_k$ and $\sum_kn_k^8d_k^2<\infty$. Together with $Z$
+  derivatives through order four from the $\zeta$ estimate this gives
+  continuity in the full local $H^4$ norm by Plancherel in the moving
+  frame.
+\end{proof}
+
+\begin{theorem}[The endpoint assertions on {$[0,2]$}]
+  \label{thr:endpoints}
+  \lean{BoltzmannBlowup.Torus.slab_continuousOn_exists,
+    BoltzmannBlowup.Torus.slab_fourier_endpoints}
+  \leanok
+  \uses{thr:hs,thr:holder,thr:h4}
+  For small $\eps$, $f\in C([0,2],H^{s_*})$, every slice
+  $f(t,\cdot,v)$ with $0\leq t\leq2$ is $C^2$ on $\T^3$ with
+  $\sup_{0\leq t\leq2}\sup_v\|f(t,\cdot,v)\|_{C^{2,1/2}(\T^3)}\leq C\eps$,
+  and $\chi f\in C([0,2],H^4)$ for every cutoff $\chi$. The constant $C$
+  does not depend on $\eps$.
+\end{theorem}
+
+\textbf{Lean form (B-Endpoint).}
+In \texttt{slab\_fourier\_endpoints} the constant of the $C^{2,1/2}$
+bound is chosen before $\eps$, and \texttt{endpoint\_holder\_of\_coeff}
+concludes both the $C^2$ regularity and the bound.
+
+\begin{proof}
+  \leanok
+  \uses{thr:hs,thr:holder,thr:h4}
+  Combine Propositions~\ref{thr:hs}, \ref{thr:holder} and~\ref{thr:h4}.
+\end{proof}
+
+The paper also proves the converse global assertion that
+$\|f(t)\|_{L^2_vH^s_x}=\infty$ for $s>s_*$ and $0\leq t\leq2$. It belongs
+to the remarks after Theorem~1 and is not formalised.

@@ -1,0 +1,175 @@
+\section{The initial datum}
+\label{data:section}
+
+This section follows \S 2.1. Throughout, $\eps>0$ and we abbreviate
+$B=B(V)$, $D=D(V)$, $A=A(V)$ and $L=L(V)$. The datum is a lattice sum of
+Gaussians centred at $x=-v+k$. Unfolding the sum over the cell gives the
+whole-space Gaussian, and the Fourier coefficients in $Y=x+v$ are
+explicit.
+
+\begin{lemma}[Lattice Gaussian sums]
+  \label{data:lattice}
+  \lean{BoltzmannBlowup.Torus.theta, BoltzmannBlowup.Torus.lat_apply,
+    BoltzmannBlowup.Torus.lat_add, BoltzmannBlowup.Torus.exp_lattice_eq_prod,
+    BoltzmannBlowup.Torus.theta_summable, BoltzmannBlowup.Torus.theta_periodic,
+    BoltzmannBlowup.Torus.theta_le, BoltzmannBlowup.Torus.exp_le_theta,
+    BoltzmannBlowup.Torus.theta_pos, BoltzmannBlowup.Torus.theta_anti,
+    BoltzmannBlowup.Torus.theta_continuousOn}
+  \leanok
+  \uses{def:torus}
+  For $c>0$ the sum $\theta(c,y)=\sum_{k\in\Z^3}e^{-c|y-k|^2}$ converges,
+  is positive, periodic in $y$, non-increasing in $c$ and jointly
+  continuous on $c>0$. It is at least $e^{-c\,\mathrm{dist}(y,\Z^3)^2}$
+  and, for $c\geq c_0>0$, at most $(1+2/(1-e^{-c_0}))^3$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:torus}
+  The Gaussian factorises over the three coordinates. In each coordinate
+  compare with a geometric series on both sides of the nearest integer.
+  Keep only the nearest lattice point for the lower bound. Uniform
+  convergence on $c\geq c_0$ gives continuity.
+\end{proof}
+
+\begin{lemma}[Positivity, periodicity and continuity of the datum]
+  \label{data:basic}
+  \lean{BoltzmannBlowup.Torus.datum_eq_theta, BoltzmannBlowup.Torus.one_le_D,
+    BoltzmannBlowup.Torus.A_pos, BoltzmannBlowup.Torus.B_pos,
+    BoltzmannBlowup.Torus.B_continuous, BoltzmannBlowup.Torus.D_continuous,
+    BoltzmannBlowup.Torus.datum_periodic, BoltzmannBlowup.Torus.datum_pos,
+    BoltzmannBlowup.Torus.datum_continuous, BoltzmannBlowup.Torus.one_le_bracket}
+  \leanok
+  \uses{def:datum,data:lattice}
+  We have $f_{\rm in}(x,v)=\eps B\,\theta(A,x+v)$ and $D\geq1$. The datum
+  is strictly positive, $\Z^3$-periodic in $x$ and jointly continuous.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,data:lattice}
+  Since $V\geq1$ and $L\geq1$, $D\geq1$ and $A>1$. Apply
+  Lemma~\ref{data:lattice} with $c=A(V)$, which is continuous in $v$.
+\end{proof}
+
+\begin{lemma}[Analyticity]
+  \label{data:analytic}
+  \lean{BoltzmannBlowup.Torus.latticeExp, BoltzmannBlowup.Torus.latticeExp_analyticAt,
+    BoltzmannBlowup.Torus.datum_eq_latticeExp, BoltzmannBlowup.Torus.A_contDiff,
+    BoltzmannBlowup.Torus.datum_analyticOnNhd, BoltzmannBlowup.Torus.datum_contDiff}
+  \leanok
+  \uses{def:datum,data:basic}
+  The datum (1.2) is real analytic on $\R^3\times\R^3$.
+\end{lemma}
+
+\textbf{Lean proof (C2.1a).}
+No complex extension is used. Each term of a lattice sum of exponentials
+of linear functionals has an explicit power series, and the coefficients
+are jointly summable on a small ball.
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,data:basic}
+  With $Y=x+v$ write
+  \[
+    f_{\rm in}=\eps Be^{-A|Y|^2}G(A,AY),\qquad
+    G(c,w)=\sum_{k\in\Z^3}e^{2\langle w,k\rangle-c|k|^2}.
+  \]
+  The prefactor is a composition of analytic functions with positive
+  arguments. Near $c_0>0$ the series of the exponentials of
+  $\ell_k(c,w)=2\langle k,w\rangle-|k|^2c$ about their centres has
+  coefficient norms bounded by $e^{\ell_k}(2|k|+|k|^2)^n\rho^n/n!$. These
+  are summable over $(k,n)$ for small $\rho$, so $G$ is analytic on
+  $c>0$.
+\end{proof}
+
+\begin{lemma}[Unfolding, mass and energy]
+  \label{data:moments}
+  \lean{BoltzmannBlowup.Torus.integral_cell_unfold,
+    BoltzmannBlowup.Torus.lintegral_cell_unfold,
+    BoltzmannBlowup.Torus.datum_cell_lintegral,
+    BoltzmannBlowup.Torus.B_mul_A_rpow_le_width,
+    BoltzmannBlowup.Torus.B_mul_A_rpow_integrable,
+    BoltzmannBlowup.Torus.datum_integrable, BoltzmannBlowup.Torus.datum_energy_phase,
+    BoltzmannBlowup.Torus.energy_exponent,
+    BoltzmannBlowup.Torus.conservation_datum_energy}
+  \leanok
+  \uses{def:datum,data:basic}
+  For a nonnegative or integrable $F$ on $\R^3$,
+  $\int_{[0,1)^3}\sum_kF(x-k)\dd x=\int_{\R^3}F$. In particular
+  \[
+    \int_{\T^3}f_{\rm in}(x,v)\dd x=\eps\pi^{3/2}B A^{-3/2}\leq
+    \eps\pi^{3/2}BD^{-3}.
+  \]
+  The datum has finite mass and finite energy over $\T^3\times\R^3$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,data:basic}
+  Each point of $\R^3$ lies in exactly one translate $[0,1)^3+k$, so
+  monotone convergence unfolds the sum. Integrate the Gaussian. The
+  energy density $V^2BD^{-3}$ equals $V^{-3}L^{-q-3\beta}$, and
+  $q+3\beta=41/40>1$.
+\end{proof}
+
+\begin{lemma}[The Fourier coefficients (2.1)]
+  \label{data:gauss}
+  \lean{BoltzmannBlowup.Torus.amp, BoltzmannBlowup.Torus.ampMajor,
+    BoltzmannBlowup.Torus.integral_cexp_gauss, BoltzmannBlowup.Torus.cexp_lat_sub,
+    BoltzmannBlowup.Torus.xCoeff_datum, BoltzmannBlowup.Torus.phaseCoeff_datum,
+    BoltzmannBlowup.Torus.Sym, BoltzmannBlowup.Torus.Sym.log,
+    BoltzmannBlowup.Torus.sym_B, BoltzmannBlowup.Torus.sym_D,
+    BoltzmannBlowup.Torus.sym_A, BoltzmannBlowup.Torus.gauss_factor_deriv_le,
+    BoltzmannBlowup.Torus.amp_contDiff, BoltzmannBlowup.Torus.amp_deriv_le}
+  \leanok
+  \uses{def:datum,def:norms,data:moments}
+  In $Y=x+v$ the Fourier coefficients of the datum are
+  \[
+    \eps\pi^{3/2}B A^{-3/2}e^{-\pi^2|k|^2/A}.
+  \]
+  The amplitude $F_k(v)=\pi^{3/2}B A^{-3/2}e^{-\pi^2|k|^2/A}$ is smooth,
+  and its velocity derivatives through order four are bounded by a
+  multiple of $BA^{-3/2}e^{-\pi^2|k|^2/(2A)}$, uniformly in $k$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,def:norms,data:moments}
+  Unfold the lattice sum and take the Fourier transform of a Gaussian.
+  The factors $V$, $L(V)$, $B$, $D$, $A$ and $1/A$ are symbols: their
+  derivatives through order four are bounded by multiples of themselves.
+  Symbols are stable under sums, products, real powers, logarithms and
+  composition. For the Gaussian factor each derivative of $\lambda/A$
+  costs $\lambda/A$, absorbed by halving the exponent.
+\end{proof}
+
+\begin{proposition}[The datum in $H^{15/4}$]
+  \label{data:sobolev}
+  \lean{BoltzmannBlowup.Torus.phase_weight_le,
+    BoltzmannBlowup.Torus.lattice_weight_sum_le,
+    BoltzmannBlowup.Torus.sobolev_radial_integrable,
+    BoltzmannBlowup.Torus.sobolev_exponents,
+    BoltzmannBlowup.Torus.datum_phaseSobolev, BoltzmannBlowup.Torus.datum_properties}
+  \leanok
+  \uses{data:basic,data:analytic,data:moments,data:gauss}
+  For every $\eps>0$ the datum is strictly positive, periodic, real
+  analytic, of finite energy and $\|f_{\rm in}\|_{H^{s_*}}<\infty$.
+\end{proposition}
+
+\textbf{Lean proof (C2.1b).}
+The velocity derivatives fall on the amplitude after the explicit
+Fourier transform in $x$, not on the Gaussians in physical space.
+
+\begin{proof}
+  \leanok
+  \uses{data:basic,data:analytic,data:moments,data:gauss}
+  The phase coefficient at $(k,\eta)$ is the velocity Fourier transform
+  of the amplitude at the shifted frequency $\zeta=\eta-k$, and the
+  weight splits as $(1+|k|^2)^{s}(1+|\zeta|^2)^{s}$ up to constants.
+  Plancherel's identity and four velocity derivatives control the
+  $\zeta$-part. The lattice sum
+  $\sum_k(1+|k|^2)^{s_*}e^{-\pi^2|k|^2/A}\lesssim A^{s_*+3/2}$ leaves the
+  radial integrand $B^2A^{-3}A^{s_*+3/2}\lesssim V^{-3}L^{-129/80}$,
+  which is integrable.
+\end{proof}

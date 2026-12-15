@@ -1,0 +1,22 @@
+cff-version: "1.2.0"
+type: software
+message: "Please cite the Lean formalisation with the Git commit used."
+title: "BoltzmannBlowup — a Lean 4 formalisation of kinetic focusing in the periodic box"
+abstract: >-
+  A Lean 4 and Mathlib development on finite-time loss of regularity for the
+  Boltzmann equation with constant collision kernel on the three-dimensional
+  torus: divergence of the density at the focus, loss of local Hölder and
+  mixed Sobolev regularity, and a unique global conservative mild solution
+  from a positive real analytic datum of finite energy.
+authors:
+  - name: "Open Math Common"
+repository-code: "https://github.com/lukasniebel/Boltzmann_blowup"
+license: "Apache-2.0"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "Boltzmann equation"
+  - "periodic box"
+  - "pseudo-Maxwellian molecules"
+  - "finite-time singularity"
+  - "Sobolev regularity"

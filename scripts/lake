@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+cd "$root"
+if [[ -x "$root/.toolchains/elan/bin/elan" ]]; then
+  export ELAN_HOME="$root/.toolchains/elan"
+  export PATH="$ELAN_HOME/bin:$PATH"
+fi
+if ! command -v elan >/dev/null 2>&1; then
+  echo "elan is missing. Run scripts/bootstrap-lean.sh first." >&2
+  exit 1
+fi
+toolchain=$(tr -d '[:space:]' < lean-toolchain)
+exec elan run "$toolchain" lake "$@"

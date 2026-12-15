@@ -1,0 +1,100 @@
+\section{The gain term}
+\label{gain:section}
+
+This section follows \S 2.3. Carleman's representation writes the gain
+as an integral over a velocity and a plane orthogonal to the relative
+offset. Energy conservation makes one of the two outgoing velocities
+fast, and the plane estimate (2.4) controls the weight on its plane.
+
+\begin{lemma}[Carleman's representation, (2.5)]
+  \label{gain:carleman}
+  \lean{BoltzmannBlowup.Torus.carleman, BoltzmannBlowup.lintegral_postW_fixed}
+  \leanok
+  \uses{def:kernel,intro:constant}
+  For nonnegative measurable $F$ of the two outgoing velocities,
+  \[
+    \int_{\R^3}\int_{\mathbb S^2}F(v',w')\dd\bar\sigma\dd w
+    =\frac1\pi\int_{\R^3}\frac1{|z|}\int_{z^\perp}
+    \frac{F(v+z,v+y)}{\sqrt{|z|^2+|y|^2}}\dd\mathcal H^2(y)\dd z .
+  \]
+\end{lemma}
+
+\textbf{Lean proof (C2.3a).}
+No delta measure or coarea formula is used. The proof exchanges the
+outgoing velocities with the antipodal map and applies the library's
+fixed-direction change of variables. For a fixed second offset the
+scattering direction on an open hemisphere is mapped to the plane by
+the central projection.
+
+\begin{proof}
+  \leanok
+  \uses{def:kernel,intro:constant}
+  For fixed $v\neq w$ the law of $u=v'$ is
+  $\delta_0((u-v)\cdot(u-w))\dd u/(\pi|v-w|)$: the sphere has area
+  $\pi|v-w|^2$ and the defining function has gradient of length
+  $|v-w|$ there. Set $u=v+z$ and $w=u+y$ and apply the coarea formula
+  in $y$.
+\end{proof}
+
+\begin{lemma}[The faster outgoing velocity]
+  \label{gain:energy}
+  \lean{BoltzmannBlowup.Torus.bracket_carleman, BoltzmannBlowup.Torus.bracket_fast,
+    BoltzmannBlowup.Torus.gain_le_two_fast, BoltzmannBlowup.Torus.fastPart,
+    BoltzmannBlowup.Torus.plane_fast, BoltzmannBlowup.Torus.W_slice_measurable}
+  \leanok
+  \uses{gain:carleman,count:plane,count:scalar}
+  If $y\perp z$ then $\langle v+z\rangle^2+\langle v+y\rangle^2\geq
+  \langle v\rangle^2$, so the faster of the two velocities has bracket at
+  least $V/\sqrt2$. For identical inputs the gain is at most twice its
+  restriction to $|v+y|\geq|v+z|$. Summing (2.4) over the shells above
+  $r$ bounds the plane integral of the part of $W$ with bracket at least
+  $r$ by $CKr^{-1-\delta}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gain:carleman,count:plane,count:scalar}
+  Expand the squares and use $y\cdot z=0$. The tie $|v+y|=|v+z|$ has
+  zero plane area for $z\neq0$, and the antipodal map exchanges the two
+  orders. Apply Lemma~\ref{count:scalar} to the dyadic sum.
+\end{proof}
+
+\begin{proposition}[The gain of the weight, (2.6)]
+  \label{gain:gain}
+  \lean{BoltzmannBlowup.Torus.gain_estimate, BoltzmannBlowup.Torus.integral_K_sq}
+  \leanok
+  \uses{gain:carleman,gain:energy,count:plane,count:scalar}
+  For $t\in[0,2]$, $t\neq1$,
+  \[
+    Q^+(W,W)(v)\lesssim K^2P(V),\qquad\int_0^2K^2\dd t=6 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{gain:carleman,gain:energy,count:plane,count:scalar}
+  Restrict to the faster velocity $v+y$ and double. Bound the square
+  root below by $|z|$. The plane integral of $W(v+y)$ is at most
+  $CKV^{-1-\delta}$ by Lemma~\ref{gain:energy}, and the remaining
+  integral $\int W(v+z)|z|^{-2}\dd z$ is $O(KV^{-2})$ by (2.4).
+\end{proof}
+
+\begin{lemma}[Uniform tails]
+  \label{gain:tail}
+  \lean{BoltzmannBlowup.Torus.tailPair, BoltzmannBlowup.Torus.tailProd,
+    BoltzmannBlowup.Torus.gain_tail}
+  \leanok
+  \uses{gain:gain,count:plane}
+  The gain of $W$ restricted to collisions whose faster outgoing
+  velocity has bracket at least $M$ is $O(K^2M^{-1-\delta})$, uniformly
+  in $t,x$ and in $v$ in bounded sets.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gain:gain,count:plane}
+  Repeat the proof of Proposition~\ref{gain:gain} with the plane sum
+  restricted to brackets at least $M$. Together with the density tail
+  of Proposition~\ref{count:plane}, this gives continuity for continuous
+  inputs bounded by $W$, by truncation at fixed relative velocity.
+\end{proof}
