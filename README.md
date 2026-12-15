@@ -1,7 +1,7 @@
 # BoltzmannBlowup
 
 Lean 4 proofs of **Theorem 1 and Remarks 2–3** from
-[*Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism*](https://github.com/lukasniebel/Boltzmann_blowup/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex)
+[*Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism*](https://github.com/boltzmann-singularities/lean/blob/focusing/manuscript/Boltzmann-singularity-focusing.tex)
 with SHA-256 `024251aff57f0c211d5713ca4295a90455dc6842b9562cfbab604a6f0f362f33`.
 
 On 14 December 2026, GPT-6.3 Astra obtained the proofs presented in the manuscript.
