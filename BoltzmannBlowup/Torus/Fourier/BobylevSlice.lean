@@ -386,11 +386,20 @@ theorem fourierBobylev_core {h : Vel → Vel → ℝ} (hm : Measurable (fun p : 
   rw [step1, step2, step3, step4]
   rfl
 
+/-- `bobylevRhs F k s η` depends on the family `F` only through its slice at time `s`. -/
+private theorem bobylevRhs_congr_slice {F G : ℝ → Lattice → Vel → ℂ} {s : ℝ}
+    (h : F s = G s) (k : Lattice) (η : Vel) : bobylevRhs F k s η = bobylevRhs G k s η := by
+  simp only [bobylevRhs, bobylevGain, bobylevLoss, h]
+
 /-- Bobylev's formula (4.1) at time `s` for a gas, in terms of `coef`. -/
 theorem fourierBobylev_core_coef {g : Gas} {s : ℝ}
     (hm : Measurable (fun p : Vel × Vel => g s p.1 p.2))
     (hρ : ∫⁻ x in cell, fourierBobylevRho (g s) x ^ 2 < ∞) (k : Lattice) (η : Vel) :
     phi (fun x v => collisionRhs κ g s x v) k η = bobylevRhs (coef g) k s η :=
-  fourierBobylev_core hm hρ k η s
+  -- Name both families: left to unification, the kernel has to identify
+  -- `fun _ => phi (g s)` with `coef g` and first tries `phi (g s) = phi (g t)`,
+  -- which unfolds the Bochner integral and does not finish in a full replay.
+  (fourierBobylev_core hm hρ k η s).trans
+    (bobylevRhs_congr_slice (F := fun _ => phi (g s)) (G := coef g) rfl k η)
 
 end BoltzmannBlowup.Torus
