@@ -57,8 +57,20 @@ $u=0$ and a nonzero self-similar target. It requires no fluid blow-up result.
 For the same-field application at $T=1/2$, [`Fluid.GaussianPulse.global_application`](BoltzmannBlowup/Fluid/GaussianPulse/Main.lean)
 takes the whole-space viscosity-one trajectory and asymptotic estimates in
 [`Fluid.AlpogeBuckmaster`](BoltzmannBlowup/Fluid/External/Input.lean) as an explicit premise. Lean proves (H) for
-the rescaled field $2u^{(1)}(2t,x)$. The external construction and its
-numerical certificate are outside this development.
+the rescaled field $2u^{(1)}(2t,x)$.
+
+This premise is imported from the PDF of the Alpöge–Buckmaster paper
+([*Finite-time blow-up for the Navier–Stokes equations*](https://github.com/tristanbuckmaster/navier-stokes/blob/main/paper/finite-time-blow-up-navier-stokes.pdf),
+version of 20 November 2026), not from a formal statement. It is the
+conclusion of their Theorem 1.1: a smooth solution of finite energy with
+compactly supported datum that blows up at time one at the rate (1.6), with
+convergence to the profile in self-similar variables. Their Lean
+formalisation proves the blow-up, but the rate and the convergence to the
+profile are not part of its formal statements. Their Theorem 1.1 assumes a
+profile, which their Theorem 7.1 obtains from a numerical certificate; the
+paper gives the hash of the certificate, which has not been released, and
+its verification by interval arithmetic is outside their formalisation. The
+external construction and its certificate are outside this development.
 
 ## The Challenge statement
 
@@ -73,7 +85,7 @@ are proved in the following order.
 2. Remark 2 allows a smooth, independently prescribed profile.
 3. The same prescription works with weak spatial derivatives.
 4. For every positive terminal time there is a nonzero example with zero limiting velocity.
-5. The Alpöge–Buckmaster hypotheses imply the same-field application at $T=1/2$.
+5. The conclusion of Theorem 1.1 of the Alpöge–Buckmaster paper, taken as a premise, implies the same-field application at $T=1/2$.
 6. Mild solutions in the class of Remark 3 are unique up to almost-everywhere equality at each time.
 
 The [first five proofs](BoltzmannBlowup/ChallengeStatement/Fluid/Main.lean)
