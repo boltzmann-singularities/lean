@@ -176,7 +176,7 @@ def QplusTerm (f g : R3 → ℝ) (v : R3) (p : Scatter) : ℝ :=
 
 /-- Gain averaged over the uniform outgoing direction. -/
 def Qplus (f g : R3 → ℝ) (v : R3) : ℝ := ∫ p, QplusTerm f g v p ∂scatteringMeasure
-/-- Collision operator for Maxwell molecules. For f = g the loss is f(v) times the density. -/
+/-- Collision operator for the constant kernel (pseudo-Maxwell molecules). For f = g the loss is f(v) times the density. -/
 def Q (f g : R3 → ℝ) (v : R3) : ℝ := Qplus f g v - (f v * mass g + g v * mass f) / 2
 
 /-- The spatially homogeneous reference gas on phase space. -/
