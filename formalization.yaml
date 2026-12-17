@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: Kinetic focusing for the Landau–Coulomb equation
+  description: >-
+    A finite-energy solution from arbitrarily small analytic initial data
+    develops a singularity at time one. The proof gives quantitative bounds,
+    the three hydrodynamic limits, sharp derivative and cusp asymptotics,
+    and the regularity threshold for divergence of the free coefficient.
+  authors:
+    - OpenAI Codex agents (GPT-6.3 Astra)
+  license: Apache-2.0
+repository:
+  role: substantive-development
+sources:
+  - title: Finite-time singularities with finite energy for the Landau–Coulomb equation
+    id: "sha256:91fb5a2268674beb1dd3e7f6475f72e108050040b27cc582be81ed4885ea710d"
+    type: paper
+    location: "manuscript/Landau-Coulomb-focusing-v2.tex"
+    relationship: formalizes
+    note: >-
+      Version v2, 16 December 2026, sections 1–4, Theorem 1 and Remark 2.
+      The source gives no author list. The digest identifies the TeX file.
+related_formalizations:
+  - id: https://github.com/boltzmann-singularities/lean/tree/7d12bcbe4bec544ee412912e05c202d03a856dc3
+    relationship: adapts
+    note: Build tooling and parts of the analysis of focusing for the cut-off Boltzmann equation.
+classification:
+  arxiv: [math.AP]
+  msc2020: ["35Q84", "35B44", "82C40"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Parallel proof development and separate review passes with Lean, Mathlib,
+        Lake, Lean Blueprint and local scripts for source and dependency checks.
+  notes: >-
+    The user supplied the manuscript, the reference project and the goal.
+    Agents wrote the Lean code and supporting documents.
+toolchain:
+  lean: leanprover/lean4:v4.36.0
+  mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+status:
+  scope: >-
+    Theorem 1, its derivative consequences, Remark 2 and sharpness for
+    the initial family. The literature survey is outside the formalisation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: LandauChallenge.manuscript
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+      comparator_config: comparator.json
+    - declaration: LandauChallenge.kinetic_focusing
+      file: Landau/ChallengeStatement/Main.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: LandauChallenge.exponent_two
+      file: Landau/ChallengeStatement/Main.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: LandauChallenge.sharpness
+      file: Landau/ChallengeStatement/Main.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Landau.kinetic_focusing_with_bounds
+      file: Landau/Bundled.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    See DEVIATIONS.md for modelling conventions, sharpened estimates and proof
+    changes. The linear argument uses Fourier–Galerkin approximation, smooth
+    Cholesky columns and convergence by a Cauchy estimate on each fixed slab.
+review:
+  status: human-and-agent-reviewed
+  reviewers:
+    - Lukas Niebel
+    - Codex
+    - Claude
+  notes: >-
+    Lukas Niebel reviewed the Lean statements and compared them with their
+    TeX source. Independent Codex and Claude agents also reviewed them.
+    Separate agents compared the physical definitions, theorem, constants and
+    limits with the source and reviewed the correspondence and proof guide.
+alignment:
+  statement: Challenge.lean
+  proof: Solution.lean
+  index: CORRESPONDENCE.md
+  "theo:main": LandauChallenge.kinetic_focusing
+  "rem:threshold": LandauChallenge.exponent_two
+  "eq:data": LandauChallenge.sharpness
+  verification: docs/VERIFICATION.md

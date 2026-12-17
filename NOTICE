@@ -1,0 +1,7 @@
+Landau
+
+This project includes adapted material from boltzmann-singularities/lean,
+branch focusing, revision 7d12bcbe4bec544ee412912e05c202d03a856dc3,
+including project tooling and parts of the analysis of kinetic focusing.
+The original code was released under the Apache License, Version 2.0.
+The present project studies the Landau equation with Coulomb interaction.

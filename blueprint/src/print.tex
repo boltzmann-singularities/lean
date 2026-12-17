@@ -1,0 +1,113 @@
+\documentclass[a4paper,11pt,oneside]{report}
+\usepackage[left=30mm,right=22mm,top=25mm,bottom=25mm,headheight=23pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{titlesec,fancyhdr,xcolor,needspace}
+\definecolor{Ink}{HTML}{152E46}
+\definecolor{Pine}{HTML}{00685F}
+\definecolor{Grey}{HTML}{41596A}
+\definecolor{Hairline}{HTML}{A0C3BF}
+\usepackage[unicode,colorlinks=true,linkcolor=Pine,urlcolor=Pine,citecolor=Pine,
+  bookmarksnumbered=true,pdfstartview=FitH,
+  pdftitle={Kinetic focusing in the Landau--Coulomb equation},
+  pdfsubject={A guide to the Lean 4 formalisation}]{hyperref}
+
+\setlength{\emergencystretch}{2.4em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.8pt}
+\setlength{\jot}{5pt}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Grey}\leftmark}
+\fancyhead[R]{\sffamily\footnotesize\color{Pine}LANDAU\enspace / \enspace LEAN 4}
+\fancyfoot[L]{\sffamily\footnotesize\color{Grey}Kinetic focusing\enspace / \enspace Proof guide}
+\fancyfoot[R]{\sffamily\bfseries\color{Ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Hairline}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\sffamily\footnotesize\color{Grey}Kinetic focusing\enspace / \enspace Proof guide}
+  \fancyfoot[R]{\sffamily\bfseries\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\chapter}[display]
+  {\color{Ink}\sffamily\bfseries\raggedright\fontsize{26}{30}\selectfont}
+  {\color{Pine}\normalsize CHAPTER\enspace\thechapter}
+  {10pt}{}[\vspace{5pt}{\color{Hairline}\titlerule}]
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\needspace{5\baselineskip}\sffamily\Large\bfseries\color{Ink}\raggedright}
+  {\color{Pine}\thesection}{0.65em}{}
+\titleformat{\subsection}{\needspace{5\baselineskip}\sffamily\large\bfseries\color{Ink}\raggedright}
+  {\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus 1ex}{0.8ex}
+\newtheoremstyle{statement}{10pt}{5pt}{\normalfont}{}{\color{Ink}\sffamily\bfseries}{.}{\newline}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\quad\color{Pine}#3}}
+\theoremstyle{statement}
+% Keep the heading and the first few lines of each statement together.
+\AddToHook{env/definition/before}{\par\needspace{5\baselineskip}}
+\AddToHook{env/lemma/before}{\par\needspace{5\baselineskip}}
+\AddToHook{env/proposition/before}{\par\needspace{5\baselineskip}}
+\AddToHook{env/theorem/before}{\par\needspace{5\baselineskip}}
+\AddToHook{env/corollary/before}{\par\needspace{5\baselineskip}}
+
+\input{macros/common}
+\input{macros/print}
+\renewcommand{\proofname}{\normalfont\color{Pine}\sffamily\bfseries Proof}
+\renewcommand{\qedsymbol}{\textcolor{Pine}{\(\square\)}}
+\newcommand{\repourl}{https://github.com/boltzmann-singularities/lean}
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\color{Ink}
+\noindent{\color{Pine}\rule{\linewidth}{1.4pt}}\par
+\vspace{5mm}
+\noindent{\sffamily\bfseries\color{Pine}LEAN 4\quad / \quad PROOF GUIDE}\par
+\vspace{20mm}
+{\raggedright\sffamily\bfseries\fontsize{34}{39}\selectfont
+ Kinetic focusing in the\\Landau--Coulomb equation\par}
+\vspace{8mm}
+{\large\raggedright A formalisation of \emph{Finite-time singularities with finite energy\\
+for the Landau--Coulomb equation}\par}
+\vspace{15mm}
+\noindent{\color{Hairline}\rule{\linewidth}{0.6pt}}\par
+\vspace{4mm}
+\noindent\begin{minipage}{.92\linewidth}
+\setlength{\parskip}{6pt}
+A dilute cloud starts near the graph $x=-v$. It has finite energy
+and arbitrarily small initial $H^2$ and $C_b^2$ norms. At time one
+particles with increasingly large velocities concentrate near a
+single point. The distribution stays bounded while its time derivative
+diverges and its spatial trace develops a cusp.
+
+This guide follows the four sections of the manuscript. The green
+\textcolor{Pine}{\sffamily\bfseries LEAN} links beside statements
+open the corresponding source on GitHub. The web
+version lists the declarations cited for each result.
+\end{minipage}\par
+\vspace{6mm}
+\noindent{\color{Hairline}\rule{\linewidth}{0.6pt}}\par
+\vspace{5mm}
+\noindent\begin{tabular}{@{}p{39mm}l@{}}
+\textsf{Statement} & \href{\repourl/blob/landau/Challenge.lean}{Physical formulation in Mathlib}\\[3pt]
+\textsf{Proof} & \href{\repourl/blob/landau/Solution.lean}{Solution of the standalone problem}\\[3pt]
+\textsf{Estimates} & \href{\repourl/blob/landau/Landau/Bundled.lean}{Numerical bounds for one solution}
+\end{tabular}
+\vfill
+\noindent{\color{Grey}\sffamily\small Manuscript v2\quad / \quad 16 December 2026
+  \hfill Lean and Mathlib 4.36.0}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\renewcommand{\contentsname}{Guide to the proof}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{content}
+\end{document}

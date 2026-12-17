@@ -1,0 +1,709 @@
+\chapter{Kinetic focusing at finite energy}
+\label{intro:chapter}
+
+A particle starting at $x=-v$ with velocity $v$ reaches the origin
+at time one under free transport. An initial cloud concentrated near
+this graph can therefore bring a large range of velocities to a
+single point. Two integrals measure different aspects of the cloud.
+The kinetic energy counts its full spatial volume. The diffusion
+coefficient at the focus samples its height along the graph. We will
+choose the height and width so the first integral is finite and the
+second diverges, then analyse how collisions change this picture.
+
+\section{The equation and the free trajectories}
+
+\begin{definition}[The Landau--Coulomb equation]
+  \label{def:equation}
+  \lean{Landau.Vel, Landau.Phase, Landau.Gas, Landau.Mat,
+    Landau.basisVec, Landau.form, Landau.K, Landau.collisionMatrix,
+    Landau.FiniteCollision, Landau.collision, Landau.transportDerivative,
+    Landau.LandauEquation, Landau.hasDerivWithinAt_characteristic}
+  \leanok
+  Position $x$ and velocity $v$ each belong to Euclidean $\R^3$.
+  All integrals in these variables use Lebesgue measure. For a
+  velocity density $h$ define
+  \[
+    K(u)=\frac{1}{|u|}
+       \left(\Id-\frac{u\otimes u}{|u|^2}\right)\quad(u\ne0),
+    \qquad
+    A[h](v)=\int_{\R^3}K(v-w)h(w)\dd w .
+  \]
+  Set $K(0)=0$ and require absolute convergence of each entry of
+  $A[h](v)$. For a nonnegative phase density $f$, use the velocity
+  slice $h(w)=f(t,x,w)$ in the equation
+  \[
+    \mathcal T f:=\partial_t f+v\cdot\nabla_x f
+      =A[h](v):\nabla_v^2 f+8\pi f^2 ,
+    \qquad 0\le t<1 .
+  \]
+  The colon contracts both matrix indices. The velocity Hessian
+  holds $t,x$ fixed. Along every straight path $r\mapsto(x_0+rv,v)$
+  the derivative of $f(r,x_0+rv,v)$ must equal the displayed
+  collision term at that point. For differentiable $f$ the chain
+  rule gives the indicated $\mathcal T f$, with a right derivative
+  at time zero.
+\end{definition}
+
+\begin{lemma}[Free Gaussian trajectories]
+  \label{intro:gaussian}
+  \lean{Landau.Maxwellian.positive, Landau.Maxwellian.along,
+    Landau.Maxwellian.focusing_line, Landau.Maxwellian.at_focus,
+    Landau.Maxwellian.transport_zero, Landau.Maxwellian.integral_gaussian,
+    Landau.Maxwellian.integrable_velocity, Landau.Maxwellian.finiteCollision,
+    Landau.Maxwellian.collision_zero}
+  \leanok
+  \uses{def:equation}
+  Put $s=1-t$. The positive local Maxwellian $G(t,x,v)=e^{-|x+sv|^2}$
+  has zero transport derivative and zero collision term for $t<1$.
+  For every $x$,
+  \[
+     \int_{\R^3}G(t,x,v)\dd v=\pi^{3/2}s^{-3}.
+  \]
+  Its total mass is infinite. The full function is smooth through
+  time one, with $G(1,x,v)=e^{-|x|^2}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:equation,hydro:maxwellian}
+  Along a trajectory $x=x_0+tv$, the vector $x+sv=x_0+v$ is
+  constant. The paths from $x_0=-v$ all carry the peak value one.
+  At a fixed position the substitution $y=x+sv$ gives the density
+  from the Gaussian integral in three dimensions. Integrating first
+  in $x$ instead gives $\pi^{3/2}$ for each $v$, hence infinite mass.
+  For the collision term, the Hessian of the Gaussian divided by its
+  value is $4s^2 y\otimes y-2s^2\Id$. Replacing $v$ by $w$ changes
+  $y$ by a multiple of $v-w$, annihilated by $K(v-w)$. This allows
+  the two derivatives to act on the partner Gaussian under the
+  integral. The cancellation with $8\pi G^2$ is proved in
+  Lemma~\ref{hydro:maxwellian} using the distributional derivatives
+  of the kernel.
+\end{proof}
+
+\section{A finite-energy incoming cloud}
+
+\begin{definition}[The incoming profile]
+  \label{def:datum}
+  \lean{Landau.bracket, Landau.L, Landau.B, Landau.D, Landau.Phi,
+    Landau.P, Landau.datum, Landau.free, Landau.P_pos, Landau.P_le_B,
+    Landau.P_zero_left, Landau.free_pos}
+  \leanok
+  \uses{def:equation}
+  Write $\br z=(1+|z|^2)^{1/2}$, $R=\br v$ and $L(r)=\log(e+r)$.
+  For $r>0$ use the height $B(r)$ and inverse width $D(r)$ given by
+  \[
+     B(r)=r^{-2}L(r)^{-3/4},\qquad
+     D(r)=rL(r)^{1/4},\qquad \Phi(y)=\br y^{-10}.
+  \]
+  The moving profile, initial density and freely transported density
+  at amplitude $\eps>0$ are
+  \begin{align*}
+    P(y,v)&=B(R)\Phi(D(R)y)e^{1-\br y},\\
+    f_{\rm in}(x,v)&=\eps P(x+v,v),\\
+    f^{\rm free}(t,x,v)&=f_{\rm in}(x-tv,v)=\eps P(x+sv,v).
+  \end{align*}
+  Both spatial factors of $P$ are positive and at most one, and
+  both attain one at $y=0$.
+\end{definition}
+
+\begin{lemma}[The three radial tails]
+  \label{intro:radialtails}
+  \lean{Landau.Numeric.integrableOn_radial_log_iff,
+    Landau.Numeric.lintegral_radial_log_lt_top_iff,
+    Landau.Numeric.radial_energy_eq, Landau.Numeric.radial_coulomb_eq,
+    Landau.Numeric.radial_sobolev_eq, Landau.Numeric.integrableOn_energy_tail,
+    Landau.Numeric.not_integrableOn_coulomb_tail,
+    Landau.Numeric.integrableOn_sobolev_tail,
+    Landau.Numeric.lintegral_energy_tail_eq,
+    Landau.Numeric.lintegral_energy_tail_lt_top,
+    Landau.Numeric.lintegral_coulomb_tail_eq,
+    Landau.Numeric.lintegral_coulomb_tail_eq_top,
+    Landau.Numeric.lintegral_sobolev_tail_eq,
+    Landau.Numeric.lintegral_sobolev_tail_lt_top}
+  \leanok
+  \uses{def:datum}
+  Write $J(p)=\int_2^\infty \dd r/(rL(r)^p)$. Then $J(p)<\infty$
+  exactly when $p>1$. In particular,
+  \begin{align*}
+    \int_2^\infty r^4 B(r) D(r)^{-3}\dd r &= J(3/2)<\infty,\\
+    \int_2^\infty r B(r)\dd r &= J(3/4)=+\infty,\\
+    \int_2^\infty r^2 B(r)^2 D(r)\dd r &= J(5/4)<\infty.
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,hydro:numradial}
+  For $r>2$, $e+r\le 5r/2$. If $p>1$, the integrand of $J(p)$
+  is at most $5/2$ times the derivative of $-L(r)^{1-p}/(p-1)$,
+  which has a finite limit at infinity. If $p\le1$, the integrand
+  dominates $(\log L(r))'=1/((e+r)L(r))$ since $L(r)\ge1$.
+  The latter primitive tends to infinity. Substituting the formulas
+  for $B$ and $D$ gives the three displayed powers.
+\end{proof}
+
+\begin{lemma}[Energy and the free Coulomb integral]
+  \label{intro:balance}
+  \lean{Landau.integrable_Phi, Landau.energy_weight_eq,
+    Landau.sobolev_weight_eq, Landau.B_mul_D_sq_le_one,
+    Landau.P_mul_D_sq_le_one, Landau.integrable_moments_P,
+    Landau.coulomb_shell_lower, Landau.not_integrable_of_shell_lower,
+    Landau.not_integrable_coulomb_B}
+  \leanok
+  \uses{def:equation,def:datum}
+  For each positive amplitude the datum satisfies
+  \[
+    \iint (1+|v|^2+|x|^2) f_{\rm in}(x,v)\dd x\dd v<\infty ,
+    \qquad
+    \int\frac{f_{\rm in}(-w,w)}{|w|}\dd w=+\infty .
+  \]
+  At the focus, integrating $\tr K(-w)$ against the free velocity
+  density $f^{\rm free}(1,0,w)$ gives twice the divergent integral.
+  Thus the free coefficient fails absolute convergence there.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,sol:majorants,thr:focus}
+  At fixed $v$ put $y=x+v$. Integrating $\Phi(D(R)y)$ gives
+  $D(R)^{-3}\int\Phi$. The exponential absorbs two extra powers of
+  $|y|$, and $|x|^2\le 2|y|^2+2|v|^2$. The remaining weight in
+  velocity is
+  \[
+    R^2 B(R)D(R)^{-3}=R^{-3}L(R)^{-3/2}.
+  \]
+  Its tail in radial coordinates is bounded by a multiple of
+  $\int_2^\infty r^{-1}L(r)^{-3/2}\dd r<\infty$.
+  At the focus $f^{\rm free}(1,0,w)=\eps B(\br w)$, so no
+  spatial volume factor enters. The corresponding radial integral
+  has tail comparable to
+  $\eps\int_2^\infty r^{-1}L(r)^{-3/4}\dd r$, which diverges.
+  Equivalently, the shell $2^n\le |w|<2^{n+1}$ contributes at least
+  $c\eps/(n+1)$. Finally $\tr K(-w)=2/|w|$ for $w\ne0$.
+  Lemma~\ref{thr:focus} makes this last divergence explicit as an
+  extended integral.
+\end{proof}
+
+The same exponents control two derivatives. Indeed,
+$B(R)D(R)^2=L(R)^{-1/4}\le1$. Squaring this majorant and integrating
+the spatial localisation leaves $B(R)^2D(R)=R^{-3}L(R)^{-5/4}$.
+The derivative estimates and the proof of square integrability are
+given in Lemma~\ref{sol:majorants} and Proposition~\ref{sol:data}.
+
+\section{Observables and focusing scales}
+
+\begin{definition}[Velocity moments and focusing scales]
+  \label{def:fields}
+  \lean{Landau.rho, Landau.momentum, Landau.secondMoment,
+    Landau.bulk, Landau.theta, Landau.FiniteVelocityMoments,
+    Landau.scaleTime, Landau.M, Landau.ell, Landau.H}
+  \leanok
+  \uses{def:datum}
+  For a velocity density $h$ with positive mass and finite moments
+  through order two, write
+  \[
+    \rho_h=\int h(v)\dd v,\qquad
+    u_h=\frac{1}{\rho_h}\int v h(v)\dd v,\qquad
+    \theta_h=\frac{1}{3\rho_h}\int |v-u_h|^2h(v)\dd v .
+  \]
+  For $h=f(t,x,\cdot)$ we omit the subscript. Given $s>0$, define
+  $M(s)$ by inverting $m\mapsto 1/(mD(m))$ on the positive
+  half-line, and put $\ell(s)=sM(s)$. The velocity profile used at the
+  scaled position $x=\ell b$ is
+  \[
+     H_b(z)=|z|^{-2}\Phi\bigl(|z|(b+z)\bigr),\qquad z\ne0 .
+  \]
+  The assigned value $H_b(0)=0$ has no effect on its moments.
+\end{definition}
+
+\begin{lemma}[Uniqueness of the scales]
+  \label{intro:scale}
+  \lean{Landau.D_strictMonoOn, Landau.D_continuousOn, Landau.tendsto_D,
+    Landau.scaleTime_pos, Landau.scaleTime_strictAntiOn,
+    Landau.scaleTime_surjOn, Landau.M_pos, Landau.scaleTime_M,
+    Landau.M_scaleTime, Landau.continuousAt_M, Landau.ell_pos,
+    Landau.tendsto_M_one, Landau.tendsto_ell_one}
+  \leanok
+  \uses{def:fields}
+  There is exactly one $M>0$ satisfying $sMD(M)=1$ for each $s>0$.
+  It varies continuously with $s$, and $\ell=1/D(M)>0$.
+  As $t\uparrow1$, the velocity scale tends to infinity and the
+  spatial scale tends to zero.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,def:fields}
+  The map $m\mapsto mD(m)=m^2L(m)^{1/4}$ is continuous and strictly
+  increasing on $[0,\infty)$, starts at zero and tends to infinity.
+  Its reciprocal on $(0,\infty)$ is therefore a continuous strictly
+  decreasing bijection onto $(0,\infty)$. The inverse is continuous
+  there and tends to infinity as $s\downarrow0$. The scale equation
+  gives $sM=1/D(M)$, proving the remaining assertions.
+\end{proof}
+
+\section{The statement to be proved}
+
+The following is Theorem 1 of the manuscript. We spell out the
+constants certified by the formal proof. Chapter~\ref{sol:chapter}
+assembles the solution and all limits with the same witnesses.
+
+\begin{theorem}[Kinetic focusing]
+  \label{intro:theorem}
+  \lean{Landau.KineticFocusing, Landau.FocusingSolution, Landau.kinetic_focusing_holds}
+  \leanok
+  \uses{def:equation,def:datum,def:fields,intro:scale}
+  Take $\eps_0=10^{-301}$ and $C=10^{300}$. For every
+  $0<\eps\le\eps_0$, the datum $\eps P(x+v,v)$ is positive and real
+  analytic, with $H^2$ and $C_b^2$ norms of sum at most $C\eps$.
+  There is a positive solution $f$ of the Landau--Coulomb equation
+  which is jointly smooth on $[0,1)\times\R^6$, continuous into
+  $H^2$, with each time slice in $C_b^2$, such that
+  \[
+    \left|\frac{f(t,x,v)}{\eps P(x+sv,v)}-1\right|
+       \le C\eps\,\br v^{-1/2},\qquad s=1-t .
+  \]
+  It is unique among nonnegative classical solutions with these
+  data bounded on each $[0,T]$, $T<1$, by a multiple of $P(x+sv,v)$.
+  Mass, momentum and energy are conserved. The integrals of
+  $f|\log f|$ and $|x|^2 f$ are uniformly bounded. As $t$ tends
+  to one the solution converges to a trace $f_*$ in both $C_b^1$
+  and $L^1((1+|v|^2)\dd x\dd v)$.
+
+  For each $b\in\R^3$, at $x=\ell b$ and as $t\uparrow1$,
+  \[
+    \left(\frac{\rho}{\eps M L(M)^{-3/4}},\,
+      \frac{u}{M},\,\frac{\theta}{M^2}\right)
+      \longrightarrow(\rho_{H_b},u_{H_b},\theta_{H_b}) .
+  \]
+  Both $\rho_{H_b}$ and $\theta_{H_b}$ are positive, and
+  $b\cdot u_{H_b}<0$ for $b\ne0$. With
+  $k_0=105\pi^2/32$ there is $c_\eps>0$ satisfying
+  $|c_\eps+B'(1)|\le C\eps$ and
+  \begin{align*}
+    \partial_t f(t,0,0)&\sim -32\pi c_\eps\eps^2(\log M)^{1/4},\\
+    \frac{\nabla_x^2 f(t,0,0)}{\sqrt{\log M}}
+       &\longrightarrow 4k_0c_\eps\eps^2\Id .
+  \end{align*}
+  For every unit $e\in\R^3$,
+  \[
+    e\cdot\nabla_x f_*(he,0)\sim
+       4k_0c_\eps\eps^2 h\sqrt{\log(1/h)}\qquad(h\downarrow0).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{sol:main,sol:numbers,sol:challenge}
+  Theorem~\ref{sol:main} constructs the solution. Theorem~\ref{sol:numbers}
+  supplies the numerical choices and the summed initial norm bound.
+  The last theorem, \ref{sol:challenge}, translates every clause
+  into a statement written using only physical variables and Mathlib.
+\end{proof}
+
+The sharp derivative bounds and the two failures of differentiability
+immediately after the theorem are proved in
+\S\ref{sing:integration-section}. The conservation laws extend to the
+terminal trace. The solution itself remains bounded at focusing.
+The growth of the hydrodynamic moments comes from the changing
+velocity scale.
+
+\section{The exponent two for free transport}
+\label{thr:section}
+
+Remark 2 concerns the effect of the initial data on free transport.
+We first give a quantitative estimate for general data. The focusing
+family then shows that the strict inequality on the Sobolev exponent
+is necessary. The same family has an exact threshold for pointwise
+velocity weights.
+
+\subsection{Spatial sections and Fourier inversion}
+
+\begin{definition}[The free tail and the mixed seminorm]
+  \label{thr:tail}
+  \lean{Landau.Threshold.spatial, Landau.Threshold.mass,
+    Landau.Threshold.weightedHat, Landau.Threshold.homSquare,
+    Landau.Threshold.homogeneous, Landau.Threshold.energyDensity,
+    Landau.Threshold.sobolevDensity, Landau.Threshold.energy,
+    Landau.Threshold.seminorm, Landau.Threshold.sectionSup,
+    Landau.Threshold.freeTail}
+  \leanok
+  For a real function $F$ on phase space put $f_v(x)=F(x,v)$.
+  We use the spatial Fourier transform
+  $\widehat f(\xi)=\int e^{-2\pi i x\cdot\xi} f(x)\dd x$.
+  Write
+  \[
+    m(v)=\int |f_v(x)|\dd x,\qquad
+    h(v)^2=\int |\xi|^{2\sigma}|\widehat f_v(\xi)|^2\dd\xi,\qquad
+    S(v)=\mathop{\mathrm{ess\,sup}}_x |f_v(x)|.
+  \]
+  For finite energy and finite mixed seminorm we require
+  $|v|^2F(x,v)$ and $|\xi|^{2\sigma}|\widehat f_v(\xi)|^2$ to be
+  integrable on their product spaces. Write
+  \[
+    E=\iint |v|^2 |F(x,v)|\dd x\dd v,\qquad
+    H^2=\iint |\xi|^{2\sigma}|\widehat f_v(\xi)|^2\dd\xi\dd v
+  \]
+  for their respective $L^1$ norms. The tail
+  \[
+    J(F)=\int_{|v|>1} |v|^{-1} S(v)\dd v
+  \]
+  takes values in $[0,\infty]$. For continuous spatial sections
+  it controls the exterior contribution to the free coefficient at
+  the focus, where free transport samples $F(-v,v)$.
+\end{definition}
+
+\begin{lemma}[Measurability and disintegration]
+  \label{thr:sections}
+  \lean{Landau.Threshold.aemeasurable_of_energy,
+    Landau.Threshold.measurable_sectionSup, Landau.Threshold.aemeasurable_sectionSup,
+    Landau.Threshold.integrable_spatial_ae, Landau.Threshold.energy_sections,
+    Landau.Threshold.seminorm_sections}
+  \leanok
+  \uses{thr:tail}
+  Finite energy implies that almost every $f_v$ is integrable,
+  $S$ is measurable up to a null set, and
+  $E=\int |v|^2 m(v)\dd v$. When $H$ is finite,
+  $\int h(v)^2\dd v=H^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thr:tail}
+  A measurable representative of $|v|^2 F$ recovers one of $F$
+  by division away from the null set $v=0$. For a measurable
+  representative, $S(v)\le c$ precisely when the section at $v$
+  of $\{|F|>c\}$ has measure zero. Section measures are measurable
+  by Tonelli. Fubini shows that a change of representative preserves
+  $S$ at almost every velocity and gives both integral identities.
+\end{proof}
+
+\begin{lemma}[Almost everywhere inversion]
+  \label{thr:inversion}
+  \lean{Landau.Threshold.continuous_fourierInv,
+    Landau.Threshold.inversion_ae, Landau.Threshold.essSup_le_fourier}
+  \leanok
+  \uses{thr:tail}
+  If $f$ and $\widehat f$ are integrable on $\R^3$, the inverse
+  Fourier transform of $\widehat f$ equals $f$ almost everywhere.
+  In particular $\|f\|_\infty\le\|\widehat f\|_1$ with the essential
+  supremum on the left.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thr:tail}
+  Pair the continuous inverse transform with a smooth compactly
+  supported test function $\psi$. Moving each Fourier operator to
+  the other factor by Fubini gives
+  \[
+    \int (\mathcal F^{-1}\widehat f)\psi
+    =\int \widehat f\,\mathcal F^{-1}\psi
+    =\int f\,\mathcal F(\mathcal F^{-1}\psi)
+    =\int f\psi .
+  \]
+  The last step uses inversion on Schwartz functions. Equality
+  against every such test identifies the two locally integrable
+  functions almost everywhere. The inverse integral gives the bound
+  even when the original representative is discontinuous.
+\end{proof}
+
+\subsection{Frequency splitting and the velocity integral}
+
+\begin{lemma}[The exterior power integral]
+  \label{thr:radial}
+  \lean{Landau.Threshold.volume_low, Landau.Threshold.exterior_rpow,
+    Landau.Threshold.exterior_square}
+  \leanok
+  For $a>0$, the ball of radius $a$ has volume $4\pi a^3/3$.
+  For $p<-3$ the exterior power is integrable, with
+  \[
+    \int_{|z|>a}|z|^p\dd z=\frac{4\pi}{-p-3}a^{p+3}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Polar integration gives the factor $4\pi$ and the radial power
+  $r^{p+2}$. Its primitive tends to zero at infinity since $p+3<0$.
+\end{proof}
+
+\begin{lemma}[Spatial interpolation]
+  \label{thr:split}
+  \lean{Landau.Threshold.low_bound, Landau.Threshold.high_bound,
+    Landau.Threshold.split_fourier, Landau.Threshold.split_essSup,
+    Landau.Threshold.alpha, Landau.Threshold.balance,
+    Landau.Threshold.interpolation}
+  \leanok
+  \uses{thr:tail}
+  Let $\sigma>3/2$, $A=4\pi/3$,
+  $B_\sigma=(4\pi/(2\sigma-3))^{1/2}$ and
+  $\alpha=6/(2\sigma+3)$. For any section with finite $m$ and $h$,
+  \[
+    S\le A a^3 m+B_\sigma a^{3/2-\sigma}h\quad(a>0),
+    \qquad S\le(A+B_\sigma)m^{1-\alpha}h^\alpha .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thr:inversion,thr:radial}
+  On the frequency ball use $|\widehat f|\le m$. Outside the ball
+  use Cauchy--Schwarz with factors $|\xi|^{-\sigma}$ and
+  $|\xi|^\sigma|\widehat f|$. Lemma~\ref{thr:radial} gives
+  $B_\sigma a^{3/2-\sigma}$ for the first factor in $L^2$.
+  The two estimates prove integrability of the Fourier transform,
+  so Lemma~\ref{thr:inversion} applies. For positive $m,h$, choose
+  $a^{\sigma+3/2}=h/m$ to balance the two powers. The same bound
+  follows for vanishing norms by replacing each norm by its sum
+  with $\delta>0$ and taking $\delta\to0^+$.
+\end{proof}
+
+\begin{theorem}[The exponent in Remark 2]
+  \label{thr:estimate}
+  \lean{Landau.exponent_two, Landau.Threshold.freeTail_bound,
+    Landau.Threshold.freeTail_lt_top, Landau.Threshold.freeTail_eq,
+    Landau.Threshold.velocity_square, Landau.Threshold.velocity_bound,
+    Landau.Threshold.scaled_section, Landau.Threshold.scaled_integral,
+    Landau.Threshold.integral_bound, Landau.Threshold.power_identity,
+    Landau.Threshold.power_lt_iff}
+  \leanok
+  \uses{thr:tail,thr:split}
+  If $\sigma>2$ and $F\ge0$ almost everywhere with $E,H$ finite, then
+  \[
+    J(F)\le(A+B_\sigma) E^{1-\alpha}
+       \left(\sqrt{\frac{4\pi}{2\sigma-4}}\,H\right)^\alpha<\infty .
+  \]
+  Finiteness also holds for signed data of finite absolute energy.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thr:sections,thr:radial,thr:split}
+  The velocity power in the three-factor H\"older argument of
+  Remark 2 satisfies
+  \[
+    (-3+2\alpha)\frac{2}{\alpha}=1-2\sigma .
+  \]
+  Thus the power is below $-3$ exactly when $\sigma>2$.
+
+  In Lean we keep a free scale $b>0$ until after velocity
+  integration. Set $a=b|v|$ in Lemma~\ref{thr:split}. For almost
+  all $|v|>1$,
+  \[
+    |v|^{-1}S(v)\le A b^3 |v|^2m(v)
+       + B_\sigma b^{3/2-\sigma}|v|^{1/2-\sigma}h(v).
+  \]
+  The first term integrates to at most $A b^3 E$.
+  Cauchy--Schwarz bounds the integral of the second by
+  $B_\sigma b^{3/2-\sigma}(4\pi/(2\sigma-4))^{1/2}H$,
+  since the squared weight has precisely the power $1-2\sigma$.
+  Both bounds are integrable, and $S$ is finite almost everywhere
+  on the exterior. Hence the extended integral agrees with the
+  real integral there. Balancing the two powers of $b$ as in
+  Lemma~\ref{thr:split} proves the claim.
+\end{proof}
+
+\begin{lemma}[Three-factor H\"older estimate in Remark 2]
+  \label{thr:holder}
+  \lean{Landau.Threshold.holderWeight, Landau.Threshold.holderWeight_integrable,
+    Landau.Threshold.holder_section, Landau.Threshold.freeTail_lt_top_holder}
+  \leanok
+  \uses{thr:tail,thr:split}
+  For $\sigma>2$, finite absolute energy $E$ and finite mixed seminorm
+  $H$ imply $J(F)<\infty$ for signed as well as nonnegative data.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thr:sections,thr:split,thr:radial}
+  Apply the optimised bound of Lemma~\ref{thr:split} to almost every
+  section supplied by Lemma~\ref{thr:sections}. For $|v|>1$ it gives
+  \[
+    |v|^{-1}S(v)\le (A+B_\sigma)
+    (|v|^2m(v))^{1-\alpha}(h(v)^2)^{\alpha/2}
+    (|v|^{p})^{\alpha/2},\qquad
+    p=(-3+2\alpha)\frac{2}{\alpha}=1-2\sigma .
+  \]
+  The first two densities integrate to at most $E$ and $H^2$.
+  The third is integrable by Lemma~\ref{thr:radial} since $p<-3$.
+  H\"older's inequality with reciprocal exponents
+  $1-\alpha,\alpha/2,\alpha/2$ therefore bounds the extended
+  integral by a finite product.
+\end{proof}
+
+\subsection{Sharpness for the focusing family}
+
+\begin{lemma}[The free trace at the focus]
+  \label{thr:focus}
+  \lean{Landau.Threshold.input, Landau.Threshold.le_sectionSup,
+    Landau.Threshold.sectionSup_input, Landau.Threshold.energy_input,
+    Landau.Threshold.locally_integrable_focus, Landau.Threshold.freeTail_input,
+    Landau.Threshold.free_focusing, Landau.Threshold.free_trace_infinite}
+  \leanok
+  \uses{def:datum,def:equation,thr:tail}
+  For every $\eps>0$ write $F_\eps(x,v)=\eps P(x+v,v)$ and
+  $F^{\mathrm{free}}_\eps(t,x,v)=F_\eps(x-tv,v)$. Then $E<\infty$,
+  $S(v)=F_\eps(-v,v)=\eps B(\br{v})$, and
+  \[
+    J(F_\eps)=\infty,\qquad
+    \int \tr K(-w)\,F^{\mathrm{free}}_\eps(1,0,w)\dd w=\infty .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:datum,def:equation,thr:tail}
+  The energy estimate follows from the integrable initial moments.
+  The profile achieves its spatial maximum where $x+v=0$.
+  Continuity ensures that the essential supremum also sees this
+  maximum. The radial integral for the free coefficient diverges
+  at infinity by comparison with
+  $\int_2^\infty r^{-1}L(r)^{-3/4}\dd r$. Near the origin the
+  integrand is bounded by $\eps/|v|$, which is locally integrable.
+  Thus the divergence persists outside the unit ball. At the focus
+  the free section equals the maximum, and
+  $\tr K(-w)=2/|w|$ for $w\ne0$. The trace is integrated as a
+  nonnegative scalar so the divergence is explicit.
+\end{proof}
+
+\begin{lemma}[Plancherel at the endpoint]
+  \label{thr:endpoint}
+  \lean{Landau.Threshold.spatial_input_bound, Landau.Threshold.inputSchwartz,
+    Landau.Threshold.fourier_laplacian_norm, Landau.Threshold.laplacian_norm_le,
+    Landau.Threshold.endpoint_section, Landau.Threshold.measurable_input_density,
+    Landau.Threshold.endpointMajorant_integrable, Landau.Threshold.laplacian_input_sq_le,
+    Landau.Threshold.input_endpoint}
+  \leanok
+  \uses{def:datum,thr:tail}
+  For $\eps>0$ every spatial section $f_v$ of $F_\eps$ is Schwartz,
+  and $F_\eps$ belongs to $L^2_v\dot H^2_x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:datum,thr:tail}
+  Each order $n$ spatial derivative is bounded by a constant
+  times $\eps P(x+v,v)D(\br{v})^n$. At fixed velocity the
+  exponential in $P$ absorbs every polynomial in $|x|$.
+  For each resulting Schwartz section the Laplacian has Fourier
+  multiplier $-(2\pi)^2|\xi|^2$. Plancherel gives
+  \[
+    \int |\xi|^4|\widehat f_v(\xi)|^2\dd\xi
+       =(2\pi)^{-4}\int |\Delta f_v(x)|^2\dd x .
+  \]
+  The Laplacian is bounded by three times the norm of the
+  second derivative. Its square is therefore bounded by a
+  constant times $\eps^2 P(x+v,v)^2 D(\br{v})^4$, integrable
+  jointly by the initial derivative estimates. Joint measurability
+  of the Fourier density follows from its parameter integral.
+  Fubini now gives the endpoint bound.
+\end{proof}
+
+\begin{theorem}[Exact Sobolev range]
+  \label{thr:sharp}
+  \lean{Landau.exponent_two_sharp, Landau.Threshold.input_sobolev_iff,
+    Landau.Threshold.input_not_higher, Landau.Threshold.input_square,
+    Landau.Threshold.zeroth_section, Landau.Threshold.sobolevDensity_le}
+  \leanok
+  \uses{thr:tail,thr:focus}
+  For any $\eps>0$ and $\sigma\ge0$,
+  \[
+    F_\eps\in L^2_v\dot H^\sigma_x\quad\Longleftrightarrow\quad\sigma\le2 .
+  \]
+  Thus finite energy and the endpoint seminorm allow a divergent
+  free tail.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thr:estimate,thr:focus,thr:endpoint}
+  Above order two Theorem~\ref{thr:estimate} contradicts
+  Lemma~\ref{thr:focus}. For $0\le\sigma\le2$ use
+  $|\xi|^{2\sigma}\le1+|\xi|^4$. The first summand is handled
+  by Plancherel and square integrability of the datum, the second
+  by Lemma~\ref{thr:endpoint}.
+\end{proof}
+
+\begin{proposition}[Exact velocity-weight range]
+  \label{thr:weighted}
+  \lean{Landau.Threshold.velocitySup, Landau.Threshold.velocitySup_bound,
+    Landau.Threshold.freeTail_velocitySup, Landau.Threshold.weighted_input_le,
+    Landau.Threshold.input_velocitySup_iff, Landau.Threshold.input_weighted_bound_iff,
+    Landau.Threshold.input_unbounded_on_focusing_ray}
+  \leanok
+  \uses{thr:focus,thr:tail}
+  For a real exponent $m$, write $U_m(F)=\|\br{v}^m F(x,v)\|_{L^\infty_{x,v}}$.
+  For $m>2$ one has $J(F)\le4\pi U_m(F)/(m-2)$.
+  For $\eps>0$ and every real $m$,
+  \[
+    U_m(F_\eps)<\infty\quad\Longleftrightarrow\quad
+    \sup_{x,v}\br{v}^m F_\eps(x,v)<\infty
+    \quad\Longleftrightarrow\quad m\le2 .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{thr:radial,thr:focus}
+  For almost all exterior velocities,
+  $S(v)\le|v|^{-m}U_m(F)$ when $m>2$. Integrate the power
+  $-1-m$ using Lemma~\ref{thr:radial}. The infinite tail in
+  Lemma~\ref{thr:focus} rules out every such weight, even in
+  essential supremum. Since the maximum occurs at $x=-v$,
+  the weighted values are unbounded already along that set.
+  If $m\le2$, the pointwise bound $\br{v}^m F_\eps(x,v)\le\eps$
+  follows from $\br{v}\ge1$ and $L(\br{v})\ge1$.
+\end{proof}
+
+\begin{corollary}[Absolute convergence after free transport]
+  \label{thr:free}
+  \lean{Landau.Threshold.compact_potential, Landau.Threshold.graph_tail_le,
+    Landau.Threshold.finiteCollision_of_freeTail,
+    Landau.Threshold.free_collision_exponent_two, Landau.Threshold.free_collision_weight,
+    Landau.Threshold.not_finiteCollision_focus}
+  \leanok
+  \uses{def:equation,thr:estimate,thr:weighted,thr:focus}
+  For continuous $F$ with $J(F)<\infty$, all entries of
+  \[
+    \int K(v-w) F(x-tw,w)\dd w
+  \]
+  converge absolutely for every $t,x,v$. In particular, either
+  the Sobolev and energy assumptions of Theorem~\ref{thr:estimate}
+  or a finite $U_m(F)$ for $m>2$ suffices. The conclusion fails
+  at $(1,0,0)$ for $F_\eps$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{def:equation,thr:estimate,thr:weighted,thr:focus}
+  For $|w|>1+2|v|$ one has $|v-w|^{-1}\le2|w|^{-1}$.
+  Continuity gives $|F(x-tw,w)|\le S(w)$ at the selected point
+  of each section. Thus the exterior scalar potential is bounded
+  by $2J(F)$. On the remaining compact velocity ball, multiply
+  the locally integrable translated Coulomb kernel by the
+  continuous density. The scalar bound controls every entry.
+  Conversely, convergence of the diagonal entries at the focus
+  would imply finiteness of the trace integral in
+  Lemma~\ref{thr:focus}.
+\end{proof}
+
+\begin{corollary}[Failure of uniform spatial Gaussian decay]
+  \label{thr:localization}
+  \lean{Landau.Threshold.spatial_weight_le, Landau.Threshold.input_spatial_weight_iff,
+    Landau.Threshold.exceeds_spatial_gaussian, Landau.Threshold.no_spatial_gaussian}
+  \leanok
+  \uses{def:datum,thr:weighted}
+  For every $\eps>0$,
+  \[
+    \sup_{x,v}\br{x}^m F_\eps(x,v)<\infty
+      \quad\Longleftrightarrow\quad m\le2 .
+  \]
+  For every $b>0$ and $z\in\R^3$ there is no constant $A$ such
+  that $F_\eps(x,v)\le A e^{-b|x-z|^2}$ almost everywhere.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{def:datum,thr:weighted}
+  The bound $\br{x}^2\le2\br{x+v}^2\br{v}^2$ reduces the
+  order-two estimate to $\br{v}^2 B(\br{v})\le1$ and
+  $\br{y}^2 e^{1-\br{y}}\le2e$. Larger powers are already
+  unbounded along $x=-v$ by Proposition~\ref{thr:weighted}.
+  Any Gaussian upper bound would give the fourth power bound,
+  since
+  \[
+     \br{x-z}^4 e^{-b|x-z|^2}\le 2e^b/b^2,\qquad
+     \br{x}^4\le4\br{z}^4\br{x-z}^4 .
+  \]
+  Continuity promotes a proposed almost everywhere Gaussian
+  bound to one at every point, yielding the same contradiction.
+\end{proof}

@@ -1,0 +1,21 @@
+/* Local Lean Blueprint, without external font resources. */
+:root { --ink: #14283f; --link: #006866; --line: #cadfdf; }
+body { color: var(--ink); font-size: 17px; line-height: 1.6; }
+a, a:visited { color: var(--link); }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { color: var(--ink); line-height: 1.25; }
+h1 { letter-spacing: -.025em; }
+h2 { border-top: 1px solid var(--line); padding-top: 1.15em; }
+.theorem, .lemma, .definition, .proposition, .corollary {
+    border-left: 3px solid var(--link);
+    padding: .45em 1em;
+    margin: 1.5em 0 .55em;
+    background: #f4f9f8;
+}
+.math.display, mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: .35em 0;
+}
+.lean_decl { overflow-wrap: anywhere; }

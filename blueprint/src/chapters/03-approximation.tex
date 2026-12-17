@@ -1,0 +1,106 @@
+\chapter{Construction in moving coordinates}
+\label{con:chapter}
+
+We take two limits in the construction. First we solve the
+linear equation for one increment, with the delayed density
+prescribed. The proof used in Theorem 1 takes the limit of
+Fourier projections on a cube. A separate proof by symmetric
+displacements is given in the next section after the Fourier
+construction. Then we send the delay to zero and the cutoff
+radius to infinity, using weighted estimates uniform in both.
+
+\section{The equation and its approximations}
+
+Use $q=(y,v)$, $s=1-t$ and $R=\br{v}$. Write $\mathcal D_\sigma^I$
+for the word $I$ formed with $Z=\nabla_v$ and
+$W=\sigma\nabla_y$. In a formula without a subscript the scale is
+$s$. As before, $Y=Z+s\nabla_y$, $j(I)$ counts the $W$ positions,
+$p_j=P\lambda^j$ and $\Lambda=\log(e/s)$. We write
+$N_{k,s}(u)\le B$ for the pointwise inequalities
+$|\mathcal D_s^I u|\le Bp_{j(I)}$ for every $|I|\le k$.
+
+\begin{definition}[Bounds for the moving solution, (3.1)--(3.2)]
+  \label{con:controlled}
+  \lean{Landau.Linear.SpatiallySmooth.continuousOn,
+    Landau.Linear.SpatiallySmooth.deriv,
+    Landau.Linear.SpatiallySmooth,
+    Landau.Controlled, Landau.Controlled.equation}
+  \leanok
+  \uses{def:datum,diff:moving,diff:weights}
+  On a time interval call a function \emph{spatially smooth} if
+  every phase slice is smooth and every phase derivative, including
+  order zero, is jointly continuous in time and phase. Put
+  \[
+    \omega_s(v)=\min\{\Lambda^{1/4},R^{-1/2}(1+s^{-1/2})\},\qquad
+    \mathcal B_s(u)=\eps\big(\mathcal A_s[u]:Y^2u+8\pi u^2\big).
+  \]
+  For $0<\eps\le1$ and numbers $C_k\ge1$, a controlled solution
+  $g$ on $[0,1)$ is spatially smooth on each $[0,T]$, $T<1$,
+  starts at $P$, satisfies $g\ge P/2$ and has finite absolute
+  Coulomb potential at every point. It satisfies
+  \[
+    N_{2,s}(g-P)\le C_2\eps,\qquad N_{k,s}(g)\le C_k
+    \quad(k\ge0).
+  \]
+  For each word $I$ and each fixed $\sigma\in\R$ we require
+  \begin{align*}
+    \left.\frac{\mathrm d}{\mathrm d r}\mathcal D_\sigma^I g(r,q)
+        \right|_{r=t}
+       &=\mathcal D_\sigma^I\mathcal B_s(g(t))(q),\\
+    |\mathcal D_s^I\mathcal B_s(g(t))(q)|
+       &\le C_{|I|}\eps\,p_{j(I)}(q)\,\omega_s(v).
+  \end{align*}
+  The empty word recovers (2.1). Time derivatives at zero are from
+  the right. In the first line one may set $\sigma=s$ after taking
+  the derivative.
+\end{definition}
+
+\begin{definition}[Delayed problem, (3.3)]
+  \label{con:delay}
+  \lean{Landau.delay, Landau.horizon, Landau.cutoff, Landau.cutMatrix,
+    Landau.delayedRhs, Landau.Approximation}
+  \leanok
+  \uses{con:controlled,diff:moving}
+  For $n\ge1$ take a smooth cutoff $\chi(q)=\chi_0(q/n)$ between
+  zero and one, equal to one for $\|q\|\le n$ and zero for
+  $\|q\|\ge2n$. The phase norm here is $\max\{|y|,|v|\}$. Put
+  \[
+    \tau_n(t)=\max\{t-1/n,0\},\qquad
+    h(t)=g(\tau_n(t)),\qquad A=\chi^2\mathcal A_s[h(t)] .
+  \]
+  An approximation for $\eps>0$ on $[0,T]$, $0\le T<1$, solves
+  \[
+    \partial_t g=\eps\big(A:Y^2 g+8\pi\chi^2 h^2\big),
+    \qquad g(0)=P .
+  \]
+  It is positive and agrees with $P$ for $\|q\|\ge2n$. Both $g$
+  and the right hand side are spatially smooth. The equation holds
+  up to the endpoints with derivatives relative to the interval.
+  The delay acts only on the input density. The argument of $h(t)$
+  in the integral is $(y-su,v-u)$ at the current value of $s$.
+  We shall take $T=T_n=1-1/(n+1)$ in the limiting argument.
+\end{definition}
+
+\begin{lemma}[Commutation on a closed time interval]
+  \label{con:mixed}
+  \lean{Landau.Linear.SpatiallySmooth.integral_fderiv,
+    Landau.Linear.SpatiallySmooth.hasDerivWithinAt_iteratedFDeriv,
+    Landau.Bernstein.mixed_hasDerivWithinAt}
+  \leanok
+  \uses{con:controlled}
+  Suppose $u$ and $F$ are spatially smooth on $[a,b]$ and
+  $\partial_t u=F$ there. For each $m\ge0$ the full spatial
+  differential satisfies $\partial_t D^m u=D^m F$, including the
+  one-sided derivatives at the endpoints.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:controlled}
+  Integrate the equation from $a$ to $t$. Joint continuity of
+  $D F$ on the product of the time interval with a compact
+  neighbourhood of a point permits one spatial differentiation
+  under the integral. The fundamental theorem of calculus gives
+  the time derivative of $D u$. Repeat with values in spaces of
+  linear maps and evaluate on fixed tuples of directions.
+\end{proof}

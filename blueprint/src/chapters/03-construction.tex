@@ -1,0 +1,1001 @@
+\section{Solving the delayed problem}
+
+\begin{lemma}[Smooth factorisation before truncation]
+  \label{con:columns}
+  \lean{Landau.Linear.SpatiallySmooth.sqrt,
+    Landau.Linear.SpatiallySmooth.div,
+    Landau.Linear.SpatiallySmooth.bilinear,
+    Landau.slab_diffusion, Landau.diffusion_posDef,
+    Landau.Approximation.cholesky, Landau.Approximation.pivotOne_pos,
+    Landau.Approximation.det_eq_pivots, Landau.Approximation.pivotTwo_pos,
+    Landau.Approximation.cholesky_sum, Landau.Approximation.cholesky_smooth,
+    Landau.Approximation.columns, Landau.Approximation.columns_smooth,
+    Landau.Approximation.diffusion_columns}
+  \leanok
+  \uses{con:delay,gal:basic}
+  Suppose $h>0$ is spatially smooth on $[a,b]\subset[0,1)$ and
+  agrees with $P$ for $\|q\|\ge2n$. The matrix
+  $\mathcal A_s[h]$ has a spatially smooth triangular factor $L$
+  with $\mathcal A_s[h]=LL^{\mathsf T}$. The three columns
+  \[
+     V_l=\sqrt{\eps}\,\chi\sum_i L_{il}Y_i
+  \]
+  give $Q_t u=\eps A:Y^2u$, with $Y_i$ viewed as phase vectors.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:moving,diff:kernel,diff:weights,con:delay}
+  The uncut convolution and its spatial derivatives are continuous
+  on the slab by local domination of the translated profile and
+  its compact perturbation. Testing the quadratic form on a
+  nonzero vector gives a positive integral, since the kernel is
+  strictly positive in that direction away from its parallel line.
+  For the Cholesky decomposition, the three pivots are the ratios
+  of consecutive leading principal minors, starting with minor one
+  of order zero. All pivots are strictly positive. The triangular
+  formula therefore uses only smooth divisions and square roots
+  at positive arguments. Multiplying the columns by $\chi$
+  afterwards preserves smoothness at zeros of the cutoff. Expanding
+  the bilinear Hessian in the columns gives the required identity.
+\end{proof}
+
+\begin{proposition}[One interval with prescribed past]
+  \label{con:step}
+  \lean{Landau.Linear.stationary, Landau.Linear.positive,
+    Landau.Approximation.reaction, Landau.Approximation.Step,
+    Landau.Approximation.exists_step}
+  \leanok
+  \uses{con:delay,con:columns}
+  With $h$ as above, the equation in Definition~\ref{con:delay}
+  with this prescribed input has a positive, spatially smooth
+  solution starting at any smooth positive $g_a$. It stays equal
+  to $g_a$ wherever $\chi=0$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{con:columns,gal:main}
+  Take $F=8\pi\eps\chi^2 h^2$ and the columns from
+  Lemma~\ref{con:columns}. They vanish outside a common ball.
+  Theorem~\ref{gal:main} supplies the solution. Wherever
+  $\chi=0$ the equation gives zero time derivative, so these
+  values stay positive. A first zero must therefore occur in a
+  compact region and where $\chi\ne0$. At that spatial minimum
+  each directional Hessian is nonnegative and $F>0$. This gives
+  a positive time derivative, contradicting the sign of the
+  derivative from the left at first contact.
+\end{proof}
+
+\begin{theorem}[Existence of the approximations]
+  \label{con:approximation}
+  \lean{Landau.Approximation.exists_zero, Landau.Approximation.mapsTo_delay,
+    Landau.Linear.SpatiallySmooth.union, Landau.Linear.hasDerivWithinAt_union,
+    Landau.Approximation.extend, Landau.exists_approximation}
+  \leanok
+  \uses{con:delay}
+  For every $\eps>0$, integer $n\ge1$ and $0\le T<1$ there is
+  an approximation on $[0,T]$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{con:step,con:mixed,def:datum}
+  Start at the single time zero with datum $P$. If the solution
+  is known through $a$, then $\tau_n([a,b])\subset[0,a]$ for
+  $b-a\le1/n$. Its composition with $\tau_n$ gives the prescribed
+  positive input on $[a,b]$, with all required spatial derivatives
+  continuous. Apply Proposition~\ref{con:step} with datum $g(a)$.
+  At the join the two slices agree as functions, and so do the
+  two right hand sides since they use the same delayed slice.
+  Their one-sided equations give the derivative on the union.
+  All spatial derivatives of the new right hand side are again
+  continuous, so Lemma~\ref{con:mixed} applies across the join.
+  At most $n$ extensions suffice.
+\end{proof}
+
+\section{Bernstein's method and the loss of one derivative}
+
+Fix an approximation and, for this section, write $H=g-P$. We
+estimate it in a way that permits the highest derivatives of $g$
+and its past value to grow together.
+
+\begin{definition}[Normalised derivatives and energy]
+  \label{con:energy}
+  \lean{Landau.Bernstein.Index, Landau.Bernstein.component,
+    Landau.Bernstein.energy, Landau.Bernstein.dissipation,
+    Landau.Bernstein.curve, Landau.Bernstein.damping, Landau.Bernstein.residual}
+  \leanok
+  \uses{con:delay,con:controlled}
+  Sum over all ordered words of length at most $k$, including the
+  empty word. Define
+  \[
+     F_I=\frac{\mathcal D^I H}{p_{j(I)}},\qquad
+     S_k=\sum_I F_I^2,\qquad
+     G_k^2=\sum_I (YF_I)^{\mathsf T} A\,YF_I .
+  \]
+  Let $G_k$ be the nonnegative square root. The error for a
+  single normalised equation will be denoted by
+  \[
+     E_I=\mathcal L F_I+\frac{j(I)}{s\lambda}F_I,\qquad
+     \mathcal L=\partial_t-\eps A:Y^2.
+  \]
+\end{definition}
+
+\begin{lemma}[The commuted equation, (3.4)]
+  \label{con:commuted}
+  \lean{Landau.Bernstein.Expansion, Landau.Bernstein.expansion_nonempty,
+    Landau.Bernstein.Expansion.commutator_eq, Landau.Bernstein.component_eq_ratio,
+    Landau.Bernstein.ratio_pow_hasDerivAt,
+    Landau.Bernstein.component_hasDerivWithinAt,
+    Landau.Bernstein.Slice.diffuse_mixed_eq, Landau.Bernstein.Slice.residual_eq,
+    Landau.Bernstein.energy_identity, Landau.Bernstein.curve_hasDerivWithinAt}
+  \leanok
+  \uses{con:energy}
+  With $j=j(I)$, let $J$ run over nonempty subsets of the
+  positions in $I$ and denote the complementary word by $I\setminus J$.
+  Then
+  \begin{align*}
+    \frac{p_j E_I}{\eps}
+      &=F_I\, A:Y^2p_j+2(Yp_j)^{\mathsf T}A\,YF_I
+        +A:Y^2\mathcal D^I P\\
+      &\quad+8\pi\mathcal D^I(\chi^2 h^2)
+        +\sum_J(\mathcal D^J A):Y^2\mathcal D^{I\setminus J}g,\\
+    \mathcal L S_k
+      &=2\sum_I F_I E_I
+        -2\sum_I\frac{j(I)}{s\lambda}F_I^2-2\eps G_k^2 .
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:mixed,con:energy,diff:weights}
+  Write $F_I=(s/\lambda)^j\mathcal D_1^I H/P$. Since
+  $\partial_t(s/\lambda)=-1/\lambda^2$, the moving factor yields
+  exactly the damping term. Lemma~\ref{con:mixed} applies to the
+  fixed word. To expand the product with $A$, assign each position
+  to one of the two factors. The finite expansion in Lean has
+  $2^{|I|}-1$ non-leading terms, recording both word lengths
+  and both counts of $W$ letters. Repeated directions retain
+  their multiplicities. In the leading term insert
+  $\mathcal D^I g=\mathcal D^I P+p_j F_I$ and cancel the principal
+  Hessian before dividing by $p_j$. The product rule for $F_I^2$
+  gives the last identity.
+\end{proof}
+
+\begin{lemma}[Using the preceding values]
+  \label{con:history}
+  \lean{Landau.Bernstein.growth, Landau.Bernstein.Within,
+    Landau.Bernstein.History, Landau.Bernstein.Slice,
+    Landau.Bernstein.normBound_of_earlier,
+    Landau.Bernstein.normBound_of_compact_perturbation,
+    Landau.Bernstein.finite_norm, Landau.Bernstein.exists_slice,
+    Landau.Bernstein.exists_slice_approximation}
+  \leanok
+  \uses{con:delay,con:controlled}
+  Fix $k\ge2$, $a\ge0$ and $B\ge1$. For $m\le k$ put
+  \[
+    b_m=\begin{cases}1+a&\text{if }m=k>2,\\1&\text{otherwise}.\end{cases}
+  \]
+  Suppose that for $0\le r\le t$ one has $g(r)\ge P/2$ and
+  $N_{m,1-r}(g(r))\le B b_m$ for all $m\le k$. Both $g(t)$
+  and $h(t)$ satisfy these bounds at scale $s=1-t$. In particular
+  $A$ is positive semidefinite and, entry by entry,
+  \[
+     \lambda^2 |\mathcal D^J A|
+       \la_{k,B} b_{|J|}\lambda^{j(J)}\omega_s(v)
+       \qquad (|J|\le k).
+  \]
+  The column estimate (2.6) holds with a constant depending only
+  on $B$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:delay,diff:weights,diff:kernel,diff:coeff,diff:cs}
+  At the delayed time $s'=1-\tau_n(t)\ge s$. A word of cost $j$
+  changes by $(s/s')^j$, and
+  $(s/s')\lambda_{s'}=s/s'+s\zeta\le\lambda_s$.
+  Thus the estimate transfers with its original constant.
+  The input needed to differentiate the coefficient under the
+  integral is available at each order separately. Indeed a smooth
+  perturbation of $P$ with compact support has finite weighted
+  norms, by continuity and positivity of the weights on the
+  compact set. These preliminary bounds may depend on $n$.
+  Apply the quantitative coefficient and scalar potential
+  estimates of \S 2 using only the stated bounds through order
+  $k$. The first-order bound is independent of $a$, as required
+  for (2.6).
+\end{proof}
+
+\begin{lemma}[Products within the available orders, (3.5)]
+  \label{con:product}
+  \lean{Landau.Bernstein.growth_mul_le, Landau.Bernstein.initial_le_rate,
+    Landau.Bernstein.rate_le_lambda, Landau.Bernstein.diffuse_mixed_le,
+    Landau.Bernstein.Slice.product, Landau.Bernstein.Slice.leading,
+    Landau.Bernstein.Slice.incoming, Landau.Bernstein.Slice.reaction_le}
+  \leanok
+  \uses{con:history,con:commuted}
+  Under the hypotheses of Lemma~\ref{con:history}, if $|I|\le k$
+  and $|J|\ge2$, then
+  \[
+    \big|(\mathcal D^J A):Y^2\mathcal D^{I\setminus J}g\big|
+       \la_{k,B} (1+a)p_{j(I)}\,\omega_s(v).
+  \]
+  The same bound holds for the reaction derivative and the
+  leading term with $P$ in Lemma~\ref{con:commuted}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:history,diff:weights,con:commuted}
+  Expanding the two $Y$ directions gives four terms for each of
+  the nine matrix entries. The two extra powers of $\lambda$ are
+  cancelled by the coefficient estimate, leaving precisely the
+  combined weight. The orders of the two factors are $|J|$ and
+  $|I|-|J|+2$. Both are at most $k$ and their sum is at most
+  $k+2$. For $k>2$ at most one can equal $k$, and for $k=2$
+  both allowances are one. Thus their product costs at most
+  $1+a$. The argument for $P$ uses its known derivatives through
+  $k+2$. In the reaction term derivatives of $\chi^2$ are
+  uniformly bounded, and the two copies of $h$ supply an extra
+  $P\le\omega_s(v)$. The same order count applies to their product.
+\end{proof}
+
+\begin{lemma}[A single derivative on a column]
+  \label{con:column}
+  \lean{Landau.Bernstein.diffuse_columns,
+    Landau.Bernstein.Slice.column_weight_le,
+    Landau.Bernstein.Slice.column_component_le,
+    Landau.Bernstein.form_component_le_dissipation,
+    Landau.Bernstein.Slice.one_perturbation_le,
+    Landau.Bernstein.Slice.one_le_of_energy, Landau.Bernstein.Slice.drift_le,
+    Landau.Bernstein.Slice.residual_le}
+  \leanok
+  \uses{con:energy,con:history,con:commuted}
+  Under the same assumptions, at a point with $S_k(t,q)\le a^2$,
+  every $|I|\le k$ satisfies
+  \[
+    |E_I|\la_{k,B}\eps\big(\Lambda(1+a)+\sqrt\Lambda\,G_k\big).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:product,con:history,diff:cs,diff:weights,con:commuted}
+  The only commutator that can involve $k+1$ derivatives of $g$
+  has a single letter $d$ on $A$. Split $g=P+H$ and estimate
+  the $P$ term directly. In the term with $H$, expand the inner
+  $Y_l$ as $Z_l+W_l$. This replaces $d$ by one of two letters,
+  giving a word $I'$ of the original length and cost
+  $j'=j(I)-j(d)+\delta$, with $\delta=0$ or $1$.
+  Write $\mathcal D^{I'}H=p_{j'}F_{I'}$.
+
+  When the remaining derivative hits the weight, the bound
+  $|Y p_{j'}|\la_k\lambda p_{j'}$, the entry estimate and
+  $|F_{I'}|\le a$ give a contribution $O_{k,B}(\Lambda a)$
+  after division by $p_{j(I)}$. Otherwise keep the sum in the
+  outer derivative index intact. Estimate (2.6) on the column gives
+  \[
+    \frac{p_{j'}}{p_{j(I)}}
+    \big|(YF_{I'})^{\mathsf T}(dA)e_l\big|
+       \la_B \lambda^{\delta-1}\sqrt\Lambda\,
+        \sqrt{(YF_{I'})^{\mathsf T}A\,YF_{I'}}
+       \le\sqrt\Lambda\,G_k .
+  \]
+  Each component quadratic form occurs in the dissipation.
+  For the drift, Cauchy--Schwarz in the same semidefinite form
+  uses $(Yp_j)^{\mathsf T}A\,Yp_j\la_{k,B}\Lambda p_j^2$.
+  The zeroth-order weight term uses the second derivative
+  estimate for $p_j$. Combine with Lemma~\ref{con:product} and
+  $\omega_s(v)\le\Lambda$. No inverse diffusion matrix is needed.
+\end{proof}
+
+\begin{lemma}[Estimate at a running maximum]
+  \label{con:peak}
+  \lean{Landau.Bernstein.diffuse_nonpos_of_max,
+    Landau.Bernstein.energy_peak_estimate, Landau.Bernstein.Slice.peak,
+    Landau.Bernstein.AtPeak, Landau.Bernstein.exists_peak}
+  \leanok
+  \uses{con:energy,con:history}
+  There is $L=L(k,B)>0$ independent of $n,T,\eps,a$ with the
+  following property. If the bounds of Lemma~\ref{con:history}
+  hold and $S_k(t,q)=a^2$ dominates all $S_k(r,p)$ for
+  $0\le r\le t$, then
+  \[
+    \partial_t S_k(t,q)\le L\eps\Lambda(a^2+a).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:column,con:commuted,con:history}
+  At a spatial maximum the Hessian is negative semidefinite and
+  hence $A:Y^2 S_k\le0$. Drop the nonpositive damping in the
+  energy identity. The error bound leaves, up to constants,
+  $\eps\Lambda a(1+a)$ and $\eps a\sqrt\Lambda\,G_k$.
+  Completing the square absorbs the latter into $2\eps G_k^2$
+  at cost $O_{k,B}(\eps\Lambda a^2)$.
+\end{proof}
+
+\section{One amplitude threshold for the whole construction}
+
+\begin{lemma}[Scalar comparison at first contact]
+  \label{con:barrier}
+  \lean{Landau.Bernstein.CompactEnergy,
+    Landau.Bernstein.exists_first_contact,
+    Landau.Bernstein.derivative_nonneg_at_contact,
+    Landau.Bernstein.logTime, Landau.Bernstein.logTime_le_two,
+    Landau.Bernstein.height, Landau.Bernstein.hasDerivAt_sq_height,
+    Landau.Bernstein.below_sq_height, Landau.Bernstein.compare_log_barrier}
+  \leanok
+  \uses{con:peak}
+  Let $S$ be continuous on $[0,T]\times\R^6$, zero initially
+  and outside a common compact set in phase space. Suppose at
+  every positive-time running maximum $S(t,q)=a^2$,
+  $0<a\le m$, the time derivative exists and satisfies
+  \[
+     \partial_t S(t,q)\le c\Lambda(a^2+a).
+  \]
+  If $c>0$ and $e^{2c}-1<m$, then $S\le(e^{2c}-1)^2$ throughout
+  the slab.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:peak}
+  Put $J(t)=2t+(1-t)\log(1-t)$, so $J(0)=0$, $J'=\Lambda$
+  and $0\le J\le2$. For small $\delta>0$ take
+  $a(t)=(1+\delta)e^{cJ(t)}-1$. It is increasing, positive and
+  below $m$. A first contact of $S$ with $a(t)^2$ would occur
+  in the common compact set and at a running maximum. The left
+  derivative of $S-a^2$ there must be nonnegative, including if
+  contact occurs at $T$. This is impossible since
+  $(a^2)'=2c\Lambda(a^2+a)$. Let $\delta$ decrease to zero.
+\end{proof}
+
+\begin{proposition}[Closing the order-two estimate]
+  \label{con:two}
+  \lean{Landau.Bernstein.compactEnergy_approximation,
+    Landau.Bernstein.lower_of_energy, Landau.Bernstein.history_two,
+    Landau.Bernstein.small_exponential, Landau.Bernstein.bootstrap_order_two,
+    Landau.Bernstein.Base, Landau.Bernstein.exists_base}
+  \leanok
+  \uses{con:delay,con:energy}
+  There exist $0<\eps_0\le1$ and $B_0\ge1$ such that all
+  approximations with $\eps\le\eps_0$ satisfy
+  \[
+    g\ge P/2,\qquad N_{2,s}(g-P)\le B_0\eps,\qquad
+    N_{2,s}(g)\le B_0 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{con:history,con:peak,con:barrier,diff:weights}
+  The energy is continuous, starts at zero and vanishes outside
+  the cutoff ball by local equality to $P$ there. At a running
+  maximum of height $a^2$ with $a\le1/2$, each $F_I$ through
+  order two is bounded by $a$ at every earlier time. The empty
+  word gives $g\ge P/2$. Adding the fixed bounds for $P$ gives
+  Lemma~\ref{con:history} with a numerical $B$, hence
+  Lemma~\ref{con:peak} gives a numerical $L$. Choose
+  $\eps_0=\min\{1,1/(16L)\}$. For $0<\eps\le\eps_0$,
+  \[
+    e^{2L\eps}-1\le4L\eps<1/2 .
+  \]
+  Apply Lemma~\ref{con:barrier} with $m=1/2$ and $c=L\eps$.
+  The resulting $S_2\le(4L\eps)^2$ proves the three bounds
+  everywhere.
+\end{proof}
+
+\begin{theorem}[Uniform bounds for the delayed equation]
+  \label{con:uniform}
+  \lean{Landau.Bernstein.Base.history_higher,
+    Landau.Bernstein.bound_higher_order, Landau.Bernstein.Base.next_norm,
+    Landau.Bernstein.Base.all_norm, Landau.Bernstein.Slice.forcing_le,
+    Landau.Bernstein.Base.all_rhs, Landau.UniformApproximation,
+    Landau.uniform_approximation}
+  \leanok
+  \uses{con:controlled,con:delay,con:two}
+  With the threshold fixed at order two there is a sequence
+  $C_k\ge1$ independent of $n,T,\eps$ and of the approximation.
+  All the estimates in Definition~\ref{con:controlled} hold
+  on $[0,T]$ with the delayed right hand side replacing
+  $\mathcal B_s(g(t))$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{con:two,con:history,con:peak,con:barrier,con:product,con:mixed}
+  For $k\ge3$ suppose that the norms through order $k-1$ are
+  bounded. At a running maximum of $S_k$ use those bounds at
+  every lower order and the energy bound at order $k$. Adding
+  the norm of $P$ now costs at most $B(1+a)$ at the top order,
+  where $B$ depends only on $k$ and the preceding constants. Thus
+  Lemma~\ref{con:peak} applies for every height, without a cap.
+  The same scalar comparison gives
+  $\sqrt{S_k}\le e^{2L\eps}-1\le e^{2L}$. The induction leaves $\eps_0$ unchanged.
+  Proposition~\ref{con:running-order} below gives the proof via
+  the running supremum in \S 3.3.
+
+  To estimate the right hand side at order $k$, use the uniform
+  norms through $k+2$. All product terms are now within the
+  available orders, even with zero or one derivative on the
+  coefficient. Lemma~\ref{con:product} and the coefficient bound
+  retain $\omega_s(v)$ before it is enlarged to $\Lambda$ in the
+  maximum argument. The growth allowances can all be set to one.
+  Use Lemma~\ref{con:mixed} for the derivative with a fixed word.
+  Taking the maximum of the constants at each order gives a
+  single sequence for all approximations.
+\end{proof}
+
+\begin{lemma}[Integral comparison for a running maximum]
+  \label{con:running}
+  \lean{Landau.Bernstein.running,
+    Landau.Bernstein.CompactEnergy.le_running,
+    Landau.Bernstein.CompactEnergy.one_le_running,
+    Landau.Bernstein.CompactEnergy.continuousOn_running,
+    Landau.Bernstein.CompactEnergy.running_integral_deriv,
+    Landau.Bernstein.CompactEnergy.running_le_integral,
+    Landau.Bernstein.CompactEnergy.running_le_exp}
+  \leanok
+  \uses{con:barrier}
+  Suppose $S$ is continuous on $[0,T]\times\R^6$, vanishes
+  initially and has common compact spatial support. Set
+  \[
+     U(t)=1+\sup_{0\le r\le t,\,q\in\R^6} S(r,q).
+  \]
+  If $\partial_t S(t,q)\le c\Lambda(1-t)U(t)$ at every
+  spatial maximum at positive time, where $c\ge0$, then
+  \[
+     U(t)\le 1+c\int_0^t\Lambda(1-r)U(r)\,dr,\qquad U(t)\le e^{2c}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:barrier}
+  Choose a nonempty compact set containing the support. Maximising
+  $S(\min(r,t),q)$ over the product of $[0,T]$ with this set
+  gives $U(t)-1$, since the initial value represents the zero
+  values elsewhere. Thus $U$ is continuous. Write $F(t)$ for the
+  integral including its coefficient $c$. At a first contact of
+  $S$ with $F(t)+\delta(1+t)$ for $\delta>0$, the left derivative
+  of the difference is both nonnegative and at most $-\delta$.
+  Let $\delta$ decrease to zero and use monotonicity of $F$.
+  Finally $(1+F)e^{-cJ}$ is nonincreasing because $U\le1+F$
+  and $J'=\Lambda(1-t)$ in Lemma~\ref{con:barrier}. Use $J\le2$.
+\end{proof}
+
+\begin{proposition}[Pointwise and integral energy estimates]
+  \label{con:running-order}
+  \lean{Landau.Bernstein.Slice.pointwise, Landau.Bernstein.parabolicEnergy,
+    Landau.Bernstein.pointwise_two, Landau.Bernstein.RunningEstimate,
+    Landau.Bernstein.Base.next_running,
+    Landau.Bernstein.Base.all_norm_via_running,
+    Landau.Bernstein.Base.running_estimate}
+  \leanok
+  \uses{con:energy,con:two,con:running}
+  Under the order-two bootstrap $S_2\le1/4$ through time $t$,
+  one has $\mathcal L S_2\le C\eps\Lambda(S_2+\sqrt{S_2})$.
+  For $k\ge3$, at the threshold of Proposition~\ref{con:two},
+  set $U_k=1+\sup_{0\le r\le t}\|S_k(r)\|_\infty$.
+  Uniformly in $n,T$ and the approximation,
+  \[
+    \mathcal L S_k\le C_k\eps\Lambda U_k(t),\qquad
+    U_k(t)\le1+C_k\eps\int_0^t\Lambda(1-r)U_k(r)\,dr .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{con:commuted,con:history,con:column,con:peak,con:two,con:running}
+  Retain the principal diffusion on the left in the energy
+  identity. The square completion in Lemma~\ref{con:peak} then
+  applies at every point with $S_k\le a^2$. At order two all
+  growth allowances are one, so take $a=\sqrt{S_2(t,q)}$.
+  At higher orders use the preceding norm bounds and
+  $a=\sqrt{U_k(t)}$, which controls every earlier energy, including
+  the delayed input. Since $a^2+a\le2U_k(t)$ this proves the
+  first inequality. At a spatial maximum $A:Y^2S_k\le0$.
+  Lemma~\ref{con:running} gives the second inequality and
+  $U_k\le e^{2C_k\eps}$. Adding the fixed incoming norm closes
+  the induction without changing the threshold.
+\end{proof}
+
+\section{Passage to the nonlinear equation}
+
+\begin{lemma}[Simultaneous compactness for the two densities]
+  \label{con:compactness}
+  \lean{Landau.Limit.jet, Landau.Limit.Family, Landau.Limit.Convergent,
+    Landau.Limit.norm_jet, Landau.Limit.jet_space, Landau.Limit.jet_time,
+    Landau.Limit.jet_lipschitz, Landau.Limit.Family.extract_cofinal,
+    Landau.Limit.Family.extract, Landau.Limit.Family.extract_strict,
+    Landau.Limit.Convergent.hasFDerivAt_z, Landau.Limit.Convergent.jet_eq,
+    Landau.Limit.Convergent.joint, Landau.Limit.Convergent.uniform_jet,
+    Landau.Limit.Convergent.uniform_delayed_jet}
+  \leanok
+  \uses{con:uniform,con:delay}
+  Take a sequence of approximations $g_n$ with common estimates
+  from Theorem~\ref{con:uniform} on $[0,T_n]$, allowing any
+  sequence of indices tending to infinity. Along a single strict
+  subsequence with strictly increasing truncation indices there is
+  a spatially smooth $g$ such that for every $k\ge0$
+  \[
+    D_q^k g_n(t,q)\longrightarrow D_q^k g(t,q),\qquad
+    D_q^k g_n(\tau_n(t),q)\longrightarrow D_q^k g(t,q)
+  \]
+  uniformly on every compact subset of $[0,1)\times\R^6$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:uniform,con:mixed}
+  On $[0,T]\times\{\|q\|\le B\}$, $T<1$, the spatial weights
+  are bounded and $s\ge1-T$. Expanding ordinary derivatives in
+  the six directions gives uniform bounds for the full
+  multilinear maps on a tail of the sequence. The next spatial
+  derivative gives a spatial Lipschitz bound. The commuted time
+  derivative and (3.2) give a time Lipschitz bound. Hence the
+  delay changes an order-$k$ differential by at most $C_{k,T,B}/n$,
+  also for $t<1/n$.
+
+  One ultrafilter at infinity selects pointwise limits at all
+  orders by finite-dimensional compactness. On a closed cylinder
+  use a finite net and the common Lipschitz bound to get uniform
+  convergence along this filter. At stage $m$ choose a sequence
+  position at least $m$ with error below $1/(m+1)$ for all
+  orders through $m$ on the cylinder of radius $m$ and terminal
+  time $T_m$. These positions tend to infinity, so further
+  selection makes both the positions and the truncation indices
+  strictly increasing. This yields ordinary sequential convergence
+  on all compact subsets. Local uniform convergence of consecutive
+  differentials identifies the next limit as the derivative of
+  the preceding one. Starting with the order-zero limit gives the
+  asserted $g$.
+\end{proof}
+
+\begin{lemma}[Limit of the differentiated collision term]
+  \label{con:collision}
+  \lean{Landau.Limit.Convergent.norm, Landau.Limit.Convergent.close,
+    Landau.Limit.Convergent.potential, Landau.Limit.Convergent.tendsto_diffusion,
+    Landau.Limit.MixedLimit.mul, Landau.Limit.MixedLimit.hessian,
+    Landau.Limit.Convergent.eventually_uncut, Landau.Limit.Convergent.tendsto_rhs,
+    Landau.Limit.Convergent.rhs_bound}
+  \leanok
+  \uses{con:compactness,con:controlled}
+  For every fixed $t<1$ in the time interval and every $q$, the
+  delayed right hand sides converge to $\mathcal B_s(g(t))(q)$
+  with every spatial word at scale $s$. The bounds (3.1)--(3.2)
+  pass to the limit with the same constants.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:compactness,con:history,con:commuted,diff:kernel,diff:coeff}
+  Spatial convergence transfers (3.1), hence also finiteness of
+  the absolute potential. For a fixed $u$ the delayed derivatives
+  converge at the translated point $(y-su,v-u)$. On each closed
+  cylinder with $s\ge\delta>0$ the differentiated matrix integrand
+  at each fixed order admits a bound
+  \[
+     C\,|u|^{-1} e^{-\delta|u|}.
+  \]
+  Indeed the translated exponential supplies the decay. When
+  $|y-su|\ge s$ the translated $\lambda$ is bounded by two, and
+  otherwise $u$ is bounded on this cylinder. The bound is
+  integrable in three dimensions. Apply dominated convergence
+  to the differentiated integral. The product expansion and
+  $Y=Z+W$ then handle the Hessian and the reaction. Eventually
+  $\chi$ equals one on an entire neighbourhood of $q$, so it
+  disappears in every differentiated expression. Take limits
+  in the estimate for the delayed right hand side to get (3.2).
+\end{proof}
+
+\begin{proposition}[Identification of the time derivative]
+  \label{con:limit}
+  \lean{Landau.Limit.Convergent.initial_eq, Landau.Limit.Convergent.lower,
+    Landau.Limit.Convergent.smooth_rhs, Landau.Limit.Convergent.integral,
+    Landau.Limit.Convergent.equation, Landau.Limit.Convergent.dt,
+    Landau.Limit.Convergent.controlled, Landau.Limit.Family.subsequence}
+  \leanok
+  \uses{con:controlled,con:compactness}
+  The common limit in Lemma~\ref{con:compactness} is a controlled
+  solution, with the initial value $P$ and the same constants.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{con:collision,con:compactness,con:mixed,con:uniform}
+  The initial condition and $g\ge P/2$ pass to the limit
+  pointwise. Integrate the delayed equation on $[0,t]$ at fixed
+  $q$. The right hand sides have a common bound there by (3.2).
+  A second application of dominated convergence gives
+  \[
+     g(t,q)=P(q)+\int_0^t \mathcal B_{1-r}(g(r))(q)\dd r .
+  \]
+  The same local bounds on the translated profile as in
+  Lemma~\ref{con:collision} give joint continuity of every spatial
+  derivative of the limiting right hand side. The fundamental
+  theorem of calculus and Lemma~\ref{con:mixed} recover the
+  equation for every frozen word on each $[0,T]$, including the
+  right derivative at zero.
+\end{proof}
+
+\begin{theorem}[Existence with uniform control]
+  \label{con:solution}
+  \lean{Landau.exists_controlled}
+  \leanok
+  \uses{con:controlled}
+  There exist $0<\eps_0\le1$ and a sequence $C_k\ge1$ such that
+  for every $0<\eps\le\eps_0$ there exists a controlled solution
+  of the moving Landau equation on $[0,1)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{con:approximation,con:uniform,con:limit}
+  Choose the threshold and the sequence by Theorem~\ref{con:uniform}.
+  Fix the amplitude in this interval. For each $n=1,2,\ldots$,
+  take the approximation on $[0,T_n]$ from
+  Theorem~\ref{con:approximation}. The preceding compactness
+  argument and Proposition~\ref{con:limit} give the required
+  solution.
+\end{proof}
+
+\begin{corollary}[Convergence without extracting a subsequence]
+  \label{con:canonical}
+  \lean{Landau.Controlled.eq_slice, Landau.Limit.Family.tendsto,
+    Landau.Limit.Family.canonical}
+  \leanok
+  \uses{con:compactness,con:controlled}
+  In the setting of Lemma~\ref{con:compactness} the two limits hold
+  along the entire sequence. The limiting function on $[0,1)$ is
+  independent of the approximations and of the common constants
+  in their bounds.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{con:compactness,con:limit,sol:unique}
+  This consequence uses the uniqueness argument from the next
+  chapter. Controlled solutions at the same amplitude agree in
+  physical variables, so evaluating at $x=y-(1-t)v$ and cancelling
+  $\eps$ identifies their moving profiles at every time before
+  the focus. Thus every subsequence admits a further subsequence
+  converging to the same profile by Lemma~\ref{con:compactness}
+  and Proposition~\ref{con:limit}. A failure of uniform convergence
+  for either derivative on any fixed compact set would give a
+  subsequence whose error there stays bounded away from zero.
+\end{proof}
+
+\begin{corollary}[Uniform convergence on unbounded slabs]
+  \label{con:slab}
+  \lean{Landau.Limit.scaledJet, Landau.Limit.tendsto_scaledJet_of_normBound,
+    Landau.Limit.Family.tendsto_scaled,
+    Landau.Limit.Family.tendsto_slab}
+  \leanok
+  \uses{con:canonical,def:datum}
+  For $T<1$ both convergences of Corollary~\ref{con:canonical}
+  are uniform on $[0,T]\times\R^6$ through order two. At order
+  $k>2$ the same conclusion holds after dividing the derivatives
+  by $D(\br{v})^{k-2}$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{con:canonical,sol:regularity,sol:bounded}
+  Put $R=\br{v}$. Since the remaining time of either profile is
+  at least $1-T$, undoing the derivative scaling bounds the order-$k$
+  operator norm by $C_{k,T}P(y,v)D(R)^k$. After the stated
+  division all profiles admit a common majorant proportional to
+  $P(y,v)D(R)^2$. This vanishes at phase infinity by the spatial
+  exponential and the identity $B(R)D(R)^2=L(R)^{-1/4}$.
+  Choose a radius outside which the majorant is below half the
+  error tolerance, then apply Corollary~\ref{con:canonical}
+  inside the closed ball.
+\end{proof}
+
+\begin{proposition}[Convergence including the first time derivative]
+  \label{con:timeconvergence}
+  \lean{Landau.Limit.Family.tendsto_rhs, Landau.Limit.Family.tendsto_rhs_scaled,
+    Landau.Limit.dtJet, Landau.Limit.dtJet_limit,
+    Landau.Limit.Family.tendsto_dt, Landau.Limit.Family.tendsto_dt_scaled,
+    Landau.Limit.Family.tendsto_dt_slab}
+  \leanok
+  \uses{con:canonical,con:slab,con:delay}
+  For every spatial order $k$, the derivatives $D_q^k$ of the
+  right hand sides of the approximating equations converge to the
+  corresponding derivatives of the limiting right hand side, uniformly
+  on compact subsets of $[0,1)\times\R^6$. Consequently
+  \[
+    \partial_t D_q^k g_n \longrightarrow \partial_t D_q^k g
+  \]
+  in the same sense, using the right derivative at $t=0$. Both
+  statements extend to whole slabs with the factors of
+  Corollary~\ref{con:slab}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{con:canonical,con:slab,con:collision,con:mixed,con:uniform}
+  Fix a closed cylinder before the focus. At points $(t_n,q_n)$
+  converging to $(t,q)$ in this cylinder, apply dominated convergence
+  to the differentiated diffusion matrix. For each fixed integration
+  variable $u$ the translated evaluations lie in a compact set, the
+  continuous image of the cylinder under
+  \[
+    (r,y,v)\longmapsto (r,y-(1-r)u,v-u).
+  \]
+  Corollary~\ref{con:canonical} applies on this image and the
+  integrable bound of Lemma~\ref{con:collision} holds uniformly
+  in the cylinder. Translate the spatial origin to $q_n$ in each
+  slice to use the product rule at one point. Expanding each
+  $Y_i$ in the unscaled coordinate directions leaves coefficients
+  polynomial in $1-t_n$, so the differentiated contraction also
+  converges. On a neighbourhood of the cylinder the cutoff eventually
+  equals one. If uniform convergence failed, compactness would give
+  a convergent subsequence of points witnessing this failure, in
+  contradiction with the moving-point limit and continuity of the
+  limiting right hand side.
+
+  Lemma~\ref{con:mixed} identifies the time derivatives on any
+  slightly larger time interval. In particular, every join in the
+  delayed equation is included. Finally (3.2) gives the same type
+  of spatial majorant as (3.1) on a fixed slab. The tail argument
+  of Corollary~\ref{con:slab} applies unchanged.
+\end{proof}
+
+\section{Joint smoothness up to the initial time}
+
+To iterate time differentiation we retain all spatial derivatives
+at each stage. In this section $D$ applied to a function of
+$(t,q)$ denotes its full differential in those variables.
+
+\begin{lemma}[Polynomial moments of the translation]
+  \label{con:moments}
+  \lean{Landau.Joint.moment_initial, Landau.Joint.shift_growth,
+    Landau.Joint.moment_shift, Landau.Joint.integrable_tail,
+    Landau.Joint.Kernel.majorant}
+  \leanok
+  \uses{def:datum,diff:moving}
+  For $0<\delta\le s\le1$ and any integer $l\ge0$,
+  \[
+    (1+|u|)^l P(y-su,v-u)
+       \le \frac{e^2 l!}{\delta^l}(1+\|q\|)^l .
+  \]
+  In particular, a kernel bounded in norm by
+  $C |u|^{-1}(1+|u|)^d$ acting on a translated field bounded
+  by $C(1+\|q\|)^k P(q)$ gives an integrand bounded by
+  \[
+     C'(1+\|q\|)^{2k+d+4}\frac{1}{|u|(1+|u|)^4},\qquad u\ne0 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,diff:moving}
+  The spatial exponential gives
+  $(1+|y|)^lP(y,v)\le e^2 l!$ by the exponential series.
+  Use
+  $\delta(1+|u|)\le (1+\|q\|)(1+|y-su|)$ to obtain the first
+  bound. The translated phase norm plus one is at most
+  $(1+\|q\|)(1+|u|)$. Taking $l=d+k+4$ leaves the displayed
+  integrable function of $u$. This pointwise estimate supplies
+  the polynomial growth needed in \S 3.3 without changing
+  integration variables at large relative velocities.
+\end{proof}
+
+\begin{lemma}[Joint derivatives under the integral]
+  \label{con:translated}
+  \lean{Landau.Joint.Regular, Landau.Joint.translate, Landau.Joint.transport,
+    Landau.Joint.hasDeriv_translate, Landau.Joint.norm_transport_le,
+    Landau.Joint.Kernel.lift, Landau.Joint.Kernel.hasDerivAt,
+    Landau.Joint.extend_initial, Landau.Joint.Kernel.regular,
+    Landau.Joint.Regular.diffusion}
+  \leanok
+  \uses{con:moments,diff:moving}
+  Suppose $u_0(t,q)$ is jointly $C^m$ on $[0,1)\times\R^6$,
+  and on every shorter closed slab all its derivatives through
+  order $m$ are bounded by $P$ times a polynomial in $1+\|q\|$.
+  Each entry of $\mathcal A_{1-t}[u_0(t)]$ is then jointly
+  $C^m$ with derivatives of at most polynomial growth there.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:moments,diff:moving}
+  For each integration variable $u$, the affine map
+  $(t,y,v)\mapsto(t,y-(1-t)u,v-u)$ has differential
+  \[
+     (\tau,\eta,\xi)\longmapsto(\tau,\eta+\tau u,\xi),
+  \]
+  of norm at most $1+|u|$. Thus each joint differentiation of the
+  integrand composes the incoming derivative with this map and
+  adds at most one power of $1+|u|$ to the kernel bound.
+  Lemma~\ref{con:moments} gives polynomial growth of the integral
+  and a common integrable majorant locally. Differentiate under
+  the integral for positive times. The integral and the candidate
+  differential both extend continuously to $t=0$ by domination.
+  On the closure of a shorter open convex slab this gives the
+  derivative relative to the closed slab. Repeating the argument
+  for the new operator-valued kernel proves the claim.
+\end{proof}
+
+\begin{theorem}[Joint smoothness]
+  \label{con:joint}
+  \lean{Landau.Joint.Regular.bilinear,
+    Landau.Joint.Regular.mul,
+    Landau.Joint.Regular.postcomp,
+    Landau.Joint.Spatial, Landau.Joint.spatial_zero,
+    Landau.Joint.Spatial.coefficient, Landau.Joint.Spatial.rhs,
+    Landau.Joint.Spatial.deriv, Landau.Joint.hasDeriv_joint,
+    Landau.Joint.regular_succ, Landau.Controlled.spatial,
+    Landau.Controlled.joint_bound, Landau.Controlled.word_contDiffOn,
+    Landau.Controlled.contDiffOn, Landau.Controlled.physical_contDiffOn}
+  \leanok
+  \uses{con:controlled,diff:moving}
+  For every controlled $g$, both $g$ and
+  $f(t,x,v)=\eps g(t,x+(1-t)v,v)$ are $C^\infty$ on
+  $[0,1)\times\R^6$ with all derivatives up to the initial face.
+  For each word $I$, order $m$ and $T<1$, there are $A,k$ with
+  \[
+     \big\|D^m(\mathcal D_1^I g)(t,q)\big\|
+       \le A(1+\|q\|)^k P(q)\qquad(0\le t\le T).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{con:controlled,con:translated,con:commuted,diff:weights}
+  Prove joint regularity through order $m$ simultaneously for
+  every unscaled spatial word. For $m=0$ use joint continuity,
+  $s\ge1-T$ and $\lambda\le C(1+\|q\|)^2$ in (3.1).
+  Given the assertion at order $m$, Lemma~\ref{con:translated}
+  gives the corresponding polynomial bounds on the diffusion
+  matrix and all its spatial words. The two extra derivatives
+  in $Y^2g$ are already available since all spatial orders were
+  retained. The product rule and $P^2\le P$ show that every
+  spatial word of the right hand side has joint regularity
+  through order $m$ with weight $P$.
+
+  For a fixed word the equation gives its time derivative, and
+  the six next words give its spatial differential. These partial
+  derivatives combine to a full differential on the half-open
+  domain. Indeed, take the time increment at fixed phase point
+  and use the mean value estimate for the remaining spatial
+  increment at the new time. Continuity of the spatial derivative
+  makes the combined error little-oh of the joint increment.
+  This step also applies at $t=0$ and proves the induction at
+  order $m+1$. Finally compose the empty word with the smooth
+  change of coordinates to recover the physical assertion.
+\end{proof}
+\section{Keeping numerical constants through compactness}
+
+The main amplitude threshold can be fixed without evaluating the
+derivatives of an unspecified smooth bump or any constants from
+the higher-order induction. It suffices to prove the low-order
+bounds for all large approximation indices and retain them separately
+when taking the limit.
+
+\begin{lemma}[Unit bounds after dilation]
+  \label{con:cutoff}
+  \lean{Landau.Numeric.mixed_dilation_bound,
+    Landau.Numeric.cutoff_mixed_bound}
+  \leanok
+  \uses{con:delay}
+  For each finite order $k$ there is $m$ such that for $n\ge m$,
+  $0\le s\le1$ and $|I|\le k$,
+  \[
+     |\mathcal D_s^I\chi|\le1,\qquad
+     |\mathcal D_s^I(\chi^2)|\le1 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:delay}
+  The undilated functions $\chi_0$ and $\chi_0^2$ take values in
+  $[0,1]$. Their differentials of positive order through $k$ have
+  a common finite bound by smoothness and compact support.
+  Dilation by $1/n$ supplies the factor $n^{-|I|}$, and every
+  direction has norm at most one. Taking $m$ larger than the
+  common bound suffices. The size of $m$ will never enter the
+  amplitude threshold.
+\end{proof}
+
+\begin{lemma}[Cost of the maximum estimate at order two]
+  \label{con:peakcost}
+  \lean{Landau.Numeric.card_index_two, Landau.Numeric.residualCost_two_le,
+    Landau.Numeric.peakCost_two_le, Landau.Numeric.numeric_peakCost,
+    Landau.Numeric.numeric_small, Landau.Numeric.numeric_closeCost}
+  \leanok
+  \uses{con:peak}
+  If a common constant $C\ge1$ suffices for the order-two slice
+  estimates, the coefficient $L$ in Lemma~\ref{con:peak} can be
+  taken at most $10^{10}C^6$. Thus $C=10^{40}$ gives $L\le10^{250}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:column,con:product,con:peak}
+  There are $1+6+36=43$ ordered words. In the residual estimate
+  the product expansion and the weight terms contribute
+  $(4\cdot60+15)C^2$. The reaction contributes
+  $8\pi\cdot4^2 C^3$. With $\pi\le4$ their sum $D_0$ is at most
+  $767C^3$. Completing the square in the maximum argument gives
+  $L=(1+43D_0)^2\le(10^5 C^3)^2$.
+\end{proof}
+
+\begin{proposition}[A numerical order-two bootstrap]
+  \label{con:numeric}
+  \lean{Landau.Numeric.LowOrder, Landau.Numeric.LowOrder.initial_two,
+    Landau.Numeric.LowOrder.slice, Landau.Numeric.LowOrder.atPeak,
+    Landau.Numeric.LowOrder.curve_le, Landau.Numeric.baseFrom_of_lowOrder,
+    Landau.Numeric.eventually_lowOrder, Landau.Numeric.explicit_base}
+  \leanok
+  \uses{con:two,con:delay}
+  There is an integer $m$ such that every approximation with
+  $n\ge m$ and $0<\eps\le10^{-300}$ obeys
+  \[
+    g\ge P/2,\qquad N_{2,s}(g-P)\le10^{300}\eps,\qquad
+    N_{2,s}(g)\le10^{300}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{con:cutoff,con:peakcost,con:history,con:barrier,sol:numweights,diff:numeric-rate,diff:numeric-cs}
+  Work on a common tail of indices where the bounds on the
+  cutoff and both coefficient estimates hold. The incoming bounds
+  are $N_{4,s}(P)\le10^{12}$ and, for $j\le2$,
+  \[
+     |Y_i p_j|\le10^6\lambda p_j,\qquad
+     |Y_iY_l p_j|\le10^6\lambda^2 p_j .
+  \]
+  At a running maximum of $S_2$ with $a\le1/2$, both current and
+  delayed norms through order two are bounded by $N=10^{12}+1$.
+  The constants in the coefficient and column estimates are
+  bounded by $10^{20}N$ and $10^{20}(1+N)$ respectively.
+  Thus $C=10^{40}$ covers all inputs to the slice estimate.
+  By Lemma~\ref{con:peakcost} the resulting $L$ satisfies
+  $16L\eps\le1$ and $4L\le10^{300}$. The order-two comparison
+  gives $\sqrt{S_2}\le4L\eps\le1/2$. Adding the incoming bound
+  and using the empty word give the remaining conclusions.
+\end{proof}
+
+\begin{theorem}[Preserving a prescribed threshold and bound]
+  \label{con:tail}
+  \lean{Landau.Numeric.BaseFrom, Landau.Numeric.UniformNormFrom,
+    Landau.Numeric.BaseFrom.history_higher, Landau.Numeric.BaseFrom.next_norm,
+    Landau.Numeric.BaseFrom.all_norm, Landau.Numeric.BaseFrom.all_rhs,
+    Landau.Numeric.BaseFrom.uniform, Landau.Numeric.BaseFrom.limit_bounds,
+    Landau.Numeric.BaseFrom.exists_controlled}
+  \leanok
+  \uses{con:controlled,con:two}
+  Fix $0<\eps_0\le1$ and $B_0\ge1$. Suppose the three conclusions
+  of Proposition~\ref{con:two} hold for all $n\ge m$ and all
+  $0<\eps\le\eps_0$. There is a sequence $C_k\ge1$ giving the
+  estimates of Theorem~\ref{con:uniform} on this same tail.
+  For each such $\eps$ a controlled solution exists with these
+  constants and also satisfies
+  \[
+     N_{2,s}(g-P)\le B_0\eps,\qquad N_{2,s}(g)\le B_0 .
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{con:approximation,con:uniform,con:compactness,con:limit}
+  In the higher-order induction the delay changes the evaluation
+  time within one approximation. Its index remains fixed, so
+  every step preserves $n\ge m$. Construct the family at
+  indices $m+r+1$ for $r\ge0$ and take a common limit as before.
+  The constants $C_k$ also cover the estimates on the time
+  derivatives and can be much larger than $B_0$. To retain $B_0$,
+  pass directly to the limit in each of the original pointwise
+  inequalities for words of length at most two. Convergence at
+  fixed $t,q$ suffices, since the indices eventually exceed $m$
+  and the horizons eventually include $t$.
+\end{proof}

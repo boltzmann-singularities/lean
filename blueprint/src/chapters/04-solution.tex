@@ -1,0 +1,757 @@
+\chapter{The physical solution and its singularity}
+\label{sol:chapter}
+
+\section{Transport and the relative profile}
+
+\begin{proposition}[The physical equation and the bound (1.3)]
+  \label{sol:profile}
+  \lean{Landau.velocityLift, Landau.velocity_slice_smooth, Landau.velocity_slice_hessian,
+    Landau.rateTime, Landau.rateTime_le, Landau.rateTime_deriv,
+    Landau.abs_sub_le_of_deriv_bound, Landau.Controlled.crude_zero_diff,
+    Landau.Controlled.profile, Landau.Controlled.positive, Landau.Controlled.datum_eq,
+    Landau.Controlled.landau, Landau.Numeric.rhs_zero, Landau.Numeric.profile}
+  \leanok
+  \uses{con:controlled,diff:transport,def:datum}
+  Given a controlled $g$, put $f(t,x,v)=\eps g(t,x+sv,v)$.
+  This positive solution has the prescribed initial value, satisfies
+  (1.1) and obeys
+  \[
+     \left|\frac{f(t,x,v)}{\eps P(x+sv,v)}-1\right|
+        \le 3 C_0\eps R^{-1/2}.
+  \]
+  If $N_{2,s}(g(t))\le N$ throughout the interval one may replace
+  $C_0$ here by $10^{12}N^2$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{con:solution,con:joint,diff:transport,diff:numeric-partner}
+  At fixed $(y,v)$ the equation gives an estimate by
+  $C_0\eps P R^{-1/2}(1+(1-t)^{-1/2})$ for $|\partial_tg|$.
+  An antiderivative of the last factor vanishing at zero is
+  $t+2(1-\sqrt{1-t})\le3$. Integrate before applying the shear,
+  then divide by $P>0$. The same bound on any subinterval makes
+  $g/P$ uniformly Cauchy as $t\uparrow1$.
+  For the numerical estimate use $\lambda^2\mathcal I\le
+  10^{10}\omega_s(v)$ from the proof of Lemma~\ref{diff:numeric-partner}.
+  Expanding both $Y$ directions in the nine terms of the contraction
+  gives $36$ terms. Since $P\le\omega_s(v)$ the reaction can be
+  included using $36\cdot10^{10}+8\pi\le10^{12}$.
+  The lower bound $g\ge P/2$ gives positivity. Along a free line
+  $y$ is fixed and Lemma~\ref{diff:transport} gives (1.1).
+  Joint smoothness turns this into the ordinary pointwise equation,
+  including the derivative from the right at zero.
+\end{proof}
+
+\begin{proposition}[Bounds independent of the higher derivative constants]
+  \label{sol:estimates}
+  \lean{Landau.Numeric.cap, Landau.Numeric.bound_le, Landau.Numeric.Estimates,
+    Landau.Numeric.estimates, Landau.Numeric.controlled}
+  \leanok
+  \uses{con:controlled,con:numeric,con:tail}
+  For every $0<\eps\le10^{-301}$ the constructed family satisfies
+  \[
+    N_{2,s}(g-P)\le10^{300}\eps,\qquad
+    N_{2,s}(g)\le10^{13},\qquad P/2\le g\le 2P .
+  \]
+  The moving trace satisfies $P/2\le g_*\le 2P$. The
+  coefficient $c_\eps$ in the singular laws belongs to $[3/4,5/2]$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{con:numeric,con:tail,sol:numweights,sol:profile,sing:curv}
+  The difference bound passes from the tail of the approximations
+  to the limit. Its right hand side is at most $1/10$. Add the
+  estimate $N_{2,s}(P)\le10^{12}$ for the full norm. Taking the
+  empty word and then passing to the limit in time gives the
+  bounds on the trace. At the origin the second velocity
+  derivatives differ from their initial values by at most the
+  same $1/10$, as made precise in the proof of
+  Lemma~\ref{sing:curv}.
+\end{proof}
+
+\section{The incoming profile and the phase norms}
+\label{sol:regularity-section}
+
+Write $q=(y,v)$, $z=(x,v)$, $R=\br v$, and suppress the argument
+of $B(R)$ and $D(R)$. We use $S_a(x,v)=(x+av,v)$ for the free shear.
+The phase norm for multilinear estimates is
+$\|(x,v)\|=\max\{|x|,|v|\}$. Denote the full Fr\'echet differential
+of order $j$ by $\mathrm d^j$, with $\mathrm d^0F=F$. At orders one
+and two we use its operator norm, including when taking integrals.
+
+\begin{lemma}[Numerical constants in the derivative estimates]
+  \label{sol:numweights}
+  \lean{Landau.WeightAlgebra.bound, Landau.WeightAlgebra.weight_frozen_bound,
+    Landau.weight_deriv_le, Landau.P_deriv_norm_le, Landau.weight_mixed_le,
+    Landau.normBound_P_numeric, Landau.weight_Y_bound_numeric,
+    Landau.P_deriv_norm_bound_numeric}
+  \leanok
+  \uses{def:datum,diff:weights}
+  Put $c_{j,n}=(50+5j+200n)^n$. At $0\leq s\leq1$,
+  \[
+    |\mathrm d^n p_j(q)[h_1,\ldots,h_n]|
+      \leq c_{j,n}p_j(q)\prod_{i=1}^n
+        \max\{(1+\zeta)|(h_i)_y|,|(h_i)_v|\}.
+  \]
+  In particular $N_{4,s}(P)\leq10^{12}$. For $j\leq2$ and
+  $r=1,2$ each component satisfies
+  $|Y^r p_j|\leq10^6\lambda^rp_j$.
+  For $0\leq n\leq2$ we also have
+  $\|\mathrm d^nP\|\leq10^6 P D^n$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:weights}
+  For each polynomial in the proof of Lemma~\ref{diff:weights},
+  track an upper bound $d$ for its degree and a bound $A$ for the
+  sum of absolute coefficients. A projection on $u$ contributes
+  $|u|$ to the latter. Write $a$ for the frozen length and
+  $\partial_h$ for the direction $(ah_y,h_v)$.
+  The logarithmic derivative of $D$ has degree at most three and
+  coefficient sum at most $5\|h\|/4$. With $U=\br{Dy}$ one has
+  \[
+    \partial_h\log U
+     =(1-U^{-2})\partial_h\log D
+       +(a\zeta)\,(Dy/U)\cdot h_y .
+  \]
+  This has degree at most five and coefficient sum at most
+  $7\|h\|/2$. The difference of the two logarithmic derivatives
+  is $\partial_h\log\zeta$. Multiplication by $s\zeta/\lambda$
+  gives $\partial_h\log\lambda$.
+
+  Differentiation of any generator now increases its degree by at
+  most ten and multiplies its coefficient bound by at most
+  $20\|h\|$. The product rule gives $d+10$ and
+  $20dA\|h\|$ for a general polynomial. The logarithmic derivative
+  of $p_j$ has degree at most six and coefficient sum at most
+  $(50+5j)\|h\|$. If a derivative already has the form $p_jF$,
+  its next coefficient is $F\partial_h\log p_j+\partial_hF$.
+  Starting with $F=1$, the degree after $n$ steps is at most $10n$,
+  and the coefficient sum is at most $c_{j,n}\prod_i\|h_i\|$.
+  Undo the contraction at $a=(1+\zeta)^{-1}$. The displayed
+  estimates follow by substituting the indicated orders and using
+  $1+\zeta\leq2D$ for ordinary derivatives.
+\end{proof}
+
+\begin{lemma}[Integrable phase bounds and the free Coulomb integral]
+  \label{sol:majorants}
+  \lean{Landau.integrable_critical_log, Landau.B_mul_D_sq,
+    Landau.integrable_energy_weight, Landau.integrable_sobolev_weight,
+    Landau.integrable_scaled_Phi, Landau.integrable_moving_weight,
+    Landau.measurePreserving_flight_shear, Landau.integral_flight_shear,
+    Landau.integrable_sq_PD2, Landau.initial_moments_integrable,
+    Landau.datum_spatial_max, Landau.not_integrable_coulomb_datum}
+  \leanok
+  \uses{def:datum}
+  The quantities $R^2\br y^k P$ for integers $k\geq0$, and
+  $(PD^2)^2$, are integrable on phase space. The same holds after
+  composing with any $S_a$, with unchanged integral. Moreover
+  $PD^2\leq L(R)^{-1/4}\leq1$. For $\eps>0$ the incoming datum
+  has finite mass, kinetic energy and second spatial moment, while
+  \[
+    \sup_x f_{\rm in}(x,v)=f_{\rm in}(-v,v)=\eps B(R),
+    \qquad
+    \int_{\R^3}|v|^{-1} f_{\rm in}(-v,v)\dd v=+\infty .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum}
+  The exponential absorbs $\br y^k$ at cost $e\,k!$.
+  In the square estimate use $\Phi^2\leq\Phi$. Integrating the
+  remaining localisation $\Phi(Dy)$ costs $D^{-3}\int\Phi$.
+  The two velocity weights simplify to
+  \[
+     R^2BD^{-3}=R^{-3}L(R)^{-3/2},\qquad
+     B^2D=R^{-3}L(R)^{-5/4}.
+  \]
+  The integral of $R^{-3}L(R)^{-p}$ on
+  $2^n\leq |v|<2^{n+1}$ is bounded by $C_p(1+n)^{-p}$.
+  Both series converge. The uniform estimate follows from
+  $BD^2=L(R)^{-1/4}$. For fixed $v$ the shear is a translation,
+  so it preserves product measure by Fubini. For the spatial
+  moment use $|x|^2\leq 2|x+v|^2+2|v|^2$.
+  Both spatial factors attain their maximum one at $x=-v$.
+  On the same shells $|v|^{-1}B(R)$ is bounded below by a positive
+  constant times $2^{-3n}/(1+n)$. The shell volumes cancel the
+  geometric factor, leaving the harmonic series.
+\end{proof}
+
+\begin{proposition}[Analytic initial data and small classical norms]
+  \label{sol:data}
+  \lean{Landau.P_contDiff, Landau.datum_pos, Landau.datum_analytic,
+    Landau.free_analytic, Landau.iteratedFDeriv_shear,
+    Landau.datum_derivative_majorant, Landau.derivative_bounds_of_PD2,
+    Landau.SmallDatum, Landau.smallDatum_holds}
+  \leanok
+  \uses{def:datum,sol:numweights,sol:majorants}
+  The datum is strictly positive and real analytic for $\eps>0$.
+  Its free evolution is real analytic jointly in time and phase.
+  A single numerical $C$ gives, for $0\leq j\leq2$,
+  \[
+    \|\mathrm d^j f_{\rm in}\|_\infty\leq C\eps,\qquad
+    \|\mathrm d^j f_{\rm in}\|_2\leq C\eps .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,sol:numweights,sol:majorants}
+  Squared Euclidean norms are polynomials. All the square roots,
+  logarithms, reciprocals and fractional powers in the formula
+  operate on positive arguments. Analytic composition with
+  $(t,x,v)\mapsto S_{1-t}(x,v)$ proves the assertions on analyticity.
+  The derivative of $P\circ S_1$ in order $j$ evaluates the
+  derivative of $P$ at $S_1z$ on the $j$ sheared directions.
+  Since $\|S_1\|\leq2$ and $D\geq1$, a common majorant is
+  $4\cdot10^6\eps(PD^2)\circ S_1$. Apply
+  Lemma~\ref{sol:majorants} in both norms.
+\end{proof}
+
+\section{Continuity before focusing}
+
+\begin{lemma}[An integral bound moving with the shear]
+  \label{sol:moving-bound}
+  \lean{Landau.tendsto_zero_of_conserved_bound,
+    Landau.tendsto_zero_of_sheared_bound, Landau.integral_abs_sub_tendsto_of_shear}
+  \leanok
+  \uses{sol:majorants}
+  Suppose $a\to b$, $H$ is continuous, nonnegative and integrable,
+  and the measurable errors $E_a$ tend pointwise to zero with
+  $0\leq E_a\leq H\circ S_a+H\circ S_b$.
+  Then $\int E_a\to0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sol:majorants}
+  Put $G_a=H\circ S_a+H\circ S_b$. Its integral is constant.
+  The functions $K_a=\min\{G_b,G_a-E_a\}$ converge pointwise to
+  $G_b$ and lie between zero and $G_b$. Dominated convergence gives
+  $\int K_a\to\int G_b$. Hence
+  $0\leq\int E_a\leq\int G_b-\int K_a\to0$.
+  This argument handles moving peaks directly and requires no
+  integrable bound for the supremum of all translates.
+\end{proof}
+
+\begin{proposition}[Classical phase regularity]
+  \label{sol:regularity}
+  \lean{Landau.norm_iteratedFDeriv_le_of_mixed, Landau.NormBound.unscaled,
+    Landau.NormBound.norm_deriv, Landau.Controlled.smooth_physical,
+    Landau.Controlled.joint_physical, Landau.Controlled.physical_derivative_bound,
+    Landau.PhaseRegularity, Landau.Controlled.phaseRegularity}
+  \leanok
+  \uses{con:solution,con:joint,sol:majorants,sol:moving-bound}
+  On $[0,T]$, $T<1$, the physical solution $f(t)=\eps g(t)\circ S_s$
+  with $s=1-t$ satisfies
+  \[
+     \|\mathrm d^j f(t,z)\|\leq C_T (PD^2)(S_s z),\qquad 0\leq j\leq2 .
+  \]
+  It has bounded continuous derivatives through order two at every
+  such time. All three derivative fields depend continuously on
+  time in $L^2$, including at time zero.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{con:solution,con:joint,sol:majorants,sol:moving-bound}
+  A spatial letter costs $\lambda/s\leq(1+(1-T)^{-1})D$.
+  Expanding a multilinear differential in the six coordinate
+  directions costs at most $6^j$ in order $j$. Each direction
+  entering $S_s$ costs at most two. This gives the majorant.
+  The map $s\mapsto S_s$ is continuous in operator norm, so
+  the differentiated composition is jointly continuous on the slab.
+  Apply Lemma~\ref{sol:moving-bound} to squared differences,
+  taking $H=2C_T^2(PD^2)^2$.
+\end{proof}
+
+\begin{lemma}[Passage to the Fourier Sobolev norm]
+  \label{sol:bessel}
+  \lean{Landau.HilbertPhase, Landau.H2, Landau.Realises,
+    Landau.Realises.apply, Landau.Realises.unique, Landau.ClassicalH2,
+    Landau.Sobolev.phase_measurePreserving, Landau.Sobolev.besselPotential_two,
+    Landau.Sobolev.lineDeriv_distribution, Landau.ClassicalH2.distribution_second,
+    Landau.ClassicalH2.laplacian_distribution, Landau.ClassicalH2.memSobolev,
+    Landau.ClassicalH2.element, Landau.ClassicalH2.norm_element_le,
+    Landau.Realises.norm_sub_le}
+  \leanok
+  Suppose $F$ is twice continuously differentiable and
+  $a_j(F)=\|\mathrm d^jF\|_2$ is finite for $j=0,1,2$.
+  There is a unique $u_F$ in Mathlib's complex Bessel potential
+  space $H^{2,2}(\R^6)$ representing $F$. Its underlying tempered
+  distribution acts by $\varphi\mapsto\int\varphi F$ on Schwartz
+  functions and
+  \[
+      \|u_F\|_{H^{2,2}}\leq a_0(F)+a_2(F).
+  \]
+  The same estimate holds on differences.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Equip the product with its Euclidean norm for Fourier analysis.
+  The identity from this Hilbert space to the max-norm product
+  preserves volume and has operator norm at most one. After lifting
+  the real field to complex values, each unit directional derivative
+  of order $j\leq2$ has $L^2$ norm at most $a_j(F)$.
+  Integration by parts against a Schwartz function identifies each
+  classical derivative with its distributional derivative. All
+  products in this calculation are integrable by Cauchy--Schwarz.
+  Repeating in the same direction and summing over an orthonormal
+  basis yields $\|\Delta F\|_2\leq6a_2(F)$.
+
+  With Mathlib's Fourier convention the multiplier $1+|\xi|^2$
+  acts as $\Id-(2\pi)^{-2}\Delta$ on tempered distributions.
+  The function $F-(2\pi)^{-2}\Delta F$ is therefore an $L^2$
+  representative of this multiplier, with the required bound
+  since $6/(2\pi)^2\leq1$. Equality of distributions gives
+  uniqueness. Subtraction commutes with the construction.
+\end{proof}
+
+\begin{proposition}[The Sobolev trajectory]
+  \label{sol:sobolev}
+  \lean{Landau.SmallDatum.sobolev, Landau.smallDatum_sobolev,
+    Landau.PhaseRegularity.continuous_curve, Landau.PhaseRegularity.sobolev,
+    Landau.Controlled.sobolev}
+  \leanok
+  \uses{sol:data,sol:regularity,sol:bessel}
+  The actual $H^{2,2}$ norm of the datum is at most $2C\eps$
+  with $C$ as in Proposition~\ref{sol:data}. The corresponding
+  elements $u_{f(t)}$ form a continuous curve in this space
+  on $[0,1)$ starting at $u_{f_{\rm in}}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sol:data,sol:regularity,sol:bessel}
+  Apply Lemma~\ref{sol:bessel} first to the datum, then to
+  $f(t)-f(r)$. The two terms on the right tend to zero as $t\to r$
+  by Proposition~\ref{sol:regularity}. The initial condition fixes
+  the value at zero by uniqueness of the representative.
+\end{proof}
+
+\begin{proposition}[Exact isotropic Sobolev order of the datum]
+  \label{sol:sharp-sobolev}
+  \lean{Landau.Sobolev.fourier_apply_of_integral, Landau.Sobolev.fourier_ae,
+    Landau.Sobolev.integral_fourier_sq, Landau.Sobolev.integrable_bessel_fourier_sq,
+    Landau.Sobolev.phaseHat_eq, Landau.Sobolev.sectionHat_memLp,
+    Landau.Sobolev.integrable_phaseHat, Landau.Sobolev.spatial_section_identity,
+    Landau.Sobolev.mixed_of_isotropic, Landau.datum_memSobolev_iff,
+    Landau.datum_sobolev_iff}
+  \leanok
+  \uses{sol:majorants,sol:sobolev,thr:sharp}
+  For each $\eps>0$ and every real $\sigma$,
+  \[
+      f_{\rm in}\in H^{\sigma,2}(\R^6)
+      \quad\Longleftrightarrow\quad \sigma\leq2 .
+  \]
+  Here the Fourier weight is in all six variables.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sol:majorants,sol:sobolev,thr:sharp}
+  For $\sigma\leq2$, use Proposition~\ref{sol:sobolev} and
+  monotonicity of the Bessel potential spaces. Suppose $\sigma>2$.
+  Write $F=f_{\rm in}$, $U(\xi,v)=\mathcal F_xF(\xi,v)$ and
+  $V(\xi,\eta)=\mathcal F_{x,v}F(\xi,\eta)$. For an integrable
+  field, pairing its distributional Fourier transform with a
+  Schwartz test gives integration against the pointwise transform
+  by Fubini. Smooth compactly supported tests then identify any
+  locally integrable representatives almost everywhere. This also
+  identifies the pointwise transform with the $L^2$ transform on
+  $L^1\cap L^2$.
+
+  Since $F\in L^1\cap L^2$, spatial Plancherel gives $U\in L^2$.
+  The $L^1$ norm of $U(\xi,\cdot)$ is bounded by $\|F\|_1$ for
+  every $\xi$. Fubini gives $V=\mathcal F_vU$.
+  Apply Plancherel in velocity for almost every $\xi$ to obtain
+  \[
+     \int |\xi|^{2\sigma}|U(\xi,v)|^2\dd v
+       =\int |\xi|^{2\sigma}|V(\xi,\eta)|^2\dd\eta .
+  \]
+  The weight on the right is bounded by
+  $(1+|\xi|^2+|\eta|^2)^\sigma$. Isotropic Sobolev membership
+  would therefore make the mixed seminorm finite, contrary to
+  Theorem~\ref{thr:sharp}. This proves a sharpness statement for
+  the same Sobolev space used in Proposition~\ref{sol:sobolev}.
+\end{proof}
+
+\section{First derivatives at the focusing time}
+
+\begin{lemma}[Unscaled input derivatives]
+  \label{sol:localg}
+  \lean{Landau.localGrowth, Landau.initial_mixed_bound,
+    Landau.Controlled.local_g, Landau.localGrowth_shift_le,
+    Landau.Controlled.local_Y}
+  \leanok
+  \uses{con:solution,diff:weights,sing:crude}
+  Set $G_0=1$ and $G_j=D^j+s^{1-j}\Lambda^2$ for $j\geq1$.
+  For every $i,j\geq0$ we have
+  \[
+    |Z^i\nabla_y^jg|\la_{i,j} PG_j .
+  \]
+  The same estimate holds with $Y^2g$ on the left in the
+  region $sD\leq1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:solution,diff:weights,sing:crude}
+  For positive spatial order, add the estimate on the initial
+  derivatives to Lemma~\ref{sing:crude} and use $R^{-1/2}\leq1$.
+  Upon expanding the two $Y$ factors the terms with $l$ new
+  spatial derivatives have an extra $s^l$. In the stated region
+  $s^lG_{j+l}\leq G_j$ for $j\geq1$. For $j=0$ use the scaled
+  solution bounds directly, with $\lambda\leq2$ in that region.
+\end{proof}
+
+\begin{lemma}[Time integrability of one spatial derivative]
+  \label{sol:spatial}
+  \lean{Landau.Lambda_cube_le_half, Landau.spatial_coeff_product,
+    Landau.spatial_reaction_product, Landau.Controlled.one_spatial_rhs,
+    Landau.Controlled.spatial_rhs}
+  \leanok
+  \uses{con:solution,sol:localg,sing:coef}
+  For any $i\geq0$ one has throughout phase space
+  \[
+      |Z^i\nabla_y\partial_tg|\la_i\eps P D s^{-1/2}.
+  \]
+  This includes the spatial directional derivative in any unit
+  direction.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:solution,sol:localg,sing:coef}
+  When $sD\geq1$, the scaled right-hand side suffices because
+  $\lambda\leq2sD$ and the time rate is at most $2s^{-1/2}$.
+  When $sD\leq1$, expand the differentiated equation by the product
+  rule. If the spatial letter falls on the coefficient, the bound
+  from Lemma~\ref{sing:coef} costs $s^{-1/2}+\Lambda^3$ and
+  the Hessian costs $P$. If it falls on the Hessian the product
+  costs $\Lambda P(D+\Lambda^2)$ by Lemma~\ref{sol:localg}.
+  The reaction costs at most a multiple of $P^2(D+\Lambda^2)$.
+  Use $P\leq1$, $D\geq1$, $\Lambda\leq2s^{-1/2}$ and
+  $\Lambda^3\leq216s^{-1/2}$. The last bound follows from
+  $\log u\leq u-1$ at $u=s^{-1/6}$.
+\end{proof}
+
+\begin{lemma}[Limits in the moving frame]
+  \label{sol:mixedtrace}
+  \lean{Landau.Controlled.mixedTrace_relative,
+    Landau.Controlled.movingTrace_relative,
+    Landau.mixedTrace, Landau.Controlled.mixed_increment,
+    Landau.Controlled.mixed_bound, Landau.Controlled.mixedTrace_tendsto,
+    Landau.Controlled.mixedTrace_joint, Landau.movingTrace,
+    Landau.Controlled.fderiv_movingTrace_tendsto, Landau.Controlled.movingTrace_c1}
+  \leanok
+  \uses{sol:spatial,con:solution,sol:majorants}
+  Every unscaled word with at most one spatial letter, applied to
+  $g(t)$, has a uniform limit as $t\to1^-$. The bound
+  $C_I P D$ holds both along the trajectory and at the limit.
+  Convergence also holds as $(t,q)\to(1^-,q_0)$.
+  In particular $g_*=\lim_{t\to1^-}g(t)$ is $C^1$ and its
+  differential is the uniform limit of $\mathrm d g(t)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sol:spatial,con:solution,sol:majorants}
+  The time derivative of the word is bounded by
+  $C_I\eps P D s^{-1/2}$, using the original rate estimate
+  for a pure $Z$ word. Differences between two times are bounded
+  by $C_I\eps P D$ times the absolute increment of
+  $t+2(1-\sqrt{1-t})$. This primitive extends continuously
+  to time one. Since $PD\leq1$, the fields are uniformly Cauchy.
+  Comparing with time zero gives the weighted bound.
+  Uniform convergence and continuity of each limit give the joint
+  limit. Pass from the six coordinate estimates to the operator norm
+  and use the theorem on uniform limits of Fr\'echet derivatives.
+\end{proof}
+
+\begin{proposition}[The physical trace]
+  \label{sol:trace}
+  \lean{Landau.norm_phase_mul_P_mul_D_le_one, Landau.tendstoUniformly_under_shear,
+    Landau.focusTrace, Landau.Controlled.focusTrace_spatial,
+    Landau.Controlled.focusTrace_pos, Landau.Controlled.focusTrace_uniform,
+    Landau.Controlled.focusTrace_energy, Landau.Controlled.transport_le,
+    Landau.Trace, Landau.Controlled.trace}
+  \leanok
+  \uses{sol:mixedtrace,sol:majorants,sol:moving-bound,con:solution}
+  The function $f_*=\eps g_*$ is positive and
+  \[
+    f(t)\longrightarrow f_*\quad\text{in } C_b^1
+    \quad\text{and in } L^1(R^2\dd x\dd v).
+  \]
+  Moreover $\|v\cdot\nabla_x f(t)\|_\infty\la\eps$ for $t<1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sol:mixedtrace,sol:majorants,sol:moving-bound,con:solution}
+  The lower bound $g\geq P/2$ passes to the limit. For the
+  uniform convergence under $S_s$, use
+  $\|q\|PD\leq1$. Indeed $RBD=L(R)^{-1/2}$, while the
+  exponential absorbs $|y|$. Each limiting field is continuous
+  and tends to zero at infinity, hence is uniformly continuous.
+  At points with $s|v|<\delta$ use its modulus of continuity.
+  Elsewhere both arguments have velocity norm at least $\delta/s$,
+  so both values are bounded by $Cs/\delta$.
+  For derivatives, composition on the right by the linear map
+  $S_s$ also converges to composition by the identity in operator
+  norm. The velocity factor in the transport term is absorbed by
+  the same $RBD$ estimate.
+  Finally $R^2|f(t)-f_*|$ is controlled by the sum of the
+  time-$s$ shear of $C\eps R^2P$ and its unsheared value. Apply
+  Lemma~\ref{sol:moving-bound} with $b=0$.
+\end{proof}
+
+\begin{proposition}[Continuous curves of bounded derivatives]
+  \label{sol:bounded}
+  \lean{Landau.CbJet, Landau.RealisesJet, Landau.RealisesJet.norm_le_iff,
+    Landau.RealisesJet.tendsto_iff, Landau.SmallDatum.bounded,
+    Landau.PD2_vanishes_under_shear, Landau.Controlled.physical_uniform,
+    Landau.Controlled.continuous_bounded, Landau.Controlled.continuous_extension}
+  \leanok
+  \uses{sol:data,sol:regularity,sol:trace}
+  The $C_b^n$ norm can be realised on the tuple
+  $(\mathrm d^jF)_{0\leq j\leq n}$ in a finite product of spaces
+  of bounded continuous functions with their uniform norms.
+  The incoming second jet has norm at most $C\eps$.
+  The physical second jet is continuous in this norm on $[0,1)$.
+  The first jet extends continuously to $[0,1]$ with endpoint
+  the first jet of $f_*$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sol:data,sol:regularity,sol:trace}
+  The finite product norm is the maximum of the component norms.
+  On each closed time slab before focusing, the common majorant
+  $(PD^2)\circ S_s$ tends to zero uniformly at phase infinity.
+  Indeed $PD^2\leq L(R)^{-1/4}$ controls the velocity tail,
+  $|y|PD^2\leq1$ controls the spatial tail, and
+  $\|S_s^{-1}\|\leq2$. On a fixed closed ball, joint continuity
+  gives uniform continuity by compactness. Combining these two
+  regions gives uniform convergence of all three derivative
+  fields as time varies. At the endpoint use
+  Proposition~\ref{sol:trace} for the first two fields.
+\end{proof}
+
+\section{Uniqueness and orthogonal symmetry}
+
+The comparison in \S 4.1 uses the decay of the profile to locate a
+first contact on the unbounded phase space. We keep the profile in
+the barrier itself. This lets us differentiate the competitor only
+along a free line and in a velocity slice.
+
+\begin{definition}[Comparison classes]
+  \label{sol:comparison}
+  \lean{Landau.Uniqueness.profile, Landau.Competitor,
+    Landau.CompetitorInterior, Landau.Competitor.toInterior,
+    Landau.UniqueBeforeFocus, Landau.UniqueInterior,
+    Landau.UniqueInterior.beforeFocus}
+  \leanok
+  \uses{def:equation,def:datum}
+  Write $s=1-t$, $p(t,x,v)=P(x+sv,v)$ and, at fixed $t,x$,
+  \[
+     Q[h]=A[h]:\nabla_v^2 h+8\pi h^2 .
+  \]
+  In the first class a competitor $h$ is nonnegative, starts at
+  $f_{\rm in}$ and is jointly continuous on each slab
+  $[0,T]\times\R^6$, $0\le T<1$. On each slab it satisfies
+  $h\le C_T p$ for some finite $C_T$. At $0<t<1$ every velocity
+  slice is $C^2$ and on every free line
+  \[
+    \frac{\mathrm d}{\mathrm dt} h(t,x_0+tv,v)
+       =Q[h](t,x_0+tv,v).
+  \]
+  The class with the equation through the initial endpoint also
+  requires $C^2$ velocity slices at zero, absolute convergence of
+  the collision matrices and the right derivative identity at zero.
+  Uniqueness in either class means pointwise agreement with all its
+  members on $[0,1)\times\R^6$.
+\end{definition}
+
+\begin{lemma}[Bounds on a closed slab]
+  \label{sol:slab}
+  \lean{Landau.Controlled.competitor,
+    Landau.CompetitorInterior.finiteCollision,
+    Landau.Uniqueness.profile_velocity, Landau.Uniqueness.Slab,
+    Landau.Uniqueness.slab_exists_interior, Landau.Uniqueness.slab_exists,
+    Landau.Uniqueness.Slab.entry}
+  \leanok
+  \uses{sol:comparison,con:controlled,sol:profile,diff:words}
+  Let $g$ be controlled and $f(t,x,v)=\eps g(t,x+sv,v)$.
+  Then $f$ belongs to the class with the equation through zero.
+  Every competitor $h$ from either class has absolutely convergent
+  collision matrices, including at zero. For each $T<1$ with $T\ge0$
+  one can choose $a>0$ such that throughout the slab, with
+  $\lambda=\lambda(s,x+sv,v)$,
+  \begin{align*}
+     0\le h,f&\le a p,\qquad
+     \lambda^2\mathcal I(s,x+sv,v)\le a,\\
+     |\partial_{v_i v_j}p|,\ |\partial_{v_i v_j}f|
+       &\le a p\lambda^2 .
+  \end{align*}
+  If $|u(w)|\le M p(t,x,w)$ with $M\ge0$ and $A[u](v)$ converges
+  absolutely, each entry satisfies
+  $\lambda^2|A[u]_{ij}(v)|\le Ma$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sol:comparison,sol:profile,sol:regularity,diff:transport,
+    diff:kernel,diff:weights,diff:positive,con:controlled}
+  The physical equation, regularity and profile bound give the
+  assertions about $f$. The scalar estimate in
+  Theorem~\ref{diff:kernel} is uniform for $s\ge1-T$.
+  The integrable majorant $M|v-w|^{-1}p(t,x,w)$ controls the
+  integrand of every matrix entry for $u$. With $u=h$ and
+  $M=C_T$ it gives absolute convergence by continuity of the
+  velocity slice. Integration gives the entry bound.
+  At fixed $x$ each velocity derivative on the moving profile acts
+  by $Y_i=Z_i+W_i$. In the four terms of $Y_iY_j$ each word costs
+  at most $\lambda^2$ by the second-order bounds on $P$ and $g$.
+  Enlarge $a$ to cover all these constants.
+\end{proof}
+
+\begin{lemma}[The collision term at velocity contact]
+  \label{sol:contact}
+  \lean{Landau.Uniqueness.applyMatrix,
+    Landau.Uniqueness.applyMatrix_nonpos, Landau.Uniqueness.applyMatrix_at_contact,
+    Landau.Uniqueness.abs_applyMatrix_le, Landau.Uniqueness.exponent,
+    Landau.Uniqueness.Slab.collision_lt}
+  \leanok
+  \uses{sol:slab}
+  Put $d=h-f$ and $\kappa=1+9a^3+18a^2+32\pi a$. Fix $t,x$ in
+  the slab, $b>0$ and $\sigma\in\{-1,1\}$. Suppose $|d|\le2bp$
+  on this velocity slice. If $\sigma d-bp$ attains its maximum
+  at $v$, then at this point
+  \[
+       \sigma\bigl(Q[h]-Q[f]\bigr)<\kappa b p .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sol:slab,diff:positive}
+  At zero the collision difference vanishes by the common datum.
+  At positive times $A[h]$ is positive semidefinite. Write it as
+  a sum of outer products and test the velocity Hessian of
+  $\sigma d-bp$ in the corresponding directions at its maximum.
+  Linearity of the integral then gives
+  \[
+    \sigma\bigl(A[h]:\nabla_v^2h-A[f]:\nabla_v^2 f\bigr)
+    \le b A[h]:\nabla_v^2p+\sigma A[d]:\nabla_v^2 f .
+  \]
+  Lemma~\ref{sol:slab} with $M=a$ and $M=2b$ bounds the two
+  terms by $9a^3bp$ and $18a^2bp$. In each of the nine products
+  the factor $\lambda^2$ from the Hessian cancels. The reaction
+  difference has size at most $8\pi(2bp)(2a)$ since $p\le1$.
+  The extra $bp>0$ in $\kappa bp$ makes the comparison strict.
+\end{proof}
+
+\begin{lemma}[Halving the error bound]
+  \label{sol:halving}
+  \lean{Landau.Uniqueness.norm_mul_P_le_one, Landau.Uniqueness.compare_decay,
+    Landau.Uniqueness.barrier, Landau.Uniqueness.position,
+    Landau.Uniqueness.position_eq, Landau.Uniqueness.test,
+    Landau.Uniqueness.Slab.continuous_test,
+    Landau.Uniqueness.Slab.test_deriv_interior,
+    Landau.Uniqueness.Slab.signed_bound, Landau.Uniqueness.Slab.halve}
+  \leanok
+  \uses{sol:contact}
+  Set $b_N(t)=Ne^{\kappa t}$. If $N>0$ and $|d|\le b_Np$
+  everywhere on the slab, then $|d|\le b_{N/2}p$ there.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sol:contact,sol:slab,con:barrier}
+  Write $b=b_{N/2}$. For either sign consider
+  \[
+      U(t,q)=\sigma d(t,y-(1-t)v,v)-b(t)P(q),
+      \qquad q=(y,v).
+  \]
+  This continuous function starts strictly below zero and satisfies
+  $U(t,q)\le aP(q)$. The profile obeys $\|q\|P(q)\le1$ since
+  $|y|\le e^{\br y-1}$ and $|v|B(\br v)\le1$. If $U$ reaches
+  a level $\delta>0$, all points at that level lie in the closed
+  ball of radius $a/\delta$. The compact first-contact argument of
+  Lemma~\ref{con:barrier} gives a first time $0<t\le T$ and a
+  phase maximum there. The left time derivative must be nonnegative.
+
+  At this point write $x=y-(1-t)v$. Testing the phase maximum
+  against $(x+(1-t)w,w)$ for every $w$ gives exactly the velocity
+  maximum in Lemma~\ref{sol:contact}. Its hypothesis holds since
+  $b_N=2b$. Holding $q$ fixed follows the free line from $y-v$,
+  so the same time derivative is
+  $\sigma(Q[h]-Q[f])-\kappa bp<0$. This contradiction proves
+  $U\le0$ for both signs, using the equation only at positive times.
+\end{proof}
+
+\begin{lemma}[Orthogonal changes of frame]
+  \label{sol:covariance}
+  \lean{Landau.P_rotate, Landau.form_K_rotate, Landau.integral_rotate,
+    Landau.finiteCollision_rotate, Landau.form_collisionMatrix_rotate,
+    Landau.Uniqueness.contract_rotate, Landau.Uniqueness.hessian_rotate,
+    Landau.collision_rotate, Landau.rotated, Landau.Competitor.rotate}
+  \leanok
+  \uses{sol:comparison}
+  For $O\in O(3)$ let $h_O(t,x,v)=h(t,Ox,Ov)$. Then
+  $Q[h_O](t,x,v)=Q[h](t,Ox,Ov)$ for $C^2$ velocity slices with
+  absolutely convergent matrices. The comparison class with the
+  equation through zero is preserved under $h\mapsto h_O$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:equation,def:datum,sol:comparison}
+  Orthogonality gives $P(Oy,Ov)=P(y,v)$ and
+  $K(Ou)=O K(u)O^{\mathsf T}$. Changing variables by $w\mapsto Ow$
+  preserves volume and absolute convergence. It gives
+  \[
+    A[h_O](t,x,v)=O^{\mathsf T}A[h](t,Ox,Ov)O .
+  \]
+  The velocity Hessian has the same transformation by the chain
+  rule. The two changes of basis cancel in the contraction.
+  The transformation carries a free line to the free line with
+  data $Ox_0,Ov$ and preserves the datum and envelope.
+\end{proof}
+
+\begin{theorem}[Uniqueness and simultaneous rotation invariance]
+  \label{sol:unique}
+  \lean{Landau.Uniqueness.Slab.abs_sub_le, Landau.Uniqueness.Slab.eq,
+    Landau.Controlled.unique_interior, Landau.hasDerivAt_characteristic,
+    Landau.UniqueInterior.pointwise, Landau.Controlled.unique,
+    Landau.RotationInvariant, Landau.Controlled.rotation}
+  \leanok
+  \uses{sol:comparison,sol:slab,con:controlled,diff:moving}
+  The physical solution $f$ of Lemma~\ref{sol:slab} agrees with
+  every competitor from either class. This includes the formulation
+  using $\partial_t h+v\cdot\nabla_x h=Q[h]$ for $0<t<1$ when
+  $(t,x)\mapsto h(t,x,v)$ is differentiable at fixed $v$ there,
+  with the same continuity, velocity and envelope hypotheses.
+  For every $O\in O(3)$ and $0\le t<1$,
+  \[
+      f(t,Ox,Ov)=f(t,x,v),\qquad
+      g(t,Oy,Ov)=g(t,y,v).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{sol:slab,sol:halving,sol:covariance,def:equation}
+  Since $0\le h,f\le ap$, we have $|d|\le ap\le b_a p$ everywhere.
+  Iterating Lemma~\ref{sol:halving} bounds $|d|$ by
+  $a2^{-n}e^{\kappa t}p$ for every $n$. Letting $n$ tend to
+  infinity gives equality on every slab. In the physical
+  formulation the chain rule along $(t,x_0+tv)$ gives the
+  required derivative at every positive time. In particular,
+  Lemma~\ref{sol:covariance} makes $f_O$ a competitor, hence $f_O=f$.
+  Substitute $x=y-(1-t)v$ and cancel $\eps>0$ for the last identity.
+\end{proof}

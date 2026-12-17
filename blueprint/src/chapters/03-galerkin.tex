@@ -1,0 +1,663 @@
+\section{From the projected equation to the linear solution}
+
+\subsection{The finite system on a closed time interval}
+
+\begin{lemma}[Continuous coefficients and spatial smoothness]
+  \label{gal:projectionregularity}
+  \lean{Landau.Galerkin.continuousOn_integral,
+    Landau.Galerkin.Projector.continuousOn_analyse,
+    Landau.Galerkin.Projector.spatiallySmooth_synth,
+    Landau.Galerkin.Projector.spatiallySmooth_apply,
+    Landau.Galerkin.Slab.op_smooth, Landau.Galerkin.Slab.rhs_smooth}
+  \leanok
+  \uses{gal:basic}
+  For a compact box $\Omega$ and any jointly continuous field
+  $u$ on $[a,b]\times\Omega$, the coefficients
+  $\int_\Omega\psi_i(x)u(t,x)\dd x$ are continuous in time.
+  A sum of finitely many smooth modes $\phi_i$ with continuous
+  coefficients is spatially smooth. In particular $\Pi$ preserves
+  spatial smoothness, as does $U\mapsto LU+F$ for the linear data
+  of this section.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gal:basic}
+  Each test function times $u$ is bounded on the compact product.
+  Dominated convergence gives continuity of the integral, including
+  at both endpoints. Every spatial differentiation of the finite sum
+  acts on its modes alone. For $L$ take two spatial derivatives,
+  evaluate the resulting Hessian twice on each column, and sum.
+\end{proof}
+
+\begin{theorem}[Solution of the projected equation]
+  \label{gal:ode}
+  \lean{Landau.Galerkin.exists_ode_zero,
+    Landau.Galerkin.Projector.op_synth, Landau.Galerkin.Projector.vectorField,
+    Landau.Galerkin.Projector.column, Landau.Galerkin.Projector.op_mode_smooth,
+    Landau.Galerkin.Projector.continuousOn_column,
+    Landau.Galerkin.Projector.vectorField_eq,
+    Landau.Galerkin.Projector.vectorField_lipschitz,
+    Landau.Galerkin.Projector.exists_coefficients,
+    Landau.Galerkin.Slab.exists_solution}
+  \leanok
+  \uses{gal:basic}
+  For every compact $\Omega$ and finite system of smooth modes
+  and continuous tests, the problem
+  \[
+     \partial_t U=\Pi(LU+F),\qquad U(a)=0
+  \]
+  has a spatially smooth solution in the span of the modes on
+  $[a,b]$, with the equation valid up to both endpoints.
+  Orthogonality of the projection is unnecessary for existence.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{gal:basic,gal:projectionregularity}
+  Write $U(t,x)=\sum_j c_j(t)\phi_j(x)$. Solve the system
+  $c'=H(t,c)=A(t)c+f(t)$ with $c(a)=0$, where
+  \[
+     A_{ij}(t)=\int_\Omega\psi_i(x)(L_t\phi_j)(x)\dd x,
+     \qquad
+     f_i(t)=\int_\Omega\psi_i(x)F(t,x)\dd x .
+  \]
+  Lemma~\ref{gal:projectionregularity} gives continuous entries.
+  The sum of the uniform bounds for the columns of $A$ in the
+  maximum norm is a Lipschitz constant $B$ for $H(t,\cdot)$,
+  independent of time. It may depend on the number of modes.
+
+  To work on the entire interval, use the variable
+  $w(t)=e^{-2Bt}c(t)$. On the Banach space of continuous paths
+  with the supremum norm, set
+  \[
+      (\mathcal T w)(t)=e^{-2Bt}\int_a^t H(s,e^{2Bs}w(s))\dd s .
+  \]
+  The difference at time $t$ for two paths is bounded by
+  \[
+     e^{-2Bt}\int_a^t B e^{2Bs}\dd s\,\|w-\widetilde w\|_\infty
+      =\tfrac12(1-e^{2B(a-t)})\|w-\widetilde w\|_\infty .
+  \]
+  This is a contraction with factor at most one half. Undoing
+  the weight in its fixed point gives the original integral
+  equation. Differentiation within $[a,b]$ recovers the coefficient
+  system. Summing the resulting equations against the modes gives
+  the projected equation, since the Hessian acts linearly on the
+  finite expansion.
+\end{proof}
+
+\subsection{The principal energy identity}
+
+Write $\Omega$ for the compact box, $Q=\sum_l V_lV_l^{\mathsf T}$
+and $Lu=Q:\nabla^2u$. The index $l$ runs over the three columns and
+the two matrix indices run over the six phase directions.
+
+\begin{lemma}[The integral of the frozen operator]
+  \label{gal:divdiv}
+  \lean{Landau.Galerkin.bilinear_eq, Landau.Galerkin.op_eq,
+    Landau.Galerkin.coeff_smooth, Landau.Galerkin.op_smooth,
+    Landau.Galerkin.directional_outside, Landau.Galerkin.integral_directional,
+    Landau.Galerkin.integral_hessian, Landau.Galerkin.divdiv,
+    Landau.Galerkin.integral_op, Landau.Galerkin.divdiv_spatiallySmooth,
+    Landau.Galerkin.divdiv_bound}
+  \leanok
+  \uses{gal:basic}
+  For smooth columns vanishing off $\Omega$ and any smooth scalar
+  field $u$ on phase space, let $A=\sum_{i,j}\partial_i\partial_j Q_{ij}$.
+  Then
+  \[
+     \int_\Omega Lu = \int_\Omega A u .
+  \]
+  If the columns are spatially smooth on a closed time slab, $A$
+  is bounded uniformly on that slab times $\Omega$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:basic}
+  Expand each argument of the Hessian on the unscaled phase basis.
+  In the resulting expression $\sum_{i,j}Q_{ij}\partial_i\partial_j u$,
+  the factor $Q_{ij}$ and every derivative of that factor vanish
+  outside the closed box. Thus all the products used for integration
+  by parts are continuous with compact support. Integrating over all
+  of phase space transfers both derivatives to $Q_{ij}$, with two
+  sign changes. Joint continuity of the spatial derivatives bounds
+  the sum on the compact product.
+\end{proof}
+
+\begin{lemma}[Principal part at every order]
+  \label{gal:parts}
+  \lean{Landau.Galerkin.op_sq, Landau.Galerkin.integral_mul_op,
+    Landau.Galerkin.energy_continuous, Landau.Galerkin.dissipation_continuous,
+    Landau.Galerkin.principal_continuous, Landau.Galerkin.integral_principal,
+    Landau.Galerkin.principal_le, Landau.Galerkin.Slab.exists_principal_le}
+  \leanok
+  \uses{gal:basic,gal:divdiv}
+  With the same hypotheses,
+  \[
+     \int_\Omega uLu
+       =-\int_\Omega\sum_l(V_l\cdot\nabla u)^2
+        +\frac12\int_\Omega A u^2 .
+  \]
+  On a closed slab there is a single $C\ge0$ such that for every
+  $m$, every time in the slab and every smooth $u$,
+  \begin{align*}
+    \int_\Omega\sum_{|I|\le m} D^Iu\,LD^Iu
+    &\le -\int_\Omega\sum_{|I|\le m}\sum_l
+                (V_l\cdot\nabla D^Iu)^2\\
+    &\quad +C\int_\Omega\sum_{|I|\le m}|D^Iu|^2 .
+  \end{align*}
+  The ordered words $I$ use the six coordinate directions at scale one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:basic,gal:divdiv}
+  In each occurrence of the Hessian freeze the column at the point
+  of evaluation. The product rule gives
+  \[
+     L(u^2)=2uLu+2\sum_l(V_l\cdot\nabla u)^2 .
+  \]
+  Apply Lemma~\ref{gal:divdiv} to $u^2$ and rearrange.
+  Sum the identity with $D^Iu$ in place of $u$. Each integrand
+  is continuous on the compact box. One can take $C$ equal to
+  half any uniform bound for $|A|$ on the slab times the box.
+\end{proof}
+
+\subsection{A pointwise commutator bound}
+
+At a fixed time let $Q=\sum_{l=1}^3 V_l V_l^{\mathsf T}$ and
+$Lu=Q:\nabla^2 u$. Write $D^I$ for an ordered word of coordinate
+derivatives on the six-dimensional phase space, without time scaling.
+For this subsection use the pointwise quantities
+\[
+  S_m(u)=\sum_{|I|\le m}|D^I u|^2,\qquad
+  G_m(u)^2=\sum_{|I|\le m}\sum_l |V_l\cdot\nabla D^I u|^2 .
+\]
+We take $G_m(u)\ge0$.
+
+\begin{lemma}[A single derivative on the matrix]
+  \label{gal:hits}
+  \lean{Landau.Galerkin.entry, Landau.Galerkin.pairEntry,
+    Landau.Galerkin.ColumnBound, Landau.Galerkin.entry_spatiallySmooth,
+    Landau.Galerkin.exists_columnBound, Landau.Galerkin.ColumnBound.pair_le,
+    Landau.Galerkin.columnHit, Landau.Galerkin.hit, Landau.Galerkin.row_eq,
+    Landau.Galerkin.hit_eq, Landau.Galerkin.columnHit_one,
+    Landau.Galerkin.mixed_op_eq}
+  \leanok
+  \uses{gal:basic,con:controlled}
+  Suppose the columns are spatially smooth on a closed time interval
+  and vanish outside a fixed compact set. For each $m$ their coordinate
+  derivatives through order $m$ are bounded by some $B\ge1$ uniformly
+  on the slab. For a smooth $u$ and $|I|\le m$,
+  \[
+    D^I Lu-LD^Iu=\sum_{\emptyset\ne J\subseteq I}
+       (D^JQ):\nabla^2 D^{I\setminus J}u ,
+  \]
+  where subsets refer to positions in $I$. If a single derivative
+  $\partial_d$ falls on $Q$, and $H$ denotes the complementary word,
+  the summand equals
+  \[
+    2\sum_{l,i}(\partial_d V_{il})\,
+         V_l\cdot\nabla(\partial_i D^H u).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:basic,con:commuted}
+  Joint continuity gives bounds on the compact product of the
+  time interval and the common support set. Off that set the columns
+  vanish locally. Apply the word expansion of
+  Lemma~\ref{con:commuted} to each entry of $Q$ times the matching
+  Hessian entry. It also gives the bound $2^m B^2$ for each derivative
+  through order $m$ of one column square. For a single derivative,
+  the two product terms agree after exchanging the two Hessian
+  directions by symmetry. Summing the unchanged column against
+  one of those directions gives the asserted directional derivative.
+\end{proof}
+
+\begin{lemma}[Pointwise estimates at every order]
+  \label{gal:commutator}
+  \lean{Landau.Galerkin.mixed_le_sqrt_energy,
+    Landau.Galerkin.column_le_sqrt_dissipation,
+    Landau.Galerkin.hessian_le_sqrt_energy, Landau.Galerkin.hitCost,
+    Landau.Galerkin.hit_le_energy, Landau.Galerkin.hit_one_le_dissipation,
+    Landau.Galerkin.hit_le, Landau.Galerkin.mixed_commutator_le,
+    Landau.Galerkin.mixed_op_le, Landau.Galerkin.commutator_estimate,
+    Landau.Galerkin.energy_op_le}
+  \leanok
+  \uses{gal:basic,gal:hits}
+  Under the same assumptions there are $C_m,C'_m\ge0$ such that
+  at every time and phase point, for every smooth $u$,
+  \begin{align*}
+    \sum_{|I|\le m} D^Iu\,(D^I Lu-LD^Iu)
+      &\le G_m(u)^2+C_m S_m(u),\\
+    S_m(Lu)&\le C'_m S_{m+2}(u).
+  \end{align*}
+  The constants are independent of the Fourier cutoff.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:hits,con:energy}
+  Put $X=\sqrt{S_m(u)}$ and $Y=G_m(u)$. In
+  Lemma~\ref{gal:hits}, two or more derivatives on $Q$ leave
+  at most $m$ derivatives on $u$. The resulting contraction
+  is bounded by $108\cdot2^m B^2 X$ from three columns and
+  36 entries per column. With just one derivative on $Q$,
+  the displayed directional derivative in that lemma occurs
+  in the sum defining $Y^2$, since $|H|+1\le m$. This gives
+  the bound $36 B Y$. Summing at most $2^m$ terms per word
+  and multiplying by $|D^Iu|\le X$ gives a bound $D X(X+Y)$
+  for some $D$ depending only on $m$ and $B$. The inequality
+  $DXY\le Y^2+D^2X^2$ proves the first claim. For the second
+  claim use $S_{m+2}$ throughout. Every term, including the
+  undifferentiated coefficient term, then involves at most
+  $m+2$ derivatives of $u$. Square the resulting bound and sum
+  over the words.
+\end{proof}
+
+\subsection{Energy and comparison of two truncations}
+
+\begin{lemma}[Derivative of the spatial energy]
+  \label{gal:deriv}
+  \lean{Landau.Galerkin.pairing, Landau.Galerkin.word_continuousOn,
+    Landau.Galerkin.energy_continuousOn, Landau.Galerkin.pairing_continuousOn,
+    Landau.Galerkin.energySq_continuousOn, Landau.Galerkin.energy_nonneg,
+    Landau.Galerkin.energySq_nonneg, Landau.Galerkin.energy_integrable,
+    Landau.Galerkin.pairing_integrable, Landau.Galerkin.integral_hasDerivAt,
+    Landau.Galerkin.energySq_hasDerivAt, Landau.Galerkin.Slab.support_rhs,
+    Landau.Galerkin.GalerkinSolution.energy_deriv}
+  \leanok
+  \uses{gal:basic,gal:ode}
+  For a spectral projection, the energy of a projected solution
+  is continuous on $[a,b]$ and for $a<t<b$ satisfies
+  \[
+     \frac{\dd}{\dd t}E_m(U)=2[U,LU+F]_m .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:projection,gal:projectionregularity,con:mixed}
+  The source $LU+F$ is supported in $K$, since the columns vanish
+  off $K$. The projected source is spatially smooth. Commute each
+  word with the time derivative and differentiate the square.
+  The resulting integrands are continuous on the compact cylinder,
+  so differentiation under the integral is justified. Apply
+  Lemma~\ref{gal:projection} to remove the projection from the pairing.
+\end{proof}
+
+\begin{proposition}[Uniform estimates with a variable source]
+  \label{gal:stability}
+  \lean{Landau.Galerkin.pairing_le, Landau.Galerkin.pairing_add,
+    Landau.Galerkin.energySq_add_le, Landau.Galerkin.Slab.op_bound,
+    Landau.Galerkin.Slab.estimate, Landau.Galerkin.Slab.differential_inequality,
+    Landau.Galerkin.gronwall, Landau.Galerkin.bounded_energy,
+    Landau.Galerkin.Slab.stability, Landau.Galerkin.Slab.uniform_energy}
+  \leanok
+  \uses{gal:basic,gal:ode}
+  For fixed columns, box and time slab, there are constants
+  $A_m\ge0$ and $B_m\ge1$ independent of the spectral projection
+  and of the source $G$ supported in $K$, such that
+  \[
+     E_m(Lu)\le A_m E_{m+2}(u),\qquad
+     E_m(U)'\le B_m E_m(U)+E_m(G)
+  \]
+  for every smooth $u$ and every solution with source $G$.
+  The differential inequality holds in the open interval. Throughout
+  the closed interval,
+  \[
+      E_m(U(t))\le \exp(B_m(b-a))\sup_{r\in[a,b]} E_m(G(r)).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{gal:deriv,gal:parts,gal:commutator}
+  The full product estimate gives the first bound. In the pairing
+  $[u,Lu]_m$, the negative squares of the principal term absorb
+  the terms with exactly one derivative on the matrix. This leaves
+  at most a constant times $E_m(u)$, uniformly in time by compactness.
+  Apply Lemma~\ref{gal:deriv} and bound $2[U,G]_m$ by $E_m(U)+E_m(G)$.
+  If $E_m(G)\le M$, the function
+  $e^{-B_m(t-a)}(E_m(U(t))+M)$ is nonincreasing in the interior
+  and continuous up to both ends. Its initial value is $M$.
+  For a fixed spatially smooth $G$ the supremum is finite.
+\end{proof}
+
+\begin{lemma}[Comparison by residuals]
+  \label{gal:comparison}
+  \lean{Landau.Galerkin.energySq_sub_le, Landau.Galerkin.remainder,
+    Landau.Galerkin.Slab.remainder_smooth,
+    Landau.Galerkin.Slab.unprojected_stability, Landau.Galerkin.Slab.compare}
+  \leanok
+  \uses{gal:basic,gal:ode}
+  Set $R_N=(P_N-1)(LU_N+F)$. If $E_m(R_N)$ and $E_m(R_J)$ are both
+  bounded by $M$ on $[a,b]$, then $E_m(U_N-U_J)\le C_m M$ there
+  with $C_m$ independent of both frequency cutoffs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:stability,gal:deriv,gal:projectionregularity}
+  The difference starts at zero. It solves the unprojected equation
+  with source $R_N-R_J$, of energy at most $4M$. In this equation
+  the same differential inequality holds for an arbitrary smooth
+  source on the box. Only the columns must vanish near the boundary,
+  since no projection has to be moved through a derivative.
+\end{proof}
+
+\subsection{The equation for the projected error}
+
+\begin{lemma}[Time differentiation of the finite expansion]
+  \label{gal:timeprojection}
+  \lean{Landau.Galerkin.integral_hasDerivWithinAt,
+    Landau.Galerkin.Projector.analyse_hasDerivWithinAt,
+    Landau.Galerkin.Projector.apply_hasDerivWithinAt}
+  \leanok
+  \uses{gal:basic,gal:ode,gal:deriv}
+  Let $\Pi$ be a finite projection on a compact box $\Omega$.
+  Suppose $U$ and $H$ are spatially smooth on $[a,b]$, with
+  $\partial_tU=H$ throughout that interval, using one-sided
+  derivatives at the endpoints. Then $\partial_t(\Pi U)=\Pi H$
+  with the same endpoint convention.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:ode,gal:deriv}
+  For a continuous test function $\psi$ the coefficient
+  $\int_\Omega\psi U$ and its candidate derivative
+  $\int_\Omega\psi H$ are continuous in time. The differentiation
+  rule for compact-box integrals gives the desired derivative in
+  the interior. Integrate that derivative from $a$ to $t$, then
+  differentiate the resulting identity within the closed interval.
+  Finally sum the finitely many coefficients against the fixed modes.
+\end{proof}
+
+\begin{lemma}[Exact projected error equation]
+  \label{gal:error}
+  \lean{Landau.Galerkin.op_sub, Landau.Galerkin.errorForcing,
+    Landau.Galerkin.Slab.error_forcing, Landau.Galerkin.rhs_error,
+    Landau.Galerkin.GalerkinSolution.error}
+  \leanok
+  \uses{gal:basic,gal:ode,gal:timeprojection}
+  Let $U$ solve $\partial_tU=LU+F$ on the slab with $U(a)=0$.
+  Suppose $U$ is spatially smooth, and let $W$ solve the projected
+  equation with the same initial condition. Then $E=W-\Pi U$
+  belongs to the space of modes and solves
+  \[
+      \partial_t E=\Pi(LE+G),\qquad E(a)=0,\qquad G=L(\Pi U-U).
+  \]
+  The new source $G$ is spatially smooth and vanishes outside the
+  same compact set as the original columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:basic,gal:ode,gal:timeprojection}
+  Projection preserves spatial smoothness. Every summand of $G$
+  contains a column evaluated at its spatial argument, which proves
+  the support claim. Lemma~\ref{gal:timeprojection} and linearity
+  give $\partial_t E=\Pi(LW+F-LU-F)$. Split $W-U$ into
+  $E+(\Pi U-U)$ and distribute the frozen Hessian operator.
+  The initial condition and membership in the space of modes follow
+  by subtraction.
+\end{proof}
+
+\subsection{Time derivatives and the residual equation}
+
+\begin{proposition}[Uniform bounds on the right hand side]
+  \label{gal:residual}
+  \lean{Landau.Galerkin.energySq_eq_sum,
+    Landau.Galerkin.Projector.Spectral.energy_pythagoras,
+    Landau.Galerkin.Projector.Spectral.energy_contraction,
+    Landau.Galerkin.Slab.rhs_bound, Landau.Galerkin.Slab.projected_rhs_bound,
+    Landau.Galerkin.Slab.remainder_bound, Landau.Galerkin.Slab.remainder_uniform}
+  \leanok
+  \uses{gal:basic,gal:modes,gal:ode,gal:comparison}
+  Let the columns and the forcing vanish outside a common compact
+  set in the interior of $\Omega$. For each projected solution
+  $U_N$ on $[a,b]$, put $H_N=L U_N+F$ and
+  $R_N=P_N H_N-H_N$. For every $m\ge0$ there are constants
+  $A_m,B_m$ independent of $N$ and $t$ such that
+  \[
+    E_m(P_N H_N)\le E_m(H_N)\le A_m,
+    \qquad E_m(R_N)\le B_m N^{-2}\quad (N\ge1).
+  \]
+  Thus $\partial_tU_N=L U_N+F+R_N$ with residual tending to
+  zero uniformly in time in every spatial energy.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{gal:stability,gal:commutator,gal:projection,gal:modes,gal:tails}
+  We bound $E_m(L U_N)$ by a constant multiple
+  of $E_{m+2}(U_N)$. Uniform stability bounds this last energy,
+  and joint continuity on the compact slab bounds $E_m(F)$.
+  The squared triangle inequality gives $A_m$.
+  Every $H_N$ has support in the prescribed compact set. We can
+  therefore commute each $D^I$ through $P_N$ and sum the scalar
+  Pythagorean identities to obtain
+  \[
+    E_m(P_N H_N)+E_m(R_N)=E_m(H_N).
+  \]
+  This bounds the projected derivative. Finally apply
+  Proposition~\ref{gal:tails} to $H_N$ with the bound $A_{m+1}$
+  for its next energy.
+\end{proof}
+
+\begin{lemma}[Uniform Cauchy bounds for every spatial word]
+  \label{gal:cauchy}
+  \lean{Landau.Galerkin.Slab.cauchy_energy, Landau.Galerkin.Slab.cauchy,
+    Landau.Galerkin.Slab.remainder_words}
+  \leanok
+  \uses{gal:basic,gal:ode,gal:residual}
+  Each $D^I U_N$ is uniformly Cauchy on $[a,b]\times\Omega$,
+  and each $D^I R_N$ tends uniformly to zero there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:comparison,gal:residual,gal:embedding}
+  Given $\delta>0$, make both residual energies of order $m$
+  smaller than $\delta/(2C_m)$ by choosing $N,J$ large. The
+  comparison then gives $E_m(U_N-U_J)<\delta$ at every time.
+  Use $m=|I|+6$ in this argument and in the residual estimate.
+  The embedding of Lemma~\ref{gal:embedding} bounds the square of
+  the absolute value of each indicated derivative by a constant
+  times its corresponding energy. Both estimates hold on the
+  boundary of the cube as well.
+\end{proof}
+
+\subsection{The limit on the ambient phase space}
+
+\begin{lemma}[Extension of the limiting derivatives by zero]
+  \label{gal:extension}
+  \lean{Landau.Galerkin.jet, Landau.Galerkin.cauchy_jet_of_words,
+    Landau.Galerkin.tendsto_zero_jet_of_words,
+    Landau.Galerkin.tendsto_words_of_jet, Landau.Galerkin.Extension.field,
+    Landau.Galerkin.exists_smooth_limit}
+  \leanok
+  \uses{gal:basic}
+  Suppose $K$ is a closed subset of the interior of $\Omega$
+  and the spatially smooth fields $U_N$ are uniformly Cauchy on
+  $[a,b]\times\Omega$ with every spatial word. If the derivatives
+  of every order, including zero, tend pointwise to zero on
+  $[a,b]\times(\Omega\setminus K)$, then their uniform limits
+  extend by zero to the derivatives of one spatially smooth field
+  $U$ supported in $K$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gal:basic}
+  For each order $k$ the operator norm of a multilinear form is
+  bounded by the sum of the absolute values of its $6^k$ coordinate
+  entries. Hence $D^k U_N$ is uniformly Cauchy in operator norm.
+  Take its pointwise limit in the complete space of multilinear
+  forms. The Cauchy property upgrades this to uniform convergence
+  on the box. In particular the limit $Z_k$ is jointly continuous
+  there. Extend $Z_k$ by zero off $K$.
+
+  At any point of $K$ there is a whole neighbourhood contained in
+  $\Omega$. On this neighbourhood uniform convergence of consecutive
+  derivatives identifies $Z_{k+1}$ with the derivative of $Z_k$,
+  after viewing a $(k+1)$-linear form as a linear map into
+  $k$-linear forms. The same identity holds off $K$ since both
+  fields vanish locally there. The extensions are jointly
+  continuous by this same open cover, and induction gives
+  $D^k U=Z_k$ for the scalar field obtained from $Z_0$.
+\end{proof}
+
+\begin{theorem}[Passage to the exact linear equation]
+  \label{gal:limit}
+  \lean{Landau.Galerkin.Slab.rhs_zero,
+    Landau.Galerkin.GalerkinSolution.jet_integral,
+    Landau.Galerkin.Slab.tendsto_jet_outside,
+    Landau.Galerkin.Slab.tendsto_rhs,
+    Landau.Galerkin.Slab.tendsto_projected_rhs,
+    Landau.Galerkin.Slab.exists_limit}
+  \leanok
+  \uses{gal:basic,gal:ode,gal:cauchy,gal:residual}
+  Let the projected solutions $U_N$ on $[a,b]$ have zero initial
+  value, with all columns and the forcing supported in a compact
+  set $K\subset\operatorname{int}\Omega$. Assume every spatial
+  word of $U_N$ is uniformly Cauchy on $[a,b]\times\Omega$, and
+  every spatial word of $R_N=P_N(LU_N+F)-(LU_N+F)$ tends uniformly
+  to zero there. Then there is a spatially smooth $U$ on
+  $[a,b]\times\R^6$, supported in $K$ on each time slice, with
+  \[
+      U(a)=0,\qquad \partial_tU=LU+F .
+  \]
+  The equation holds at the endpoints with derivatives within
+  the interval. Each spatial word of $U_N$ converges uniformly
+  on the closed cylinder to the same word of $U$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{gal:extension,gal:projectionregularity,gal:ode,gal:cauchy,gal:residual,gal:embedding}
+  The hypotheses on the words follow for the Fourier sequence from
+  the Cauchy and residual estimates using the embedding on the
+  closed cube. The rest of the argument works for arbitrary
+  finite projections satisfying these convergence hypotheses.
+
+  For $x\in\Omega\setminus K$ the unprojected right hand side
+  $H_N=LU_N+F$ vanishes in a neighbourhood of $x$ throughout the
+  slab. Differentiating the integrated projected equation in space
+  therefore gives
+  \[
+     D^kU_N(t,x)
+       =\int_a^t D^k(P_N H_N)(s,x)\dd s
+       =\int_a^t D^k R_N(s,x)\dd s\longrightarrow 0 .
+  \]
+  This also covers the boundary of the cube. Apply
+  Lemma~\ref{gal:extension} to obtain the global field $U$.
+  Its initial value vanishes by uniform convergence inside the
+  cube and the support property elsewhere.
+
+  On the compact cylinder we have
+  \[
+    |LU_N-LU|\le \|D^2U_N-D^2U\|\sum_l\|V_l\|^2 .
+  \]
+  The last sum is bounded there. Adding the residual thus gives
+  uniform convergence $P_N H_N\to LU+F$. Integrating at fixed
+  $x\in\Omega$ yields $U(t,x)=\int_a^t (LU+F)(s,x)\dd s$.
+  The integrand is continuous up to each endpoint. Outside
+  $\Omega$ the identity holds because both sides vanish.
+  The fundamental theorem of calculus completes the proof.
+\end{proof}
+
+\subsection{Full convergence on the closed time slab}
+
+\begin{theorem}[Convergence in every spatial order]
+  \label{gal:convergence}
+  \lean{Landau.Galerkin.energySq_le_succ, Landau.Galerkin.Slab.error_bound,
+    Landau.Galerkin.Slab.convergence, Landau.Galerkin.Slab.convergence_rate}
+  \leanok
+  \uses{gal:basic,gal:modes,gal:ode}
+  Let $u$ be any spatially smooth solution of
+  $\partial_tu=Lu+F$ with $u(a)=0$, supported at every time
+  in the given compact set $K\subset\operatorname{int}\Omega$.
+  For any sequence of solutions $U_N$ for the Fourier projectors
+  $P_N$ on this cube,
+  \[
+    U_N\longrightarrow u\quad\text{in }
+    C([a,b],H^m(\Omega))\qquad(m\ge0).
+  \]
+  More precisely, the squared spatial energy of $U_N(t)-u(t)$ is
+  bounded by $C_m N^{-2}$ for $N\ge1$, uniformly in $t$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{gal:error,gal:stability,gal:commutator,gal:uniform,gal:tails}
+  Fix $m$. First consider any spectral projection $\Pi$. Set
+  $v=\Pi u-u$ and let $W$ solve the projected problem. Suppose
+  $E_{m+2}(v(t))\le M$ on the interval. The operator bound gives
+  $E_m(Lv(t))\le A_m M$. By Lemma~\ref{gal:error} the difference
+  $W-\Pi u$ starts at zero and evolves with projected forcing
+  $\Pi Lv$. Write $D_m=\exp(B_m(b-a))$ for the multiplier
+  in Proposition~\ref{gal:stability}. Then $E_m(W-\Pi u)\le D_m A_m M$.
+  The constants are uniform in $\Pi$. Since $E_m(v)\le M$,
+  \[
+    E_m(W-u)\le 2(D_m A_m+1)M .
+  \]
+  With $\Pi=P_N$, Proposition~\ref{gal:uniform} allows $M$ to
+  be arbitrarily small for every sufficiently large $N$. This
+  proves convergence of the whole sequence. For the stated rate,
+  use Proposition~\ref{gal:tails} at order $m+2$ and boundedness
+  of $E_{m+3}(u(t))$ on the compact time interval.
+\end{proof}
+
+\begin{corollary}[Convergence of the time derivatives]
+  \label{gal:derivative-limit}
+  \lean{Landau.Galerkin.Slab.derivative_rate,
+    Landau.Galerkin.Slab.derivative_convergence}
+  \leanok
+  \uses{gal:convergence}
+  Under the same assumptions, the projected right hand sides
+  converge to $Lu+F$ in $C([a,b],H^m(\Omega))$ at every order.
+  The squared error is at most $C'_m N^{-2}$ for $N\ge1$,
+  including at the interval endpoints.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{gal:residual,gal:convergence,gal:commutator}
+  The difference in the right hand sides equals
+  \[
+    P_N(L U_N+F)-(L u+F)=R_N+L(U_N-u).
+  \]
+  The first term satisfies the bound by
+  Proposition~\ref{gal:residual}. The operator estimate controls
+  the energy of the second by $A_m E_{m+2}(U_N-u)$. Apply
+  Theorem~\ref{gal:convergence} at that higher order and then
+  the squared triangle inequality.
+\end{proof}
+
+\begin{theorem}[The linear step of the approximation]
+  \label{gal:main}
+  \lean{Landau.Galerkin.Slab.fourier_limit, Landau.Galerkin.exists_solution,
+    Landau.Linear.diffusion_zero, Landau.Linear.diffusion_add,
+    Landau.Linear.SpatiallySmooth.diffusion, Landau.Linear.exists_forced}
+  \leanok
+  \uses{gal:basic}
+  For the columns and source in Definition~\ref{gal:basic}, and every
+  smooth initial value $u_a$ on phase space, the equation
+  \[
+    \partial_tu=Lu+F,\qquad u(a)=u_a,
+  \]
+  has a spatially smooth solution on the closed slab. Its increment
+  vanishes outside $K$. On any cube containing $K$ in its interior the
+  full sequence of Galerkin increments converges in $C([a,b],H^m)$
+  for every $m$, with squared error at most $C_m/N^2$ for $N\ge1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{gal:cube,gal:modes,gal:ode,gal:cauchy,gal:limit,gal:convergence}
+  Use the source $Lu_a+F$ in the projected equation with zero initial
+  value. The columns ensure that this source is still supported in
+  $K$. Solve each finite system and use the Cauchy bounds to construct
+  the solution on the ambient space. The exact solution is now available
+  as the comparison function in Theorem~\ref{gal:convergence}, yielding
+  the asserted rate. Add back $u_a$ by linearity.
+\end{proof}
+
+The manuscript uses compactness after bounding the time derivatives.
+Controlling the residual directly gives convergence without first
+choosing a subsequence. Both the finite-dimensional orthogonal
+projection and the energy estimate use the manuscript's frequency balls.

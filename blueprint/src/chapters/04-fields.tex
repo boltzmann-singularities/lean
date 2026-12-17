@@ -1,0 +1,883 @@
+\section{Conservation laws and entropy}
+\label{hydro:conservation-section}
+
+Write $s=1-t$ and $y=x+sv$.  For a fixed time and position let
+$h(v)=f(t,x,v)$ and write $Q(h)$ for the right hand side of (1.1).
+The argument below also establishes the distributional formulas and
+the local Maxwellian example in Section 1.1.
+
+\begin{lemma}[Decay on velocity slices]
+  \label{hydro:slices}
+  \lean{Landau.Conservation.first,
+    Landau.Conservation.second,
+    Landau.Conservation.HasPartial,
+    Landau.Conservation.Slice, Landau.Conservation.weight_le_exp,
+    Landau.Controlled.first_le, Landau.Controlled.second_le,
+    Landau.Controlled.slice, Landau.Conservation.integrable_pairMajorant}
+  \leanok
+  \uses{def:datum,con:solution}
+  At each $t<1$ and $x$, the velocity slice of the constructed solution
+  is smooth. For $a=h$, $\partial_i h$, or $\partial_i\partial_j h$,
+  \[
+     \br v^2 |a(v)|\le C_{t,x}\Phi(v).
+  \]
+  Whenever continuous $a,b$ satisfy $|a|,|b|\le C\Phi$, the function
+  $|v-w|^{-1}|a(v)b(w)|$ is integrable on $\R^3\times\R^3$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,con:solution}
+  The derivatives at fixed $x$ use the sums of the two moving
+  directions $Z_i+W_i$. Each derivative costs at most $2\lambda$.
+  Since $\lambda\le 2D(\br v)$ and $BD^2\le1$, all the weights through
+  order two are bounded by $4\exp(1-\br y)$. Now
+  $\br v\le (1+(1+|x|)/s)\br y$, and the exponential absorbs twelve
+  powers of $\br y$. For the pair integral, on $|v-w|\le1$ bound
+  the first factor $a$ by its supremum and use the variables
+  $(v-w,w)$. On the complement one can integrate $a$ and $b$ separately.
+\end{proof}
+
+\begin{lemma}[A regularisation respecting the radial null space]
+  \label{hydro:regularisation}
+  \lean{Landau.Conservation.bounded_reg,
+    Landau.Conservation.bounded_drift,
+    Landau.Conservation.bounded_dReg,
+    Landau.Conservation.bounded_dDrift,
+    Landau.Conservation.reg, Landau.Conservation.reg_radial,
+    Landau.Conservation.sum_dReg, Landau.Conservation.sum_dDrift,
+    Landau.Conservation.integral_source_one, Landau.Conservation.source_smul,
+    Landau.Conservation.limit_sourceAvg}
+  \leanok
+  \uses{diff:kernel}
+  For $\delta>0$ put $r_\delta=(\delta^2+|u|^2)^{1/2}$ and
+  \[
+    K_\delta(u)=\frac{|u|^2\Id-u\otimes u}{r_\delta^3},
+    \qquad b_\delta(u)=\frac{-2u}{r_\delta^3},
+    \qquad S_\delta(u)=\frac{6\delta^2}{r_\delta^5}.
+  \]
+  Then $K_\delta u=0$, $\nabla\cdot K_\delta=b_\delta$ and
+  $\nabla\cdot b_\delta=-S_\delta$. For every bounded continuous
+  scalar function $a$, $(S_\delta*a)(v)\to8\pi a(v)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:kernel}
+  Differentiate each matrix entry and sum the three coordinates.
+  The derivatives of the common denominator in the first divergence
+  vanish upon contraction with the numerator. Scaling gives
+  $\delta^3S_\delta(\delta u)=S_1(u)$. In polar coordinates the
+  primitive of $6r^2/(1+r^2)^{5/2}$ is $2r^3/(1+r^2)^{3/2}$.
+  Its limits at zero and infinity give total mass $4\pi\cdot2$.
+  Dominated convergence now applies to $S_1(u)a(v-\delta u)$.
+\end{proof}
+
+\begin{lemma}[The two distributional divergences]
+  \label{hydro:dirac}
+  \lean{Landau.Conservation.Field,
+    Landau.Conservation.Field.integral_parts,
+    Landau.Conservation.coulombDrift,
+    Landau.Conservation.abs_drift_le,
+    Landau.Conservation.Decays.limit_drift,
+    Landau.Conservation.Field.div_K, Landau.Conservation.Field.div_drift,
+    Landau.Conservation.Field.div_div_K,
+    Landau.Conservation.distributional_div_K,
+    Landau.Conservation.distributional_div_div_K}
+  \leanok
+  \uses{diff:kernel,hydro:regularisation}
+  As distributions on any open subset of $\R^3$,
+  \[
+    \nabla\cdot K=-2u/|u|^3,\qquad
+    \nabla\cdot\nabla\cdot K=-8\pi\delta_0.
+  \]
+  In particular, for smooth $a$ bounded with its first two derivatives
+  by a constant times $\Phi$, one has
+  \[
+    \sum_{i,j}\int K_{ij}(v-w)\partial_i\partial_j a(v)\dd v
+       =-8\pi a(w).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:regularisation}
+  Integrate the regularised identities against a test function.
+  For the stated decaying class, each product differentiated by parts
+  and its derivative are integrable. The bounds $|K_{\delta,ij}|\le
+  |u|^{-1}$ and $|b_{\delta,i}|\le2|u|^{-2}$ allow passage to the limit
+  by splitting at $|u|=1$. The remaining source converges by
+  Lemma~\ref{hydro:regularisation}. The proof first allows an arbitrary
+  centre $w$. Taking $w=0$ and smooth compactly supported tests gives
+  the equalities in the distribution space.
+\end{proof}
+
+\begin{lemma}[Divergence form of the physical collision operator]
+  \label{hydro:divergence}
+  \lean{Landau.velocityFlux, Landau.collisionDivergence,
+    Landau.Conservation.Field.hasPartial_matrix,
+    Landau.Conservation.Slice.collisionDivergence_eq,
+    Landau.landau_divergence_iff, Landau.Controlled.landau_divergence}
+  \leanok
+  \uses{def:equation,hydro:slices,hydro:dirac}
+  For a slice as in Lemma~\ref{hydro:slices},
+  \[
+    Q(h)(v)=\nabla_v\cdot\int K(v-w)
+    \big(h(w)\nabla h(v)-h(v)\nabla h(w)\big)\dd w .
+  \]
+  The flux converges absolutely and all coordinate derivatives in its
+  divergence exist.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:slices,hydro:dirac}
+  Differentiating at fixed $u=v-w$ puts the derivative on the
+  distribution in the convolution. This is justified by
+  $\Phi(z+a)\le3^5\Phi(z)$ for $|a|\le1$ and local integrability
+  of $K$. The two terms with one derivative on each factor cancel
+  by symmetry of $K$. The term with both derivatives on the partner
+  is $-h(v)(-8\pi h(v))$ by Lemma~\ref{hydro:dirac}.
+\end{proof}
+
+\begin{lemma}[Freely focusing Maxwellian]
+  \label{hydro:maxwellian}
+  \lean{Landau.Maxwellian.smooth_slice,
+    Landau.Maxwellian.first_eq,
+    Landau.Maxwellian.second_eq,
+    Landau.Maxwellian.decay,
+    Landau.maxwellian, Landau.Maxwellian.smooth,
+    Landau.Maxwellian.density, Landau.Maxwellian.density_atTop,
+    Landau.Maxwellian.infinite_mass, Landau.Maxwellian.contracted_swap,
+    Landau.Maxwellian.equation}
+  \leanok
+  \uses{def:equation,hydro:dirac}
+  The Gaussian $\exp(-|x+sv|^2)$ solves (1.1) and extends smoothly
+  across $t=1$. It has infinite total mass. Its density at every $x$
+  is $\pi^{3/2}/s^3$ before the focus.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:kernel,hydro:dirac}
+  Along each characteristic the Gaussian is constant. Its velocity
+  Hessian divided by the Gaussian is $4s^2 y\otimes y-2s^2\Id$.
+  Replacing $v$ by $w$ changes $y$ by a multiple of $v-w$.
+  Since $K(v-w)(v-w)=0$, contraction with $K$ gives the same value
+  after the exchange. This puts the Hessian on the incoming Gaussian
+  in the collision integral, where Lemma~\ref{hydro:dirac} gives exact
+  cancellation. The density follows by Gaussian integration and dilation.
+  Integrating first in $x$ gives a positive constant for every $v$.
+\end{proof}
+
+\begin{lemma}[Collision invariants]
+  \label{hydro:local}
+  \lean{Landau.Conservation.Invariant,
+    Landau.Conservation.Invariant.test,
+    Landau.Conservation.Invariant.grad_sub,
+    Landau.Conservation.flux,
+    Landau.Conservation.integral_partial_zero,
+    Landau.Conservation.Slice.integral_divergence_zero,
+    Landau.Conservation.weakCoeff_cancel,
+    Landau.Conservation.divergence_eq,
+    Landau.Conservation.Slice.weak_identity,
+    Landau.Conservation.Slice.limit_diffusion,
+    Landau.Conservation.Slice.limit_source,
+    Landau.Conservation.Slice.collision_zero}
+  \leanok
+  \uses{def:equation,hydro:slices,hydro:regularisation}
+  For any $\psi$ among $1,v_1,v_2,v_3,|v|^2$ the integral of
+  $\psi Q(h)$ over velocity space converges absolutely and vanishes.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:slices,hydro:regularisation}
+  Fix $w$ and integrate the divergence in $v$ of
+  \[
+     K_\delta(v-w)(\psi\nabla h-h\nabla\psi)(v)
+        -b_\delta(v-w)\psi(v)h(v).
+  \]
+  The integral is zero by coordinate integration by parts. Multiply
+  by $h(w)$ and integrate in $w$. The tested regularised collision
+  integral equals the integral against $h(v)h(w)$ of
+  \[
+    K_\delta(v-w):\nabla^2\psi(v)
+       +2b_\delta(v-w)\cdot\nabla\psi(v).
+  \]
+  This coefficient changes sign under $v\leftrightarrow w$. For energy
+  the cancellation uses $\tr K_\delta(u)=2|u|^2/r_\delta^3$.
+  Lemma~\ref{hydro:slices} supplies a common bound for the diffusion
+  integrals. Lemma~\ref{hydro:regularisation} gives the limit of the
+  source, bounded after convolution by $8\pi\sup |h|$.
+\end{proof}
+
+\begin{lemma}[Local conservation in physical coordinates]
+  \label{hydro:local-laws}
+  \lean{Landau.Conservation.localMoment, Landau.Conservation.localFlux,
+    Landau.Conservation.localDivergence, Landau.Controlled.local_control,
+    Landau.Controlled.integrable_localMoment, Landau.Controlled.integrable_localFlux,
+    Landau.Controlled.hasFDerivAt_localFlux, Landau.Controlled.localDivergence_eq,
+    Landau.Controlled.hasDerivWithinAt_localMoment,
+    Landau.Controlled.local_conservation}
+  \leanok
+  \uses{hydro:local,con:joint,sol:regularity}
+  For each of the five tests $\psi$ set
+  \[
+    m_\psi(t,x)=\int\psi(v)f(t,x,v)\dd v,\qquad
+    j_{\psi,i}(t,x)=\int v_i\psi(v)f(t,x,v)\dd v .
+  \]
+  These integrals converge absolutely. For all $0\le t<1$ and
+  $x\in\R^3$ we have the pointwise identity
+  \[
+    \partial_t m_\psi+\sum_i\partial_{x_i}j_{\psi,i}=0 ,
+  \]
+  using the right derivative at time zero.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:local,con:joint,sol:regularity}
+  On $0\le t\le T<1$, $|x|\le R$, the shear gives
+  $\br v\le(1+(1+R)/(1-T))\br y$. The estimates for the physical
+  derivatives and the moving equation give
+  \[
+    \br v^3\bigl(|f|+|\nabla_x f|\bigr)+\br v^2|Q(f)|
+       \le C_{T,R}\Phi(v).
+  \]
+  Indeed $PD^2\le e^{1-\br y}$, which absorbs thirteen powers of
+  $\br y$. This bound allows spatial differentiation of each flux
+  and time differentiation of the moment for positive times, using
+  $\partial_t f=Q(f)-v\cdot\nabla_x f$. The sum of spatial
+  derivatives gives the integral of $\psi(v)v\cdot\nabla_x f$.
+  Lemma~\ref{hydro:local} cancels the collision integral.
+  The moment and the flux divergence are continuous down to time
+  zero by the same majorant. Integrating the identity back to zero
+  and differentiating from the right proves the endpoint assertion.
+\end{proof}
+
+\begin{lemma}[Spatial truncation and the boundary flux]
+  \label{hydro:cutoff}
+  \lean{Landau.Conservation.spatialCutoff, Landau.Conservation.spatialCutoff_deriv_zero,
+    Landau.Conservation.spatialCutoff_deriv_bound, Landau.Conservation.cutoffMoment,
+    Landau.Conservation.cutoffFlux, Landau.Conservation.boundaryFlux,
+    Landau.Controlled.integrable_cutoffTransport, Landau.Controlled.integral_cutoffDivergence,
+    Landau.Controlled.integral_cutoffFlux, Landau.Controlled.cutoffMoment_derivWithin,
+    Landau.Controlled.cutoffMoment_sub_initial}
+  \leanok
+  \uses{hydro:local-laws}
+  Take $\chi_J(x)=\chi_0(x/J)$ for a smooth bump equal to one on the
+  unit ball and zero outside the ball of radius two. For $J\ge1$,
+  \begin{align*}
+    \frac{\dd}{\dd t}\int\chi_J m_\psi\dd x
+      &=\int \nabla\chi_J\cdot j_\psi\dd x\\
+      &=\iint (\nabla\chi_J\cdot v)\psi(v)f(t,x,v)\dd x\dd v .
+  \end{align*}
+  The identity holds through the initial endpoint and may be integrated
+  over every closed pre-focusing time interval.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:local-laws}
+  The uniform estimate in Lemma~\ref{hydro:local-laws} applies on
+  the ball of radius $2J$. Multiply by $\chi_J$ and differentiate
+  under the spatial integral. In the transport term first fix $v$,
+  then integrate by parts in $x$ in the direction $v$. This
+  transfers the derivative onto $\chi_J$, with the two minus signs
+  cancelling. Compact support in $x$ and the velocity majorant
+  justify Fubini. Apply the fundamental theorem of calculus in time.
+\end{proof}
+
+\begin{lemma}[Removal of the cut-off]
+  \label{hydro:cutoff-limit}
+  \lean{Landau.Conservation.norm_div_radius_le,
+    Landau.Conservation.spatialCutoff_transport_bound,
+    Landau.Conservation.cutoffTail_limit, Landau.Controlled.cutoffFlux_control,
+    Landau.Controlled.cutoffFlux_abs_tendsto, Landau.Controlled.cutoffFlux_tendsto,
+    Landau.Controlled.boundaryFlux_abs_tendsto, Landau.Controlled.cutoffFlux_time_tendsto,
+    Landau.Conservation.cutoffMoment_limit, Landau.Controlled.conserves_from_local}
+  \leanok
+  \uses{hydro:cutoff,sol:majorants,con:solution}
+  For every $T<1$, uniformly on $0\le t\le T$, we have
+  \[
+    \int |\nabla\chi_J\cdot j_\psi|\dd x
+       \le \iint |(\nabla\chi_J\cdot v)\psi(v)f|\dd x\dd v
+       \longrightarrow 0 .
+  \]
+  Consequently the full phase integral of $\psi f$ agrees with
+  its initial value for each time before focusing.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:cutoff,sol:majorants,con:solution}
+  The gradient costs $C/J$ and vanishes off $J\le|x|\le2J$.
+  There $|v|/J\le3\br y/(1-T)$ by $sv=y-x$, and
+  $J\le |y|+|v|$. Changing to $y$ therefore bounds the double
+  integral by
+  \[
+     C_T\int_{|y|+|v|\ge J}\br y\,\br v^2P(y,v)\dd y\dd v .
+  \]
+  This tail tends to zero by integrability. The bound is independent
+  of time, so the accumulated flux in Lemma~\ref{hydro:cutoff}
+  vanishes as well. Dominated convergence removes $\chi_J$ from
+  both endpoint moments, proving conservation.
+\end{proof}
+
+\begin{theorem}[Mass, momentum and energy through the trace]
+  \label{sol:conservation}
+  \lean{Landau.Conservation.tested,
+    Landau.Controlled.integrable_tested,
+    Landau.Controlled.integrable_tested_rhs,
+    Landau.ConservationLaws, Landau.Controlled.integral_tested_rhs,
+    Landau.Controlled.movingMoment_deriv, Landau.Controlled.conserves,
+    Landau.Controlled.conserves_trace}
+  \leanok
+  \uses{con:solution,sol:trace,hydro:local,hydro:cutoff-limit}
+  For every collision invariant $\psi$ above, the absolute moment is
+  finite and the signed moment satisfies
+  \[
+    \iint \psi(v) f(t,x,v)\dd x\dd v
+      =\iint \psi(v) f(0,x,v)\dd x\dd v,\qquad 0\le t<1 .
+  \]
+  The same identity holds with $f_*$ on the left.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{con:solution,sol:trace,hydro:local,hydro:cutoff-limit}
+  Lemma~\ref{hydro:cutoff-limit} gives the identities before focusing.
+  The formalisation also gives a direct proof by changing variables
+  to $y=x+sv$ before differentiating.
+  This preserves volume and leaves $\psi$ unchanged. The resulting
+  integrand is $\eps\psi(v)g(t,y,v)$. Its derivative on each slab
+  $0\le t\le T<1$ is dominated by a constant times $\br v^2P(y,v)$.
+  Returning to $x$ in this derivative gives zero by Fubini and
+  Lemma~\ref{hydro:local}. This argument avoids a spatial cutoff and
+  needs only the second velocity moment. Continuity and the mean value
+  theorem include the initial time. The weighted $L^1$ convergence
+  controls the error at time one since $|\psi(v)|\le\br v^2$.
+\end{proof}
+
+\begin{lemma}[Entropy production on a velocity slice]
+  \label{hydro:local-entropy}
+  \lean{Landau.Conservation.pairing,
+    Landau.Conservation.pairing_swap,
+    Landau.Conservation.Field.paired_div_div_K,
+    Landau.logVelocity, Landau.entropyPair, Landau.Controlled.entropySlice,
+    Landau.Conservation.Slice.paired_cross,
+    Landau.Conservation.EntropySlice.paired_entropy,
+    Landau.Conservation.EntropySlice.integrable_pair,
+    Landau.Conservation.EntropySlice.collision_entropy}
+  \leanok
+  \uses{hydro:slices,hydro:dirac,con:solution}
+  Let $p=\nabla_v\log h$. Define
+  \[
+    D_x(t)=\frac12\iint h(v)h(w)
+      (p(v)-p(w))\cdot K(v-w)(p(v)-p(w))\dd v\dd w .
+  \]
+  Both integrals in the identity
+  \[
+     \int (1+\log h(v))Q(h)(v)\dd v=-D_x(t)
+  \]
+  converge absolutely.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:slices,hydro:dirac,con:solution}
+  The lower bound on $g$ and the first derivative estimate give
+  $|p|\la\lambda$. For fixed $x,t$, both $p$ and $\log h$ have at
+  most quadratic growth. The derivatives of $a=h\log h$ therefore
+  have the decay needed in Lemma~\ref{hydro:dirac}. Use
+  \[
+    \nabla^2 a=(1+\log h)\nabla^2h+h\,p\otimes p.
+  \]
+  Multiply the double divergence formula for $a$ by $h(w)$ and
+  integrate. Adding the reaction term leaves
+  \[
+    8\pi\int h^2\dd v
+       -\iint h(v)h(w)\,p(v)\cdot K(v-w)p(v)\dd v\dd w.
+  \]
+  To recover the mixed term of the square, differentiate
+  $\partial_j h(w+u)h(w)$ in $w_i$ at fixed $u$. The derivative
+  integrates to zero. Multiplication by $K_{ij}(u)$, summation and
+  another application of the double divergence formula now give
+  \[
+    \iint \nabla h(v)\cdot K(v-w)\nabla h(w)\dd v\dd w
+       =8\pi\int h^2\dd v.
+  \]
+  The pair majorant in Lemma~\ref{hydro:slices} justifies the exchanges
+  of integrals. Averaging the two orders of $v,w$ gives the factor
+  $1/2$.
+\end{proof}
+
+\begin{lemma}[Entropy production from the logarithmic velocity gradient]
+  \label{hydro:entropy-gradient}
+  \lean{Landau.logVelocity_eq_gradient, Landau.Controlled.logVelocity_le,
+    Landau.Controlled.norm_logVelocity_sq_le, Landau.Controlled.norm_gradient_log_le,
+    Landau.entropyPotential, Landau.entropyPartner, Landau.integrable_entropyPotential,
+    Landau.integral_entropyPotential_le, Landau.integral_entropyPartner_right,
+    Landau.integrable_entropyPartner, Landau.Controlled.entropyPair_le_partner,
+    Landau.Controlled.localDissipation_le_potential,
+    Landau.Controlled.dissipation_le_potential, Landau.Controlled.dissipation_gradient_bound,
+    Landau.Controlled.entropy_production_estimate}
+  \leanok
+  \uses{con:controlled,hydro:local-entropy,diff:potential}
+  For $s=1-t>0$ let $p(v)=\nabla_v\log f(t,x,v)$ and
+  $A=96(C_0 C_1)^2$. Then $|p(v)|\le\sqrt{48}\,C_1\lambda(s,x+sv,v)$ and
+  \[
+    0\le\int D_x(t)\dd x
+      \le A\eps^2\iint P\lambda^2\mathcal I\dd y\dd v
+      \la \eps^2\Lambda(s)^{1/4}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:slices,hydro:local-entropy,diff:positive,diff:kernel,sol:majorants}
+  Write $P_v=P(x+sv,v)$ and $\lambda_v=\lambda(s,x+sv,v)$.
+  The lower barrier and the first derivative bound give
+  $|p_i(v)|\le 4C_1\lambda_v$. Summing the three squares gives the
+  norm bound. Use $0\le a\cdot K(u)a\le |a|^2/|u|$ and
+  $|p(v)-p(w)|^2\le 2(|p(v)|^2+|p(w)|^2)$. Since
+  $f(t,x,v)\le C_0\eps P_v$, the pair integrand before the factor
+  $1/2$ is bounded by
+  \[
+    A\eps^2\big(J(v,w)+J(w,v)\big),\qquad
+    J(v,w)=\frac{P_v\lambda_v^2 P_w}{|v-w|}.
+  \]
+  Integrating $J$ in $w$ gives $P_v\lambda_v^2\mathcal I(s,x+sv,v)$.
+  By Theorem~\ref{diff:kernel} this is bounded by a multiple of
+  $\Lambda(s)^{1/4}P_v$, integrable in $v$ at every $x$ and jointly
+  in $(x,v)$. Thus the two terms have equal integrals by exchange
+  of velocities. The factor $1/2$ cancels, and the shear $y=x+sv$
+  gives the asserted phase integral.
+\end{proof}
+
+\begin{theorem}[Entropy balance through time one]
+  \label{sol:entropy}
+  \lean{Landau.movingEntropy,
+    Landau.entropyDeriv,
+    Landau.Controlled.movingEntropy_deriv,
+    Landau.Controlled.entropy_hasDerivWithinAt,
+    Landau.Controlled.entropyMomentBound, Landau.EntropyIdentity,
+    Landau.Controlled.entropy_trace, Landau.Controlled.entropy_derivative,
+    Landau.Controlled.integral_entropyDeriv_le,
+    Landau.Controlled.dissipation_bound, Landau.Controlled.entropyIdentity}
+  \leanok
+  \uses{sol:profile,sol:trace,sol:conservation,hydro:local-entropy}
+  Put $E(t)=\iint f\log f\dd x\dd v$ and
+  $\mathcal D(t)=\int D_x(t)\dd x$. The spatial second moment,
+  absolute entropy and absolute entropy flux
+  $\iint |v|f|\log f|\dd x\dd v$ are uniformly bounded. For $t<1$,
+  \[
+      -E'(t)=\mathcal D(t),\qquad
+      0\le\mathcal D(t)\le A\eps^2\Lambda(1-t)^{1/4}.
+  \]
+  Here $A$ is independent of $\eps$. With $E(1)=\iint f_*\log f_*
+  \dd x\dd v$, the identity
+  $E(t)+\int_0^t\mathcal D(r)\dd r=E(0)$ holds for $0\le t\le1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{sol:profile,sol:trace,sol:conservation,hydro:local-entropy,hydro:entropy-gradient}
+  In moving coordinates the bound by a multiple of $P$ controls
+  $\br y^k\br v^2 f$ in $L^1$ for each fixed $k$. For the negative
+  part of entropy use $-r\log r\le ar+\exp(-a)$ with
+  $a=\br y+\br v$. The upper bound on $f$ controls the positive part.
+  The same comparison gives convergence of the entropy at the trace.
+  Differentiation in moving coordinates and the local identity give
+  $E'=-\mathcal D$. Positivity of $K$ and absolute integrability of
+  the tested derivative justify the full triple integral.
+
+  Lemma~\ref{hydro:entropy-gradient} gives the rate directly.
+  A second proof uses mass conservation to discard the
+  constant $\log\eps$ from the differentiated entropy. In the remaining
+  test, $|1+\log g|\la\br y+\br v$. The bound on $\partial_t g$
+  gives an integrable majorant times $\eps^2\Lambda(s)^{1/4}$,
+  with no amplitude logarithm. The time loss is bounded by $2s^{-1/2}$.
+  The fundamental theorem of calculus and entropy convergence yield
+  the balance at the endpoint as well.
+\end{proof}
+
+\section{Hydrodynamic fields at the focusing scale}
+\label{hydro:fields-section}
+
+\begin{lemma}[Scale inversion and radial ratios]
+  \label{hydro:scales}
+  \lean{Landau.M_spec, Landau.M_unique, Landau.M_strictAntiOn,
+    Landau.ell_eq_inv_D, Landau.tendsto_M, Landau.tendsto_ell,
+    Landau.tendsto_bracket_smul_div, Landau.tendsto_L_bracket_smul_div,
+    Landau.tendsto_D_bracket_smul_div}
+  \leanok
+  \uses{def:datum}
+  For $s>0$ there is exactly one $M>0$ with $sMD(M)=1$.
+  As $s$ decreases to zero, $M\to\infty$ and $\ell=sM=1/D(M)\to0$.
+  At each fixed $z\ne0$, writing $R=\br{Mz}$, one has
+  \[
+    R/M\to|z|,\qquad L(R)/L(M)\to1,\qquad D(R)/D(M)\to |z|.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum}
+  The continuous map $m\mapsto mD(m)$ is strictly increasing from
+  zero to infinity. The first ratio follows by factoring $M$ out of
+  the bracket. The logarithmic difference
+  $\log((e+R)/(e+M))$ has a finite limit, while $L(M)$ diverges.
+  The definition of $D$ then gives its ratio.
+\end{proof}
+
+\begin{lemma}[A single bound for all three moments]
+  \label{hydro:domination}
+  \lean{Landau.ProfileBound.ratio_le,
+    Landau.ProfileBound.abs_le_free,
+    Landau.Hydro.rescaled, Landau.Hydro.tendsto_rescaled,
+    Landau.Hydro.radial_le_near, Landau.Hydro.radial_le_far,
+    Landau.Hydro.integrable_majorant, Landau.Hydro.rescaled_bound,
+    Landau.H_moments}
+  \leanok
+  \uses{sol:profile,def:fields,hydro:scales}
+  Fix $b\in\R^3$. The rescaled velocity density
+  \[
+     G_t(z)=\frac{M^2 L(M)^{3/4}}{\eps} f(t,\ell b,Mz)
+  \]
+  tends to $H_b(z)=|z|^{-2}\Phi(|z|(b+z))$ for $z\ne0$.
+  For $0\le t<1$ it satisfies the integrable bound
+  \[
+     (1+|z|^2)|G_t(z)|
+       \le 2(1+C\eps)
+       \left(\mathbf{1}_{\{|z|<1\}}|z|^{-11/4}+\Phi(b+z)\right)
+       \quad (z\ne0).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sol:profile,hydro:scales}
+  In these variables $y=\ell(b+z)$. Apart from the relative profile
+  error, the rescaled function is
+  \[
+    \left(\frac M R\right)^2
+    \left(\frac{L(M)}{L(R)}\right)^{3/4}
+    \Phi\left(\frac{D(R)}{D(M)}(b+z)\right)
+    \exp(1-\br{\ell(b+z)}).
+  \]
+  Lemma~\ref{hydro:scales} gives convergence of the displayed factors.
+  The relative error is at most $C\eps R^{-1/2}$.
+  For $0<|z|\le1$, concavity gives $|z|L(M)\le L(|z|M)\le L(R)$.
+  Together with $M/R\le |z|^{-1}$ this yields the power $11/4$,
+  strictly below the dimension. On $|z|\ge1$ both $L(R)$ and
+  $D(R)$ dominate their values at $M$. Thus the first factor absorbs
+  the quadratic weight up to a factor two, leaving the translated
+  integrable profile $\Phi(b+z)$.
+\end{proof}
+
+\begin{theorem}[Hydrodynamic limits, equation (1.4)]
+  \label{sol:hydro}
+  \lean{Landau.FiniteVelocityMoments.fields_pos,
+    Landau.FiniteVelocityMoments.theta_eq,
+    Landau.Hydro.tendsto_fields, Landau.Hydro.fields_rescaled,
+    Landau.rho_H_pos, Landau.theta_H_pos, Landau.inner_bulk_H_neg,
+    Landau.hydro_limit, Landau.Controlled.hydrodynamics,
+    Landau.HydroLimit.rho_atTop, Landau.HydroLimit.theta_atTop,
+    Landau.HydroLimit.inner_bulk_atBot}
+  \leanok
+  \uses{def:fields,sol:profile,hydro:domination}
+  For every fixed $b\in\R^3$,
+  \[
+    \left(\frac{\rho(t,\ell b)}{\eps M L(M)^{-3/4}},
+      \frac{u(t,\ell b)}M,\frac{\theta(t,\ell b)}{M^2}\right)
+      \longrightarrow (\rho_{H_b},u_{H_b},\theta_{H_b}).
+  \]
+  The density and temperature are strictly positive both before the
+  focus and for the limiting profile.
+  For $b\ne0$ one has $b\cdot u_{H_b}<0$. The physical density and
+  temperature diverge on every such ray, and the component
+  $b\cdot u(t,\ell b)$ tends to $-\infty$ for $b\ne0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:scales,hydro:domination}
+  Apply dominated convergence to $G_t$, $zG_t$ and $|z|^2G_t$.
+  Both the physical and limiting densities are positive by positivity
+  almost everywhere.
+  Expand the centred second moment in terms of the three raw moments
+  before dividing by the mass. The integrand of the limiting centred
+  moment is positive except at most at $0$ and $u_{H_b}$. On the
+  half-space $b\cdot z>0$, the inequality $|b-z|<|b+z|$ implies
+  $H_b(-z)>H_b(z)$. Pairing $z$ with $-z$ gives strict negativity
+  of the projected momentum. Finally the substitution $v=Mz$ gives
+  the precise three normalisations. The density scale tends to
+  infinity since $L(M)\le M L(1)$ for $M\ge1$. The limits use only
+  the relative estimate and measurable velocity slices. Positivity of
+  the fields at every earlier time uses the positivity of $f$.
+\end{proof}
+
+\begin{lemma}[Incoming particles in Section 1.3]
+  \label{hydro:incoming}
+  \lean{Landau.free_eq_datum_label, Landau.freeLabelFraction,
+    Landau.Hydro.labelMass_le, Landau.HydroLimit.incoming,
+    Landau.FocusingSolution.incoming, Landau.hydro_limit_free,
+    Landau.incoming_free}
+  \leanok
+  \uses{def:datum,def:fields,sol:hydro}
+  Fix $b\in\R^3$ and put $x=\ell b$. For a measurable set
+  $S\subset\R^3$ of finite volume, define
+  \[
+    p_t(S)=\frac{1}{\rho(t,x)}
+      \int_{\{v:\,x-tv\in S\}} f(t,x,v)\dd v .
+  \]
+  For both the constructed solution and free transport,
+  $p_t(S)\to0$ and $p_t(S^c)\to1$ as $t\uparrow1$. In particular
+  the fraction with $|x-tv|>A$ tends to one for every fixed $A>0$.
+  For free transport $x-tv$ is the initial position. For the interacting
+  solution this is a statement about the free labels of the velocities
+  observed at $(t,x)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,sol:profile,sol:hydro}
+  Let $K$ bound $|f|$ uniformly. The change of variables $a=x-tv$
+  bounds the numerator by $Kt^{-3}|S|$ for $t>0$. This stays bounded
+  as $t\uparrow1$, while the density diverges by
+  Theorem~\ref{sol:hydro}. Integrability of the velocity slice gives
+  $p_t(S^c)=1-p_t(S)$. For free transport the identity
+  $f^{\rm free}(t,x,v)=f_{\rm in}(x-tv,v)$ gives the interpretation in
+  terms of initial positions. The same hydrodynamic limit applies
+  with zero profile error.
+\end{proof}
+
+\begin{lemma}[Uniform estimates outside the focusing region]
+  \label{hydro:exterior}
+  \lean{Landau.Controlled.slab_moments,
+    Landau.Controlled.exterior_moments,
+    Landau.Controlled.exterior_test_joint,
+    Landau.Controlled.exterior_fields_joint,
+    Landau.Controlled.exterior_fields,
+    Landau.Hydro.slab_bound, Landau.Hydro.weighted_away,
+    Landau.Hydro.tendsto_tailMass, Landau.Hydro.tendsto_moment_away,
+    Landau.Hydro.tendsto_moment_locallyUniformly,
+    Landau.Controlled.exterior}
+  \leanok
+  \uses{sol:profile,sol:trace,def:fields}
+  For $T<1$ the moments through order two are bounded uniformly
+  in $x$ and $0\le t\le T$. Against continuous tests of at most
+  quadratic growth the moments converge to those of $f_*$ uniformly
+  on $|x|\ge2d$ for every $d>0$. The normalised fields converge locally
+  uniformly on $\R^3\setminus\{0\}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sol:profile,sol:trace}
+  The slab estimate follows by dominating $\br v^2 f$ by a constant
+  times $\Phi(x+sv)$ and using the Jacobian $s^{-3}$.
+  For $|x|\ge2d$, split at $|x+sv|=d$. On $|x+sv|\ge d$ the
+  weighted integrand is bounded by a constant times $d^{-10}\Phi(v)$.
+  On $|x+sv|<d$ we have $|v|\ge d/s$. By monotonicity the bound
+  here is a constant times
+  \[
+      L(d/s)^{-3/4}\Phi(D(d/s)(x+sv)).
+  \]
+  Its integral tends to zero uniformly in $x$ because $sD(d/s)\ge d$.
+  The first bound passes to the trace for each fixed velocity.
+  Combining it with uniform convergence of $f$ and the vanishing
+  second contribution proves the raw moment limits. Positive trace
+  density away from the origin permits local division by the mass.
+\end{proof}
+
+\begin{lemma}[Sharper envelopes in Section 4.2]
+  \label{hydro:envelopes}
+  \lean{Landau.Hydro.L_rescaled_le, Landau.Hydro.radial_le_log,
+    Landau.Hydro.norm_le_D_ratio, Landau.Hydro.rescaled_le_near,
+    Landau.Hydro.rescaled_le_far, Landau.Hydro.weighted_le_exp}
+  \leanok
+  \uses{sol:profile,hydro:domination}
+  With $A=1+C\eps$, the bounds in Lemma~\ref{hydro:domination} refine to
+  \[
+    |G_t(z)|\le A
+    \begin{cases}
+       |z|^{-2}(1+|\log |z||)^{3/4} & 0<|z|\le1,\\
+       H_b(z) & |z|\ge1 .
+    \end{cases}
+  \]
+  In physical variables
+  $\br v^2|f(t,x,v)|\le A\eps\exp(1-\br{x+sv})$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,hydro:scales,sol:profile}
+  For small $z$ the inequality $(e+M)|z|\le e+R$ implies
+  $L(M)\le L(R)+|\log |z||$. Divide by $L(R)\ge1$.
+  For large $z$, $R\ge M|z|$ gives $D(R)/D(M)\ge |z|$ by monotonicity
+  of $L$. Radial decrease of $\Phi$ then gives the stated comparison
+  with $H_b$. The physical estimate uses $\br v^2 B(\br v)\le1$.
+\end{proof}
+
+\section{Numerical bounds on the initial norms and phase integrals}
+\label{hydro:numeric-section}
+
+Set $R=\br v$, $Y=\br y$ and write $D=D(R)$, $B=B(R)$.
+The following estimates keep the amplitude explicit, including the
+logarithm of the amplitude in the entropy.
+
+\begin{lemma}[Radial integrals]
+  \label{hydro:numradial}
+  \lean{Landau.Numeric.integral_Phi_le, Landau.Numeric.integrableOn_logDensity,
+    Landau.Numeric.integral_logDensity, Landau.Numeric.integral_critical_le,
+    Landau.Numeric.integral_sobolev_weight_le,
+    Landau.Numeric.integral_energy_weight_le,
+    Landau.Numeric.integral_scaled_Phi}
+  \leanok
+  \uses{hydro:regularisation,sol:majorants}
+  For $\alpha>0$ one has
+  \[
+    \int_{\R^3}\Phi(y)\dd y\le 6,\qquad
+    \int_{\R^3}\frac{\dd v}{R^3L(R)^{1+\alpha}}\le\frac{64}{\alpha}.
+  \]
+  In particular, $B^2D$ and $R^2BD^{-3}$ have integrals at most
+  $256$ and $128$, respectively.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:regularisation,sol:majorants}
+  The regularised source at scale one satisfies
+  $6\Phi\le S_1$ and $\int S_1=8\pi$. For the second inequality,
+  put $r=|v|$. The radial Jacobian contributes $4\pi r^2$.
+  Since $r\le R$, $e+r\le4R$ and $L(r)\le L(R)$, we obtain
+  \[
+    \frac{r^2}{R^3L(R)^{1+\alpha}}
+    \le \frac{4}{(e+r)L(r)^{1+\alpha}}
+    =\frac{\dd}{\dd r}\left(-\frac{4}{\alpha}L(r)^{-\alpha}\right).
+  \]
+  The primitive goes from $-4/\alpha$ to zero. Use $\pi<4$,
+  then substitute $\alpha=1/4$ and $\alpha=1/2$.
+\end{proof}
+
+\begin{lemma}[A numerical smallness constant]
+  \label{hydro:numdatum}
+  \lean{Landau.Numeric.PD2norm_le, Landau.Numeric.smallDatum_of_bound,
+    Landau.Numeric.smallDatum_holds}
+  \leanok
+  \uses{hydro:numradial,sol:numweights,sol:majorants,sol:data}
+  For every $\eps>0$, each of the six norm components in
+  Proposition~\ref{sol:data} is at most $10^{10}\eps$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:numradial,sol:numweights,sol:majorants,sol:data}
+  Discard the exponential and use $\Phi^2\le\Phi$. The change of
+  variables $y\mapsto Dy$ contributes the factor $D^{-3}$, giving
+  \[
+    \|PD^2\|_2^2\le \int B^2D\dd v\int\Phi\dd y\le256\cdot6\le40^2.
+  \]
+  We also have $\|PD^2\|_\infty\le1$. The shear costs at most four
+  through order two. With the derivative factor $10^6$ this gives
+  $4\cdot40\cdot10^6\eps\le10^{10}\eps$.
+\end{proof}
+
+\begin{lemma}[Mass and kinetic energy]
+  \label{hydro:numenergy}
+  \lean{Landau.Numeric.energyEnvelope, Landau.Numeric.integrable_energyEnvelope,
+    Landau.Numeric.integral_energyEnvelope_le, Landau.Numeric.integral_energyWeight_le,
+    Landau.Numeric.initial_conserves, Landau.Numeric.initial_energy_le,
+    Landau.Numeric.energy_le, Landau.Numeric.conserved_moment_le}
+  \leanok
+  \uses{hydro:numradial,sol:conservation,sol:majorants}
+  For $\eps>0$, let $F$ be the initial datum or any phase slice
+  satisfying the conservation laws, including the trace. Then
+  \[
+    \iint (1+|v|^2)F(x,v)\dd x\dd v\le768\eps .
+  \]
+  Each of the five individual conserved moments has modulus at most
+  $768\eps$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{hydro:numradial,sol:conservation,sol:majorants}
+  The majorant $H(y,v)=R^2B\Phi(Dy)$ has integral at most
+  $128\cdot6=768$. It dominates $R^2P$ and hence the absolute value
+  of the product of any of the five tests with $P$. Translate
+  $y=x+v$ at the initial time, multiply by $\eps$, and apply conservation.
+\end{proof}
+
+\begin{lemma}[Absolute entropy, entropy flux and spatial moment]
+  \label{hydro:numentropy}
+  \lean{Landau.Numeric.entropyFluxWeight_le, Landau.Numeric.integral_entropyWeight_le,
+    Landau.Numeric.abs_log_le, Landau.Numeric.entropy_flux_le,
+    Landau.Numeric.bracket_sq_exp_le, Landau.Numeric.position_le,
+    Landau.Numeric.EntropyMoments, Landau.Numeric.entropy_moments,
+    Landau.Numeric.initial_entropy_moments,
+    Landau.Numeric.EntropyMoments.abs_entropy_le}
+  \leanok
+  \uses{def:datum,hydro:numenergy,sol:majorants}
+  Let $\eps>0$, $0\le s\le1$, $y=x+sv$ and suppose a measurable
+  density $F$ satisfies $\eps P(y,v)/2\le F(x,v)\le2\eps P(y,v)$.
+  Then
+  \begin{align*}
+    \iint F|\log F|\dd x\dd v
+      &\le \iint R F|\log F|\dd x\dd v
+       \le 3072\eps(27+|\log\eps|),\\
+    \iint |x|^2F\dd x\dd v &\le 9216\eps .
+  \end{align*}
+  In particular these three integrals are finite, and the first
+  bound also controls the absolute value of the signed entropy.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum,hydro:numenergy,sol:majorants}
+  The profile satisfies $-25(Y+R)\le\log P\le0$, by bounding
+  the logarithms of its four factors separately. Thus
+  $|\log F|\le(27+|\log\eps|)(Y+R)$. Since $Y e^{1-Y}\le1$,
+  we have $R(Y+R)P\le2H$ with the majorant from
+  Lemma~\ref{hydro:numenergy}. This gives
+  $RF|\log F|\le4\eps(27+|\log\eps|)H$.
+  For position, squaring $Y/2\le e^{Y/2-1}$ gives
+  $Y^2e^{1-Y}\le4/e\le2$. Consequently $|x|^2\le2Y^2+2R^2$
+  gives $|x|^2F\le12\eps H$. The shear preserves volume, so
+  both estimates follow from $\iint H\le768$.
+\end{proof}
+
+\begin{lemma}[Numerical entropy production rate]
+  \label{hydro:numdissipation}
+  \lean{Landau.Numeric.entropy_test_le, Landau.Numeric.entropyDeriv_le,
+    Landau.Numeric.dissipation_bound, Landau.Numeric.entropy_identity}
+  \leanok
+  \uses{sol:entropy,hydro:numentropy,diff:numeric-rate,sol:estimates,sol:profile,con:numeric}
+  For the controlled solution with $P/2\le g\le2P$ and
+  $N_{2,s}(g)\le10^{13}$, the entropy balance of
+  Theorem~\ref{sol:entropy} holds with $A=10^{43}$. In particular,
+  \[
+    0\le\mathcal D(t)\le10^{43}\eps^2\Lambda(1-t)^{1/4},\qquad
+    \int_0^1\mathcal D(t)\dd t\le4\cdot10^{43}\eps^2.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{sol:entropy,hydro:numentropy,diff:numeric-rate,sol:estimates,sol:profile,con:numeric}
+  Mass conservation removes $\log\eps$ from the entropy test.
+  Lemma~\ref{hydro:numentropy} at unit amplitude gives
+  $|1+\log g|\le28(\br y+\br v)$. The order-zero estimate for the
+  moving equation costs $10^{12}N_{2,s}(g)^2\le10^{38}$, so
+  \[
+     |(1+\log g)\eps\partial_tg|
+        \le28\cdot10^{38}\eps^2\Lambda(s)^{1/4}(\br y+\br v)P.
+  \]
+  The last weight has phase integral at most $1536$, by the estimate
+  $(\br y+\br v)P\le2H$ in Lemma~\ref{hydro:numentropy}.
+  Since $28\cdot10^{38}\cdot1536\le10^{43}$, integration gives the
+  rate. The time integral of the quarter-power factor is bounded by
+  $\int_0^1 2s^{-1/2}\dd s=4$.
+\end{proof}

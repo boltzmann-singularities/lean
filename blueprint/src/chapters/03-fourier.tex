@@ -1,0 +1,478 @@
+\section{Fourier approximation of the linear increment}
+
+On a slab where the delayed density is known, the coefficients depend
+on time but no longer depend on the unknown increment. We first prove
+the linear result in this generality. Its application to the delayed
+equation is in Proposition~\ref{con:step}.
+
+\begin{definition}[Projected initial value problem]
+  \label{gal:basic}
+  \lean{Landau.Galerkin.op, Landau.Galerkin.coeff, Landau.Galerkin.energy,
+    Landau.Galerkin.dissipation, Landau.Galerkin.energySq,
+    Landau.Galerkin.Projector, Landau.Galerkin.Projector.synth,
+    Landau.Galerkin.Projector.analyse, Landau.Galerkin.Projector.apply,
+    Landau.Galerkin.Projector.InRange, Landau.Galerkin.Projector.Spectral,
+    Landau.Galerkin.Slab, Landau.Galerkin.rhs, Landau.Galerkin.GalerkinSolution}
+  \leanok
+  \uses{con:controlled,diff:words}
+  Let the three vector fields $V_l$ and the scalar source $F$ be
+  spatially smooth on $[a,b]\times\R^6$ and supported in the space
+  variable in a fixed compact $K$. Write
+  \[
+     Q=\sum_{l=1}^3 V_l V_l^{\mathsf T},\qquad
+     Lu=\sum_{l=1}^3 D^2u[V_l,V_l]=Q:\nabla^2u .
+  \]
+  Choose a closed box $\Omega$ with $K\subset\mathrm{int}\,\Omega$.
+  Given smooth real modes $\phi_i$ and continuous tests $\psi_i$,
+  let $\Pi u=\sum_i\phi_i\int_\Omega\psi_i u$. A Galerkin solution
+  lies in the finite span of the modes at every time and satisfies
+  \[
+      U(a)=0,\qquad \partial_t U=\Pi(LU+F)
+  \]
+  on the closed interval, using one-sided derivatives at the ends.
+  We call the projection spectral when the error is orthogonal to
+  every mode, each spatial derivative of a mode belongs to the span,
+  and all spatial derivatives commute with the projection on smooth
+  functions supported in the interior of the box.
+\end{definition}
+
+In this linear argument all six spatial directions have unit scale.
+For an ordered word $I$ of these directions write $D^I$ for its
+derivative. Include the empty word. We use the spatial energy
+and the associated pairing
+\[
+ E_m(u)=\sum_{|I|\le m}\int_\Omega |D^Iu|^2,\qquad
+ [u,v]_m=\sum_{|I|\le m}\int_\Omega D^Iu\,D^Iv .
+\]
+Counting ordered words instead of multi-indices multiplies each
+summand by a positive integer between $1$ and $m!$. Thus $E_m$
+is equivalent to the usual squared Sobolev norm.
+
+\begin{lemma}[Testing with projected functions]
+  \label{gal:projection}
+  \lean{Landau.Galerkin.Projector.smooth_synth,
+    Landau.Galerkin.Projector.smooth_apply,
+    Landau.Galerkin.Projector.mixed_synth,
+    Landau.Galerkin.Projector.apply_sub,
+    Landau.Galerkin.Projector.inRange_apply,
+    Landau.Galerkin.Projector.InRange.sub,
+    Landau.Galerkin.Projector.Spectral.mixed_mem,
+    Landau.Galerkin.Projector.Spectral.pair,
+    Landau.Galerkin.Projector.Spectral.pair_mixed,
+    Landau.Galerkin.Projector.Spectral.pythagoras,
+    Landau.Galerkin.Projector.Spectral.contractions}
+  \leanok
+  \uses{gal:basic}
+  For a spectral projection, $U$ in the finite span and smooth $v$
+  supported in the interior, one has
+  $[U,\Pi v]_m=[U,v]_m$. For every continuous $w$ on phase space,
+  \[
+     \int_\Omega w^2=\int_\Omega(\Pi w)^2+\int_\Omega(\Pi w-w)^2 .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{gal:basic}
+  Each $D^I U$ lies in the span. It is orthogonal to the difference
+  between $D^Iv$ and its projection, which equals $D^I\Pi v$ by
+  commutation. For the second identity test the residual against
+  $\Pi w$ and expand the square.
+\end{proof}
+
+\subsection{A phase cube and its Fourier normalization}
+
+\begin{lemma}[From phase space to the unit torus]
+  \label{gal:cube}
+  \lean{Landau.Galerkin.Cube, Landau.Galerkin.Cube.region,
+    Landau.Galerkin.Cube.exists_containing, Landau.Galerkin.Cube.compact,
+    Landau.Galerkin.Cube.volume_pos, Landau.Galerkin.Cube.domain_ae_cell,
+    Landau.Galerkin.Cube.map_chart, Landau.Galerkin.Cube.integral_chart,
+    Landau.Galerkin.Cube.integral_torus_smul, Landau.Galerkin.Cube.integral_torus,
+    Landau.Galerkin.Cube.fromTorus_toTorus_ae, Landau.Galerkin.Cube.exists_torus_rep}
+  \leanok
+  \uses{gal:basic}
+  For any compact set $K$ of phase points there is an invertible
+  linear chart $T$ for which $K$ lies in the interior of
+  $\Omega=T^{-1}[-1/2,1/2]^6$. This cube is compact with positive
+  volume. Let $\pi_T(q)=Tq\bmod\mathbb Z^6$. With probability
+  Haar measure on $\mathbb T^6=\R^6/\mathbb Z^6$,
+  \[
+     \int_\Omega h(\pi_T(q))\,\dd q
+       =|\Omega|\int_{\mathbb T^6}h(z)\,\dd z .
+  \]
+  Every continuous real function on phase space agrees almost
+  everywhere on $\Omega$ with the pullback of a complex
+  $L^2(\mathbb T^6)$ function.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gal:basic}
+  Choose a strict positive bound $R$ on the norms in $K$.
+  Dividing all six physical coordinates by $2R$ gives the
+  required chart. For an arbitrary invertible chart the image
+  of Lebesgue measure is translation invariant, hence a multiple
+  of Lebesgue measure. Evaluation on the reference cube shows
+  that the multiplier is $|\Omega|$. The half-open fundamental cell
+  $(-1/2,1/2]^6$ differs from the closed cube by null faces,
+  so integration over this cell gives the quotient formula.
+
+  Choose the measurable representative of each torus point in
+  the half-open cell and apply $T^{-1}$. Composing the given
+  function with this map yields a measurable function bounded
+  by its supremum on $\Omega$. It belongs to $L^2$ by finiteness of
+  the torus measure. Pullback recovers the original function
+  except possibly on the omitted faces.
+\end{proof}
+
+\subsection{Pointwise estimates up to the boundary}
+
+\begin{lemma}[Sobolev embedding on a phase cube]
+  \label{gal:embedding}
+  \lean{Landau.Galerkin.Cube.line_estimate, Landau.Galerkin.Cube.line_deriv,
+    Landau.Galerkin.Cube.square_deriv_le, Landau.Galerkin.Cube.line_word,
+    Landau.Galerkin.Cube.line_energy, Landau.Galerkin.Cube.pi_cellMeasure,
+    Landau.Galerkin.Cube.chartEnergy_le, Landau.Galerkin.Cube.marginal_bound,
+    Landau.Galerkin.Cube.chartEnergy_integral, Landau.Galerkin.Cube.embedding_energy,
+    Landau.Galerkin.Cube.embedding, Landau.Galerkin.Cube.embedding_fderiv}
+  \leanok
+  \uses{gal:cube,gal:basic}
+  Let $S_m(u)=\sum_{|I|\le m}|D^I u|^2$ sum over ordered words of
+  phase coordinate derivatives. For every $m\ge0$ and phase cube
+  $\Omega$ there is $C>0$ such that for every smooth $u$ and all
+  $x\in\Omega$,
+  \[
+     S_m(u)(x)+\|D^m u(x)\|^2
+       \le C\int_\Omega S_{m+6}(u)(q)\,\dd q .
+  \]
+  Here $D^m$ denotes the full multilinear differential with its
+  operator norm. No boundary condition on $u$ is required.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gal:cube,gal:basic}
+  On a closed interval $J$ of length one, suppose $f\le e$ and
+  $|f'|\le A e$ with $e\ge0$ continuous and $A\ge0$.
+  For $r,t\in J$, the fundamental theorem of calculus gives
+  $f(r)\le e(t)+A\int_J e$. Averaging in $t$ bounds $f(r)$
+  by $(1+A)\int_J e$.
+
+  Apply this with $J=[-1/2,1/2]$, varying one chart coordinate
+  $y_i$ in $q=T^{-1}y$. For a word of length at most $m$ take
+  $f=|D^Iu(q)|^2$ and $e=S_{m+1}(u)(q)$. The line has velocity
+  $w=T^{-1}e_i$, so differentiation gives
+  \[
+     |f'|\le 2|D^Iu|\sum_d |w_d|\,|\partial_d D^Iu|
+               \le 2\Big(\sum_d|w_d|\Big)S_{m+1}(u).
+  \]
+  Sum the one-dimensional inequalities over words. This bounds
+  $S_m(u)$ by a fixed multiple of the average of $S_{m+1}(u)$
+  over one coordinate. Iterate over the six different coordinates.
+  Tonelli's theorem combines the successive integrals into the
+  full reference-cube integral, equal to
+  $|\Omega|^{-1}\int_\Omega S_{m+6}(u)$ by the chart formula.
+  Finally, expansion on coordinate vectors gives
+  $\|D^m u(x)\|\le 6^m\sqrt{S_m(u)(x)}$.
+\end{proof}
+
+\subsection{Real Fourier projection on the cube}
+
+Let $\Omega$ be a phase cube, with linear chart $T$ onto the
+centred unit cube and volume $J=|\Omega|>0$. We write
+$E_k(q)=\exp(2\pi i\,k\cdot Tq)$ for the pullback of a unit torus
+character, $C_k=\Re E_k$ and $S_k=\Im E_k$.
+
+\begin{definition}[The finite real expansion]
+  \label{gal:frequencies}
+  \lean{Landau.Galerkin.Lattice, Landau.Galerkin.lengthSq,
+    Landau.Galerkin.frequencies, Landau.Galerkin.mem_frequencies,
+    Landau.Galerkin.Cube.angle, Landau.Galerkin.Cube.character,
+    Landau.Galerkin.Cube.character_exp, Landau.Galerkin.Cube.realMode,
+    Landau.Galerkin.Cube.moment, Landau.Galerkin.Cube.fourier,
+    Landau.Galerkin.Cube.real_apply}
+  \leanok
+  \uses{gal:basic,gal:cube}
+  For a nonnegative integer $N$ take the frequency set
+  $B_N=\{k\in\mathbb Z^6:\sum_i k_i^2\le N^2\}$. Use two real
+  functions for every frequency. For real continuous $u$ set
+  \[
+    P_Nu(q)=\frac1J\sum_{k\in B_N}
+      \left(C_k(q)\int_\Omega C_k u
+            +S_k(q)\int_\Omega S_k u\right).
+  \]
+  Both $k$ and $-k$ occur in the sum. At $k=0$ the cosine is
+  constant and the sine vanishes.
+\end{definition}
+
+\begin{lemma}[Character formula and orthogonality]
+  \label{gal:characters}
+  \lean{Landau.Galerkin.tendsto_frequencies, Landau.Galerkin.sum_neg_frequency,
+    Landau.Galerkin.torus_orthogonality, Landau.Galerkin.Cube.complexMoment,
+    Landau.Galerkin.Cube.complexMoment_eq, Landau.Galerkin.Cube.complexMoment_neg,
+    Landau.Galerkin.Cube.complex_apply, Landau.Galerkin.Cube.character_pair,
+    Landau.Galerkin.Cube.complexMoment_project, Landau.Galerkin.Cube.moment_project,
+    Landau.Galerkin.Cube.fourier_orthogonal}
+  \leanok
+  \uses{gal:frequencies}
+  Every finite set of frequencies lies in $B_N$ for all sufficiently
+  large $N$. The real expansion agrees with the complex Fourier sum
+  \[
+    P_Nu(q)=\sum_{k\in B_N}\widehat u(k)E_k(q),\qquad
+    \widehat u(k)=\frac1J\int_\Omega\overline{E_k}\,u .
+  \]
+  For each $k\in B_N$ the residual $u-P_Nu$ is orthogonal to
+  $C_k$ and $S_k$ in real $L^2(\Omega)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gal:frequencies,gal:cube}
+  Each coordinate of a retained frequency lies between $-N$ and
+  $N$, giving a finite box to filter by the squared length. A
+  sufficiently large radius covers any prescribed finite list.
+  Complex conjugation sends the summand indexed by $k$ to the one
+  indexed by $-k$, so the sum is real. Taking its real part gives
+  precisely the two real integrals in the definition. The cube
+  change of variables and orthonormality on the unit torus give
+  \[
+    \int_\Omega E_l\overline{E_k}=J\,\delta_{kl}.
+  \]
+  Integrating the finite sum against $\overline{E_k}$ leaves
+  $J\widehat u(k)$ for each retained $k$. Its real and imaginary
+  parts give the asserted orthogonality.
+\end{proof}
+
+\begin{theorem}[Spectral properties of the Fourier projector]
+  \label{gal:modes}
+  \lean{Landau.Galerkin.Cube.realMode_smooth,
+    Landau.Galerkin.Cube.directional_realMode,
+    Landau.Galerkin.Cube.mixed_realMode, Landau.Galerkin.Cube.fourier_stable,
+    Landau.Galerkin.Cube.moment_directional,
+    Landau.Galerkin.Cube.fourier_directional, Landau.Galerkin.Cube.mixed_support,
+    Landau.Galerkin.Cube.fourier_commute, Landau.Galerkin.Cube.fourier_spectral}
+  \leanok
+  \uses{gal:basic,gal:frequencies}
+  The real Fourier projection satisfies the spectral assumptions
+  at every $N$. Each coordinate derivative of a mode lies in the
+  same expansion space. For smooth $u$ supported in the interior
+  of $\Omega$ and every coordinate word $I$,
+  \[
+    D^I P_Nu=P_N D^Iu .
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{gal:characters,gal:frequencies}
+  Orthogonality is the preceding lemma. For a constant direction
+  $v$ put $\omega=2\pi k\cdot Tv$. Linearity of the chart gives
+  \[
+     D_v C_k=-\omega S_k,\qquad D_v S_k=\omega C_k.
+  \]
+  Iteration gives stability at precisely the same frequency.
+  Since $u$ vanishes near the boundary, integration by parts gives
+  \[
+     \int_\Omega C_k D_vu=\omega\int_\Omega S_k u,\qquad
+     \int_\Omega S_k D_vu=-\omega\int_\Omega C_k u .
+  \]
+  These identities give the same two terms in $P_ND_vu$ as
+  differentiating the real expansion. Derivatives do not enlarge
+  the support of $u$, so induction on the word proves the claim.
+\end{proof}
+
+\subsection{Convergence of the Fourier projections}
+
+\begin{lemma}[Completeness on the phase cube]
+  \label{gal:complete}
+  \lean{Landau.Galerkin.torusSum, Landau.Galerkin.torusSum_L2_tendsto,
+    Landau.Galerkin.torusSum_ae, Landau.Galerkin.torusSum_tendsto,
+    Landau.Galerkin.Cube.torus_coefficient,
+    Landau.Galerkin.Cube.projection_eq_torusSum,
+    Landau.Galerkin.Cube.projection_error_eq, Landau.Galerkin.projection_tendsto}
+  \leanok
+  \uses{gal:cube,gal:frequencies}
+  For each continuous real field $u$ on phase space,
+  \[
+    \lim_{N\to\infty}\int_\Omega |P_Nu-u|^2=0 .
+  \]
+  The values of $u$ on opposite faces may differ.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gal:cube,gal:characters}
+  Use the chart $T$ and choose a representative of each torus point
+  in $(-\tfrac12,\tfrac12]^6$. Pulling this representative back by
+  $T^{-1}$ and evaluating $u$ gives a bounded measurable complex
+  function $g$ on the torus. The identity $g(Tq)=u(q)$ holds almost
+  everywhere on $\Omega$, with the torus quotient understood.
+  The change of variables from Lemma~\ref{gal:cube} cancels the
+  factor $J^{-1}$ in each coefficient. If $S_Ng$ is the torus
+  Fourier sum on $B_N$, then $P_Nu(q)=S_Ng(Tq)$ at every $q$.
+  Applying the same change of variables to the error gives
+  \[
+    \int_\Omega |P_Nu-u|^2
+      =J\int_{\mathbb T^6}|S_Ng-g|^2 .
+  \]
+  The torus characters form a Hilbert basis for the probability
+  Haar measure. Their expansion converges in $L^2$ over the
+  directed set of finite frequency sets, hence also along $B_N$
+  by Lemma~\ref{gal:characters}. The pointwise finite sums
+  represent those Hilbert space sums almost everywhere. This
+  identifies the last integral with the squared $L^2$ error.
+\end{proof}
+
+\begin{proposition}[Uniform convergence in the spatial energies]
+  \label{gal:uniform}
+  \lean{Landau.Galerkin.Projector.Spectral.residual_le,
+    Landau.Galerkin.residual_uniform,
+    Landau.Galerkin.Projector.Spectral.energy_error,
+    Landau.Galerkin.energy_uniform, Landau.Galerkin.projection_uniform}
+  \leanok
+  \uses{gal:basic,gal:modes}
+  Let $U$ be spatially smooth on $[a,b]$, with
+  $\operatorname{supp}U(t)\subset\operatorname{int}\Omega$
+  at each time. For every nonnegative integer $m$,
+  \[
+    \sum_{|I|\le m}\int_\Omega
+      |D^I(P_N U(t)-U(t))|^2 \longrightarrow 0
+    \quad\text{uniformly for }t\in[a,b] ,
+  \]
+  where $I$ runs over ordered coordinate words.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{gal:complete,gal:projection,gal:projectionregularity,gal:modes}
+  Write $R_N=P_N-\Id$ and use the $L^2(\Omega)$ norm. The
+  contraction estimate for the orthogonal complement implies
+  \[
+    \|R_N u\|_2^2\le 2\|u-v\|_2^2+2\|R_N v\|_2^2 .
+  \]
+  Set $W(t)=D^I U(t)$ and fix $r\in[a,b]$. The map
+  $t\mapsto\|W(t)-W(r)\|_2^2$ is continuous by joint continuity
+  on the compact product. Given $\delta>0$, choose a neighbourhood
+  of $r$ where this quantity is below $\delta/4$. By
+  Lemma~\ref{gal:complete}, $\|R_NW(r)\|_2^2<\delta/4$ for all
+  large $N$. The displayed inequality with $u=W(t)$ and $v=W(r)$
+  now bounds the squared error by $\delta$ throughout that
+  neighbourhood. A finite subcover makes the bound uniform.
+  Interior support permits $D^I$ to commute with $P_N$ by
+  Theorem~\ref{gal:modes}. Summing the finitely many uniform
+  limits proves the claim.
+\end{proof}
+
+\subsection{One derivative controls the Fourier tail}
+
+\begin{lemma}[Squared power at a frequency]
+  \label{gal:power}
+  \lean{Landau.Galerkin.lengthSq_real, Landau.Galerkin.Cube.angle_oscillator,
+    Landau.Galerkin.Cube.angle_sq_le, Landau.Galerkin.Cube.exists_frequency_bound,
+    Landau.Galerkin.Cube.power, Landau.Galerkin.Cube.power_nonneg,
+    Landau.Galerkin.Cube.integral_sq_fourier, Landau.Galerkin.Cube.power_directional,
+    Landau.Galerkin.Cube.sum_directional_power_le,
+    Landau.Galerkin.Cube.weighted_power_bound}
+  \leanok
+  \uses{gal:basic,gal:frequencies,gal:characters}
+  Define $p_k(u)=J|\widehat u(k)|^2$. For any continuous $u$,
+  \[
+     \int_\Omega |P_Mu|^2=\sum_{k\in B_M}p_k(u).
+  \]
+  If $u$ is smooth and supported in the interior of $\Omega$, then
+  for a constant $C$ depending only on the chart,
+  \[
+    \sum_{k\in B_M}|k|^2p_k(u)
+       \le C\int_\Omega\left(u^2+\sum_d|D_d u|^2\right).
+  \]
+  Here $D_d$ ranges over the six original coordinate derivatives.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{gal:modes,gal:projection}
+  Pair $P_Mu$ with $u$ and use orthogonality. After expanding
+  the projection, each pair of real modes contributes the sum of
+  two squared real moments divided by $J$. This equals $p_k(u)$.
+
+  Set $\omega_{k,d}=2\pi k\cdot T e_d$. The two integration by
+  parts identities in Theorem~\ref{gal:modes} give
+  $p_k(D_d u)=\omega_{k,d}^2 p_k(u)$. Projection contracts the
+  square integral of each $D_d u$. In particular
+  \[
+    \sum_{k\in B_M}\omega_{k,d}^2p_k(u)\le\int_\Omega|D_d u|^2 .
+  \]
+  For each $i$ write $v_i=T^{-1}e_i$. Evaluating the linear phase
+  on this vector gives $2\pi k_i=\sum_d(v_i)_d\omega_{k,d}$.
+  By Cauchy--Schwarz, $|k|^2\le C_T\sum_d\omega_{k,d}^2$
+  with $C_T$ independent of $k$. Summing proves the claim.
+\end{proof}
+
+\begin{theorem}[Uniform estimate on the omitted modes]
+  \label{gal:tail}
+  \lean{Landau.Galerkin.frequencies_mono, Landau.Galerkin.Cube.finite_tail,
+    Landau.Galerkin.Cube.fourier_tail}
+  \leanok
+  \uses{gal:basic,gal:frequencies}
+  There is a constant $C>0$ depending only on the chart such that,
+  for every $N\ge1$ and every smooth $u$ supported in the interior,
+  \[
+    \int_\Omega|P_Nu-u|^2
+      \le\frac{C}{N^2}\int_\Omega\left(u^2+\sum_d|D_d u|^2\right).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{gal:power,gal:projection,gal:complete}
+  For $M\ge N$ the difference between the integrated squares of
+  $P_Mu$ and $P_Nu$ is the sum of $p_k(u)$ on $B_M\setminus B_N$.
+  There $|k|^2>N^2$, so Lemma~\ref{gal:power} bounds the difference
+  by the displayed right-hand side. By Pythagoras the difference
+  is also
+  \[
+    \int_\Omega|P_Nu-u|^2-\int_\Omega|P_Mu-u|^2 .
+  \]
+  Send $M$ to infinity using Fourier completeness. The estimate
+  is uniform over all such functions, so it applies to inputs that
+  vary with the Galerkin index.
+\end{proof}
+
+\begin{proposition}[Uniform Sobolev tails]
+  \label{gal:tails}
+  \lean{Landau.Galerkin.energy_succ, Landau.Galerkin.energy_one,
+    Landau.Galerkin.energy_le_succ, Landau.Galerkin.energy_sum_le,
+    Landau.Galerkin.energySq_sum_le, Landau.Galerkin.Projector.Spectral.tail,
+    Landau.Galerkin.projection_tail_all, Landau.Galerkin.projection_tail,
+    Landau.Galerkin.projection_tail_uniform}
+  \leanok
+  \uses{gal:basic,gal:modes}
+  Write $E_m(u)=\sum_{|I|\le m}\|D^Iu\|_{L^2(\Omega)}^2$.
+  There is a constant $C>0$ depending only on the phase cube
+  and its chart such that, for every $N\ge1$, $m\ge0$, and every
+  smooth $u$ supported in the interior of $\Omega$,
+  \[
+    E_m(P_Nu-u)\le C N^{-2} E_{m+1}(u).
+  \]
+  In particular, for any family $u_N(t)$ with these support and
+  smoothness properties and $E_{m+1}(u_N(t))$ uniformly bounded
+  over $N$ and $t$, the error in energy $E_m$ tends to zero
+  uniformly over $t$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{gal:tail,gal:modes,gal:uniform}
+  By commutation and the scalar tail bound of
+  Theorem~\ref{gal:tail},
+  \[
+    E_m(P_Nu-u)\le C_0 N^{-2}\sum_{|I|\le m} E_1(D^Iu).
+  \]
+  Each nonempty ordered word of length at most $m+1$ has a unique
+  first letter followed by a word of length at most $m$. Hence
+  the derivative terms in the sum contribute precisely
+  $E_{m+1}(u)-\|u\|_{L^2(\Omega)}^2$. The terms of order zero
+  contribute $E_m(u)\le E_{m+1}(u)$. Taking $C=2C_0$ therefore
+  works for every $m$. The claimed uniform convergence follows
+  by applying this inequality separately to each $u_N(t)$.
+\end{proof}

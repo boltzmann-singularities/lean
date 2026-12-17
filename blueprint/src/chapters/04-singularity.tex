@@ -1,0 +1,1138 @@
+\section{Diffusion and the time derivative at the focus}
+\label{sing:time-section}
+
+Let $g$ be a controlled moving solution, $s=1-t$, $R=\br v$,
+$D=D(R)$ when no argument is written, and $\Lambda=\log(e/s)$.
+Write $A_s=\mathcal A_s[g(t)]$ and $A_s^0=\mathcal A_s[P]$.
+The velocity scale $M=M(s)$ satisfies $sMD(M)=1$.
+In expressions such as $Z^i\nabla_y^j$, every choice of the $i$
+velocity and $j$ spatial coordinates is allowed. Constants in estimates
+may depend on the derivative orders and the bounds for $g$.
+
+\begin{lemma}[Removing the spatial scaling]
+  \label{sing:crude}
+  \lean{Landau.Controlled.crude_zero, Landau.Singularity.unscale_bound,
+    Landau.Singularity.crude_rhs, Landau.Singularity.compare_increment,
+    Landau.Singularity.crude}
+  \leanok
+  \uses{con:solution}
+  For each $i\geq0$ one has
+  \[
+    |Z^i(g-P)|\la\eps P R^{-1/2}.
+  \]
+  For $j\geq1$ the corresponding estimate is
+  \[
+    |Z^i\nabla_y^j(g-P)|
+      \la\eps P\big(R^{-1/2}D^j+s^{1-j}\Lambda^2\big).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:solution}
+  Fix the final time $t$. In the estimate for the differentiated
+  right-hand side at time $r\in[0,t]$, put $\sigma=1-r$.
+  Each spatial direction is $\sigma^{-1}W$, so the product of the
+  $j$ spatial weights is bounded by $2^{i+j}(D^j+\sigma^{-j})$.
+  Pair $D^j$ with the rate $R^{-1/2}(1+\sigma^{-1/2})$, whose time
+  integral is at most $3R^{-1/2}$. Pair the other term with the
+  logarithmic rate and use
+  \[
+    \sigma^{-j}\log(e/\sigma)^{1/4}
+       \le s^{1-j}\Lambda\,\sigma^{-1}.
+  \]
+  The last integration costs at most one more factor of $\Lambda$.
+  For $j=0$ the velocity rate alone suffices. The derivatives are
+  taken in fixed directions while comparing time increments to the
+  increments of the scalar primitives.
+\end{proof}
+
+\begin{lemma}[The velocity cutoff in the trace]
+  \label{sing:cutoff}
+  \lean{Landau.Singularity.incoming, Landau.Singularity.radialTrace,
+    Landau.Singularity.trace_cutoff_high, Landau.Singularity.localisation_error,
+    Landau.Singularity.trace_cutoff_low, Landau.Singularity.trace_cutoff_error,
+    Landau.Singularity.trace_cutoff_substitution,
+    Landau.Singularity.trace_primitive_error, Landau.Singularity.radialTrace_remainder}
+  \leanok
+  \uses{diff:hj}
+  Set $\phi(a)=(1+a^2)^{-5}$ and $R_r=\br r$ for a scalar radius.
+  The radial integral
+  \[
+    J(s)=\int_0^\infty r B(R_r)\phi(srD(R_r))e^{1-R_{sr}}\,\dd r
+  \]
+  satisfies, for $M\geq1$,
+  \[
+    \left|J(s)-\int_0^M rB(R_r)\,\dd r\right|\leq81,
+    \qquad |J(s)-4(\log M)^{1/4}|\leq100 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:hj}
+  If $r>M$, then $srD(R_r)\geq r/M$. Using
+  $B(R_r)\leq r^{-2}$ and $\phi(a)\leq 1/a$ for $a>0$ gives the
+  majorant $M/r^2$, of integral one on this range.
+  If $0<r\leq M$, then $R_r\leq2M$ and $L(2M)\leq2L(M)$, so
+  $D(R_r)\leq4D(M)$. Bernoulli's inequality gives $1-\phi(a)\leq5a^2$,
+  and $1-e^{1-R_b}\leq b^2$. Thus
+  \[
+    0\leq1-\phi(srD(R_r))e^{1-R_{sr}}\leq81(r/M)^2 .
+  \]
+  Multiplication by $rB(R_r)$ bounds the loss by $81/M$.
+  The two errors have opposite signs, giving the first assertion.
+
+  The substitution $X=R_r$ turns $rB(R_r)\dd r$ into $XB(X)\dd X$.
+  For $X\geq1$,
+  \[
+    0\leq XB(X)-\frac{\dd}{\dd X}\big(4L(X)^{1/4}\big)
+       =\frac{e}{X(e+X)L(X)^{3/4}}\leq\frac{e}{X^2}.
+  \]
+  The resulting integral error is at most $e$. The endpoint bound
+  $0\leq L(R_M)-\log M\leq L(2)$ and subadditivity of the fourth root
+  bound the upper endpoint correction by $4L(2)^{1/4}\leq16$.
+  The subtracted lower endpoint is $4L(1)^{1/4}\leq16$. Combining
+  the signed bounds and $e<3$ gives the second assertion.
+\end{proof}
+
+\begin{proposition}[Leading diffusion trace]
+  \label{sing:trace}
+  \lean{Landau.Singularity.integral_radial_coulomb,
+    Landau.Singularity.integral_traceErrorWeight, Landau.Singularity.trace_error,
+    Landau.Singularity.trace_substitution, Landau.Singularity.traceDensity_bound,
+    Landau.Singularity.tendsto_radialTrace, Landau.Singularity.tendsto_diffusion_trace,
+    Landau.Singularity.diffusion_trace_remainder}
+  \leanok
+  \uses{sing:crude,sing:cutoff}
+  At the origin one has
+  \[
+    \tr A_s=8\pi J(s)+O(\eps),\qquad
+    \frac{\tr A_s}{(\log M)^{1/4}}\longrightarrow32\pi .
+  \]
+  In particular the difference between $\tr A_s$ and the leading
+  term $32\pi(\log M)^{1/4}$ stays bounded.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:crude,sing:cutoff}
+  The matrix kernel has trace $2/|u|$. Replacing $g$ by $P$ in its
+  integral costs at most a constant times
+  \[
+    \eps\int_{\R^3}|u|^{-1}(1+|u|^2)^{-5/4}\,\dd u=8\pi\eps .
+  \]
+  This identity follows from the primitive $-2(1+r^2)^{-1/4}$ after
+  taking out the angular measure. The radial integral for $P$ acquires
+  the factor $2\cdot4\pi$. Lemma~\ref{sing:cutoff} gives the bounded
+  remainder.
+
+  The Lean proof of the limit also gives a direct rescaling argument.
+  Write $b=\log M$ and put $R_r=a=\exp(bu^4)$, $u>0$. After division
+  by $b^{1/4}$ the integrand for $J$ is
+  \[
+    4\left(\frac{\log a}{L(a)}\right)^{3/4}
+       \phi(srD(a))e^{1-R_{sr}} .
+  \]
+  Below $u=1$ the argument $srD(a)$ is at most $a/M\to0$.
+  Above $u=1$ it is at least $a/(2M)\to\infty$ once $b\geq1$.
+  For $u\geq1$ the inequality
+  $a/M=\exp(b(u^4-1))\geq u$ also gives a uniform tail bound.
+  The entire density is bounded by $16/(1+u^2)$, so dominated
+  convergence gives the integral of $4$ on $(0,1)$.
+\end{proof}
+
+\begin{lemma}[The limiting velocity Hessian]
+  \label{sing:curv}
+  \lean{Landau.Singularity.radial_hessian, Landau.Singularity.initial_zz,
+    Landau.Singularity.deriv_B_neg, Landau.Singularity.Y2_expand,
+    Landau.Singularity.tendsto_Y2_sub_zz, Landau.Singularity.c,
+    Landau.Singularity.c_close, Landau.Singularity.c_pos,
+    Landau.Singularity.tendsto_Y2, Landau.Numeric.incoming_curvature,
+    Landau.Numeric.incoming_curvature_bounds, Landau.Numeric.curvature_close,
+    Landau.Numeric.curvature_bounds, Landau.Numeric.curvature}
+  \leanok
+  \uses{sing:crude,sol:trace,sol:unique}
+  With $c_\eps=-\lim_{t\uparrow1}Z_1^2g(t,0,0)$ one has
+  \[
+    |c_\eps+B'(1)|\leq3C_2\eps,\qquad
+    Y^2g(t,x,0)\longrightarrow-c_\eps\Id
+       \quad(t\uparrow1,\ x\to0).
+  \]
+  Here $C_2$ is the order-two constant of the controlled solution.
+  In particular $c_\eps>0$ if $\eps\leq-B'(1)/(6C_2)$.
+  More quantitatively, if the order-two distance to the datum
+  satisfies $N_2(g-P)\leq A\eps$ with $A\geq1$ and $A\eps\leq1/4$,
+  then
+  \[
+     |c_\eps+B'(1)|\leq A\eps,\qquad
+     \frac34\leq c_\eps\leq\frac52 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sing:crude,sol:trace,sol:unique}
+  Pure $Z$ derivatives converge uniformly, with continuous limits.
+  At $y=0$ the datum restricted to a unit velocity line is
+  $B(\sqrt{1+r^2})$, of second derivative $B'(1)$ at zero.
+  Apply Lemma~\ref{sing:crude} to two velocity directions.
+  Differentiation of $B(R)=R^{-2}L(R)^{-3/4}$ shows $B'(1)<0$.
+
+  Orthogonal invariance of $g$ follows from uniqueness. At zero the
+  Hessian of a smooth radial function is scalar, since its quadratic
+  form is constant on the unit sphere and polarization identifies
+  the bilinear form. This applies to $Z^2g$. In the expansion of
+  $Y^2g-Z^2g$ each term with $j=1,2$ spatial derivatives carries
+  $s^j$. At $v=0$ the estimate of Lemma~\ref{sing:crude}, together
+  with the bounded derivatives of the datum there, leaves
+  $O(s^j+s\Lambda^2)$ uniformly in $x$. The joint limit follows.
+
+  For the numerical version, apply the order-two distance bound
+  directly to $Z_1^2(g-P)$ at zero and use $P(0,0)\leq1$.
+  The explicit derivative is
+  \[
+     -B'(1)=\frac{2+3/(4(e+1)L(1))}{L(1)^{3/4}} .
+  \]
+  Since $e\geq2$ and $1\leq L(1)\leq2$, this lies in $[1,9/4]$.
+  The error bound now gives both endpoints for $c_\eps$.
+\end{proof}
+
+\begin{proposition}[Time derivative at the origin]
+  \label{sing:time}
+  \lean{Landau.Singularity.diffuse_center, Landau.Singularity.time_derivative_center,
+    Landau.Singularity.reaction_negligible, Landau.Singularity.time_law,
+    Landau.Singularity.time_blowup}
+  \leanok
+  \uses{sing:trace,sing:curv}
+  For the physical solution $f(t,x,v)=\eps g(t,x+sv,v)$,
+  \[
+    \frac{\partial_t f(t,0,0)}{(\log M)^{1/4}}
+       \longrightarrow -32\pi c_\eps\eps^2 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:trace,sing:curv}
+  At the origin the transport characteristic is stationary.
+  The map $w\mapsto g(t,sw,w)$ is radial, hence $Y^2g$ there is
+  scalar at every time. Evaluating the equation gives
+  \[
+     \partial_t f(t,0,0)=
+      \eps^2\big((\tr A_s)Y_1^2g+8\pi g^2\big)(t,0,0).
+  \]
+  The reaction term is bounded. The two diffusion factors have the
+  limits in Proposition~\ref{sing:trace} and Lemma~\ref{sing:curv}.
+\end{proof}
+
+\section{Spatial derivatives of the diffusion matrix}
+\label{sing:space-section}
+
+The width $D^{-1}$ belongs to the incoming profile. To isolate the
+effect of diffusion we retain this dependence in the estimates for
+the difference $g-P$. Recall the coefficient scales
+\[
+    H_j^*=D(M)^j L(M)^{-3/4},\qquad
+    H_1^*\leq s^{-1/2},\qquad H_2^*=\frac{1}{s\sqrt{L(M)}} .
+\]
+
+\begin{lemma}[Unscaled coefficients]
+  \label{sing:coef}
+  \lean{Landau.Singularity.potential_le_log, Landau.Singularity.majorise_convolution,
+    Landau.Singularity.entry_convolution, Landau.Singularity.scalar_convolution,
+    Landau.Singularity.coeffRate_controls, Landau.Singularity.convolution_word,
+    Landau.Singularity.unscaled_A}
+  \leanok
+  \uses{sing:crude,sol:localg,diff:kernel,diff:hj}
+  For arbitrary $i\geq0$ the entries of $A_s$ satisfy
+  \[
+    |Z^i A_s|\la\Lambda,\qquad
+    |Z^i\nabla_y A_s|\la s^{-1/2}+\Lambda^3,\qquad
+    |Z^i\nabla_y^2 A_s|\la s^{-1}\Lambda^3 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sing:crude,sol:localg,diff:kernel,diff:hj}
+  For $1\leq j\leq3$, an input of absolute value at most
+  $P(aD^j+b)$ with $a,b\geq0$ has absolutely convergent coefficient
+  entries bounded by $32\pi aH_j^*+Cb\Lambda$. Indeed the entries of
+  $K$ are bounded by $|u|^{-1}$, and the weighted and unweighted
+  Coulomb estimates apply to the two terms separately.
+  The same argument works for the scalar Coulomb potential.
+
+  Differentiating under the integral places the derivatives on $g$
+  at $(y-su,v-u)$. Pure velocity derivatives cost a multiple of $P$.
+  At spatial order $j=1,2$ the bound on the differentiated input is
+  a multiple of $P(D^j+s^{1-j}\Lambda^2)$. Insert the two coefficient
+  scales above to conclude.
+\end{proof}
+
+\begin{lemma}[Improved second spatial derivative]
+  \label{sing:fine}
+  \lean{Landau.Singularity.mixed_rhs, Landau.Singularity.mixed_growth,
+    Landau.Singularity.coeff_growth_product, Landau.Singularity.reaction_growth_product,
+    Landau.Singularity.fine_rhs, Landau.Singularity.early_rates,
+    Landau.Singularity.fine}
+  \leanok
+  \uses{sing:crude,sing:coef,sol:localg}
+  If $sD\leq1$ then
+  \[
+    |Z^i\nabla_y^2\partial_t g|\la
+       \eps P\big(\Lambda D^2+s^{-1}\Lambda^3\big).
+  \]
+  On the whole phase space and for $0\leq t<1$,
+  \[
+    |Z^i\nabla_y^2(g-P)|\la
+       \eps P\big(R^{-1/2}D^2+DL(R)^2+\Lambda^4\big).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sing:crude,sing:coef,sol:localg}
+  In the region $sD\leq1$ one has $\lambda\leq2$, and each $Z^iY^2g$
+  is bounded by a multiple of $P$. With $j=1,2$ spatial derivatives
+  on this factor, expand the two $Y$ directions. A term with $k$
+  additional spatial derivatives carries $s^k$, so
+  $s^kD^{j+k}\leq D^j$ and $s^ks^{1-j-k}=s^{1-j}$.
+  It follows that both $g$ and $Y^2g$ have bounds $P$ times
+  $1$, $D+\Lambda^2$, $D^2+s^{-1}\Lambda^2$ at the respective
+  spatial orders $0,1,2$, up to order-dependent factors.
+
+  Distribute the derivatives by the product rule. The two extreme
+  splits of the spatial derivatives use Lemma~\ref{sing:coef}
+  directly. For the middle split use
+  \[
+    (s^{-1/2}+\Lambda^3)(D+\Lambda^2)
+      \leq12\big(\Lambda D^2+s^{-1}\Lambda^3\big).
+  \]
+  This follows by completing squares and using $\Lambda^2\leq4/s$.
+  The reaction products obey the same bound with $P^2\leq P$.
+
+  Up to time $t_0=1-1/D$, one has $s^{-1}\leq D$ and
+  $\Lambda\leq3L(R)$. Apply Lemma~\ref{sing:crude} there. After $t_0$
+  compare the increments in the first estimate with those of
+  \[
+      D^2(2t+s\log s)+\tfrac14\Lambda^4.
+  \]
+  The derivative of this function is the displayed rate. The first
+  summand increases by at most $D(2+\log D)\leq4DL(R)^2$ on the
+  remaining interval. Adding the early bound proves the assertion.
+\end{proof}
+
+\begin{lemma}[Replacing the differentiated coefficient by its initial profile]
+  \label{sing:error}
+  \lean{Landau.Singularity.Aword, Landau.Singularity.trWord,
+    Landau.Singularity.initial_Aword_le,
+    Landau.Singularity.tendsto_fineSpatialCost_div_D_sq,
+    Landau.Singularity.split_mixed, Landau.Singularity.Aword_error_le,
+    Landau.Singularity.tendsto_Aword_error, Landau.Singularity.tendsto_trWord_error,
+    Landau.Singularity.eventually_Aword_le}
+  \leanok
+  \uses{sing:coef,sing:fine,diff:hj}
+  Uniformly in $(y,v)$, for every fixed $i\geq0$,
+  \[
+    Z^i\nabla_y^2(A_s-A_s^0)=o(H_2^*),\qquad
+    Z^i\nabla_y^2 A_s=O(H_2^*).
+  \]
+  The initial coefficient satisfies $|Z^i\nabla_y^j A_s^0|\la H_j^*$
+  for $j=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sing:coef,sing:fine,diff:hj}
+  The initial profile has derivative bound $CPD^j$ at spatial order
+  $j$, which gives the last assertion. In the estimate of
+  Lemma~\ref{sing:fine}, divide the first two costs by $D^2$. The
+  ratio $R^{-1/2}+L(R)^2/D(R)$ tends to zero. On any bounded velocity
+  ball the costs are bounded, so for each $\delta>0$ the differentiated
+  error is bounded by
+  \[
+    P\big(\delta D^2/(32\pi)+C_\delta\Lambda^4\big).
+  \]
+  The entrywise convolution estimate gives
+  $\delta H_2^*+C'_\delta\Lambda^5$. Since $\Lambda^5/H_2^*\to0$,
+  the normalized difference tends to zero at arbitrary moving
+  phase points. This also gives the asserted bound for $A_s$.
+\end{proof}
+
+\section{Spatial curvature of the incoming coefficient}
+\label{sing:radial-section}
+
+\begin{lemma}[The spatial Laplacian]
+  \label{sing:lap}
+  \lean{Landau.Singularity.RadialData.profile_second,
+    Landau.Singularity.RadialData.laplacian_split,
+    Landau.Singularity.RadialData.abs_remainder_le,
+    Landau.Singularity.initialLaplacian_eq,
+    Landau.Singularity.abs_initialLaplacian_error,
+    Landau.Singularity.angular_reduction, Landau.Singularity.leading_integral,
+    Landau.Singularity.trWord_initial_error}
+  \leanok
+  \uses{sing:coef,sing:error}
+  Put
+  \[
+    \Psi(u)=90(1+u^2)^{-6}-120(1+u^2)^{-7}.
+  \]
+  The full spatial Laplacian of the profile is
+  \[
+    \Delta_y P=B(R)D^2\Psi(D|y|)e^{1-\br y}+E,\qquad |E|\leq25P .
+  \]
+  Consequently, at $(y,v)=(0,0)$ and for every $i$,
+  \begin{align*}
+    \partial_{y_i}^2\tr A_s^0 &= J_2(s)+O(\Lambda),\\
+    J_2(s)&=\frac{8\pi}{3}\int_0^\infty
+       r B(R_r)D(R_r)^2\Psi(srD(R_r))e^{1-R_{sr}}\,\dd r .
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sing:coef,sing:error}
+  Write $P=p(z)$ with $z=|y|^2$ and $v$ fixed. Differentiation along
+  the three coordinate lines gives $\Delta_yP=6p'(z)+4zp''(z)$,
+  including at $y=0$. Set $w=D^2/(1+D^2z)$ and $b=(1+z)^{-1/2}$.
+  Then $p'/p=-5w-b/2$. The rational part of $\Delta_yP/P$ is
+  $-30w+120zw^2$, giving the stated $\Psi$. The remaining expression
+  is
+  \[
+    -3b+20zwb+zb^2+zb^3 .
+  \]
+  The inequalities $b,zw,zb^2\leq1$ bound its absolute value by $25$.
+
+  The function $y\mapsto\tr A_s^0(y,0)$ is radial. Its three diagonal
+  second derivatives agree at zero, so
+  \[
+    3\partial_{y_i}^2\tr A_s^0(0,0)
+      =2\int_{\R^3}|u|^{-1}\Delta_yP(-su,-u)\,\dd u .
+  \]
+  Absolute convergence follows from the order-two estimate on the
+  datum. The potential of $E$ is $O(\Lambda)$, and the angular
+  integral of the leading term contributes $4\pi$.
+\end{proof}
+
+\begin{lemma}[Evaluation of the radial constant]
+  \label{sing:constant}
+  \lean{Landau.Singularity.psy_eq_laplacian, Landau.Singularity.integrable_psy,
+    Landau.Singularity.tail_recurrence, Landau.Singularity.integral_sixth,
+    Landau.Singularity.integral_psy, Landau.Singularity.integral_curvature_limit}
+  \leanok
+  \uses{sing:lap}
+  For $u>0$ one has $\Psi(u)=\phi''(u)+2\phi'(u)/u$. With
+  $k_0=105\pi^2/32$,
+  \[
+    \frac{8\pi}{3}\int_0^\infty h\Psi(h^2)\,\dd h
+      =\frac{4\pi}{3}\int_0^\infty\Psi(u)\,\dd u=-k_0 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sing:lap}
+  Differentiate $\phi$ and substitute $u=h^2$.
+  Let $I_n=\int_0^\infty(1+u^2)^{-n}\,\dd u$ for $n\geq1$.
+  All integrands are bounded by $(1+u^2)^{-1}$. The function
+  $u(1+u^2)^{-n}$ vanishes at zero and tends to zero at infinity,
+  so integration of its derivative yields
+  $2n I_{n+1}=(2n-1)I_n$. Starting at $I_1=\pi/2$ gives
+  $I_6=63\pi/512$ and $I_7=11 I_6/12$. Hence the integral of
+  $\Psi$ equals $90 I_6-120 I_7=-20 I_6$.
+\end{proof}
+
+\begin{lemma}[Limit of the rescaled curvature]
+  \label{sing:radial}
+  \lean{Landau.Singularity.radialCurvature_rescale,
+    Landau.Singularity.curvatureWeight_small,
+    Landau.Singularity.sq_le_curvatureArgument,
+    Landau.Singularity.curvatureDensity_bound,
+    Landau.Singularity.tendsto_curvatureDensity,
+    Landau.Singularity.tendsto_radialCurvature,
+    Landau.Singularity.tendsto_trWord_initial_center}
+  \leanok
+  \uses{sing:lap,sing:constant}
+  As $s\downarrow0$,
+  \[
+    \frac{J_2(s)}{H_2^*}\longrightarrow-k_0,\qquad
+    \frac{\partial_{y_i}^2\tr A_s^0(0,0)}{H_2^*}\longrightarrow-k_0 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sing:lap,sing:constant}
+  Substitute $r=Mh$ and use $sM=1/D(M)$. After division by $H_2^*$,
+  the radial density inside the factor $8\pi/3$ becomes
+  \[
+    h\left(\frac{L(M)}{L(R_{Mh})}\right)^{1/4}
+    \Psi\left(h\frac{D(R_{Mh})}{D(M)}\right)e^{1-R_{h/D(M)}} .
+  \]
+  For each $h>0$ the ratio $R_{Mh}/M$ tends to $h$, the logarithm
+  ratio tends to one, and the density tends to $h\Psi(h^2)$.
+  For $0<h\leq1$, concavity gives $L(R_{Mh})\geq hL(M)$, so the
+  weight preceding $\Psi$ is at most $h^{3/4}\leq1$. For $h\geq1$
+  the weight is at most $h$, and the argument of $\Psi$ is at least
+  $h^2$. The bound $|\Psi(u)|\leq210/(1+u^2)$ gives the common
+  majorant $420/(1+h^2)$. Apply dominated convergence and
+  Lemma~\ref{sing:constant}. The error from Lemma~\ref{sing:lap}
+  vanishes after division by $H_2^*$.
+\end{proof}
+
+\begin{proposition}[Translation to a shrinking spatial region]
+  \label{sing:translated}
+  \lean{Landau.Singularity.spatial_increment_of_coordinate,
+    Landau.Singularity.initial_Aword_translate,
+    Landau.Singularity.initial_trWord_translate,
+    Landau.Singularity.tendsto_trWord_initial, Landau.Singularity.tendsto_trWord}
+  \leanok
+  \uses{sing:error,sing:radial,diff:hj}
+  For each coordinate $i$,
+  \[
+    \frac{\partial_{y_i}^2\tr A_s(x,0)}{H_2^*}\longrightarrow-k_0
+    \quad\text{as }s\downarrow0,\quad |x|D(M)\to0 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:error,sing:radial,diff:hj}
+  The order-three bound for $A_s^0$ in Lemma~\ref{sing:error}
+  controls the increment of the differentiated trace along a segment
+  by $C|x|H_3^*$. Dividing by $H_2^*$ leaves $C|x|D(M)$.
+  The result for the initial profile now follows from
+  Lemma~\ref{sing:radial}. The replacement error is uniform by
+  Lemma~\ref{sing:error}.
+\end{proof}
+
+\section{Integrating the twice-differentiated equation}
+\label{sing:integration-section}
+
+\begin{lemma}[Interpolation on coordinate lines]
+  \label{sing:interpolation}
+  \lean{Landau.Singularity.line_interpolation, Landau.Singularity.extract_spatial,
+    Landau.Singularity.SpatialEstimate.interpolate,
+    Landau.Singularity.spatial_crude, Landau.Singularity.spatial_fine,
+    Landau.Singularity.spatial_four, Landau.Singularity.spatial_three,
+    Landau.Singularity.spatial_scaled, Landau.Singularity.spatial_Y2}
+  \leanok
+  \uses{sing:crude,sing:fine}
+  At $v=0$, for $k=0,1,2$,
+  \[
+     s^k\sup_y |Z^i\nabla_y^{2+k}g(t,y,0)|
+        \la\Lambda^4s^{-k/3}.
+  \]
+  In particular $|Z^i\nabla_y^2Y^2g(t,y,0)|\la\Lambda^4s^{-2/3}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{sing:crude,sing:fine}
+  On any coordinate line let $|u|\leq A$ and $|u''|\leq B$.
+  The mean value theorem applied first to $u$ on $[0,h]$ and then
+  to $u'$ gives
+  \[
+     |u'(0)|\leq 2A/h+Bh\qquad(h>0).
+  \]
+  If neighbouring spatial orders $j-1,j+1$ have bounds
+  $O(\Lambda^4s^{-a})$ and $O(\Lambda^4s^{-b})$, choose
+  $h=s^{(b-a)/2}$. The intermediate exponent is $(a+b)/2$.
+  The mixed derivatives commute, so one can place any spatial
+  direction last and apply this argument to it.
+
+  Lemma~\ref{sing:fine} supplies exponent $0$ at order two.
+  Lemma~\ref{sing:crude} supplies exponents $3,4,5$ at orders
+  four, five and six. Successive averages at orders three, four
+  and five give $3/2,11/4,31/8$. Repeating at orders three and
+  four gives $11/8$ and $21/8\leq8/3$. Interpolating once more
+  between orders two and four gives $4/3$ at order three.
+  This proves the required powers using derivatives only through
+  spatial order six. Expanding the two $Y$ directions gives the
+  last assertion.
+\end{proof}
+
+\begin{proposition}[The surviving term in the equation]
+  \label{sing:mixed}
+  \lean{Landau.Singularity.tendsto_Lambda_pow_mul_rpow_div_Hstar,
+    Landau.Singularity.xx_mul, Landau.Singularity.tendsto_cross_product,
+    Landau.Singularity.tendsto_lower_entry,
+    Landau.Singularity.tendsto_reaction_xx,
+    Landau.Singularity.tendsto_entry_error,
+    Landau.Singularity.tendsto_diffuse_xx, Landau.Singularity.tendsto_mixed_rhs,
+    Landau.Focusing.CurvatureLimit, Landau.Controlled.curvatureLimit}
+  \leanok
+  \uses{sing:coef,sing:curv,sing:error,sing:translated,sing:interpolation,sol:trace}
+  Whenever $t\uparrow1$ and $|x|D(M)\to0$, each coordinate $i$
+  satisfies
+  \[
+    \frac{\partial_t\partial_{y_i}^2g(t,x,0)}{H_2^*}
+       \longrightarrow k_0c_\eps\eps .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:coef,sing:curv,sing:error,sing:translated,sing:interpolation,sol:trace}
+  Let $X=\partial_{y_i}$. After applying $X^2$ to the equation,
+  the diffusion product becomes
+  \[
+     (X^2A_s):Y^2g+2(XA_s):XY^2g+A_s:X^2Y^2g .
+  \]
+  At $v=0$ one eventually has $sD(1)\leq1$. The last two terms
+  have respective bounds
+  \[
+     C(s^{-1/2}+\Lambda^3)(1+\Lambda^2),\qquad
+     C\Lambda^5s^{-2/3}.
+  \]
+  The differentiated reaction is $O(\Lambda^4)$ from the first
+  and second derivative bounds. Each error is $o(H_2^*)$ because
+  $s^{-a}\Lambda^m/H_2^*\to0$ for fixed $m\geq0$ and $a<1$.
+
+  The shrinking-region hypothesis implies $x\to0$. The normalized
+  entries $X^2A_s/H_2^*$ are bounded, so Lemma~\ref{sing:curv}
+  allows replacement of $Y^2g$ by $-c_\eps\Id$ in the first product,
+  with vanishing normalized error. Only the trace is needed now.
+  Proposition~\ref{sing:translated} supplies $-k_0$. Multiplying the
+  two signs and the factor $\eps$ in the moving equation yields
+  the claimed limit.
+\end{proof}
+
+\begin{lemma}[Logarithmic derivatives of the scales]
+  \label{sing:slope}
+  \lean{Landau.Focusing.scaleSlope, Landau.Focusing.scaleSlope_pos,
+    Landau.Focusing.tendsto_scaleSlope, Landau.Focusing.scaleTime_deriv,
+    Landau.Focusing.tendsto_logSlope_scaleTime, Landau.Focusing.M_deriv,
+    Landau.Focusing.tendsto_logSlope_M, Landau.Focusing.scaleClock,
+    Landau.Focusing.tendsto_scaleClock, Landau.Focusing.scaleClock_deriv,
+    Landau.Focusing.scaleClock_regular, Landau.tendsto_L_div_log,
+    Landau.Focusing.tendsto_Hstar_div_scaleClock}
+  \leanok
+  \uses{intro:scale,diff:hj}
+  Write $s(m)=1/(mD(m))$ and $Q_*(t)=\sqrt{\log M(1-t)}$. Then
+  \[
+    \frac{m s'(m)}{s(m)}\longrightarrow-2\quad(m\to\infty),
+    \qquad \frac{s M'(s)}{M(s)}\longrightarrow-\tfrac12\quad(s\downarrow0).
+  \]
+  As $t\uparrow1$, $Q_*(t)\to\infty$ and $H_2^*/Q_*'(t)\to4$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{intro:scale,diff:hj}
+  Differentiating $s(m)=m^{-2}L(m)^{-1/4}$ gives
+  \[
+    -\frac{m s'(m)}{s(m)}
+      =\alpha(m):=2+\frac{m}{4(e+m)L(m)}\longrightarrow2 .
+  \]
+  Since $s'(m)<0$ for $m>0$, the inverse function rule gives
+  $M'(s)=-M/(s\alpha(M))$. For $s=1-t$ and $M>1$ this gives
+  $Q_*'(t)=1/(2s\alpha(M)Q_*(t))>0$. Thus the factor in
+  the time integration of Section 4.5 is
+  \[
+    \frac{H_2^*}{Q_*'(t)}=2\alpha(M)\sqrt{\frac{\log M}{L(M)}}
+      \longrightarrow4 .
+  \]
+\end{proof}
+
+\begin{lemma}[Uniform time integration]
+  \label{sing:clock}
+  \lean{Landau.Singularity.log_scale_eq, Landau.Singularity.tendsto_log_inv_div_log_M,
+    Landau.Singularity.hessianClock, Landau.Singularity.hessianClock_deriv,
+    Landau.Singularity.tendsto_hessianClock_div_sqrt_log_M,
+    Landau.Singularity.tendsto_Hstar_mul_clock,
+    Landau.Focusing.NearFocus, Landau.Focusing.regionSize_mono,
+    Landau.Focusing.NearFocus.uniform, Landau.Focusing.clock_error,
+    Landau.Focusing.NearFocus.integrate}
+  \leanok
+  \uses{diff:hj}
+  Suppose $F(t,x)$ is differentiable in $t$ for $0<t<1$ and
+  continuous at $x=0$ for each such $t$. If
+  $\partial_t F(t,x)/H_2^*\to a$ as $t\uparrow1$ and
+  $|x|D(M)\to0$, then in the same limit
+  \[
+       F(t,x)/\sqrt{\log M}\longrightarrow4a .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:hj}
+  The defining equation for $M$ gives
+  $\log(1/s)=2\log M+\tfrac14\log L(M)$. Thus the explicit
+  comparison function
+  \[
+      Q(t)=\sqrt{\tfrac12\log(1/s)}
+  \]
+  satisfies $Q(t)\sim\sqrt{\log M}$,
+  $Q'(t)=1/(4sQ(t))$ and $H_2^*/Q'(t)\to4$.
+  This comparison avoids differentiating the implicitly defined $M$.
+
+  The formal hypothesis quantifies over all filters of pairs
+  $(t,x)$ approaching the indicated region. For a fixed $x$,
+  $|x|D(M(1-u))$ is increasing in $u$. Hence for every $\delta>0$
+  one can fix $0<T<1$ so that along the given approach one eventually
+  has
+  \[
+     |\partial_t F(u,x)-4aQ'(u)|\leq\delta Q'(u)
+       \quad(T\leq u\leq t).
+  \]
+  Indeed intermediate times tending to one satisfy the same region
+  condition. In Lean this is applied on a product filter with the
+  intermediate time replaced by its minimum with $t$.
+  Comparing increments gives
+  \[
+    |F(t,x)-4aQ(t)|
+        \leq\delta Q(t)+|F(T,x)-4aQ(T)|.
+  \]
+  The last absolute value stays bounded by continuity at $x=0$.
+  Divide by $Q(t)\to\infty$ and then let $\delta$ tend to zero.
+\end{proof}
+
+\begin{proposition}[Spatial Hessian at the focus]
+  \label{sing:space}
+  \lean{Landau.Focusing.diagonal_deriv, Landau.Focusing.diagonal_limit,
+    Landau.Focusing.hessian_eq, Landau.Focusing.space_law}
+  \leanok
+  \uses{sing:mixed,sing:clock,sol:unique}
+  For $t\uparrow1$ and $|x|D(M)\to0$,
+  \[
+     \frac{\partial_{y_1}^2g(t,x,0)}{\sqrt{\log M}}
+          \longrightarrow4k_0c_\eps\eps .
+  \]
+  At the origin, for every $e,d\in\R^3$,
+  \[
+     \frac{\nabla_x^2 f(t,0,0)[e,d]}{\sqrt{\log M}}
+          \longrightarrow4k_0c_\eps\eps^2(e\cdot d).
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:mixed,sing:clock,sol:unique}
+  Apply Lemma~\ref{sing:clock} to $F=\partial_{y_1}^2g(t,x,0)$,
+  using Proposition~\ref{sing:mixed} and smoothness of each spatial
+  slice. At $x=0$ the spatial Hessian is scalar by radial symmetry.
+  Since $f(t,x,0)=\eps g(t,x,0)$, the physical Hessian acquires
+  one more factor of $\eps$.
+\end{proof}
+
+\begin{proposition}[The cusp in the terminal trace]
+  \label{sing:cusp}
+  \lean{Landau.Focusing.cuspTime, Landau.Focusing.tendsto_log_M_cuspTime,
+    Landau.Focusing.scaled_width_fourth, Landau.Focusing.tendsto_scaled_width,
+    Landau.Focusing.segment, Landau.Focusing.segment_limit,
+    Landau.Focusing.gradient_limit, Landau.Focusing.gradient_tail,
+    Landau.Focusing.tail_negligible, Landau.Focusing.trace_deriv_eq,
+    Landau.Focusing.cusp_law}
+  \leanok
+  \uses{sing:space,sol:trace,sol:unique}
+  For the time-one trace $f_*$ and every unit $e$,
+  \[
+     \frac{e\cdot\nabla_x f_*(he,0)}{h\sqrt{\log(1/h)}}
+         \longrightarrow4k_0c_\eps\eps^2
+         \qquad(h\downarrow0).
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:space,sol:trace,sol:unique}
+  Write $b=\log(1/h)$, $s_h=h^2\sqrt b$ and $M_h=M(s_h)$.
+  From $\log(1/s_h)=2b-\tfrac12\log b$ we get
+  $\log M_h\sim b$. The scale equation gives
+  \[
+      (hD(M_h))^4=\frac{\sqrt{L(M_h)}}{b}\longrightarrow0 .
+  \]
+  Thus every point of $[0,he_1]$ is in the region of
+  Proposition~\ref{sing:space} at time $1-s_h$.
+  The first derivative vanishes at zero. By the mean value theorem
+  there is $r_h\in(0,h)$ such that
+  \[
+    \frac{\partial_{y_1}g(1-s_h,he_1,0)}{h}
+       =\partial_{y_1}^2 g(1-s_h,r_he_1,0).
+  \]
+  The limit holds for every such choice of $r_h$. Over the remaining
+  time interval the first derivative estimate for the moving equation
+  bounds the gradient change by $C\eps\sqrt{s_h}$.
+  Division by $h\sqrt b$ leaves $O(\eps b^{-1/4})$.
+  The trace identification supplies the physical factor $\eps$.
+  Its radial symmetry at $v=0$ transfers this limit from $e_1$ to
+  each unit direction.
+\end{proof}
+
+\begin{theorem}[The three singular laws]
+  \label{sing:laws}
+  \lean{Landau.FocusingLaws, Landau.Controlled.focusingLaws}
+  \leanok
+  \uses{sing:time,sing:space,sing:cusp}
+  The physical solution and the time-one trace satisfy (1.5) and
+  (1.6) with the same coefficient $c_\eps$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{sing:time,sing:space,sing:cusp}
+  Combine Propositions~\ref{sing:time}, \ref{sing:space} and
+  \ref{sing:cusp}. All three limits use the negative of the same
+  terminal velocity derivative of the moving solution.
+\end{proof}
+
+\begin{proposition}[Sharp growth in the supremum norm]
+  \label{sing:sharp}
+  \lean{Landau.phaseSup,
+    Landau.PhaseBounded,
+    Landau.partialTime,
+    Landau.SharpDerivativeBounds,
+    Landau.Controlled.streaming_sup, Landau.Controlled.material_le,
+    Landau.Controlled.partialTime_le, Landau.FocusingLaws.origin_lower,
+    Landau.Controlled.sharp, Landau.SharpDerivativeBounds.compare,
+    Landau.SharpDerivativeBounds.difference, Landau.SharpDerivativeBounds.ratio}
+  \leanok
+  \uses{sing:laws,sing:curv,sol:trace,con:solution}
+  Fix $\eps>0$ small enough that $c_\eps>0$. With
+  $\mathcal T=\partial_t+v\cdot\nabla_x$, one has
+  $\|v\cdot\nabla_x f(t)\|_\infty\la\eps$ on $[0,1)$, and
+  \[
+     \|\partial_t f(t)\|_\infty\asymp
+     \|\mathcal T f(t)\|_\infty\asymp
+       \eps^2(\log M)^{1/4}\qquad(t\uparrow1).
+  \]
+  The quotient of the first two norms tends to one.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:laws,sing:curv,sol:trace,con:solution}
+  The gradient estimate gives $|\nabla_y g|\la PD$. Multiply by
+  $\eps|v|$ and use $R B(R)D(R)=L(R)^{-1/2}\leq1$.
+  The moving equation at order zero gives the bound
+  $C_0\eps^2\Lambda^{1/4}$ for the material derivative.
+  Since $\Lambda\sim 2\log M$, both time derivatives have the
+  required upper bound eventually. At the origin the streaming
+  term vanishes and the first singular law gives the common lower
+  bound $16\pi c_\eps\eps^2(\log M)^{1/4}$ eventually.
+  The absolute difference of the two norms is bounded by the
+  streaming norm, while their common lower bound tends to infinity.
+\end{proof}
+
+\begin{proposition}[Obstructions to differentiability]
+  \label{sing:obstruction}
+  \lean{Landau.Singularity.not_differentiable_of_deriv_atBot,
+    Landau.Singularity.not_differentiable_of_cusp,
+    Landau.FocusingLaws.no_time_extension, Landau.FocusingLaws.no_extension,
+    Landau.FocusingLaws.trace_not_twice_differentiable}
+  \leanok
+  \uses{sing:laws,sing:curv}
+  If $\eps,c_\eps>0$, no function agreeing with $f(t,0,0)$ for
+  $t<1$ sufficiently close to one has a finite derivative at one.
+  In particular $f$ has no differentiable extension at $(1,0,0)$.
+  The map $x\mapsto\nabla_x f_*(x,0)$ fails to be differentiable
+  at zero.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:laws,sing:curv}
+  The first law forces the time derivative to tend to $-\infty$.
+  If an extension were differentiable, the slopes from points to the
+  left to the endpoint would converge to a finite limit. The mean
+  value theorem expresses each slope as an interior derivative,
+  giving a contradiction. Restricting a differentiable spacetime
+  extension to the stationary line would give just such an extension.
+
+  For a unit vector $e$, the function
+  $h\mapsto e\cdot\nabla_x f_*(he,0)$ tends to zero as $h\downarrow0$.
+  Its value at zero is therefore zero by continuity. Dividing by $h$
+  gives a quantity growing like $4k_0 c_\eps\eps^2\sqrt{\log(1/h)}$.
+  A differentiable spatial gradient would have a finite directional
+  derivative on this line.
+\end{proof}
+
+\subsection{Velocity regularity and the shape of the trace}
+
+\begin{proposition}[Smooth velocity slices at time one]
+  \label{sing:velocity}
+  \lean{Landau.Singularity.trace_c1_of_increment,
+    Landau.Controlled.mixedTrace_differential, Landau.Controlled.fderiv_mixedTrace_dir,
+    Landau.Controlled.mixedTrace_velocity_differential,
+    Landau.Controlled.mixedTrace_velocity_smooth,
+    Landau.Controlled.focusTrace_velocity_smooth,
+    Landau.Controlled.focusTrace_spatial_velocity_smooth,
+    Landau.Controlled.focusTrace_velocity_iterated,
+    Landau.Controlled.focusTrace_velocity_coordinate_deriv,
+    Landau.Controlled.focusTrace_velocity_c1,
+    Landau.Controlled.velocity_derivative_error,
+    Landau.Controlled.movingTrace_velocity_tendsto,
+    Landau.Controlled.movingTrace_velocity_relative,
+    Landau.Controlled.focusTrace_velocity_radial,
+    Landau.Controlled.focusTrace_velocity_gradient,
+    Landau.Controlled.focusTrace_velocity_hessian}
+  \leanok
+  \uses{sol:trace,sol:unique,sing:curv}
+  Write $g_*=f_*/\eps$. Both $f_*(x,\cdot)$ and
+  $\nabla_x f_*(x,\cdot)$ are smooth for each $x$.
+  Every $D_v^n f_*$ is jointly $C^1$ in $(x,v)$, with values in
+  the normed space of $n$-linear forms. In moving coordinates,
+  \[
+     \|D_v^n g_*(y,v)-D_v^n g(t,y,v)\|
+       \le 3^n C_n\eps P(y,v)R^{-1/2}(s+2\sqrt s).
+  \]
+  In particular the convergence is uniform even after division by $P$.
+  The coefficient in the singular laws satisfies
+  \[
+      D_v f_*(0,0)=0,\qquad
+      D_v^2 f_*(0,0)[e,d]=-\eps c_\eps\, e\cdot d .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sol:trace,sol:unique,sing:curv}
+  For a word $I$ with at most one spatial letter, write $T_I$ for the
+  limit of the corresponding unscaled derivative of $g$.
+  If $I$ contains only velocity letters,
+  all six coordinate derivatives converge uniformly to the limits
+  indexed by the words obtained by prepending one letter.
+  The coordinate estimates imply convergence in operator norm.
+  The theorem on differentiation of uniform limits now identifies
+  the derivative of $T_I$ and gives its continuity.
+
+  If $I$ already contains a spatial letter, hold position fixed
+  and apply the same argument in the three velocity directions.
+  This step can be iterated arbitrarily often. Testing on the
+  coordinate vectors gives
+  $D_v^n f_*[e_{i_1},\ldots,e_{i_n}]=\eps T_{Z_{i_1}\cdots Z_{i_n}}$.
+  Expansion in the velocity basis recovers the full multilinear
+  form, with at most $3^n$ terms. Applying the estimate for the
+  remaining time integral to each term gives the displayed bound.
+  Finally rotation invariance makes the slice $f_*(0,\cdot)$ radial.
+  Its gradient vanishes at zero and its Hessian is determined by
+  the component on $(e_1,e_1)$, which equals $-\eps c_\eps$.
+\end{proof}
+
+\begin{proposition}[Increments on the two coordinate slices]
+  \label{sing:expansions}
+  \lean{Landau.Singularity.quadratic_limit,
+    Landau.Singularity.cuspTime_deriv, Landau.Singularity.tendsto_cuspFactor,
+    Landau.Singularity.cusp_primitive_limit, Landau.Singularity.radial_limit,
+    Landau.Controlled.focusTrace_velocity_expansion,
+    Landau.Controlled.focusTrace_spatial_expansion,
+    Landau.Controlled.focusTrace_slice_extrema}
+  \leanok
+  \uses{sing:velocity,sing:laws,sing:curv}
+  The preceding estimates imply the two unrestricted limits
+  \[
+    \lim_{v\to0}\frac{f_*(0,v)-f_*(0,0)}{|v|^2}
+       =-\frac{\eps c_\eps}{2},\qquad
+    \lim_{x\to0}\frac{f_*(x,0)-f_*(0,0)}
+      {|x|^2\sqrt{\log(1/|x|)}}=2k_0 c_\eps\eps^2 .
+  \]
+  For $c_\eps>0$ the origin is a strict local maximum on the
+  velocity slice and a strict local minimum on the spatial slice.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{sing:velocity,sing:laws,sing:curv}
+  By radial symmetry it suffices to approach zero on one unit
+  ray on each slice. The first limit follows from the stationary
+  value of the velocity derivative and its derivative at zero.
+  For the second limit, differentiate the denominator on $0<r<1$,
+  obtaining
+  \[
+     r\sqrt{\log(1/r)}
+       \left(2-\frac{1}{2\log(1/r)}\right).
+  \]
+  The cusp law gives the derivative of the numerator to leading
+  order. The quotient of the derivatives has the asserted limit,
+  so the one-sided rule of l'H\^opital applies. Both denominators
+  are positive for sufficiently small positive radii, giving the
+  two strict inequalities.
+\end{proof}
+
+\begin{corollary}[A numerical bound for the streaming term]
+  \label{sol:streaming}
+  \lean{Landau.Numeric.root_potential, Landau.Numeric.Streaming.first_rhs,
+    Landau.Numeric.Streaming.root_diffuse, Landau.Numeric.Streaming.diffuse_contact,
+    Landau.Numeric.Streaming.far_le, Landau.Numeric.Streaming.peak,
+    Landau.Numeric.Streaming.halve, Landau.Numeric.first_le_root,
+    Landau.Numeric.streaming_le, Landau.Numeric.streaming_sup,
+    Landau.Numeric.further}
+  \leanok
+  \uses{sol:estimates}
+  For the family constructed with $0<\eps\le 10^{-301}$,
+  $\|v\cdot\nabla_x f(t)\|_\infty\le 10^{17}\eps$ for all $0\le t<1$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{sol:estimates,sol:mixedtrace,diff:radial,con:barrier}
+  Let $F$ be any ordinary first coordinate derivative of $g$.
+  The bound $|F|\le r\sqrt P$ holds for some finite $r$ since
+  $PD^2\le1$. We halve any such $r\ge10^{16}$. First,
+  $\int |u|^{-1}\sqrt{P_w}\dd u\le 100/\sqrt s$.
+  Indeed take $m=s^{-1/2}$ and $d=\min(|u|,|v-u|,|y/s-u|)$.
+  Then $d\sqrt{P_w}\le1$ and $sd^3\sqrt{P_w}\le1$ by spatial decay.
+  Thus $m^2/(d^2\max(d,m)^2)$ dominates the integrand. Summing
+  the three translated radial bounds costs $24\pi m$.
+
+  Compare $F^2$ with $bP$, where
+  $b=r^2(1+t+2(1-\sqrt s))/16\le r^2/4$.
+  For $sD\ge1$ the scaled bound gives $|F|\le2\cdot10^{13}\sqrt P$,
+  covering the initial time. At a spatial maximum of $F^2-bP$
+  in $sD\le1$, positivity gives
+  $2F A_s:Y^2F\le b A_s:Y^2P$.
+  The remaining terms in $\partial_t F$ are
+  $\eps(\mathcal A_s[F]:Y^2g+16\pi gF)$.
+  Using $\lambda\le2$, the square-root potential and the numerical
+  order-two bounds gives
+  $\partial_t(F^2)\le10^{20}\eps r^2P(1+s^{-1/2})<b'P$.
+  The comparison applies on the whole space since $F^2\le r^2P$.
+  Iteration gives $|F|\le10^{16}\sqrt P$. Finally
+  $|v|\sqrt P\le1$ and passing to the operator norm costs at most six.
+\end{proof}
+
+\section{Assembly of the theorem}
+
+\begin{theorem}[Existence and all conclusions for one solution]
+  \label{sol:main}
+  \lean{Landau.Controlled.focusingSolution, Landau.kinetic_focusing,
+    Landau.FurtherConclusions, Landau.Controlled.further,
+    Landau.kinetic_focusing_full, Landau.arbitrarily_small,
+    Landau.FocusingSolution.mono, Landau.rational_parameters}
+  \leanok
+  \uses{def:datum,def:equation,def:fields}
+  There are uniform constants $\eps_0,C>0$ and a sequence of
+  derivative bounds such that each $0<\eps\le\eps_0$ gives a
+  controlled moving solution. With
+  \[
+      f(t,x,v)=\eps g(t,x+(1-t)v,v),\qquad
+      f_*(x,v)=\eps g_*(x,v),\qquad c_\eps=-Z_1^2g_*(0,0),
+  \]
+  the conclusion of Theorem 1 holds, including the three singular
+  laws with this same coefficient. One can prescribe an arbitrarily
+  small upper bound on the initial norms.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{con:solution,con:joint,sol:data,sol:profile,sol:regularity,sol:unique,
+    sol:trace,sol:conservation,sol:entropy,sol:hydro,hydro:exterior,
+    sing:curv,sing:laws,sing:sharp,sing:obstruction,sing:velocity}
+  First take the common threshold from the construction. Reduce
+  it to at most $-B'(1)/(6 C_2)$ using $B'(1)<0$. This ensures
+  $c_\eps>0$. Use the largest of the initial, relative error and
+  curvature constants. All the estimates have been established
+  for the same controlled solution, so the simultaneous assertion
+  follows. For a prescribed tolerance choose an amplitude smaller
+  than the threshold and the tolerance divided by the norm constant.
+  The estimates on the derivative and on the trace rule out the
+  advertised extensions.
+\end{proof}
+
+\begin{theorem}[Numerical witnesses and normed trajectories]
+  \label{sol:numbers}
+  \lean{Landau.Numeric.solution, Landau.kinetic_focusing_explicit,
+    Landau.NormedCurves, Landau.closedSlice, Landau.QuantitativeFocusing,
+    Landau.Controlled.normedCurves, Landau.Controlled.numeric_integrals,
+    Landau.FocusingSolution.unique_interior,
+    Landau.kinetic_focusing_quantitative, Landau.kinetic_focusing_with_bounds}
+  \leanok
+  \uses{sol:main,sol:estimates,sol:sobolev,sol:bounded}
+  Take $\eps_0=10^{-301}$, $C=10^{300}$.
+  In addition to Theorem 1 the same family has
+  \begin{align*}
+    \|f(0)\|_{H^2}+\|f(0)\|_{C_b^2}&\le 3\cdot10^{10}\eps,\\
+    \sup_{0\le t<1}\|v\cdot\nabla_x f(t)\|_\infty&\le10^{17}\eps,\\
+    \int_0^1\mathcal D(f(t))\dd t&\le4\cdot10^{43}\eps^2 .
+  \end{align*}
+  Here $\mathcal D$ is the nonnegative entropy production of
+  Theorem~\ref{sol:entropy}. The solution is continuous into $H^2$
+  and $C_b^2$ on $[0,1)$ and into $C_b^1$ through $t=1$.
+  Moreover $3/4\le c_\eps\le5/2$. On the velocity slice through
+  the focus the trace has Hessian $-\eps c_\eps\Id$ and a strict
+  local maximum. On the spatial slice it has a strict local minimum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{con:tail,sol:profile,sol:estimates,sol:unique,sol:bounded,sol:sobolev,
+    hydro:numdatum,hydro:numenergy,hydro:numentropy,hydro:numdissipation,
+    hydro:local-laws,sol:streaming,sing:expansions}
+  With $N=10^{13}$ the coefficient of the relative error is at
+  most $3\cdot10^{38}$. The bound $10^{300}$ also covers the
+  curvature error and the sum of the initial norms. Uniqueness of
+  the Sobolev representative and of the bounded derivative jet
+  identifies the initial values of the norm-continuous curves
+  with the given datum. Apply the numerical entropy and transport
+  estimates. The local laws hold with absolute convergence for
+  each of the five collision invariants. Finally the signs in the
+  two trace expansions are strict because $c_\eps>0$.
+\end{proof}
+
+\begin{theorem}[The standalone physical statement]
+  \label{sol:challenge}
+  \lean{LandauChallenge.Equation, LandauChallenge.Unique, LandauChallenge.H2,
+    LandauChallenge.Represents, LandauChallenge.InitialBounds,
+    LandauChallenge.Conservation, LandauChallenge.Moments,
+    LandauChallenge.Trace, LandauChallenge.Fields, LandauChallenge.Hydrodynamics,
+    LandauChallenge.Singularities, LandauChallenge.Breakdown,
+    LandauChallenge.Solution, LandauChallenge.KineticFocusing,
+    LandauChallenge.initialBounds, LandauChallenge.unique, LandauChallenge.fields,
+    LandauChallenge.solution, LandauChallenge.Solution.unique_interior,
+    LandauChallenge.kinetic_focusing_with_bounds, LandauChallenge.kinetic_focusing_explicit,
+    LandauChallenge.arbitrarily_small, LandauChallenge.kinetic_focusing}
+  \leanok
+  \uses{def:equation,def:datum,def:fields}
+  With the Coulomb convolution, pointwise equation, initial data,
+  norms, fields and limits defined directly in physical variables,
+  the entire assertion and the derivative conclusions hold without
+  any additional hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{sol:numbers,intro:scale,sol:unique,diff:transport,sol:hydro,
+    sol:conservation,sol:trace,sing:laws,sing:sharp,sing:obstruction}
+  Test the Fourier representative against each Schwartz function.
+  The initial Sobolev norm is bounded by twice the component bound
+  and the supremum of the first three derivative norms by once
+  that bound. The chain rule on free lines embeds the classical
+  comparison class in the class used for uniqueness. A competitor
+  merely continuous at time zero is also covered by comparison
+  with the controlled solution. The velocity integrals converge
+  absolutely. Substituting the unique positive scale and the fixed
+  numerical constants into the three limits gives the stated
+  conclusion.
+\end{proof}
+
+The file \texttt{Challenge.lean} defines the problem, imports only
+Mathlib and leaves the combined theorem as its single open exercise.
+The library repeats these definitions character for character. The
+proof of Theorem 1 in \texttt{Landau/ChallengeStatement/Main.lean} has type
+\texttt{LandauChallenge.KineticFocusing}. No assumptions about the
+existence of solutions, the differentiability of the convolution,
+or the outcome of a limiting argument appear as inputs to this proof.
+
+\begin{corollary}[Theorem 1 and Remark 2 in one statement]
+  \label{sol:manuscript}
+  \lean{LandauChallenge.Mixed, LandauChallenge.tail,
+    LandauChallenge.ExponentTwo, LandauChallenge.Sharpness,
+    LandauChallenge.exponent_two, LandauChallenge.exponent_two_holder,
+    LandauChallenge.sharpness, LandauChallenge.manuscript}
+  \leanok
+  \uses{sol:challenge,thr:tail}
+  The kinetic focusing theorem holds. For arbitrary nonnegative
+  finite-energy data in $L^2_v\dot H^\sigma_x$ with $\sigma>2$,
+  the free Coulomb tail is finite. For every positive amplitude
+  in (1.2) this tail is infinite, and both the mixed and isotropic
+  Sobolev conditions hold exactly through order two among
+  nonnegative orders.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{sol:challenge,thr:estimate,thr:holder,thr:sharp,sol:sharp-sobolev}
+  The definitions of the mixed Fourier integral and the extended
+  velocity integral agree directly with those used in Chapter~1.
+  Either Theorem~\ref{thr:estimate} or the three-factor estimate
+  in Lemma~\ref{thr:holder} proves the remark. Combine this with
+  the physical statement and the two sharpness results.
+\end{proof}

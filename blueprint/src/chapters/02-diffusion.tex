@@ -1,0 +1,770 @@
+\chapter{Coulomb diffusion in a moving frame}
+\label{diff:chapter}
+
+Two costs appear in the differentiated equation. A velocity derivative
+at fixed physical position can differentiate the spatial profile.
+A derivative of a coefficient can also fall on a partner particle with
+much higher velocity. We control the first cost by localisation in
+the collision integral. For the second we transfer derivatives to a
+smooth part of the kernel.
+
+\section{Moving coordinates and directional weights}
+
+\begin{definition}[The moving operator]
+  \label{diff:moving}
+  \lean{Landau.physical, Landau.shift, Landau.diffusion, Landau.yDir,
+    Landau.diffuse, Landau.movingRhs}
+  \leanok
+  \uses{def:datum,def:equation}
+  Write $s=1-t$, $y=x+sv$, $q=(y,v)$ and
+  $f(t,x,v)=\eps g(t,y,v)$. Define
+  \[
+    T_u q=(y-su,v-u),\qquad
+    \mathcal A_s[h](q)=\int_{\R^3}K(u)h(T_u q)\dd u .
+  \]
+  The constant directions at this time are
+  $Z_i=(0,e_i)$, $W_i=(se_i,0)$ and $Y_i=Z_i+W_i$.
+  For a fixed matrix $A$, write
+  $A:Y^2h=\sum_{i,j} A_{ij}D^2h[Y_i,Y_j]$.
+  The moving equation with unit-amplitude datum is
+  \[
+    \partial_t g=\eps\bigl(\mathcal A_s[g]:Y^2g+8\pi g^2\bigr),
+    \qquad g(0,y,v)=P(y,v).
+  \]
+\end{definition}
+
+\begin{lemma}[Returning to physical variables]
+  \label{diff:transport}
+  \lean{Landau.physical_along, Landau.physical_hessian,
+    Landau.physical_collisionMatrix, Landau.collision_physical,
+    Landau.physical_finiteCollision, Landau.LandauEquation.pointwise}
+  \leanok
+  \uses{diff:moving}
+  On a smooth phase slice with absolutely convergent coefficients,
+  the physical collision term at $(x,v)$ equals $\eps$ times the
+  moving right-hand side at $q$. Along a free line the derivative
+  on the left side transforms by the same factor.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:moving,def:equation}
+  At fixed $x$ the velocity map $w\mapsto(x+sw,w)$ is affine
+  with derivative $a\mapsto(sa,a)$. Its second derivative vanishes,
+  so the velocity Hessian pulls back to $Y^2$.
+  Reflection and translation preserve volume, and $u=v-w$ sends
+  $x+sw$ to $y-su$. The collision matrix acquires one factor of
+  $\eps$ and the Hessian another. Finally $x_0+tv+sv=x_0+v$ is
+  constant along the line starting at $x_0$. The chain rule for
+  the transport derivative of a jointly smooth solution also holds
+  from the right at $t=0$.
+\end{proof}
+
+\begin{definition}[Words and their costs]
+  \label{diff:words}
+  \lean{Landau.Word, Landau.dir, Landau.wCount, Landau.mixed,
+    Landau.zeta, Landau.lam, Landau.weight, Landau.NormBound}
+  \leanok
+  \uses{diff:moving,def:datum}
+  In a word $I$ of components of $Z$ and $W$, let $j(I)$ count
+  the letters of type $W$. Denote its iterated derivative by
+  $\mathcal D^I$. For $R=\br{v}$ use
+  \[
+    \zeta=\frac{D(R)}{\br{D(R)y}},\quad
+    \lambda=1+s\zeta,\quad p_j=P\lambda^j,\quad
+    \Lambda=\log(e/s).
+  \]
+  We express $N_k(h)\leq N$ by the pointwise family
+  $|\mathcal D^I h(q)|\leq Np_{j(I)}(q)$ for all $q$ and $|I|\leq k$.
+  All denominators in the normalised derivatives are positive.
+\end{definition}
+
+\begin{lemma}[The physical vector fields]
+  \label{diff:commuting}
+  \lean{Landau.Bernstein.physicalDirection,
+    Landau.Bernstein.shear_physicalDirection, Landau.Bernstein.physical_word,
+    Landau.Bernstein.kineticZ, Landau.Bernstein.kineticZ_eq,
+    Landau.Bernstein.bracket_transport_zField, Landau.Bernstein.transport_kineticZ}
+  \leanok
+  \uses{diff:moving,diff:words,def:equation}
+  In physical variables each $Z_i$ becomes
+  $\partial_{v_i}+(t-1)\partial_{x_i}$, and $W_i$ becomes
+  $(1-t)\partial_{x_i}$. A word of length $n$ applied to
+  $f(t,x,v)=\eps g(t,x+(1-t)v,v)$ therefore gives $\eps$ times
+  the moving word applied to $g$ whenever the phase slice is $C^n$.
+  For every jointly $C^2$ function $f$ on the slab one has
+  \[
+    (\partial_t+v\cdot\nabla_x) Z_i f
+      = Z_i (\partial_t+v\cdot\nabla_x) f .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{diff:moving,diff:words,diff:transport}
+  The shear sends $((t-1)e_i,e_i)$ to $(0,e_i)$ and fixes
+  $((1-t)e_i,0)$. Apply this linear map in every derivative
+  position. To check commutation, differentiate the space-time
+  fields $(1,v,0)$ and $(0,(t-1)e_i,e_i)$ along each other.
+  Both derivatives equal $(0,e_i,0)$, so their Lie bracket
+  vanishes. The commutator identity for the relative derivative
+  on the slab includes the initial face because it lies in the
+  closure of the interior.
+\end{proof}
+
+\begin{lemma}[Euler derivatives of the logarithm]
+  \label{diff:euler}
+  \lean{Landau.LogBracket.euler, Landau.LogBracket.euler_log_bound,
+    Landau.LogBracket.uniform_euler_log_bound}
+  \leanok
+  \uses{diff:words}
+  For a coordinate word $I$ of length $l$ and $i+l>0$,
+  \[
+    |(z\cdot\nabla_z)^i\partial_z^I\log\br{z}|
+       \le C_{i,l}\br{z}^{-l}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:datum}
+  Set $r=\br{z}^{-1}$ and $p=rz$. The first derivative in direction
+  $v$ is $r(p\cdot v)$. For any smooth scalar function $F$,
+  \[
+    \partial_v\big(r^l F(p)\big)
+      =r^{l+1}\big(DF(p)[v-(p\cdot v)p]-l(p\cdot v)F(p)\big).
+  \]
+  For $v=z$, linearity in $v$ absorbs one factor of $r$, leaving the
+  same expression with $v=p$ and prefactor $r^l$. In particular the
+  first Euler derivative is $|p|^2$. Thus each word has the form
+  $r^l F(p)$ with $F$ smooth. Bound $F$ on the closed unit ball and
+  take a common bound for the finitely many coordinate words.
+\end{proof}
+
+\begin{lemma}[Logarithmic localisation estimates]
+  \label{diff:logweights}
+  \lean{Landau.log_scaled_bracket_mixed_bound, Landau.log_zeta_mixed_bound,
+    Landau.log_B_deriv_bound, Landau.log_D_deriv_bound, Landau.bracket_deriv_bound}
+  \leanok
+  \uses{diff:words}
+  Write $T=\br{D(R)y}$. For every word of $i$ velocity and $l$
+  ordinary spatial derivatives with $i+l>0$,
+  \[
+    |Z^i\nabla_y^l\log T|+|Z^i\nabla_y^l\log\zeta|
+      \la_{i+l}\zeta^l .
+  \]
+  All positive-order derivatives of $\log B(R)$, $\log D(R)$ and
+  $\br y$ have bounded operator norm.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:words}
+  Freeze $a$ and differentiate along $(ah_y,h_v)$. Put
+  $V=v/R$, $X=\zeta y$ and $b=a\zeta$. The derivatives of
+  $\log D$, $\log T$ and $\log\zeta$ are respectively
+  \[
+    r=(V\cdot h_v)\left(R^{-1}+\frac{1}{4(e+R)L(R)}\right),
+    \qquad u=X\cdot(bh_y+rX),\qquad r-u .
+  \]
+  These are polynomials in $V,R^{-1},(e+R)^{-1},L(R)^{-1},X,b$.
+  This list is closed under differentiation in the sense that each
+  derivative is again a polynomial in the list. In particular
+  $X'=bh_y+(r-u)X$ and $b'=b(r-u)$. The first derivatives of
+  $\log B(R)$ and $R$ also have this form. Induction therefore puts
+  every nonempty word in smooth functions of the same variables.
+  At the evaluation point choose $a=1/\zeta$. Each variable lies in
+  its closed unit ball, so compactness gives a bound for each word.
+  Multilinearity restores $\zeta^l$. For functions of velocity alone,
+  take $a=0$ and pass from coordinate bounds to the operator norm.
+  Renaming the argument of $R$ gives the assertion for $\br y$.
+\end{proof}
+
+\begin{lemma}[Derivatives of the weights]
+  \label{diff:weights}
+  \lean{Landau.WeightAlgebra.weight_fixed_derivatives,
+    Landau.weight_deriv_bound, Landau.weight_mixed_bound,
+    Landau.normBound_P, Landau.weight_Y_bound}
+  \leanok
+  \uses{diff:words}
+  For $0\leq s\leq1$ and $j\geq0$,
+  \[
+    |\mathcal D^I p_j|\la_{j,|I|} p_{j+j(I)},\qquad
+    |Y_i p_j|\la_j\lambda p_j,\qquad
+    |Y_iY_l p_j|\la_j\lambda^2p_j .
+  \]
+  In particular $N_k(P)$ is bounded by a constant depending only on $k$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:words,def:datum}
+  Freeze a length $0<a\leq1$ with $a\zeta\leq1$ at the point of
+  evaluation. In directions $(a h_1,h_2)$, divide a derivative of
+  $p_j$ by $p_j$. The resulting factors are built from bounded
+  quantities such as $v/R$, $y/\br{y}$, $D(R)y/\br{D(R)y}$,
+  inverse brackets, $a\zeta$ and $s\zeta/\lambda$.
+  Differentiating these factors in another frozen direction gives
+  sums and products of the same bounded generators. This closes an
+  induction on the length of the list of derivatives.
+
+  Take $a=(1+\zeta)^{-1}$ and rescale the spatial component of each
+  direction by $a^{-1}$.
+  A general direction $(h_1,h_2)$ now costs
+  $\max\{(1+\zeta)|h_1|,|h_2|\}$.
+  The resulting costs are one for $Z_i$ and at most $\lambda$ for
+  $W_i$ and $Y_i$, since $s(1+\zeta)\leq1+s\zeta$.
+\end{proof}
+
+\section{Scalar integrals at the focusing scale}
+
+\begin{definition}[The partner and the scalar potential]
+  \label{diff:potential}
+  \lean{Landau.coulomb, Landau.potential, Landau.shellPotential,
+    Landau.Hstar, Landau.potential_eq_partner}
+  \leanok
+  \uses{diff:moving,diff:words,def:fields}
+  Put $w=v-u$, $r=\br{w}$, $y_w=y-su$, $P_w=P(y_w,w)$ and
+  $\lambda_w=\lambda(s,y_w,w)$. The scalar integrals of interest are
+  \[
+    \mathcal I=\int_{\R^3}\frac{P_w}{|u|}\dd u,\qquad
+    H_j=\int_{\R^3}\frac{P_wD(r)^j}{|u|}\dd u,\qquad
+    H_j^*=\frac{D(M)^j}{L(M)^{3/4}} .
+  \]
+  Here $M=M(s)>0$ satisfies $sMD(M)=1$. The restriction of
+  $\mathcal I$ to $m\leq r<2m$ is denoted by $I_m$.
+  The inverse at $u=0$ is set to zero. The estimates below include
+  absolute integrability.
+\end{definition}
+
+\begin{lemma}[Radial bounds at two centres]
+  \label{diff:radial}
+  \lean{Landau.L_ratio_lower,
+    Landau.L_mul_upper,
+    Landau.Kernel.le_pair, Landau.Kernel.Bound.pair,
+    Landau.Kernel.radial_bound, Landau.Kernel.wide_bound,
+    Landau.Kernel.half_bound, Landau.Kernel.critical_bound}
+  \leanok
+  \uses{def:datum}
+  For $m>0$ and $d>0$, let
+  \[
+    U_m(d)=\frac1{d^2\max(d,m)^2},\quad
+    V_m(d)=\frac{\mathbf 1_{d\leq m}}{d^{5/2}},\quad
+    J_m(d)=\frac{\mathbf 1_{d\leq m}}{d^2(e+d)L(d)^{3/4}} .
+  \]
+  The integrals on $\R^3$ with $d=|u|$ are bounded respectively by
+  $8\pi/m$, $8\pi\sqrt m$ and $16\pi L(m)^{1/4}$.
+  Replacing $d$ by $\min(|u|,|b-u|)$ costs at most a factor of two.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:datum}
+  Integrate with radial measure $4\pi d^2\dd d$.
+  For $U_m$, the two intervals separated by $m$ each give
+  $4\pi/m$. For $V_m$ integrate $d^{-1/2}$ to $m$.
+  For $J_m$ use the primitive $4L(d)^{1/4}$ after removing $4\pi$.
+  A nonnegative function at the smaller of two distances is bounded
+  by the sum of its two values. The two summands have equal
+  integrals by invariance of volume.
+\end{proof}
+
+\begin{lemma}[One velocity shell]
+  \label{diff:shell}
+  \lean{Landau.Kernel.shell_arg_dist,
+    Landau.Kernel.wide_high,
+    Landau.Kernel.wide_low,
+    Landau.shell_velocity, Landau.shell_spatial,
+    Landau.shell_estimate}
+  \leanok
+  \uses{diff:potential}
+  For every real $m>0$ and $s>0$,
+  \[
+    I_m\leq\frac{64\pi}{L(m)^{3/4}}
+      \min\left\{1,\frac{1}{(smD(m))^2}\right\}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:radial,diff:potential}
+  The amplitude is at most $B(m)$. Use either centre and radius
+  \[
+    (b,a)=(v,2m)\quad\text{or}\quad
+    (b,a)=\left(y/s,\frac{1}{sD(m)}\right)
+  \]
+  and put $d=\min(|u|,|b-u|)$. In the first case $d\leq a$.
+  In the second case $|D(r)y_w|\geq d/a$, so the spatial factor
+  decays at least as $(a/d)^3$ for $d>a$.
+  Both estimates give the integrable bound $B(m)a^3U_a(d)$.
+  Integrating and taking the smaller result proves the claim.
+\end{proof}
+
+The formalisation estimates the complete integrals directly. The
+split at $r=M$ lets the same two radial bounds handle several
+derivative orders, including the ones needed in the trace calculation.
+
+\begin{lemma}[Weighted incoming profiles]
+  \label{diff:hj}
+  \lean{Landau.Hj_estimate, Landau.Hj_partner,
+    Landau.coulomb_D_integrable, Landau.Kernel.low_weighted,
+    Landau.Kernel.high_weighted, Landau.Hstar_one, Landau.Hstar_two,
+    Landau.Hstar_three}
+  \leanok
+  \uses{diff:potential,def:fields}
+  For $s>0$ and $j=1,2,3$ we have $H_j\leq32\pi H_j^*$.
+  In particular
+  \[
+    H_1^*=M/\sqrt{L(M)},\qquad
+    H_2^*=1/(s\sqrt{L(M)}),\qquad H_3^*=M^3 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:radial,diff:potential,def:datum}
+  For $r\leq M$ use $d=\min(|u|,|w|)$.
+  Concavity gives $L(r)\geq(d/M)L(M)$.
+  Using $B(r)D(r)=1/(r\sqrt{L(r)})$ gives
+  \[
+    \frac{P_w D(r)}{|u|}\leq\frac{H_1^*}{\sqrt M} V_M(d).
+  \]
+  The remaining factors of $D(r)$ are at most $D(M)$.
+
+  For $r\geq M$ use $d=\min(|u|,|y/s-u|)$ and write $z=D(r)y_w$.
+  Then $rd\leq M^2|z|$ and $d\leq M|z|$.
+  The cancellation $B(r)D(r)^3=r$ gives
+  \[
+    \frac{P_w D(r)^3}{|u|}
+      \leq \frac{r}{d}\Phi(z)\leq M^4 U_M(d).
+  \]
+  Indeed $|z|\Phi(z)\leq1$ and $|z|^3\Phi(z)\leq1$ handle
+  $d\leq M$ and $d>M$ respectively. Divide by $D(r)^{3-j}$
+  to get $M H_j^* U_M(d)$ for every $0\leq j\leq3$.
+  Each region contributes at most $16\pi H_j^*$ for $j\geq1$.
+\end{proof}
+
+\begin{lemma}[Two bounds for the potential]
+  \label{diff:gain}
+  \lean{Landau.coulomb_integrable, Landau.potential_le_quarter,
+    Landau.Kernel.density_bound, Landau.potential_mul_bracket_le,
+    Landau.M_le_inv_sqrt, Landau.Kernel.L_M_le}
+  \leanok
+  \uses{diff:potential}
+  If $0<s\leq1$ then
+  \[
+    \mathcal I\la\Lambda^{1/4},\qquad R\mathcal I\leq80\pi M,
+    \qquad M\leq s^{-1/2}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:radial,diff:hj}
+  The low region for $j=0$ requires $J_M$. With the same $d$
+  as in the low region above, $d\leq r$ and $e+d\leq(e+1)r$
+  give the bound $(e+1)J_M(d)$. For $r\geq M$ apply the
+  high-region estimate for $j=0$. As $sM^2 L(M)^{1/4}=1$,
+  $M\leq s^{-1/2}$ and $L(M)\leq 2\Lambda$.
+
+  For the mass estimate, the low region gives
+  $P_w\leq M^2U_M(|w|)$. For larger velocities use
+  $P_w\leq M^2U_M(|y/s-u|)$ instead.
+  Thus $\int P_w\dd u\leq16\pi M$. Finally
+  $R\leq |u|+2D(r)$ gives
+  $R\mathcal I\leq16\pi M+2H_1\leq80\pi M$.
+\end{proof}
+
+\begin{theorem}[The two scalar Coulomb estimates]
+  \label{diff:kernel}
+  \lean{Landau.kernel_estimate, Landau.kernel_quarter_le,
+    Landau.kernel_velocity_le, Landau.coulomb_weight_integrable,
+    Landau.kernel_partner, Landau.Kernel.local_weighted}
+  \leanok
+  \uses{diff:potential,diff:words}
+  Uniformly for $0<s\leq1$ and $q\in\R^3\times\R^3$,
+  \[
+    \lambda^2\mathcal I+\int\frac{P_w\lambda_w^2}{|u|}\dd u
+        \la\Lambda^{1/4},\qquad
+    \lambda^2\mathcal I\la R^{-1/2}(1+s^{-1/2}).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{diff:gain,diff:hj,diff:radial}
+  The partner integral is bounded by $2\mathcal I+2s^2H_2$,
+  and $s^2H_2^*\leq1$. If $|y|\geq s$, then $\lambda\leq2$.
+  Otherwise it suffices to show
+  $(sD(R))^2\mathcal I\la R^{-1/2}$.
+
+  On $4r\geq R$ one has $D(R)\leq16D(r)$ and $D(R)\geq R$.
+  Hence $D(R)^2\leq16^3 D(r)^3/\sqrt R$. This contribution
+  is bounded by the estimate for $H_3$, since $s^2M^3\leq1$.
+  On $4r<R$, the inequalities $|u|\geq R/2$ and
+  $|y_w|\geq sR/4$ hold. Two powers of spatial decay give
+  \[
+     (sD(R))^2\frac{P_w}{|u|}
+       \leq 32\frac{D(R)^2}{R^3}\frac1{r^4}
+       \leq \frac{32\sqrt{L(1)}}{\sqrt R}U_1(|w|)
+  \]
+  away from the exceptional point $w=0$. Here $L(R)\leq R L(1)$.
+  Integrating gives $\lambda^2\mathcal I\la\mathcal I+R^{-1/2}$.
+  Apply the two bounds in Lemma~\ref{diff:gain} separately.
+\end{proof}
+
+\section{Differentiation of the matrix}
+
+For the rest of the chapter fix $0<s\leq1$. Use either $\chi=1$ or
+$\chi(q)=\chi_0(q/n)$ for an integer $n\geq1$. The fixed smooth
+function $\chi_0$ is one on the unit ball, takes values in $[0,1]$
+and vanishes at distances at least two. The formalisation uses the
+product norm on the phase space. Write $A_s=\chi^2\mathcal A_s[h]$.
+
+\begin{lemma}[Differentiation at fixed relative velocity]
+  \label{diff:integral}
+  \lean{Landau.diffusion_smooth,
+    Landau.iteratedFDeriv_diffusion,
+    Landau.mixed_diffusion,
+    Landau.integrable_coulombTail, Landau.lam_shift_le,
+    Landau.NormBound.mixed_shift_le, Landau.hasPotential_mixed,
+    Landau.diffusion_series_finite, Landau.diffusion_finite,
+    Landau.mixed_diffusion_finite}
+  \leanok
+  \uses{diff:moving,diff:words}
+  Let $h$ be smooth and $N_k(h)\leq N$. Each entry of the
+  diffusion matrix is $C^k$, with
+  \[
+    \mathcal D^I\mathcal A_s[h](q)
+    =\int_{\R^3} K(u)(\mathcal D^I h)(T_uq)\dd u
+    \qquad (|I|\leq k).
+  \]
+  Every integral on the right is absolutely convergent.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:moving,diff:words,def:datum}
+  Take $|q|\leq B_0$ and $\delta\leq s$ for some $\delta>0$.
+  If $|y-su|\geq s$ then $\lambda_w\leq2$. In the other case
+  $|u|\leq(1+B_0)/\delta$, so $D(r)$ is uniformly bounded.
+  The translated exponential in $P$ is at most
+  $\exp(1+B_0-\delta|u|)$. The kernel is $|u|^{-1}$ times an
+  orthogonal projection for $u\ne0$. Each integrand through order
+  $k$ is therefore dominated on this ball by a constant times
+  $|u|^{-1}\exp(-\delta|u|)$. Ordinary derivatives follow by
+  expanding into the six coordinate directions, at a cost of at
+  most $s^{-1}$ per direction. Integrate the finite Taylor family
+  on the ball. Uniqueness of its derivatives identifies the result
+  with the displayed formula.
+\end{proof}
+
+\begin{lemma}[Freezing the split radius]
+  \label{diff:split}
+  \lean{Landau.Coefficient.near_lam, Landau.Coefficient.near_bound,
+    Landau.Coefficient.unitFar_scale_deriv, Landau.Coefficient.far_control,
+    Landau.Coefficient.shifted_deriv, Landau.Coefficient.parts_step,
+    Landau.Coefficient.far_bound}
+  \leanok
+  \uses{diff:integral,diff:potential}
+  Fix the point $q$ and put $b=16\lambda(q)$. Split each entry of
+  the kernel with a smooth velocity bump $\psi$ of radii one and two.
+  On the support of $\psi(bu)$, $\lambda_w\leq32\lambda(q)$.
+  For the other piece $F(u)=(1-\psi(bu))K_{ij}(u)$,
+  \[
+     |\partial_u^\alpha F(u)|\la_k b^{|\alpha|}|u|^{-1},
+     \qquad |\alpha|\leq k,\quad u\ne0 .
+  \]
+  If $N_k(h)\leq N$ and $h$ is smooth, its contribution to the
+  differentiated integral is bounded by $C_k N(2b)^{j(I)}\mathcal I$
+  for $|I|\leq k$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:integral,diff:potential,diff:words}
+  On the near part $|u|\leq2/b$. This gives $r\leq4R$ and
+  $D(r)\leq16D(R)$. Applying the triangle inequality and
+  $sD(R)|u|\leq\br{D(R)y}/8$ gives
+  \[
+    7\br{D(R)y}\leq8+8D(R)|y_w|.
+  \]
+  Multiply by $D(r)$ and use $D(r)|y_w|\leq\br{D(r)y_w}$
+  to obtain the claimed comparison.
+
+  For the far part let $F_1$ denote the corresponding kernel at
+  $b=1$. It vanishes near zero. Outside radius two it agrees with
+  the homogeneous Coulomb kernel. Scaling the derivatives there
+  reduces their bounds to a compact annulus. On the remaining
+  ball use smoothness. Now $F(u)=bF_1(bu)$, proving the derivative
+  estimate at the required scale.
+
+  Constant directions commute. Move one $W_i$ to the front of a
+  word and denote the remaining derivative of $h$ by $H$. Then
+  \[
+    \int F(u)(W_i H)(T_uq)\dd u
+      =\int(\partial_{u_i}F)(u)H(T_uq)\dd u
+       -\int F(u)(Z_iH)(T_uq)\dd u .
+  \]
+  The chain rule gives this identity after integration by parts.
+  The estimates just proved and Lemma~\ref{diff:integral} give
+  absolute convergence of all terms. Each step reduces the number
+  of $W$ letters by one. A derivative on $F$ costs $b$, whereas
+  the $Z_i$ term has no extra weight. Their sum costs at most $2b$.
+  The final integrals have only $Z$ derivatives of the input and
+  are controlled by $N\mathcal I$ times the kernel constant.
+\end{proof}
+
+\begin{theorem}[Coefficient bound]
+  \label{diff:coeff}
+  \lean{Landau.coefficient_integral_estimate, Landau.coefficient_estimate,
+    Landau.Coefficient.WordBound.mul_le, Landau.cutoff_mixed_bound,
+    Landau.cut_coefficient_estimate}
+  \leanok
+  \uses{diff:moving,diff:words,diff:potential}
+  For each $k$, a smooth input satisfying $N_k(h)\leq N$ gives
+  the entrywise estimates
+  \[
+    |\mathcal D^I (A_s)_{ij}(q)|\la_k N\lambda(q)^{j(I)}\mathcal I,
+    \qquad |I|\leq k .
+  \]
+  The constants are independent of the cutoff radius.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{diff:integral,diff:split}
+  First differentiate at fixed $u$. Freeze $b$ only after that
+  step. The near part of the integral is bounded by
+  $N(32\lambda)^{j(I)}\mathcal I$. Lemma~\ref{diff:split}
+  controls the far part with the same power of $\lambda$.
+  When multiplying by $\chi^2$, its word derivatives are uniformly
+  bounded because each scaling factor is at most one. In every
+  product-rule term the total number of spatial letters is $j(I)$.
+  There are at most $2^{|I|}$ terms.
+\end{proof}
+
+\begin{corollary}[Two additional derivative costs]
+  \label{diff:rate}
+  \lean{Landau.Rate, Landau.kernel_rate_le, Landau.coefficient_rate,
+    Landau.cut_coefficient_rate}
+  \leanok
+  \uses{diff:coeff}
+  For the same inputs,
+  \[
+    \lambda^2|\mathcal D^I (A_s)_{ij}|
+      \la_k N\lambda^{j(I)}
+      \min\{\Lambda^{1/4}, R^{-1/2}(1+s^{-1/2})\}.
+  \]
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{diff:coeff,diff:kernel}
+  Multiply the coefficient estimate by $\lambda^2$. Both bounds for
+  $\lambda^2\mathcal I$ hold at the same point, so take their minimum.
+\end{proof}
+
+\section{The quadratic form with one derivative}
+
+\begin{lemma}[Positivity]
+  \label{diff:positive}
+  \lean{Landau.form_K, Landau.K_posSemidef, Landau.form_K_le,
+    Landau.abs_K_le_inv, Landau.form_average_of_entries,
+    Landau.diffusion_posSemidef, Landau.cutMatrix_posSemidef}
+  \leanok
+  \uses{def:equation,diff:moving}
+  The matrix $K(u)$ is positive semidefinite and, for $u\ne0$,
+  \[
+    \xi\cdot K(u)e=\frac1{|u|}
+       \left(\xi\cdot e-\frac{(u\cdot\xi)(u\cdot e)}{|u|^2}\right).
+  \]
+  For a nonnegative continuous input dominated by a multiple of
+  $P$, the matrices $\mathcal A_s[h]$ and $A_s$ are positive semidefinite.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:equation,diff:gain}
+  Cauchy--Schwarz bounds the subtracted square by $|\xi|^2$
+  when $e=\xi$. At zero the kernel is defined to vanish.
+  The entries satisfy $|K_{ij}(u)|\leq|u|^{-1}$ away from zero.
+  Integrate each quadratic form with nonnegative weight $h(T_uq)$
+  and multiply by $\chi^2$.
+\end{proof}
+
+\begin{lemma}[A signed input]
+  \label{diff:quotient}
+  \lean{Landau.integral_sq_le_product, Landau.Coefficient.quotient,
+    Landau.Coefficient.quotient_integrable, Landau.Coefficient.form_cs,
+    Landau.Coefficient.sqrt_quotient_le}
+  \leanok
+  \uses{diff:potential,diff:words}
+  Let $h\geq P/2$ with $h\leq C P$, and $|F|\leq Np_j$ for
+  $j=0$ or $1$. Assume both functions are measurable and $N\geq0$.
+  For $|e|=1$ and arbitrary $\xi$, define
+  \[
+     Q=\int\frac{F(T_uq)^2}{|u|h(T_uq)}\dd u .
+  \]
+  Then $Q$ is finite and
+  \[
+    |\xi\cdot\mathcal A_s[F]e|
+       \leq\sqrt{\xi\cdot\mathcal A_s[h]\xi}\sqrt Q,
+    \qquad \lambda\sqrt Q\la N\sqrt{\Lambda}\lambda^j .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:positive,diff:kernel}
+  Both matrices have absolutely convergent entries since
+  $1\leq\lambda_w\leq\lambda_w^2$.
+  The integrand of $Q$ is bounded by
+  $2N^2|u|^{-1}P_w\lambda_w^{2j}$. For $j=0$ multiply the
+  potential estimate by $\lambda^2$. For $j=1$ use the partner
+  integral and retain the extra $\lambda^2$ on both sides.
+  In both cases $\Lambda^{1/4}\leq\Lambda$ suffices.
+
+  Positivity gives
+  $|\xi\cdot K(u)e|^2\leq(\xi\cdot K(u)\xi)/|u|$.
+  Multiply by $F(T_uq)^2$ and insert $h(T_uq)$ into the first
+  factor, dividing the second by the same positive number.
+  The integral inequality follows by testing the resulting
+  nonnegative quadratic polynomial in a real parameter, integrating,
+  and taking its discriminant.
+\end{proof}
+
+\begin{theorem}[The one-derivative commutator]
+  \label{diff:cs}
+  \lean{Landau.Diffusion.mixed_cutMatrix_single,
+    Landau.cut_coefficient_cs,
+    Landau.matrixMixed, Landau.Coefficient.cs_first,
+    Landau.Coefficient.cs_second, Landau.coefficient_cs,
+    Landau.cut_coefficient_cs_finite}
+  \leanok
+  \uses{diff:words,diff:potential,diff:positive}
+  Suppose $h$ is smooth, $h\geq P/2$ and $N_1(h)\leq N$.
+  For a single letter $d$, set $b_d=0$ for $Z$ and $b_d=1$ for
+  $W$. Uniformly over unit $e$, all $\xi$ and all allowed cutoffs,
+  \[
+    \lambda|\xi\cdot(dA_s)e|
+       \la(1+N)\sqrt{\xi\cdot A_s\xi}\sqrt\Lambda\,\lambda^{b_d}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{diff:integral,diff:quotient,diff:kernel}
+  By the first-order differentiation formula,
+  \[
+     dA_s=\chi\bigl(\chi\mathcal A_s[dh]+2(d\chi)\mathcal A_s[h]\bigr).
+  \]
+  Apply Lemma~\ref{diff:quotient} with $F=dh$. For the other
+  term use $e\cdot\mathcal A_s[h]e\leq N\mathcal I$.
+  The common factor $|\chi|$ combines with the square root of
+  the uncut form. Thus the left-hand side before multiplication by
+  $\lambda$ is at most
+  \[
+     \sqrt{\xi\cdot A_s\xi}
+       \left(2|d\chi|\sqrt N\sqrt{\mathcal I}+\sqrt Q\right).
+  \]
+  Multiply by $\lambda$, use Theorem~\ref{diff:kernel} and the
+  uniform first derivative bound for the cutoff. This argument
+  applies even at a zero of $\chi$ and requires only the first
+  weighted norm of $h$.
+\end{proof}
+
+\section{Numerical constants for the low orders}
+
+The bound from Theorem~\ref{diff:coeff} involves derivatives of the
+smooth function used to split the kernel. To give a numerical range
+of amplitudes, we derive a second estimate for words with at most two
+spatial letters. It uses the differentiated integral directly.
+
+\begin{lemma}[Velocity gain for the incoming cost]
+  \label{diff:numeric-partner}
+  \lean{Landau.Numeric.kernelConstant_le, Landau.Numeric.scaled_profile,
+    Landau.Numeric.scaled_H2_velocity, Landau.Numeric.scaled_H2_gain,
+    Landau.Numeric.kernel_total_rate_le}
+  \leanok
+  \uses{diff:potential,diff:words,diff:rate}
+  For $0<s\leq1$ put
+  \[
+    E=\min\{\Lambda^{1/4},R^{-1/2}(1+s^{-1/2})\}.
+  \]
+  Then
+  \[
+    s^2H_2\leq\frac{72\pi}{\sqrt{sR}},\qquad
+    \lambda^2\mathcal I+\int\frac{P_w\lambda_w^2}{|u|}\dd u
+        \leq 10^{12} E .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{diff:radial,diff:hj,diff:kernel}
+  Use $B(r)D(r)^2\leq1$ and $D(r)\geq1$. At distance
+  $d=|y/s-u|>0$ we have $|D(r)y_w|\geq sd$, hence
+  \[
+    s^3 P_wD(r)^2\leq s^3(1+s^2d^2)^{-5}
+      \leq s^{-1}U_{1/s}(d).
+  \]
+  This majorant has integral at most $8\pi$. Since
+  $R\leq|u|+2D(r)$ we deduce
+  \[
+     s^3R H_2\leq 8\pi+2s^3 H_3\leq72\pi
+  \]
+  using $s^2M^3\leq1$. When $sR\geq1$ this suffices. For $sR<1$
+  we already have $s^2H_2\leq32\pi$.
+
+  The common constant in Theorem~\ref{diff:kernel} is at most
+  $10^{10}$ by $\pi<4$, $e<3$ and $\sqrt{L(1)}\leq2$ in the radial
+  bounds. The incoming integral is at most
+  $2\mathcal I+2s^2H_2$. Thus the improved bound follows from the
+  velocity gain for $\lambda^2\mathcal I$ and the first inequality
+  just proved. The logarithmic bound is unchanged.
+\end{proof}
+
+\begin{theorem}[Numerical coefficient estimate]
+  \label{diff:numeric-rate}
+  \lean{Landau.Numeric.partner_cost, Landau.Numeric.coefficient_rate_of_wCount,
+    Landau.Numeric.coefficient_rate, Landau.Numeric.cut_coefficient_rate}
+  \leanok
+  \uses{diff:numeric-partner,diff:coeff}
+  If $h$ is smooth, $N_k(h)\leq N$, $|I|\leq k$ and $j(I)\leq2$,
+  \[
+    \lambda^2|\mathcal D^I\mathcal A_s[h]_{il}|
+      \leq 10^{12} N\lambda^{j(I)} E .
+  \]
+  For $k\leq2$ and all sufficiently large cutoff indices the same
+  estimate holds for $A_s$ with constant $10^{20}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{diff:integral,diff:numeric-partner,con:cutoff}
+  Each $j=0,1,2$ satisfies
+  $\lambda^2\lambda_w^j\leq\lambda^j(\lambda^2+\lambda_w^2)$.
+  Use this inside the differentiated integral and apply
+  Lemma~\ref{diff:numeric-partner}. For the cutoff problem the
+  product rule gives at most four terms. Each differentiated
+  square cutoff is bounded by one for all sufficiently large
+  indices, as shown in Lemma~\ref{con:cutoff}.
+\end{proof}
+
+\begin{corollary}[Numerical quadratic estimate]
+  \label{diff:numeric-cs}
+  \lean{Landau.Numeric.cut_coefficient_cs_unit,
+    Landau.Numeric.cut_coefficient_cs}
+  \leanok
+  \uses{diff:cs}
+  The bound in Theorem~\ref{diff:cs} holds for the cutoff problem
+  with constant $10^{20}$ for all sufficiently large indices.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{diff:cs,diff:numeric-partner,con:cutoff}
+  We have $|d\chi|\leq1$ for those indices. The calculation in
+  Theorem~\ref{diff:cs} gives a constant at most
+  $3\sqrt{2\cdot10^{10}}$. Taking a coordinate vector for $e$
+  gives the column estimate used at a maximum.
+\end{proof}

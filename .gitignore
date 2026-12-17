@@ -1,0 +1,21 @@
+# Lean toolchain and build outputs (see scripts/bootstrap-lean.sh).
+.lake
+.toolchains
+
+# Blueprint build outputs (see blueprint/README.md)
+blueprint/web/
+blueprint/web-build.log
+blueprint/print/
+blueprint/src/*.aux
+blueprint/src/*.log
+blueprint/src/*.out
+blueprint/src/*.fls
+blueprint/src/*.fdb_latexmk
+blueprint/src/*.paux
+docbuild/
+
+# Python bytecode and local TeX output
+__pycache__/
+*.py[cod]
+blueprint/src/*.toc
+blueprint/src/*.synctex.gz

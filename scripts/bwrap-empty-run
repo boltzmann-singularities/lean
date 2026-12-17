@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Lake 4.36 masks /run/user before /run. Pre-mask /run to create the
+# missing mount point in the isolated filesystem without writing to the host.
+set -eu
+[[ "$1" == "--ro-bind" && "$2" == "/" && "$3" == "/" ]] || exit 2
+shift 3
+exec /usr/bin/bwrap --ro-bind / / --tmpfs /run "$@"

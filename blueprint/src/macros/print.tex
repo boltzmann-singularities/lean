@@ -1,0 +1,13 @@
+% Marginal links to a representative Lean declaration in each node.
+\newcounter{prooflink}
+\newcommand{\linksource}[3]{%
+  \expandafter\def\csname prooflink#1\endcsname{%
+     \href{https://github.com/boltzmann-singularities/lean/blob/landau/#2\#L#3}{%
+       \textcolor{Pine}{\sffamily\bfseries\scriptsize LEAN}}}}
+\input{macros/links}
+\newcommand{\lean}[1]{%
+  \stepcounter{prooflink}%
+  \leavevmode\llap{\csname prooflink\arabic{prooflink}\endcsname\hspace{4mm}}%
+  \ignorespaces}
+\newcommand{\leanok}{\ignorespaces}
+\newcommand{\uses}[1]{\ignorespaces}

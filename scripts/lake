@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+cd "$root"
+if [[ -x "$root/.toolchains/elan/bin/elan" ]]; then
+  export ELAN_HOME="$root/.toolchains/elan"
+  export PATH="$ELAN_HOME/bin:$PATH"
+fi
+toolchain=$(tr -d '[:space:]' < lean-toolchain)
+if command -v elan >/dev/null 2>&1; then
+  exec elan run "$toolchain" lake "$@"
+fi
+# Container images can provide a release toolchain directly on PATH.
+if command -v lake >/dev/null 2>&1 && command -v lean >/dev/null 2>&1 &&
+    [[ "$(lean --version)" == "Lean (version ${toolchain##*:v},"* ]]; then
+  exec lake "$@"
+fi
+echo "Missing $toolchain. Run scripts/bootstrap-lean.sh first." >&2
+exit 1

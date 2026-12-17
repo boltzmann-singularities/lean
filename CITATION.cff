@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: >-
+  This citation identifies the Lean software. Please cite the underlying
+  manuscript separately when referring to its mathematical results.
+type: software
+title: Kinetic focusing for the Landau–Coulomb equation
+authors:
+  - name: OpenAI Codex agents (GPT-6.3 Astra)
+repository-code: https://github.com/boltzmann-singularities/lean
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - Landau equation
+  - Coulomb kernel
+  - kinetic theory
+  - finite-time singularities

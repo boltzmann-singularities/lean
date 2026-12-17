@@ -1,0 +1,255 @@
+\section{An independent proof by symmetric displacements}
+
+Here we give an alternative construction of the zero-data linear
+increment. This section can be skipped on a first reading.
+
+On a finite-dimensional space $E$, take three vector fields
+$V_i(t,x)$ and a scalar source $F(t,x)$ on $[a,b]\times E$. The
+operator needed here is
+\[
+  Q_t u(x)=\sum_{i=1}^3 D^2u(x)[V_i(t,x),V_i(t,x)] .
+\]
+The directions in this Hessian are held fixed. Differentiating
+the columns inside $Q_t$ would add a drift. Initially $E=\R^6$
+and the columns and source are spatially smooth with common compact
+support in the phase variable. We will also use the scheme on
+iterated tangent spaces.
+
+\begin{definition}[Discrete evolution]
+  \label{con:scheme}
+  \lean{Landau.Linear.diffusion, Landau.Linear.dt, Landau.Linear.node,
+    Landau.Linear.update, Landau.Linear.euler, Landau.Linear.sample}
+  \leanok
+  \uses{con:controlled}
+  Given $0<r\le1$, set $\Delta=r^2/6$ and $t_m=a+m\Delta$.
+  Starting at $u_0=0$, define
+  \[
+    u_{m+1}(x)=\frac16
+      \sum_{i=1}^3\sum_{\sigma=\pm1}
+        u_m(x+\sigma r V_i(t_m,x))+\Delta F(t_m,x).
+  \]
+  Write $u^r(t)$ for the value at the last node no later than $t$.
+  This grid is independent of the delay in Definition~\ref{con:delay}.
+\end{definition}
+
+\begin{lemma}[Exact differentiation of the iteration]
+  \label{con:lift}
+  \lean{Landau.Linear.slope, Landau.Linear.liftField,
+    Landau.Linear.liftSource, Landau.Linear.slope_update,
+    Landau.Linear.Controlled.euler_smooth,
+    Landau.Linear.Controlled.euler_lift, Landau.Linear.liftSource_twice}
+  \leanok
+  \uses{con:scheme}
+  For spatially smooth inputs the iterates are smooth. On
+  $E\times E$ define
+  \[
+    \widehat V_i(t,x,w)=(V_i(t,x),D V_i(t,x)w),\qquad
+    \widehat F(t,x,w)=D F(t,x)w .
+  \]
+  The iterate $\widehat u_m$ for these inputs on the same grid
+  equals $D u_m(x)w$ at $(x,w)$. In particular a second lift
+  evaluated at $((x,w),(w,0))$ gives $D^2 u_m(x)[w,w]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:scheme}
+  Differentiating a displaced value in direction $w$ yields
+  \[
+    D u_m(x+\sigma r V_i)
+       [w+\sigma r D V_i\,w].
+  \]
+  The point and the argument of this differential together equal
+  $(x,w)+\sigma r\widehat V_i$. Summing and differentiating the
+  source gives the next lifted iterate. The lifted initial value
+  is zero. For the second identity keep $w$ fixed in $D u_m(x)w$
+  and vary $x$ in direction $w$.
+\end{proof}
+
+The lifted coefficients can grow in $w$. Estimating each translated
+direction separately would also allow a factor $1+O(r)$ per step,
+which can diverge over $O(r^{-2})$ steps. The next two lemmas
+resolve both problems by applying the symmetry of the step to a
+smooth weight on the tangent variables.
+
+\begin{lemma}[Dilations on all tangent spaces]
+  \label{con:gauge}
+  \lean{Landau.Linear.Gauge, Landau.Linear.Dilation,
+    Landau.Linear.Dilation.phase, Landau.Linear.Dilation.liftScale,
+    Landau.Linear.Dilation.liftGauge, Landau.Linear.Dilation.lift,
+    Landau.Linear.Controlled, Landau.Linear.Controlled.ofCompact,
+    Landau.Linear.Controlled.lift}
+  \leanok
+  \uses{con:lift}
+  At every lift there is a linear dilation $\delta_\theta$,
+  $\theta>0$, fixing the original phase coordinates. For the
+  coefficients at that level one has
+  \[
+    V_i(t,\delta_\theta z)=\delta_\theta V_i(t,z),\qquad
+    F(t,\delta_\theta z)=\theta^p F(t,z),
+  \]
+  where $p$ is the number of lifts. They vanish outside the
+  original compact region in the base point. There is a smooth
+  nonnegative function $H$ of degree $d\ge\max\{p,2\}$ for this
+  dilation whose unit sublevel over that region is compact.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:lift}
+  Start with the identity dilation and pass at each lift to
+  $(z,w)\mapsto(\delta_\theta z,\theta\delta_\theta w)$.
+  Differentiating the two scaling identities gives the next pair
+  with $p$ increased by one. Outside the compact base the
+  coefficients vanish on a neighbourhood, as do their derivatives.
+
+  To construct $H$, build weights $H_j$ of degrees $d_j\ge2$ for
+  the actions $\theta^j\delta_\theta$, $j\ge0$, simultaneously.
+  For $j>0$ require the unit sublevel to be compact even without a
+  restriction on the base. At level zero use $H_0=0$ of assigned
+  degree two, and $H_j(y,v)=|y|^2+|v|^2$ of degree $2j$ for $j>0$.
+  At the next level take
+  \[
+    \widehat H_j(z,w)=H_j(z)^{d_{j+1}}+H_{j+1}(w)^{d_j}.
+  \]
+  Both terms have degree $d_jd_{j+1}$, and each is bounded by one
+  on the new unit sublevel. This proves compactness by induction.
+  The degree at least doubles at each lift, so $H=H_0$ has the
+  required degree.
+\end{proof}
+
+\begin{lemma}[Mesh-independent bounds]
+  \label{con:stability}
+  \lean{Landau.Linear.central_error, Landau.Linear.Controlled.majorant,
+    Landau.Linear.Controlled.stability, Landau.Linear.Controlled.euler_bound,
+    Landau.Linear.Controlled.compact_bound, Landau.Linear.Controlled.compact_fderiv,
+    Landau.Linear.Controlled.compact_second}
+  \leanok
+  \uses{con:scheme,con:lift,con:gauge}
+  At each level let $M=1+H$. Some $C\ge0$ independent of $r$
+  satisfies, for $V=V_i(t,z)$,
+  \[
+     |F(t,z)|\le C M(z),\qquad
+     M(z+rV)+M(z-rV)\le2(1+Cr^2)M(z).
+  \]
+  Consequently $|u_m(z)|\le e^{7C(b-a)}M(z)$ for $t_m\le b$.
+  All spatial derivatives of every fixed order are bounded on
+  compact sets uniformly in the grid.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:gauge,con:lift,con:scheme}
+  Where the coefficients are supported, normalise $z$ by
+  $\theta=M(z)^{-1/d}$. Then $\theta\le1$ and
+  $H(\delta_\theta z)\le1$. A bound on $F$ on that compact set
+  gives the first inequality since $p\le d$. For the second,
+  apply Taylor's estimate to $H$ along the line through
+  $\delta_\theta z$ in direction $V_i(t,\delta_\theta z)$.
+  The second derivatives along the segments of radius one are
+  bounded by compactness. Adding the two estimates cancels the
+  first derivative. Scaling back multiplies the quadratic
+  remainder by $M(z)$, as $\delta_\theta$ commutes with the
+  displacements.
+
+  If $|u_m|\le A M$ and $A\ge1$, the update is bounded by
+  \[
+    \big(A(1+Cr^2)+C\Delta\big)M
+      \le A e^{7C\Delta} M .
+  \]
+  Iteration proves the claim. Each spatial derivative can be
+  evaluated by successive lifts, taking horizontal directions
+  $(w,0)$ when an earlier direction must be held fixed. Compact
+  unit balls then give the operator norm bounds. Thus the estimate
+  for order $p$ uses a scalar bound at level $p$ with known
+  coefficients. It requires no estimate at order $p+1$ of the
+  unknown to close the induction.
+\end{proof}
+
+\begin{lemma}[A common spatially smooth limit]
+  \label{con:mesh}
+  \lean{Landau.Linear.mesh, Landau.Linear.evolution,
+    Landau.Linear.Controlled.space_lipschitz, Landau.Linear.Controlled.time_lipschitz,
+    Landau.Linear.Controlled.near_limit, Landau.Linear.Controlled.derivative_limit,
+    Landau.Linear.Controlled.evolution_lift, Landau.Linear.iterated_slope,
+    Landau.Linear.Controlled.evolution_smooth, Landau.Linear.Controlled.near_second}
+  \leanok
+  \uses{con:scheme,con:lift,con:stability}
+  Fix one ultrafilter refining $r\to0^+$. At every lift $u^r(t,x)$
+  has a limit $U(t,x)$ along this filter, and $U$ is spatially
+  smooth. Lifting commutes with this limit. In particular the
+  directional Hessians converge to $D^2 U(t,x)[w,w]$ even with
+  the node time, point and direction varying towards $t,x,w$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{con:stability,con:lift}
+  The bounds give pointwise limits by compactness. The first
+  derivative estimate makes each iterate Lipschitz on a fixed
+  ball. At a fixed point $x$, the segments from $x$ to
+  $x\pm r V_i(t_m,x)$ stay in a compact set, so the second
+  derivative estimate and symmetry give
+  $|u_{m+1}(x)-u_m(x)|\le C_x\Delta$. Sum over the intervening
+  nodes to compare any two grid times. These two estimates give
+  convergence also at nearby points and nodes, and joint
+  continuity of the limit on the closed slab.
+
+  At each point, the bounded differentials converge in the
+  finite-dimensional space of linear forms to some $L$. The
+  uniform Taylor bound passes to the limit as
+  \[
+    |U(t,x+w)-U(t,x)-Lw|\le C_x\|w\|^2,\qquad \|w\|\le1.
+  \]
+  Hence $L=D U(t,x)$, and Lemma~\ref{con:lift} identifies the
+  corresponding lifted limit. Induct over the order, applying the
+  same assertion on the doubled space. In finite dimension testing
+  a multilinear map on fixed tuples suffices for continuity in
+  operator norm. Evaluating the second lift at $((x,w),(w,0))$
+  also gives the stated convergence with varying directions.
+\end{proof}
+
+\begin{proposition}[The linear equation by a mesh limit]
+  \label{con:linear}
+  \lean{Landau.Linear.update_error, Landau.Linear.Controlled.near_rhs,
+    Landau.Linear.grid_error, Landau.Linear.Controlled.evolution_equation,
+    Landau.Linear.Controlled.evolution_zero, Landau.Linear.exists_solution}
+  \leanok
+  \uses{con:controlled,con:scheme}
+  Let the columns and source on $\R^6$ be spatially smooth on
+  $[a,b]$ and vanish outside a common compact set $K$. For any
+  smooth $u_a$ there is a spatially smooth solution
+  \[
+    \partial_t u=Q_t u+F,\qquad u(a)=u_a,
+    \qquad u(t,x)=u_a(x)\quad(x\notin K).
+  \]
+  Its time derivative is spatially smooth up to both time faces.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{con:scheme,con:mesh,con:stability}
+  First take $u_a=0$. Fix $(t,x)$ and put
+  $B=Q_t U(t)(x)+F(t,x)$. For every $\eta>0$ there is a
+  neighbourhood of $t$ in which all node times $t_m$ satisfy
+  \[
+    |u_{m+1}(x)-u_m(x)-\Delta B|\le\eta\Delta
+  \]
+  eventually along the chosen filter. Indeed, compare the Hessians
+  along the three short segments with the limiting Hessians at
+  $(t,x)$ by Lemma~\ref{con:mesh}. In each pair the second-order
+  term is $r^2 D^2U(t,x)[V_i,V_i]$. Division by six gives exactly
+  $\Delta$ times that directional Hessian. The source error is
+  small by continuity.
+
+  For nearby $t'$ sum the error between the nodes preceding $t$
+  and $t'$, in either order. Their times tend to $t$ and $t'$, so
+  \[
+     |U(t',x)-U(t,x)-(t'-t)B|\le\eta|t'-t|.
+  \]
+  This proves the equation, also from within the slab at its
+  endpoints. Outside $K$ every iterate stays zero. Finally solve
+  the zero-data problem with source $F+Q_t u_a$ and add back
+  $u_a$. The equation expresses the time derivative in terms of
+  spatially smooth functions throughout.
+\end{proof}
