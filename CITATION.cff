@@ -1,0 +1,20 @@
+cff-version: "1.2.0"
+type: software
+title: "BoltzmannSoft — Kinetic focusing for the Boltzmann equation with cutoff soft potentials"
+message: "Cite this Lean formalisation using the commit you checked. The source manuscript is dated 16 December 2026."
+authors:
+  - name: "OpenAI Codex agents (GPT-6.3 Astra)"
+abstract: >-
+  A Lean 4 formalisation of finite-time loss of regularity and conservative
+  mild continuation for the Boltzmann equation with angular cutoff and
+  soft potentials. The proof gives a positive threshold independent of
+  the normalised angular density and a global solution when γ > −2.
+repository-code: "https://github.com/boltzmann-singularities/lean"
+license: "Apache-2.0"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "Boltzmann equation"
+  - "soft potentials"
+  - "kinetic focusing"
+  - "Sobolev regularity"

@@ -1,0 +1,251 @@
+\section{Existence and conservation}
+
+\begin{definition}[Positive iteration, (2.4)]
+  \label{def:map}
+  \lean{BoltzmannSoft.BorelGas,
+    BoltzmannSoft.GasBall,
+    BoltzmannSoft.GasGap,
+    BoltzmannSoft.weightedDistance,
+    BoltzmannSoft.picard,
+    BoltzmannSoft.attenuation,
+    BoltzmannSoft.integratedGain,
+    BoltzmannSoft.positiveMap,
+    BoltzmannSoft.mildMap,
+    BoltzmannSoft.focused}
+  \leanok
+  \uses{def:datum,def:operator}
+  Use nonnegative Borel functions with the pointwise weighted
+  supremum $\norm{h}_W=\sup |h|/W$. On the continuation interval set
+  \begin{align*}
+    E_h(u,t)&=\exp\left(-\int_u^t\nu_h(s,X_s,v)\dd s\right),\\
+    \Phi h(t,x,v)&=E_h(0,t)\fr(t,x,v)
+      +\int_0^t E_h(u,t)\Qp(h,h)(u,X_u,v)\dd u.
+  \end{align*}
+  Starting with $f^0=0$, put $f^{n+1}=\Phi f^n$. The witness
+  $f$ is the pointwise limit of these iterates.
+\end{definition}
+
+\begin{proposition}[Fixed point and precision of free transport, (2.5)]
+  \label{prop:fixed}
+  \lean{BoltzmannSoft.SmallData.threshold,
+    BoltzmannSoft.SmallData.threshold_pos,
+    BoltzmannSoft.SmallData.iteration_bounds,
+    BoltzmannSoft.positiveMap_norm,
+    BoltzmannSoft.GasBall.attenuation_lipschitz,
+    BoltzmannSoft.positiveMap_lipschitz,
+    BoltzmannSoft.weighted_iteration,
+    BoltzmannSoft.focused_fixedPoint,
+    BoltzmannSoft.existsUnique_mildFixedPoint,
+    BoltzmannSoft.IsMildFixedPoint.bounds_global,
+    BoltzmannSoft.IsMildFixedPoint.approximation}
+  \leanok
+  \uses{def:map,prop:line}
+  For $0<\eps\leq\eps_0=1/(16C)$, the ball of radius $2\eps$
+  contains a unique fixed point. On its interval of definition
+  \[
+    e^{-2C\eps}\fr\leq f\leq2\eps W,\qquad
+    |f-\fr|\leq 8C\eps^2 V^{-\kappa}W.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The line bound gives $0<E_h\leq1$ and
+  $|E_h-E_g|\leq C\norm{h-g}_W$. Thus the image radius is at most
+  $\eps+4C\eps^2$. For two inputs, subtract the transported terms
+  and the gain terms, changing one factor at a time. This gives
+  \[
+    \norm{\Phi h-\Phi g}_W
+       \leq(5C\eps+4C^2\eps^2)\norm{h-g}_W
+       \leq \tfrac12\norm{h-g}_W .
+  \]
+  The geometric tail controls every point, so the limit is Borel,
+  belongs to the ball and is fixed by $\Phi$. Dropping the gain
+  gives the lower bound. Integrating the full loss and gain
+  separately gives the error bound with the decay in $V$.
+\end{proof}
+
+\textbf{Argument C2.2.}
+The iteration uses inequalities between actual functions. The
+weighted distance is also proved to have its pointwise supremum
+interpretation on the ball. No quotient by null sets intervenes.
+
+\begin{corollary}[Rational smallness certificates]
+  \label{cor:examples}
+  \lean{BoltzmannSoft.SmallData.safeCost,
+    BoltzmannSoft.SmallData.safeAmplitude,
+    BoltzmannSoft.SmallData.safeAmplitude_admissible,
+    BoltzmannSoft.rational_focusing,
+    BoltzmannSoft.Examples.global_minus_one,
+    BoltzmannSoft.Examples.boundary_minus_two,
+    BoltzmannSoft.Examples.finite_minus_five_halves}
+  \leanok
+  \uses{prop:fixed}
+  The following amplitudes meet the smallness condition, independently
+  of the angular kernel.
+  \[
+  \begin{array}{c|c|c}
+    \gamma & T & \eps\\ \hline
+    -1 & \infty & 1/786432\\
+    -2 & 2 & 1/2359296\\
+    -5/2 & 2 & 5/22020096
+  \end{array}
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use $\pi\leq4$ and $\sqrt\pi\leq2$ in the upper bound for $C$.
+  The reciprocal bound uses only ordered field operations, minima
+  and maxima, and can be evaluated exactly over the rationals.
+\end{proof}
+
+\begin{lemma}[Pointwise domination and the logarithmic tail, (2.6)]
+  \label{lem:log}
+  \lean{BoltzmannSoft.outgoing_profile_le,
+    BoltzmannSoft.GasBall.gain_majorant,
+    BoltzmannSoft.GasBall.gain_integrable,
+    BoltzmannSoft.GasBall.loss_integrable,
+    BoltzmannSoft.loss_gain_envelope_tail,
+    BoltzmannSoft.log_tail_bound}
+  \leanok
+  \uses{def:datum,lem:angular}
+  For $t\ne1$ the collision integrals of a gas in the ball converge
+  absolutely. With any $c>0$ the model tail obeys
+  \[
+   1+\int_2^\infty
+    \frac{\exp(-c(1-t)^2 r^2)}{r L(r)^q}\dd r
+      \lesssim_c 1+\big|\log|1-t|\big|^{1-q}.
+  \]
+  The frequency and gain of $W$ admit a constant times this type
+  of bound, uniformly in $x,v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:gaussian}
+  The product of the two outgoing profiles is bounded by twice
+  the partner profile, by comparing the products of the brackets
+  and logarithmic factors. Conservation of the exponent leaves a
+  Gaussian on the partner velocity. At $t\ne1$ this controls the
+  tail, and $p>0$ handles the local singularity. For the displayed
+  inequality split at $|1-t|^{-1}$ when it exceeds two. Integrate
+  the logarithmic primitive on the first region and rescale the
+  Gaussian in the second.
+\end{proof}
+
+\begin{proposition}[Continuity and the integrated equation]
+  \label{prop:continuous}
+  \lean{BoltzmannSoft.GasBall.loss_tendsto,
+    BoltzmannSoft.GasBall.gain_tendsto,
+    BoltzmannSoft.GasBall.positiveMap_continuous,
+    BoltzmannSoft.IsMildFixedPoint.continuousOn_solutionTimes,
+    BoltzmannSoft.IsMildFixedPoint.continuousAtFocus,
+    BoltzmannSoft.scalar_mild_equation,
+    BoltzmannSoft.IsMildFixedPoint.absolutelyContinuous_on,
+    BoltzmannSoft.IsMildFixedPoint.characteristic_global}
+  \leanok
+  \uses{prop:fixed,def:mild}
+  The chosen solution is jointly continuous through time one. Its
+  trace along every free line is absolutely continuous on compact
+  slabs and satisfies the integrated equation there.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:log,lem:rearrangement}
+  Use the relative velocity as the integration variable to leave
+  $b$ unchanged under translations in $v$. Domination away from
+  the focus and the integrable time majorant in
+  Lemma~\ref{lem:rearrangement} give continuity of the damped map.
+  The geometric convergence is uniform since $W\leq1$. On each
+  characteristic apply the scalar integrating-factor identity to
+  the two integrable coefficients. Changes at the single time
+  $u=1$ have zero effect on their time integrals.
+\end{proof}
+
+\begin{lemma}[Weighted collision balance]
+  \label{lem:balance}
+  \lean{BoltzmannSoft.collision_invariant_lintegral,
+    BoltzmannSoft.collision_balance,
+    BoltzmannSoft.GasBall.line_balance,
+    BoltzmannSoft.TransportInvariant.datum_integrable}
+  \leanok
+  \uses{def:operator,lem:angular}
+  Write $P_t(x,v)=V^2+|x-tv|^2$. For nonnegative Borel data at fixed
+  $t,x$ one has the nonnegative-integral identity
+  \[
+    \int P_t(x,v)\Qp(h,h)(v)\dd v
+       =\int P_t(x,v)h(v)\nu_h(v)\dd v .
+  \]
+  The weight is constant along the free characteristics.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum of the weights of two particles is unchanged by a
+  collision. Symmetrise in the particles, then exchange the
+  incoming and outgoing relative directions at fixed centre of
+  mass and speed. The angular density depends only on their inner
+  product. Use nonnegative integrals until finiteness is established.
+\end{proof}
+
+\begin{proposition}[The time supremum, (2.7)]
+  \label{prop:moment}
+  \lean{BoltzmannSoft.lineSupremum,
+    BoltzmannSoft.lineSupMoment,
+    BoltzmannSoft.picard_supremum_recurrence,
+    BoltzmannSoft.picard_supremum_moment,
+    BoltzmannSoft.IsMildFixedPoint.picard_gain_limit,
+    BoltzmannSoft.IsMildFixedPoint.gain_moment,
+    BoltzmannSoft.IsMildFixedPoint.supremum_majorant,
+    BoltzmannSoft.IsMildFixedPoint.supremum_moment}
+  \leanok
+  \uses{prop:fixed,prop:continuous,lem:energy}
+  For the full continuation interval $I$, including $[0,\infty)$
+  when $p>1$,
+  \[
+    \iint P_0(y,v)\sup_{t\in I} f(t,y+tv,v)\dd y\dd v
+       \leq 2\iint P_0(y,v)\fin(y,v)\dd y\dd v<\infty.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:balance,prop:line}
+  Denote the left side for the $n$th iterate by $A_n$ and the
+  undoubled initial integral by $M_0$. Discard damping, use the
+  balance identity and bound the frequency integral along each
+  line by $2C\eps$. Then $A_{n+1}\leq M_0+2C\eps A_n$.
+  The same iteration controls the integrated undamped source.
+  Fatou's lemma for the source gives a common integrable majorant
+  for the limit. The time supremum is measurable by continuity,
+  so integration gives the claim.
+\end{proof}
+
+\begin{proposition}[Conservative continuation]
+  \label{prop:conservation}
+  \lean{BoltzmannSoft.IsMildFixedPoint.spacetime_collision_integrable_solutionTimes,
+    BoltzmannSoft.IsMildFixedPoint.conserve_invariant,
+    BoltzmannSoft.IsMildFixedPoint.conservativeMildOn_global,
+    BoltzmannSoft.Conserved.vector_momentum,
+    BoltzmannSoft.entropy_lower,
+    BoltzmannSoft.entropy_negative_part_le,
+    BoltzmannSoft.entropy_remainder_iff,
+    BoltzmannSoft.entropy_gaussian_bound,
+    BoltzmannSoft.entropy_integrable_of_moments,
+    BoltzmannSoft.IsMildFixedPoint.integrals_global}
+  \leanok
+  \uses{prop:moment,def:mild}
+  The solution conserves mass, momentum and kinetic energy. It has
+  finite spatial second moment and finite absolute entropy on each
+  finite slice.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:line,lem:balance}
+  Multiplying the line supremum by the frequency integral controls
+  the loss against $V^2\dd x\dd v\dd t$. The gain is integrable by
+  the balance identity. Integrate the characteristic equation and
+  apply the collision invariants. Use $|x|^2\leq2(1+t^2)P_t(x,v)$
+  and boundedness of $f$ together with
+  \[
+    (-f\log f)_+\leq(|x|^2+|v|^2)f+e^{-1-|x|^2-|v|^2}.
+  \]
+  The exponential is sharp by taking $f=e^{-1-|x|^2-|v|^2}$.
+  The integrability proof already works with $e^{-|x|^2-|v|^2}$.
+\end{proof}

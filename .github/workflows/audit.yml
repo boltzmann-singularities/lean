@@ -1,0 +1,42 @@
+name: Release gate
+
+on:
+  workflow_dispatch:
+    inputs:
+      comparator:
+        description: Replay the comparison with the independent kernels
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      comparator:
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          build: "false"
+          test: "false"
+          lint: "false"
+          # Build this library from source and fetch only the upstream cache.
+          use-github-cache: "false"
+          use-mathlib-cache: "true"
+      - name: Check declarations, linter, blueprint citations and axiom dependencies
+        run: bash scripts/audit.sh
+      - name: Replay the standalone proof in the sandbox
+        if: inputs.comparator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends bubblewrap
+          bash scripts/verify-comparator.sh

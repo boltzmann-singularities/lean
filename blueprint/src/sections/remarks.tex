@@ -1,0 +1,99 @@
+\section*{Closing remarks}
+
+\begin{proposition}[Obstruction at large times, Remark 3]
+  \label{prop:long}
+  \lean{BoltzmannSoft.ExtendedGlobalNonnegativeMild,
+    BoltzmannSoft.ExtendedMildCharacteristic.attenuated_lower,
+    BoltzmannSoft.ExtendedGlobalNonnegativeMild.transported_lower,
+    BoltzmannSoft.extendedFrequency_large_time_lower,
+    BoltzmannSoft.large_time_obstruction,
+    BoltzmannSoft.extended_large_time_obstruction,
+    BoltzmannSoft.envelope_line_estimate_Ici_iff}
+  \leanok
+  \uses{def:mild,def:datum}
+  Suppose $\gamma\leq-2$. Every global nonnegative mild solution
+  with the given positive datum satisfies
+  \[
+    \mathop{\rm ess\,sup}_{y,v}
+       \int_0^\infty\nu_f(t,y+tv,v)\dd t=+\infty .
+  \]
+  No mass or energy assumption on the competitor is needed here.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If the essential supremum were at most $K$, the integrating
+  factor and nonnegative gain would give $f\geq e^{-K}\fr$ along
+  almost every entire free line. For $|y|,|v|,|z|\leq1$,
+  $t\geq2$ and $w=v+z/t$, the transported initial value
+  $\fin(y-z,w)$ is bounded below by $c\eps$. Transfer the
+  almost-everywhere lower bound to these variables by Fubini.
+  The partner ball then yields a frequency at least a positive
+  multiple of $t^{-3-\gamma}$ on a positive-measure family of rays
+  for almost every large time. Its time integral diverges because
+  $3+\gamma\leq1$.
+\end{proof}
+
+\textbf{Scope C2.7.}
+This is an obstruction to the uniform integrated-frequency bound.
+It leaves open global conservative continuation in this range.
+
+\begin{proposition}[Planar focusing, Remark 4]
+  \label{prop:plane}
+  \lean{BoltzmannSoft.Plane.angular_representative,
+    BoltzmannSoft.Plane.LineEstimate.shell_density,
+    BoltzmannSoft.Plane.LineEstimate.profile_ball_integral,
+    BoltzmannSoft.Plane.envelope_line_integral_on,
+    BoltzmannSoft.Plane.shrinking_arcs_uniform,
+    BoltzmannSoft.Plane.gain_small_uniform,
+    BoltzmannSoft.Plane.IsMildFixedPoint.uniform_frequency_profile,
+    BoltzmannSoft.Plane.IsMildFixedPoint.origin_trace_asymptotic,
+    BoltzmannSoft.Plane.planarFocusingStatement_holds,
+    BoltzmannSoft.Plane.planarFocusingStatement_ae,
+    BoltzmannSoft.Plane.envelope_line_estimate_Ici_iff}
+  \leanok
+  \uses{def:operator,def:datum}
+  In the plane assume $-2<\gamma<0$, put
+  $p=2+\gamma$, $a=(2-\gamma)/2$, $\beta=1/16$ and keep $q=9/10$.
+  Normalise $b$ against circle probability $\dd\sigma/(2\pi)$.
+  For small amplitudes there is a positive continuous conservative
+  mild solution through time one, with both limits (1.3).
+  The global envelope estimate holds exactly when $p>1$.
+  In that range the same witness works for all future times.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The changes in the shell calculation are the density factor
+  $(\lambda R)^{-2}$ and the ball integral $O(M^2B(M))$, valid
+  since $p<2$. The radial exponents after time integration depend
+  only on $p$. The identity $p+2a=4$ and $q+2\beta>1$ yield
+  finite energy. The shrinking arcs have vanishing angular mass.
+  The rescaled frequency acquires the factor $2\pi$ from the circle.
+  Positivity and the smaller order of the gain now give (1.3).
+  At $p\leq1$, the partner ball of radius $1/t$ on the stationary
+  line already gives nonintegrability of the envelope frequency.
+\end{proof}
+
+\textbf{Formulation C2.8.}
+Normalisation and almost-everywhere nonnegativity at one fixed
+axis suffice. Rotational invariance transfers them to all axes.
+The theorem includes the raw circle law on the free lines.
+
+\begin{proposition}[One velocity dimension, Remark 4]
+  \label{prop:one}
+  \lean{BoltzmannSoft.OneDimensional.elastic_permutation,
+    BoltzmannSoft.OneDimensional.post_permutation,
+    BoltzmannSoft.OneDimensional.product_invariant,
+    BoltzmannSoft.OneDimensional.collisionTerm_eq_zero,
+    BoltzmannSoft.OneDimensional.collision_eq_zero}
+  \leanok
+  \uses{def:operator}
+  Every one-dimensional elastic collision preserves or exchanges
+  the two incoming velocities. Its collision term vanishes.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Momentum and energy determine the sum and product of the two
+  velocities. They therefore determine the unordered pair. The
+  two products of densities agree at every collision. The combined
+  integrand is identically zero, so its integral is zero.
+\end{proof}

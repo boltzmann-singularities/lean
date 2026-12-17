@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A Lean 4 formalisation of finite-time kinetic focusing with cutoff soft potentials.">
+<title>Kinetic focusing · BoltzmannSoft</title>
+<style>
+:root { --ink:#142e3c; --teal:#056b68; --red:#ae401d; --line:#b2cfcd; --paper:#fcfbf7 }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.04rem/1.6 system-ui,sans-serif }
+main,header,footer { max-width:69rem; margin:auto; padding:0 clamp(1.2rem,5vw,4rem) }
+header,footer { display:flex; align-items:center; justify-content:space-between; gap:.9rem; flex-wrap:wrap }
+header { padding-top:1.5rem; font-size:.9rem }
+header strong { letter-spacing:.09rem; color:var(--teal); text-transform:uppercase }
+a { color:var(--teal); text-underline-offset:.17rem; text-decoration-thickness:1px }
+a:hover { color:var(--red) }
+a:focus-visible { outline:3px solid var(--red); outline-offset:4px }
+section { padding:2.6rem 0; border-top:1px solid var(--line) }
+.hero { margin-top:1.3rem; border-top:2px solid var(--teal); padding-top:3.1rem }
+h1,h2 { margin:0; font:normal clamp(2.35rem,5.15vw,4.4rem)/1.05 Georgia,serif; letter-spacing:-.035em }
+h1 { max-width:23ch; text-wrap:balance }
+h2 { font-size:clamp(1.9rem,4vw,2.9rem); margin-bottom:1.2rem }
+h3 { font-size:1.08rem; margin:0 0 .45rem }
+p { max-width:69ch; margin:0 0 1rem }
+.intro { margin-top:1.7rem; max-width:53ch; font-size:1.21rem }
+.grid { display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center }
+figure { margin:0; min-width:0 }
+svg { width:100%; height:auto; display:block }
+figcaption { font-size:.88rem; line-height:1.5; margin-top:.55rem; color:#405762 }
+nav { display:flex; gap:.8rem 1.4rem; flex-wrap:wrap; align-items:center; padding-top:1rem }
+.primary { padding:.55rem 1.05rem; color:white; background:var(--teal); text-decoration:none; border-radius:.15rem }
+.primary:hover { color:white; background:var(--ink) }
+.proof { display:grid; grid-template-columns:repeat(3,1fr); gap:1.7rem; margin:1.5rem 0 0; padding:0; list-style:none }
+.proof li { font-size:.98rem; border-top:1px solid var(--line); padding-top:1rem }
+.proof span { display:block; color:var(--red); font-size:.8rem; font-weight:650; margin-bottom:.4rem }
+code { font-family:ui-monospace,monospace; font-size:.93em; overflow-wrap:anywhere }
+footer { padding-bottom:2rem; font-size:.89rem }
+footer p { border-top:1px solid var(--line); max-width:none; width:100%; padding-top:1.4rem }
+@media(max-width:760px) { .grid,.proof { grid-template-columns:1fr } section { padding:2rem 0 } figure { max-width:30rem } }
+</style>
+</head>
+<body>
+<header>
+  <strong>BoltzmannSoft</strong>
+  <a href="https://github.com/boltzmann-singularities/lean/tree/cutoff">Source on GitHub</a>
+</header>
+<main>
+  <section class="hero">
+    <h1>Kinetic focusing for the Boltzmann equation with cutoff soft potentials</h1>
+    <div class="grid">
+      <p class="intro">A positive, bounded gas with analytic initial data loses smoothness at time one. It continues through the focus as a mild solution conserving mass, momentum and energy.</p>
+      <figure>
+        <svg viewBox="0 0 435 184" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">Free trajectories crossing at time one</title>
+          <desc id="diagram-desc">Each line represents one velocity. Starting at minus that velocity at time zero, all the particles meet at the origin at time one.</desc>
+          <g stroke="#b2cfcd"><path d="M12 10V154 M276 10V154 M422 10V154"/></g>
+          <g stroke="#056b68" stroke-width="1.05" fill="none">
+            <path d="M12 12L422 120.71 M12 22L422 115.18 M12 32L422 109.65 M12 42L422 104.12 M12 52L422 98.59 M12 62L422 93.06 M12 72L422 87.53 M12 92L422 76.47 M12 102L422 70.94 M12 112L422 65.41 M12 122L422 59.88 M12 132L422 54.35 M12 142L422 48.82 M12 152L422 43.29"/>
+            <path d="M12 82H425" stroke="#142e3c"/>
+          </g>
+          <circle cx="276" cy="82" r="4" fill="#ae401d"/>
+          <g font-family="system-ui,sans-serif" font-size="14" fill="#142e3c">
+            <text x="12" y="177">t = 0</text>
+            <text x="276" y="177" text-anchor="middle">t = 1</text>
+            <text x="422" y="177" text-anchor="end">Time</text>
+            <text x="276" y="35" text-anchor="middle" fill="#ae401d">Focus</text>
+          </g>
+        </svg>
+        <figcaption>The free paths <i>x</i> = (<i>t</i> − 1)<i>v</i> meet at the origin. The width of the initial Gaussian shrinks with speed.</figcaption>
+      </figure>
+    </div>
+    <nav aria-label="Read the proof">
+      <a class="primary" href="blueprint/index.html">Read the blueprint</a>
+      <a href="blueprint/dep_graph_document.html">Proof graph</a>
+      <a href="docs/find/index.html">Search Lean declarations</a>
+      <a href="blueprint.pdf">PDF</a>
+    </nav>
+  </section>
+  <section>
+    <h2>Theorem 1</h2>
+    <p>For −3 &lt; γ &lt; 0, the construction works on any prescribed finite interval ending after time one. For −2 &lt; γ &lt; 0, one solution works for all future times. The smallness threshold is independent of the normalised angular density.</p>
+    <p>At the origin the collision frequency and the density tend to positive infinity. The time derivative tends to negative infinity. Suitable spatial derivatives and localised mixed Sobolev norms also become unbounded.</p>
+    <nav aria-label="Theorem references">
+      <a href="docs/find/index.html#doc/BoltzmannSoftChallenge.finite_time_focusing">Standalone theorem</a>
+      <a href="https://github.com/boltzmann-singularities/lean/blob/cutoff/BoltzmannSoft/Main.lean">Full statement</a>
+      <a href="https://github.com/boltzmann-singularities/lean/blob/cutoff/BoltzmannSoft/MainTheorem.lean">Proof</a>
+    </nav>
+  </section>
+  <section>
+    <h2>Follow the argument</h2>
+    <ol class="proof">
+      <li><span>§§2.1–2.2</span><h3><a href="docs/find/index.html#doc/BoltzmannSoft.envelope_line_integral_on">Construct the solution</a></h3>Average over outgoing directions and integrate along free lines. This bounds the positive Picard map through the focus.</li>
+      <li><span>§§2.3–2.4</span><h3><a href="docs/find/index.html#doc/BoltzmannSoft.IsMildFixedPoint.sobolev_before">Control regularity</a></h3>Use the conserved mass to prove uniqueness, then combine phase derivative bounds with the second moment.</li>
+      <li><span>§§2.5–2.6</span><h3><a href="docs/find/index.html#doc/BoltzmannSoft.IsMildFixedPoint.uniform_frequency_profile">Detect the singularity</a></h3>The leading loss differs between neighbouring trajectories. A spatial difference gives the local Sobolev loss.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Check the correspondence</h2>
+    <p>The standalone statement uses the original angular density. Its proof is in <code>Solution.lean</code>. The separate <code>Challenge.lean</code> exercise is outside the proof’s import graph.</p>
+    <nav aria-label="Verification">
+      <a href="https://github.com/boltzmann-singularities/lean/blob/cutoff/CORRESPONDENCE.md">Manuscript to Lean</a>
+      <a href="https://github.com/boltzmann-singularities/lean/blob/cutoff/DEVIATIONS.md">Proof choices</a>
+      <a href="https://github.com/boltzmann-singularities/lean/blob/cutoff/README.md">Build and audit</a>
+    </nav>
+  </section>
+</main>
+<footer><p>Manuscript of 16 December 2026 · Lean 4 and Mathlib v4.36.0 · Apache-2.0<br>
+The proof is credited to GPT-6.3 Astra. OpenAI Codex agents developed the Lean proofs and documentation. Lukas Niebel and independent Codex and Claude agents reviewed the Lean statements against the manuscript.</p></footer>
+</body>
+</html>

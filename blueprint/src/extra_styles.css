@@ -1,0 +1,91 @@
+/* Theorem statements and proofs carry a vertical line on the left. */
+
+div.theorem_thmcontent {
+	border-left: .15rem solid black;
+}
+
+div.proposition_thmcontent {
+	border-left: .15rem solid black;
+}
+
+div.lemma_thmcontent {
+	border-left: .1rem solid black;
+}
+
+div.corollary_thmcontent {
+	border-left: .1rem solid black;
+}
+
+div.proof_content {
+	border-left: .08rem solid grey;
+}
+
+/* The extracted dependency graph is an inline SVG. */
+#graph-tools:not([hidden]) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5rem;
+	flex-wrap: wrap;
+	font: .92rem/1.4 system-ui, sans-serif;
+	color: #36565c;
+}
+#graph-tools button, #graph-tools select {
+	background: #fff;
+	color: #006455;
+	font: inherit;
+	font-weight: 600;
+	border: 1px solid #a0bdb8;
+	border-radius: .35rem;
+	min-width: 2.25rem;
+	padding: .35rem .65rem;
+	cursor: pointer;
+}
+#graph-tools select { width: min(100%, 20rem); min-width: 0 }
+#graph-tools button:hover, #graph-tools :focus-visible { background: #eaf0eb }
+div#graph { height: max(20rem, 100vh - 10rem) }
+#drawing { display: block; cursor: grab }
+#drawing:active { cursor: grabbing }
+#drawing .node:focus-visible { outline: 3px solid #93461f; outline-offset: 3px }
+#Legend dl { z-index: 2; max-height: 70vh; overflow: auto; padding: 1rem }
+#statement-dialog {
+	width: min(90vw, 62rem);
+	max-height: 80vh;
+	border: none;
+	border-radius: .5rem;
+	padding: 0;
+	color: #132e36;
+}
+#statement-dialog::backdrop { background: rgb(15 44 50 / .45) }
+#statement-dialog .dep-modal-content { padding: 2.5rem 1.4rem 1.5rem; border: 0 }
+#statement-dialog .dep-closebtn { font-size: 1.8rem; line-height: 1 }
+#statement-dialog .tooltip, #statement-dialog .tooltip_list {
+	display: block;
+	visibility: visible;
+	position: static;
+	box-shadow: none;
+	border: none;
+	margin: .5rem 0;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+#statement-dialog a { color: #006455; text-decoration: underline }
+#statement-dialog .thm { line-height: 1.45 }
+#statement-dialog .thm_thmheading { color: #065652; margin-bottom: .7rem }
+.math-parts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: .25rem 1.4rem;
+	margin-block: .7rem;
+}
+.math-parts > span { max-width: 100%; overflow-x: auto; padding-block: .35rem }
+@media (max-width: 600px) {
+	div[class$="_thmcontent"] { margin-left: 0; padding-left: .5rem }
+	#statement-dialog { width: 95vw; max-height: 87vh }
+	#statement-dialog .dep-modal-content { padding: 2.5rem 1rem 1rem }
+	#statement-dialog .thm_thmcontent { padding-left: 0 }
+	#Legend dl { max-width: 75vw }
+	div.displaymath { font-size: .93rem }
+}

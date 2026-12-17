@@ -1,0 +1,181 @@
+\section{The singularity at bounded velocities}
+
+Let $\tau\downarrow0$, $\Lambda=\log(1/\tau)$,
+$t_0=1-\tau$ and $t_1=1-\tau/2$. We shall compare values at
+$|v|\leq1$ for $t_0\leq t\leq t_1$.
+
+\begin{proposition}[Gain of lower order, (2.9)]
+  \label{prop:smallgain}
+  \lean{BoltzmannSoft.Kernel.shrinking_caps,
+    BoltzmannSoft.AngularGain.mean_tendsto_zero,
+    BoltzmannSoft.AngularGain.gain_bound,
+    BoltzmannSoft.gain_small_uniform,
+    BoltzmannSoft.AngularGain.endpoint_power,
+    BoltzmannSoft.AngularGain.mean_le_power,
+    BoltzmannSoft.gain_bounded_uniform}
+  \leanok
+  \uses{prop:fixed,lem:log}
+  For fixed $b$, uniformly in the time window, all positions
+  and $|v|\leq1$,
+  \[
+    \Qp(f,f)(t,x,v)=o(\eps^2\Lambda^{1-q}).
+  \]
+  If $b$ is essentially bounded the gain is $O_b(\eps^2)$ even
+  on the focusing slice.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:angular,lem:gaussian}
+  Bound both inputs by $2\eps W$. Small relative velocities give
+  $O(\eps^2)$ since $p>0$. For large $r$ one outgoing factor
+  contributes $CB(r)$. The two displacement lengths are
+  $r\sqrt{(1\pm\mu)/2}$, so away from the two caps the other
+  velocity also grows linearly in $r$. There the second profile
+  makes the tail integrable. The angular mass of the caps
+  $1-\delta<|\mu|\leq1$ tends to zero. Its contribution carries
+  the logarithmic cost of (2.6). For bounded $b$ integrate
+  $(1-|\mu|)^{-\eta/2}$ to gain $r^{-\eta}$ for
+  $0<\eta<\min(p,2)$.
+\end{proof}
+
+\textbf{Argument C2.5.}
+Lean uses a bounded majorant depending on the angle and speed.
+Its angular integral goes to zero by dominated convergence.
+The separate shrinking-cap limit is also proved. The uniform
+bound in position uses conservation of the two Gaussian exponents.
+
+\begin{definition}[Moving samples]
+  \label{def:samples}
+  \lean{BoltzmannSoft.movingSamples,
+    BoltzmannSoft.UniformFrequencyProfile,
+    BoltzmannSoft.axisCoefficient,
+    BoltzmannSoft.profileCoefficient}
+  \leanok
+  \uses{def:datum}
+  Choose $0<d<1/\ell$, put $h=\tau^d$ and, for $0\leq j\leq m$,
+  define
+  \[
+    x_j(t)=jh e_1+(t-t_0)v,\qquad
+    c_0=\frac1{1+a},\quad c_j=\frac d a\ \ (j\geq1).
+  \]
+  The inequality on $d$ gives $d/a<1-d$ and $c_j<c_0$ for $j>0$.
+\end{definition}
+
+\begin{lemma}[Reduction to an annulus]
+  \label{lem:annulus}
+  \lean{BoltzmannSoft.IsMildFixedPoint.loss_approximation,
+    BoltzmannSoft.ProfileError.relative_speed_error,
+    BoltzmannSoft.ProfileError.tail_gaussian_bound,
+    BoltzmannSoft.IsMildFixedPoint.annular_loss_estimate,
+    BoltzmannSoft.ProfileError.annular_polar}
+  \leanok
+  \uses{prop:fixed,def:samples}
+  Uniformly for $|x|,|v|\leq1$ in the time window,
+  \[
+    \left|\nu_f(t,x,v)-
+      \int_{2<|w|\leq\tau^{-2}} |w|^\gamma\fr(t,x,w)\dd w
+    \right|\leq C_1\eps^2+C_2\eps .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The error in (2.5) costs $O(\eps^2)$ since $r^{-1-\kappa}$ is
+  integrable at infinity. For $|w|\geq2$ the kernel error is
+  $O(|w|^{\gamma-1})$. Use local integrability on the inner ball
+  and Gaussian decay for $|w|>\tau^{-2}$.
+\end{proof}
+
+\begin{lemma}[Logarithmic radial coordinates]
+  \label{lem:cutoff}
+  \lean{BoltzmannSoft.RadialScale.velocity_polar,
+    BoltzmannSoft.RadialScale.weight_limit,
+    BoltzmannSoft.RadialScale.width_ratio_limit,
+    BoltzmannSoft.RadialScale.width_comparable,
+    BoltzmannSoft.uniform_free_gaussian_cutoff}
+  \leanok
+  \uses{def:samples}
+  For $w=\exp(\Lambda z)\omega$ and fixed $z>0$,
+  \[
+    \left(\frac{|w|}{U}\right)^p
+      \left(\frac{\Lambda}{L(U)}\right)^q
+           \longrightarrow z^{-q},\qquad
+    \frac{D(U)}{\tau^{-az}\Lambda^\beta}\longrightarrow z^\beta .
+  \]
+  Away from $z=c_j$ and $z=1-d$, the free Gaussian on a sampled
+  line converges to the indicator of $z<c_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $L(U)/\Lambda\to z$ and $|w|/U\to1$. The displacement is
+  comparable to $\tau^{1-z}$ at $j=0$ and to
+  $\max(\tau^d,\tau^{1-z})$ at $j>0$ away from $z=1-d$,
+  uniformly in $t,v,\omega$. Multiplying by $D(U)$ gives the two
+  thresholds since $d/a<1-d$.
+\end{proof}
+
+\begin{proposition}[Uniform frequency profile, (2.10)]
+  \label{prop:profile}
+  \lean{BoltzmannSoft.ProfileError.annular_profile,
+    BoltzmannSoft.IsMildFixedPoint.uniform_frequency_profile_annulus,
+    BoltzmannSoft.free_profile_control,
+    BoltzmannSoft.ProfileControl.ray_limit,
+    BoltzmannSoft.RadialScale.integral_limit,
+    BoltzmannSoft.uniform_frequency_profile,
+    BoltzmannSoft.IsMildFixedPoint.uniform_frequency_profile,
+    BoltzmannSoft.UniformFrequencyProfile.origin}
+  \leanok
+  \uses{def:samples,prop:fixed}
+  For both $f$ and $\fr$, the limit
+  \[
+     \frac{\nu_f(t,x_j(t),v)}{\eps\Lambda^{1-q}}
+         \longrightarrow \frac{4\pi}{1-q}\,c_j^{1-q}
+  \]
+  is uniform in $0\leq j\leq m$, $|v|\leq1$ and $t_0\leq t\leq t_1$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:annulus,lem:cutoff}
+  After division by $\eps\Lambda^{1-q}$ the annular error tends
+  to zero. The weight is bounded by $z^{-q}$ on $(0,2)$, integrable
+  since $q<1$. Dominated convergence gives
+  $4\pi\int_0^{c_j} z^{-q}\dd z=4\pi c_j^{1-q}/(1-q)$.
+  Lemma~\ref{lem:cutoff} is uniform in time and velocity, and there
+  are finitely many indices.
+\end{proof}
+
+\textbf{Argument C2.5, radial limit.}
+Lean also proves (2.10) by keeping the nonlinear density and
+relative speed on the full exterior. A Gaussian majorant controls
+large $z$. Theorem 1 uses this second proof.
+
+\begin{proposition}[Pointwise failure of regularity, (1.3)]
+  \label{prop:origin}
+  \lean{BoltzmannSoft.IsMildFixedPoint.origin_trace_asymptotic,
+    BoltzmannSoft.IsMildFixedPoint.breakdown,
+    BoltzmannSoft.IsMildFixedPoint.density_diverges,
+    BoltzmannSoft.IsMildFixedPoint.nonintegrable_at_focus,
+    BoltzmannSoft.no_C1_trace,
+    BoltzmannSoft.IsMildFixedPoint.left_slope_atBot,
+    BoltzmannSoft.IsMildFixedPoint.not_left_differentiable}
+  \leanok
+  \uses{prop:profile,prop:smallgain,prop:continuous}
+  At the origin $\nu_f\to\infty$ and
+  \[
+    \partial_t f(1-\tau,0,0)
+       \sim-\frac{4\pi\eps f(1,0,0)}{1-q}
+             (1+a)^{q-1}\Lambda^{1-q}.
+  \]
+  The density also diverges. At time one both velocity integrals
+  diverge, and the left difference quotient tends to $-\infty$.
+  Thus no finite left derivative exists.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,prop:smooth}
+  At $j=0$, $v=0$ and $t=t_0$ the transport term vanishes,
+  the gain is lower order and $f(1,0,0)>0$. The density controls
+  the frequency on $|w|>1$, and the inner contribution is bounded.
+  The transported lower bound gives both divergences at time one.
+  The mean value theorem identifies each left difference quotient
+  with a derivative at some intermediate time.
+\end{proof}

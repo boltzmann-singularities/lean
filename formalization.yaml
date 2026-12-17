@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Kinetic focusing for the Boltzmann equation with cutoff soft potentials"
+  description: >-
+    Lean 4 formalisation of a positive continuous solution on the whole space
+    for −3 < γ < 0. The solution is smooth before time one and continues
+    through that time as a conservative mild solution. The collision frequency
+    and the density at the origin diverge, the time derivative tends to
+    negative infinity and specified local spatial Sobolev norms are unbounded.
+    A single threshold works for all normalised angular densities.
+  authors: ["OpenAI Codex agents (GPT-6.3 Astra)"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.AP", "math-ph"]
+  msc2020: ["35Q20", "35B44", "76P05"]
+
+sources:
+  - title: "Kinetic focusing for the Boltzmann equation with cutoff soft potentials"
+    type: "paper"
+    relationship: "formalizes"
+    id: "sha256:33554e2ce42ea25c55f1d18bf68d3eb9fb01dac119b23d13b0d42f192ca6a181"
+    location: "manuscript/Boltzmann-singularity-cutoff-soft-focusing.tex"
+    note: >-
+      The manuscript supplied to this project is dated 16 December 2026.
+      It contains no author byline. The digest identifies the exact input.
+
+status:
+  scope: >-
+    The compared theorem states Theorem 1 and density divergence, including
+    the analytic datum at critical Sobolev order, the gradient form of the
+    classical equation, conservative mild continuation on every compact
+    slab, uniqueness against nonnegative mass-preserving mild solutions,
+    the two pointwise limits, unbounded spatial derivative and the
+    localised mixed Sobolev limsup. For −2 < γ < 0 one witness works on
+    the full future half-line. Separate library results cover Remarks 2–4,
+    the critical regularity of the initial datum, the limitation of the
+    global characteristic estimate, focusing in two dimensions and the
+    triviality of elastic collisions in one dimension. Historical claims
+    and the literature survey lie outside the proof.
+  # The sole hole is the exercise in Challenge.lean, excluded under v0.4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BoltzmannSoftChallenge.finite_time_focusing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        A coordinating agent and six parallel agents developed and checked
+        Lean proofs with Lean 4, Lake and Mathlib v4.36.0.
+  notes: >-
+    Codex agents wrote the Lean formalisation and supporting material.
+    Parts adapt Apache-2.0 code from boltzmann-singularities/lean at
+    7d12bcbe4bec544ee412912e05c202d03a856dc3. See NOTICE.
+
+fidelity:
+  divergences: >-
+    The statement uses an explicit amplitude threshold and a general
+    angular density nonnegative almost everywhere on the cosine interval.
+    The construction uses a Borel symmetrised representative. The solution
+    satisfies the integrated equation on every characteristic and is
+    unique on every time slice up to null sets. The proof also identifies
+    the comparison class with an extended-integral formulation of the
+    nonnegative equation. Time derivatives at zero are right derivatives.
+    Fourier transforms use Mathlib's 2π convention and the cutoffs can be
+    complex. CORRESPONDENCE.md and DEVIATIONS.md record the formal choices
+    and the differences in the proofs.
+
+review:
+  status: "human-and-agent-reviewed"
+  reviewers:
+    - "Lukas Niebel"
+    - "Codex"
+    - "Claude"
+  notes: >-
+    Lukas Niebel reviewed the Lean statements and compared them with their
+    TeX source. Independent Codex and Claude agents also reviewed them.
+    Codex agents cross-reviewed the mathematical statements and proofs. The build,
+    linter and axiom audit passed. All six checkers accepted Theorem 1 in
+    Lean Comparator and the separate library export. See docs/VERIFICATION.md.
+
+alignment:
+  statements:
+    - source: "Theorem 1 (theo:main), including (1.3) and (1.4)"
+      lean: "BoltzmannSoftChallenge.finite_time_focusing"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1, global alternative for −2 < γ < 0"
+      lean: "BoltzmannSoft.globalFocusingStatement_holds"
+      module: "BoltzmannSoft.MainTheorem"
+      status: "proved"
+    - source: "Remark 2 (rem:data), integer regularity of the initial datum"
+      lean: "BoltzmannSoft.Initial.datum_Cb_iff"
+      module: "BoltzmannSoft.Data.Intrinsic"
+      status: "proved"
+    - source: "Remark 2 (rem:data), obstruction to free focusing"
+      lean: "BoltzmannSoft.Initial.free_frequency_bounded"
+      module: "BoltzmannSoft.Data.Intrinsic"
+      status: "proved"
+    - source: "Remark 3, large times"
+      lean: "BoltzmannSoft.extended_large_time_obstruction"
+      module: "BoltzmannSoft.Conservation.ExtendedObstruction"
+      status: "proved"
+    - source: "Remark 4, dimension two"
+      lean: "BoltzmannSoft.Plane.planarFocusingStatement_ae"
+      module: "BoltzmannSoft.Plane.Raw"
+      status: "proved"
+    - source: "Remark 4, dimension one"
+      lean: "BoltzmannSoft.OneDimensional.collision_eq_zero"
+      module: "BoltzmannSoft.Singularity.OneDimensional"
+      status: "proved"

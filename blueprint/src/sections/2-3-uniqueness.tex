@@ -1,0 +1,124 @@
+\section{Uniqueness}
+
+\begin{lemma}[An integrable bound for the frequency]
+  \label{lem:rearrangement}
+  \lean{BoltzmannSoft.Rearrangement.lintegral_rearrangement_three,
+    BoltzmannSoft.loss_envelope_rearrangement,
+    BoltzmannSoft.loss_uniform_majorant,
+    BoltzmannSoft.Comparison.exists_frequencyBound,
+    BoltzmannSoft.GasBall.frequency_norm_measurable,
+    BoltzmannSoft.GasBall.lintegral_frequency_norm_lt_top,
+    BoltzmannSoft.GasBall.frequency_norm_integrableOn}
+  \leanok
+  \uses{def:datum}
+  For $t\ne1$,
+  $\nu_W(t,x,v)\leq\nu_W(t,0,0)$. For any finite slab there
+  is a nonnegative integrable $B_0(t)$ bounding $\nu_f(t,x,v)$
+  at all $x,v$ for almost every $t$, uniformly on the construction ball.
+  In particular $\|\nu_f(t)\|_{L^\infty_{x,v}}$ is locally integrable in time.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:line}
+  The kernel, profile and Gaussian have concentric level sets when
+  $x=v=0$. For arbitrary centres the volume of an intersection is
+  at most the smallest of the three volumes, attained in the
+  concentric case. Integrate these inequalities over the levels.
+  The stationary line in (2.1) supplies the time integral, and
+  multiplication by $2\eps$ gives the required bound. The essential
+  supremum is measurable since its sublevel set at $c$ consists of
+  those times for which $\{\nu_f(t)>c\}$ has zero phase volume.
+\end{proof}
+
+\textbf{Argument C2.3.}
+This is the same rearrangement as in the paper. The proof of time
+integrability uses (2.1) directly. The explicit logarithmic bound
+(2.6) is available independently.
+
+\begin{lemma}[Representatives and extended integrals]
+  \label{lem:representative}
+  \lean{BoltzmannSoft.MildCharacteristic.continuousOn,
+    BoltzmannSoft.MassMildOn.borel_version,
+    BoltzmannSoft.MassMildOn.representative,
+    BoltzmannSoft.velocityInputs_of_mass,
+    BoltzmannSoft.extendedMildCharacteristic_iff,
+    BoltzmannSoft.extendedMassMildOn_iff,
+    BoltzmannSoft.mildCompetitor_iff_extended}
+  \leanok
+  \uses{def:mild}
+  A competitor has a jointly Borel nonnegative representative
+  agreeing on almost every whole line. Under the mass condition,
+  the mild formulation using the two extended nonnegative collision
+  integrals is equivalent to the ordinary one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An integrated equation with integrable right-hand side gives
+  continuous traces. Choose Borel versions on a countable dense
+  set of times and recover the traces by limits. Free shear preserves
+  phase volume. The pre- and post-collision changes of variables
+  preserve the required null sets. Finite mass controls the velocity
+  integral of the density for almost every position. The soft
+  kernel is integrable on the unit ball and bounded on its exterior,
+  hence the frequency is finite at almost every point. Transfer
+  this fact along almost every characteristic by Fubini. Where
+  appropriate the full loss is defined with $0\cdot\infty=0$.
+\end{proof}
+
+\begin{lemma}[Positive-part inequality]
+  \label{lem:positive}
+  \lean{BoltzmannSoft.Comparison.shared,
+    BoltzmannSoft.Comparison.majorant,
+    BoltzmannSoft.Comparison.positive_rhs_le,
+    BoltzmannSoft.Comparison.line_comparison,
+    BoltzmannSoft.Comparison.total_gap_eq,
+    BoltzmannSoft.Comparison.majorant_cancellation,
+    BoltzmannSoft.Comparison.positiveMass_comparison}
+  \leanok
+  \uses{lem:representative,lem:rearrangement}
+  Let $g$ be a competitor, $k=\min(f,g)$ and
+  $a_\pm=(\pm(f-g))_+$. Put $A(t)=\iint a_+(t,x,v)\dd x\dd v$.
+  Then
+  \[
+    A(t)\leq \int_0^t\iint |f-g|\nu_k\dd x\dd v\dd u
+       \leq 2\int_0^t B_0(u)A(u)\dd u .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:balance,prop:conservation}
+  Along the characteristics bound the derivative of $a_+$ by
+  $Q(f,f)-Q(k,k)+k\nu_{|f-g|}$. At the velocity under consideration
+  take $h=g$ if $f>g$ and $h=f$ otherwise. Then $k(v)=h(v)$.
+  Since $k\leq h$ at all velocities, monotonicity of the gain gives
+  $Q(k,k)-Q(h,h)\leq k\nu_{|f-g|}$. All terms are integrable by
+  $k\leq f$ and the frequency bound. The first two terms cancel
+  upon integration, and symmetry moves the frequency to $k$.
+  Since the two densities have equal mass, the integral of
+  $|f-g|$ is $2A(t)$.
+\end{proof}
+
+\begin{proposition}[Agreement across the focus]
+  \label{prop:unique}
+  \lean{BoltzmannSoft.comparison_gronwall_integrable,
+    BoltzmannSoft.comparison_unique,
+    BoltzmannSoft.IsMildFixedPoint.unique,
+    BoltzmannSoft.IsMildFixedPoint.unique_on_lines,
+    BoltzmannSoft.IsMildFixedPoint.unique_spacetime,
+    BoltzmannSoft.IsMildFixedPoint.unique_extended,
+    BoltzmannSoft.IsMildFixedPoint.unique_future_on_lines}
+  \leanok
+  \uses{def:mild,prop:fixed}
+  For every time in the interval the constructed solution agrees
+  almost everywhere with any mass-preserving mild competitor.
+  They also agree on almost every entire characteristic.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:positive}
+  Apply the integral Gr\"onwall inequality to $A$ with coefficient
+  $2B_0$. This coefficient remains integrable across time one.
+  Recover equality along the whole line from equality at a countable
+  dense set of times and continuity of the traces. In the global
+  case exhaust the half-line by compact intervals.
+\end{proof}

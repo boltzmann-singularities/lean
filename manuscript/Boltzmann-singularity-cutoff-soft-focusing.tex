@@ -1,0 +1,825 @@
+% AI revision, 16 December 2026. Self-contained source.
+% The large-time obstruction uses a set of rays of positive measure.
+% The angular asymptotics are for fixed b. Smallness is uniform in b.
+% The initial derivative restriction is stated for all integer orders.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[british]{babel}
+\usepackage[hmargin=22mm,vmargin=21mm]{geometry}
+\usepackage{microtype}
+\raggedbottom
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=ForestGreen,citecolor=ForestGreen,
+  urlcolor=MidnightBlue,pdfstartview=Fit,
+  pdftitle={Kinetic focusing for the Boltzmann equation with cutoff soft potentials}]{hyperref}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\la}{\lesssim}
+\newcommand{\ga}{\gtrsim}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fin}{f_{in}}
+\newcommand{\fr}{f^{\mathrm{fr}}}
+\newcommand{\Qp}{Q^+}
+\newcommand{\smax}{s_*}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\db}{\dd\bar\sigma}
+\newcommand{\p}{\partial}
+\newcommand{\fa}{\forall\,}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Kinetic focusing for cutoff soft potentials]{Kinetic focusing
+  for the Boltzmann equation\\ with cutoff soft potentials}
+\date{16 December 2026}
+\begin{document}
+
+\begin{abstract}
+For any cutoff soft potential we construct positive bounded solutions
+of the Boltzmann equation in $\R^3$ which lose classical regularity
+in finite time. The initial data are real analytic with finite mass,
+energy and entropy. We quantify the loss of spatial regularity at
+bounded velocities and give a conservative mild continuation, global
+in time for $-2<\gamma<0$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\subsection{The problem at hand}
+We study the formation of singularities for the Boltzmann equation
+\begin{equation}\label{eq:be}
+ \p_t f+v\cdot\nabla_x f=Q(f,f):=\Qp(f,f)-f\nu_f,\qquad
+ (x,v)\in\R^3\times\R^3 .
+\end{equation}
+Here $f=f(t,x,v)\ge0$ is the density of particles in phase space.
+We consider soft potentials $-3<\gamma<0$ with angular cutoff.
+Omitting $t,x$, the gain term and collision frequency read
+\begin{align*}
+ \Qp(g,h)(v)&:=\int_{\R^3}\int_{\sph}
+ r^\gamma b(e\cdot\sigma)g(v')h(w')\db\dd w,\qquad
+ \nu_h(v):=\int_{\R^3}r^\gamma h(w)\dd w,\\
+ r&:=|v-w|,\qquad e:=\frac{v-w}{r},\qquad
+ v',w':=\frac{v+w\pm r\sigma}{2},\qquad
+ \db:=\frac{\dd\sigma}{4\pi}.
+\end{align*}
+We assume only $b\ge0$ measurable with
+$\int_{-1}^1 b(\mu)\dd\mu=2$, for instance $b=1$.
+We replace $b$ by its even part without changing~\eqref{eq:be}.
+
+Let us recall the compression of Nikol'skii~\cite[formula~(11)]{Nik},
+see also~\cite{Nik2,Cerc}. For $t<1$,
+\begin{equation*}
+ M(t,x,v):=e^{-|x+(1-t)v|^2},\qquad
+ \int_{\R^3}M(t,x,v)\dd v=\frac{\pi^{3/2}}{(1-t)^3}.
+\end{equation*}
+This local Maxwellian has infinite mass and solves~\eqref{eq:be}
+for $t<1$ since the gain and loss cancel. The density diverges
+although $M$ extends smoothly through $t=1$.
+
+We extend to soft potentials the construction of~\cite[Theorem~1]{F}
+for $0\le\gamma\le1$ and $b=1$. The particles starting at $-v$
+with velocity $v$ all reach the origin at time one. We narrow the
+region about $x=-v$ at large velocities so as to keep the total
+energy finite while making $\int |v|^\gamma\fin(-v,v)\dd v$ infinite.
+The loss then dominates the gain at zero velocity.
+
+\subsection{Main result}
+The constants in $\la$ and $\asymp$ depend only on $\gamma$ and
+the time interval $[0,T]$ unless otherwise specified.
+Write $V:=\br v:=(1+|v|^2)^{1/2}$, $U:=\br w$ and set
+\begin{align*}
+ p&:=3+\gamma,\qquad a:=\frac{2-\gamma}{3},\qquad
+ q:=\frac9{10},\qquad \beta:=\frac1{24},\\
+ L(R)&:=\log(\mathrm e+R),\qquad B(R):=R^{-p}L(R)^{-q},
+ \qquad D(R):=R^aL(R)^\beta .
+\end{align*}
+For $\eps>0$ we take
+\begin{equation}\label{eq:datum}
+ \fin(x,v):=\eps B(V)e^{-(1+D(V)^2)|x+v|^2}.
+\end{equation}
+Indeed integrating in $x$ gives a factor comparable to $D(V)^{-3}$.
+Since $p+3a=5$, the radial integrals at infinity for the frequency
+under free transport at the focus and for the total energy behave
+respectively like
+\begin{equation*}
+ \int_2^\infty\frac{\dd r}{r(\log r)^q},\qquad
+ \int_2^\infty\frac{\dd r}{r(\log r)^{q+3\beta}},\qquad
+ q<1<q+3\beta .
+\end{equation*}
+A mild solution satisfies the integrated equation along almost
+every free characteristic with locally integrable gain and loss.
+It is conservative if it preserves mass, momentum and energy. Set
+\begin{equation*}
+ \smax:=\frac{p+2}{2a},\qquad \ell:=1+\frac1a,\qquad
+ m:=\lfloor\ell\rfloor+1 .
+\end{equation*}
+
+\begin{theorem}\label{theo:main}
+Fix $-3<\gamma<0$ and $1<T<\infty$. For $-2<\gamma<0$ we can
+also take $T=\infty$. There is $\eps_0>0$ depending only on
+$\gamma,T$, computable from the proof, such that for any angular
+kernel as above and $0<\eps\le\eps_0$ the strictly positive real
+analytic datum~\eqref{eq:datum} gives a positive continuous
+conservative mild solution of~\eqref{eq:be} up to time $T$ with
+\begin{equation*}
+ f\le2\eps B(V),\qquad
+ f\in C^\infty([0,1)\times\R^6)\cap C([0,1),H^{\smax}(\R^6)).
+\end{equation*}
+It has finite mass, energy, spatial second moment and absolute
+entropy at each finite time and is unique up to equality almost
+everywhere among non-negative mass-preserving mild solutions.
+
+At the origin we have
+\begin{equation}\label{eq:loss}
+ \lim_{t\to1^-}\nu_f(t,0,0)=+\infty,\qquad
+ \lim_{t\to1^-}\p_t f(t,0,0)=-\infty .
+\end{equation}
+Moreover $\p_{x_1}^m f(t,x,0)$ is unbounded in any neighbourhood
+of $(1,0)$ and for any $\chi\in C_c^\infty(\R^6)$ equal to one
+near the origin
+\begin{equation}\label{eq:sob}
+ \fa s>\ell+3/2,\qquad
+ \limsup_{t\to1^-}\n{\chi f(t)}_{L^2_v H^s_x}=+\infty .
+\end{equation}
+\end{theorem}
+
+The density also diverges since the contribution of $|w|\le1$
+to $\nu_f(t,0,0)$ stays bounded. The norms in~\eqref{eq:sob} are
+finite before time one. The localisation matters here. Indeed
+$\smax<\ell+3/2$ and rescaling the spatial Gaussian gives
+$\n{\fin(\cdot,v)}_{H^s_x}^2\asymp_s\eps^2 B(V)^2D(V)^{2s-3}$
+for $s\ge0$, which is not integrable in $v$ for $s>\smax$.
+
+\begin{remark}[Initial regularity]\label{rem:data}
+For any integer $k\ge1$ we have $\fin\in C_b^k$ if and only if
+$k\le p/a$. Indeed the supremum in $x$ of $|\p_{x_1}^k\fin|$ is
+comparable to $\eps B(V)D(V)^k$ and this also bounds all derivatives
+of order $k$ up to a constant. Here $k\beta<q$ for $k\le p/a$.
+In particular the first derivatives are bounded if and only if $\gamma\ge-7/4$.
+
+This restriction is intrinsic to focusing by free transport. For
+$0\le g\in C_b^k(\R^6)$ with finite mass and energy set
+$F(v):=\sup_x g(x,v)$. By the Gagliardo--Nirenberg inequality in
+$x$~\cite{Ga},~\cite[(2.2)]{Nir},
+\begin{equation*}
+ \int V^2 F(v)^{1+3/k}\dd v
+ \lesssim_k \n{\nabla_x^k g}_\infty^{3/k}\iint V^2 g\dd x\dd v .
+\end{equation*}
+For $k>p/a$, i.e. $((k+3)\gamma-2k)/3<-3$, H\"older's
+inequality gives $\int_{|v|>1}|v|^\gamma F(v)\dd v<\infty$.
+Hence the free collision frequency stays bounded at zero velocity.
+\end{remark}
+
+\subsection{Previous works}
+Morgenstern~\cite{Mo} uses an integrable angular kernel for
+Maxwell molecules. Grad~\cite{Grad} considers bounded kernels
+in angle, see~\cite[Section~1.2]{GS}.
+For soft potentials near equilibrium see Caflisch~\cite{Caf} on the
+torus and Ukai and Asano~\cite{UA} in the whole space. DiPerna and
+Lions~\cite{DL} construct global renormalised solutions for large data.
+
+Near vacuum Illner and Shinbrot~\cite{IS} use the iteration of
+Kaniel and Shinbrot~\cite{KS}. For contraction arguments
+see for instance~\cite{H,BGGL}. For
+$-2<\gamma<0$ Alonso and Gamba~\cite[Theorem~2.3]{AG} obtain
+global existence for integrable angular kernels and small data
+with Gaussian bounds in $x,v$, see~\cite{AGr} for the correction
+concerning regularity and stability. For polynomial decay see
+Bellomo and Toscani~\cite{BT} in $x$ and Toscani~\cite{T} in both variables.
+The weights $\br x^\alpha V^\delta$ of~\cite[Theorem~4.3]{AMPT}
+require $\alpha>1$, $\delta>2$ in the three-dimensional soft
+potential case, hence exclude~\eqref{eq:datum} along $x=-v$.
+
+For bounded $b$ and $-1/2\le\gamma<0$, our datum satisfies for
+$\eps$ small the assumptions of Chen, Shen and
+Zhang~\cite[Theorem~1.1]{CSZ} for global well-posedness and
+scattering. Indeed the change to their impact direction $\omega$
+introduces the factor $|e\cdot\omega|$ up to a constant and
+\begin{equation*}
+ \n{V^{3/2+\gamma}\fin}_{L^2_v H^{3/2}_x}^2
+ \la\eps^2\int V^{3+2\gamma}B(V)^2\dd v<\infty .
+\end{equation*}
+This controls their smallness norm but does not bound the
+frequency at a point. For a Besov space result see~\cite{HL}.
+Golding, Henderson and Silvestre~\cite[Theorem~1.1]{GHS}
+propagate sufficiently high polynomial velocity weights when
+$\n{V^{3+\gamma} f}_\infty$ is integrable in time. Here the latter
+norm stays small but $\n{V^{p+\eta}\fin}_\infty=\infty$ for any
+$\eta>0$. The question for rapidly decreasing data remains.
+
+Chen and Holmer~\cite[Figure~1]{CH} use the attenuation of slow
+particles by fast particles to prove ill-posedness for the
+constant kernel, see~\cite[Section~3]{CSZs} for soft potentials.
+Here as in~\cite{F} all speeds occur in a single datum. For
+a related construction for Vlasov--Poisson see~\cite{BCPa}.
+For blow-up with the loss removed see~\cite{ISgain} and the
+correction in~\cite{ACI}. For $\sqrt3<\gamma\le2$ singularities
+following a compressible Euler implosion are constructed in~\cite{JSWZZ} with cutoff and
+in~\cite{CGJSY} without cutoff, see also~\cite{BCGJVY} for the
+Landau equation.
+
+We use $p<3$ to average the two outgoing velocities on shells
+of relative velocities. This gives a power gain at large speeds
+uniformly in the angular kernel. At bounded velocities we only
+need the gain term to be of lower order than the loss for each
+fixed kernel. For $\gamma\le-2$ small relative velocities prevent
+the estimate along characteristics from being global in time.
+
+\section{Proof of Theorem~\ref{theo:main}}\label{sec:proof}
+
+\subsection{Estimate along the characteristics}\label{sec:line}
+Set $Y_z:=x+(1-t)z$, $Y:=Y_v$, $X_u:=x-(t-u)v$ and
+$W(t,x,v):=B(V)e^{-|Y|^2}$. We prove that
+\begin{equation}\label{eq:line}
+ \fa 0<\kappa<\min(1,p),\qquad
+ \int_0^T\left(\nu_W+\frac{\Qp(W,W)}{W}\right)(u,X_u,v)\dd u
+ \la_\kappa V^{-\kappa}.
+\end{equation}
+We omit $u=1$ in time integrals. As in~\cite[pp.~221--222]{IS},
+see also~\cite[(3.5)]{H}, \cite[Lemma~2.2]{AG} and~\cite[Lemma~2.2]{BGGL},
+$Y$ is constant along the characteristic and
+$|Y_v|^2+|Y_w|^2=|Y_{v'}|^2+|Y_{w'}|^2$. In both terms we are
+left with
+\begin{equation*}
+ \int_0^T e^{-|Y+(1-u)(w-v)|^2}\dd u
+ \le\min(T,\sqrt\pi/r).
+\end{equation*}
+For $r<1$ all four brackets are comparable. The corresponding
+contribution is bounded by
+\begin{equation*}
+ C B(V)\int_0^1 r^{p-1}\min(T,1/r)\dd r .
+\end{equation*}
+This integral is finite since $p>0$ and we take $T=\infty$ only
+for $p>1$.
+
+For $R\le r<2R$, $R=2^j$, $j\ge0$, let $\mathbb E_R$ denote
+the average in $v-w=re$ with uniform volume measure on this
+shell and in $\sigma$ with conditional law $b(e\cdot\sigma)\db$.
+We adapt the polynomial gain bounds of~\cite{T},
+see~\cite[Lemma~3.4]{AMPT}, to prove
+\begin{equation}\label{eq:shell}
+ \mathbb E_R B(U)+
+ \frac{\mathbb E_R[B(\br{v'})B(\br{w'})]}{B(V)}
+ \la B(V+R).
+\end{equation}
+For a uniform direction $\omega$ independent of $r$ we have
+\begin{equation}\label{eq:shift}
+ \fa \lambda\in[0,1],\qquad
+ \mathbb E_{r,\omega} B(\br{v-\lambda r\omega})
+ \la B(V+\lambda R).
+\end{equation}
+Indeed for $\lambda R\le V/4$ use
+$\br{v-\lambda r\omega}\ge V/2$. Otherwise the law of
+$v-\lambda r\omega$ has density bounded by $C(\lambda R)^{-3}$
+and support in the ball of radius $6\lambda R$ about zero.
+Since $p<3$, dyadic summation gives
+$\int_{|z|\le M} B(\br z)\dd z\la M^3B(M)$ for $M\ge1$,
+which proves~\eqref{eq:shift} and treats the loss at $\lambda=1$.
+
+For the gain, condition on $\mu:=e\cdot\sigma$. By simultaneous
+rotation of $e,\sigma$ each of $v-v'$ and $v-w'$ has uniform
+direction independent of $r$, with respective lengths
+$r\sqrt{(1-\mu)/2}$ and $r\sqrt{(1+\mu)/2}$. For related changes
+of variables and rotational averaging see~\cite[Lemma~1]{ADVW},
+\cite[Lemma~4]{AC} and~\cite[Lemma~3]{ACG}.
+By conservation of energy
+$\max(\br{v'},\br{w'})\ga V+R$. We bound the factor of larger
+speed by $CB(V+R)$ and the other one by the sum of the two
+factors. Each has conditional average at most $CB(V)$
+by~\eqref{eq:shift}. This proves~\eqref{eq:shell} uniformly in
+the angular kernel. It remains to sum
+\begin{equation*}
+ \sum_{R\ge1 \text{ dyadic}}R^{p-1}B(V+R)
+ \la V^{-p}\sum_{1\le R\le V \text{ dyadic}}R^{p-1}+V^{-1}
+ \la_\kappa V^{-\kappa},
+\end{equation*}
+which proves~\eqref{eq:line}. We take $\kappa:=\min(1,p)/2$
+from now on.
+
+\subsection{Existence and conservation}
+We follow~\cite[Section~2.3]{F}. Set
+$\fr(t,x,v):=\fin(x-tv,v)$ and
+$E_h(u,t):=\exp(-\int_u^t\nu_h(s,X_s,v)\dd s)$. Iterate from
+zero the map
+\begin{equation}\label{eq:map}
+ h\longmapsto E_h(0,t)\fr+
+ \int_0^t E_h(u,t)\Qp(h,h)(u,X_u,v)\dd u .
+\end{equation}
+On the closed non-negative ball of radius $2\eps$ in the
+pointwise supremum norm $\n h_W:=\sup |h|/W$ on Borel functions,
+\eqref{eq:line} bounds the image by $\eps+C\eps^2$ in this norm
+and gives $|E_h-E_g|\le C\n{h-g}_W$. By bilinearity the
+Lipschitz constant is at most $C(\eps+\eps^2)$. Taking $\eps$
+small we obtain a mild solution satisfying
+\begin{equation}\label{eq:approx}
+ e^{-C\eps}\fr\le f\le2\eps W,\qquad
+ |f-\fr|\le C\eps^2 V^{-\kappa} W .
+\end{equation}
+
+For continuity take $w=v-re$ so that $b(e\cdot\sigma)$ stays
+fixed as $v$ varies. On compact sets in $x,v$ the partner
+Gaussian gives domination away from time one. Near time one
+use $r^{p-1}$ for bounded $r$ after angular integration. For
+large $r$, $B(U)$ and the factor of larger outgoing speed are
+bounded by $CB(r)$. The frequency and gain of $W$ are therefore
+bounded on these compact sets up to a constant by
+\begin{equation}\label{eq:log}
+ 1+\int_2^\infty r^{-1}L(r)^{-q} e^{-c(1-t)^2r^2}\dd r
+ \la 1+|\log|1-t||^{1-q}
+\end{equation}
+by splitting at $|1-t|^{-1}$. Dominated convergence
+in~\eqref{eq:map} gives continuity of the iterates through time
+one, hence of their uniform limit.
+
+The bound by $W$ alone does not give finite energy. For the
+iterates $f^n$ set
+\begin{equation*}
+ P_t(x,v):=V^2+|x-tv|^2,\qquad
+ A_n:=\iint P_0(x,v)\sup_{0\le t\le T} f^n(t,x+tv,v)\dd x\dd v .
+\end{equation*}
+At fixed $t,x$, $P_t$ is a collision invariant. Exchanging
+$e,\sigma$ in centre-of-mass coordinates and symmetrising gives
+$\int P_t\Qp(h,h)\dd v=\int P_t h\nu_h\dd v$ for $h\ge0$.
+Dropping the damping in~\eqref{eq:map} and returning to
+characteristics we get by~\eqref{eq:line}
+\begin{equation*}
+ A_{n+1}\le\iint P_0\fin+\int_0^T\iint P_t f^n\nu_{f^n}
+ \le\iint P_0\fin+C\eps A_n .
+\end{equation*}
+The first term is finite by integration in $x+v$. For $C\eps<1$
+Fatou's lemma gives
+\begin{equation}\label{eq:sup}
+ \iint P_0(x,v)\sup_{0\le t\le T} f(t,x+tv,v)\dd x\dd v<\infty .
+\end{equation}
+Both collision terms are therefore integrable against
+$V^2\dd x\dd v\dd t$ and integration proves conservation.
+Use $|x|^2\le2(1+t^2)P_t$ for the spatial second moment and
+$(-f\log f)_+\le(|x|^2+|v|^2)f+e^{-1-|x|^2-|v|^2}$
+together with boundedness for absolute entropy.
+
+\subsection{Uniqueness}
+In fact $\n{\nu_f(t)}_\infty$ is locally integrable in time.
+For $t\ne1$ the integral for $\nu_W$ is largest at $x=v=0$
+by rearrangement~\cite{HLP}, see~\cite[Lemma~2.1]{BGGL}. Indeed the
+intersection of the three superlevel balls in $w$ has largest
+volume for concentric balls. Apply~\eqref{eq:log} at the origin.
+
+We adapt the argument of Lu~\cite{Lu} as given in~\cite[Lemma~2.1]{HJKLP}.
+Let $g$ be another non-negative mass-preserving mild solution with
+the same datum. Set $k:=\min(f,g)$ and $a_\pm:=(\pm(f-g))_+$.
+Expanding on $f>g$ gives along almost every characteristic
+\begin{equation*}
+ (\p_t+v\cdot\nabla_x)a_+
+ \le 2\Qp(k,a_+)+\Qp(a_+,a_+)-a_+\nu_f+k\nu_{a_-}
+\end{equation*}
+since the right hand side is non-negative elsewhere. The first
+three terms are integrable on finite time intervals by $a_+,k\le f$,
+and $\iint k\nu_{a_-}=\iint a_-\nu_k\le\n{\nu_f}_\infty\iint a_-$.
+Integration and symmetry give
+\begin{equation*}
+ \iint a_+(t)\le\int_0^t\iint(a_++a_-)\nu_k
+ \le 2\int_0^t\n{\nu_f(u)}_\infty\iint a_+(u)\dd u
+\end{equation*}
+since $\iint a_-=\iint a_+$. Gronwall's lemma yields uniqueness
+also across the focus.
+
+\subsection{Regularity before focusing}
+Fix $S<1$ and restrict to $0\le t\le S$. Following
+\cite[Section~2.5]{F} we use the signed iteration
+\begin{equation*}
+ g^0:=0,\qquad
+ g^{n+1}:=\fr+\int_0^t Q(g^n,g^n)(u,X_u,v)\dd u .
+\end{equation*}
+By~\eqref{eq:line} the map contracts on the ball of radius
+$2\eps$ for $\eps$ small and has the same fixed point. Set
+$Z_j:=B(V)D(V+|Y|)^j e^{-|Y|^2/2}$. Derivatives of order
+$j$ in $x,v$ of $\fr$ are bounded by $C_j\eps Z_j$. Indeed
+derivatives of order $i$ of $B(V),D(V)$ are bounded by the
+same weights times $C_iV^{-i}$ and each derivative of the
+Gaussian costs at most one factor $D(V)$ after absorbing powers
+of $D(V)|Y|$.
+
+For the collision terms we have
+\begin{equation}\label{eq:product}
+ \Qp(Z_i,Z_j)+Z_i\nu_{Z_j}\la_{S,i,j} Z_{i+j}.
+\end{equation}
+Indeed for $z=v,w,v',w'$,
+\begin{equation*}
+ |z-v|\le |v-w|\le\frac{|Y|+|Y_w|}{1-S},\qquad
+ \br z+|Y_z|\la_S (V+|Y|)(1+|Y_w|).
+\end{equation*}
+In either product one bracket is at least $V/\sqrt2$. Hence
+we recover $B(V)$ and all the factors $D$ at the cost of a
+polynomial in $|Y_w|$. Dividing by the output Gaussian leaves
+$e^{-|Y_w|^2/2}$. The change of variables $z=Y_w$ gives a
+factor $(1-t)^{-p}$ including the kernel, and for any $N\ge0$
+\begin{equation*}
+ \sup_Y\int_{\R^3}|Y-z|^\gamma(1+|z|)^N e^{-|z|^2/2}\dd z<\infty
+\end{equation*}
+by splitting at $|Y-z|=1$. This proves~\eqref{eq:product}.
+
+In variables $w-v,\sigma$, differentiation in $v$ translates
+both inputs and leaves the kernel unchanged, see
+\cite[Section~4.3, (69)]{V} and~\cite[arXiv version, (2.9)]{MV}.
+Free transport introduces bounded coefficients. Denote by
+$M_j^n(t)$ the largest supremum of $|\p^\alpha_{x,v}g^n|/Z_j$
+for $|\alpha|=j$. Since $Z_j$ is transported,
+\eqref{eq:product} and induction on $j\ge1$ starting from
+$|g^n|\le2\eps W$ give
+\begin{equation*}
+ M_j^{n+1}(t)\le C_{S,j}\left(1+\int_0^t M_j^n(u)\dd u\right).
+\end{equation*}
+Iteration gives uniform bounds. The differentiated transport
+equations give local equicontinuity in time of all phase
+derivatives. By compactness the estimates pass to $f$. Iterating
+\eqref{eq:be} gives all time derivatives by the same Gaussian
+integration, with additional polynomial factors in $V,|Y|$.
+
+In order to reach $\smax$ we use positivity and~\eqref{eq:sup}.
+Take a smooth non-negative dyadic partition of unity $\psi_R(V)$,
+supported on $V\asymp R$ with bounded overlap and derivatives
+of order $j$ bounded by $C_j R^{-j}$. Set $h_R:=\psi_R f$ and
+\begin{equation*}
+ A_R:=\iint_{V\asymp R} V^2\sup_{0\le u\le S} f(u,x+uv,v)\dd x\dd v .
+\end{equation*}
+Then $\sum_R A_R<\infty$ and for any integer $j\ge0$ integration
+by parts gives
+\begin{equation*}
+ \n{h_R(t)}_{H^j}^2
+ \le\n{h_R(t)}_1\n{(1-\Delta_{x,v})^j h_R(t)}_\infty
+ \la_{S,j} A_R R^{-2}B(R)D(R)^{2j}.
+\end{equation*}
+Interpolating the last bound between adjacent integers gives
+it for $j=\smax$. The exponent of $R$ vanishes and
+$2\beta\smax-q<0$. The squared norms are therefore summable
+uniformly in time. Bounded overlap controls the squared norm of
+any partial sum by the sum of squared norms up to a constant.
+Indeed for non-integer $\smax$ use the difference formula for
+the derivatives of order $\lfloor\smax\rfloor$~\cite[Ch.~II,
+Section~1]{AS}, observing that at two points at most twice the
+overlap occurs. Each piece is continuous in time in $H^{\smax}$
+by Gaussian domination on bounded velocity sets. We deduce the
+claimed continuity by uniform convergence.
+
+\subsection{The singularity at bounded velocities}
+Let $\tau\downarrow0$, $\Lambda:=\log(1/\tau)$, $t_0:=1-\tau$,
+$t_1:=1-\tau/2$ and $t\in[t_0,t_1]$. For fixed $b$ we have
+uniformly on $|x|,|v|\le1$
+\begin{equation}\label{eq:gain}
+ \Qp(f,f)(t,x,v)=o(\eps^2\Lambda^{1-q}).
+\end{equation}
+Indeed by~\eqref{eq:approx} we can use $2\eps W$ in each factor.
+Bounded $r$ contributes $O(\eps^2)$. For $r\ge4$ the faster
+factor contributes $CB(r)$ and the partner Gaussian is bounded by
+$Ce^{-c\tau^2r^2}$. On $|e\cdot\sigma|\le1-\delta$ both shifts
+from $v$ have length at least $r\sqrt{\delta/2}$. Hence the
+slower factor is bounded by $C_\delta B(r)$ and this part
+contributes $O_\delta(\eps^2)$ since $p>0$. The remaining part
+is bounded by
+\begin{equation*}
+ C\eps^2\int_{1-\delta<|\mu|\le1}b(\mu)\dd\mu
+ \int_4^\infty r^{-1}L(r)^{-q}e^{-c\tau^2r^2}\dd r .
+\end{equation*}
+The last integral is $O(\Lambda^{1-q})$ by~\eqref{eq:log}.
+Letting first $\tau$ and then $\delta$ go to zero proves
+\eqref{eq:gain}. For bounded $b$ we even have
+$\Qp(f,f)=O_b(\eps^2)$ here. Indeed the angular mean of the
+slower factor is $O_{b,\eta}(r^{-\eta})$ for $0<\eta<\min(p,2)$
+by integration of $(1-|\mu|)^{-\eta/2}$.
+
+We now compare the losses on nearby characteristics as
+in~\cite[Sections~2.7--2.8]{F}. For $0<d<1/\ell$ to be chosen
+later set $h:=\tau^d$, $x_j(t):=jhe_1+(t-t_0)v$, $0\le j\le m$.
+For fixed $d,\eps$, uniformly in $j,t,v$ with
+$0\le j\le m$, $t_0\le t\le t_1$ and $|v|\le1$, we have
+\begin{equation}\label{eq:profile}
+ \frac{\nu_f(t,x_j(t),v)}{\eps\Lambda^{1-q}}
+ \longrightarrow\frac{4\pi}{1-q}\,c_j^{1-q},\qquad
+ c_0:=\frac1{1+a},\qquad c_j:=\frac da<c_0\quad(j\ge1).
+\end{equation}
+By~\eqref{eq:approx} replacing $f$ by $\fr$ costs $O(\eps^2)$
+before normalisation since the radial tail is bounded by a
+constant times $\int_2^\infty R^{-1-\kappa}\dd R$. For
+$|w|\ge2$ replacing $|v-w|^\gamma$ by $|w|^\gamma$ costs
+$O(\eps)$ since the difference is $O(|w|^{\gamma-1})$.
+The regions $|w|<2$ and $|w|>\tau^{-2}$ cost $O(\eps)$ by
+local integrability and Gaussian decay respectively.
+Set $w=e^{\Lambda z}\omega$ on the remaining annulus. The
+normalised radial weight is
+\begin{equation*}
+ (|w|/U)^p(\Lambda/L(U))^q\dd z\le z^{-q}\dd z,\qquad 0<z<2 .
+\end{equation*}
+For $j=0$ the size of $x_j(t)+(1-t)w$ is comparable to
+$\tau^{1-z}$ for fixed $z>0$ and small $\tau$. For $j\ge1$
+it is comparable to $\max(\tau^d,\tau^{1-z})$ unless $z=1-d$.
+Since $D(U)\asymp_z\tau^{-az}\Lambda^\beta$ and $d/a<1-d$,
+the Gaussian tends to $\mathbf 1_{z<c_j}$ for almost every $z$,
+uniformly in the remaining variables. The radial weight tends
+to $z^{-q}\dd z$. Dominated convergence proves~\eqref{eq:profile}.
+
+At $x=v=0$ we have $f(1,0,0)>0$ by~\eqref{eq:approx}. Hence
+\eqref{eq:gain} and~\eqref{eq:profile} give~\eqref{eq:loss} with
+\begin{equation*}
+ \p_t f(1-\tau,0,0)\sim
+ -\frac{4\pi\eps f(1,0,0)}{1-q}\,(1+a)^{q-1}\Lambda^{1-q}.
+\end{equation*}
+
+\subsection{Spatial differences}
+Denote by $\Delta_h$ the forward spatial difference with step $he_1$.
+Along the above lines $\frac{\mathrm d}{\mathrm dt}f(t,x_j(t),v)=
+\Qp(f,f)-f\nu_f$. The values of $f$ tend uniformly to
+$f(1,0,v)\ga\eps$ by continuity and~\eqref{eq:approx}.
+The $m$-th difference of the coefficients $c_j^{1-q}$ has
+modulus $c_0^{1-q}-c_1^{1-q}>0$. By~\eqref{eq:gain}
+and~\eqref{eq:profile} the difference of the derivatives has
+constant sign for small $\tau$. Integration gives
+\begin{equation}\label{eq:diff}
+ \fa |v|\le1,\qquad
+ \max_{i=0,1}|\Delta_h^m f(t_i,(t_i-t_0)v,v)|
+ \ga_d\eps^2\tau\Lambda^{1-q}.
+\end{equation}
+At $v=0$ choose $1/m<d<1/\ell$. A uniform local bound on
+$\p_{x_1}^m f$ would make the left hand side $O(h^m)=o(\tau)$.
+
+Finally given $s>\ell+3/2$ take
+$\ell<\eta<\min(m,s-3/2)$ and $d:=1/\eta$. Fourier inversion
+and Cauchy--Schwarz give
+\begin{equation*}
+ \n{\Delta_h^m g}_\infty\la_{s,\eta}h^\eta\n{g}_{H^s_x}
+\end{equation*}
+since $|e^{ih\xi_1}-1|^m\la(h|\xi|)^\eta$. Apply this to
+$g=(\chi f)(t_i,\cdot,v)$ on a fixed small ball about $v=0$
+where $\chi=1$ at all the sampled points for small $\tau$.
+Squaring~\eqref{eq:diff} and integrating on this ball gives
+\begin{equation*}
+ \sum_{i=0,1}\n{(\chi f)(t_i)}_{L^2_vH^s_x}^2
+ \ga_{d,s,\chi}\eps^4\Lambda^{2(1-q)}
+\end{equation*}
+since $h^\eta=\tau$. This proves~\eqref{eq:sob} and concludes
+the proof of Theorem~\ref{theo:main}.
+
+\begin{remark}[Large times]
+For $\gamma\le-2$ no global non-negative mild solution with
+datum~\eqref{eq:datum} can satisfy
+$\operatorname*{ess\,sup}_{y,v}\int_0^\infty\nu_f(t,y+tv,v)\dd t<\infty$.
+Indeed this bound would imply $f\ge c\fr$ almost everywhere. For $|y|,|v|,|z|\le1$, $t\ge2$ and $w=v+z/t$,
+$\fr(t,y+tv,w)=\fin(y-z,w)\ga\eps$. By Fubini we deduce
+$\nu_f(t,y+tv,v)\ga c\eps t^{-3-\gamma}$ for almost all such
+$(t,y,v)$, a contradiction since $3+\gamma\le1$. Global conservative continuation
+in this range would require another argument.
+\end{remark}
+
+\begin{remark}[Dimension two]
+For $x,v\in\R^2$ we obtain~\eqref{eq:loss} for $-2<\gamma<0$
+with $p:=2+\gamma$, $a:=(2-\gamma)/2$, $\beta:=1/16$ and
+$\int_{\mathbb S^1} b(e\cdot\sigma)\dd\sigma/(2\pi)=1$.
+Indeed $q+2\beta>1$ and in~\eqref{eq:shift} the density bound
+becomes $C(\lambda R)^{-2}$ and the ball integral is
+$O(M^2B(M))$ since $p<2$. The powers of $r$ and $R$ in
+Section~\ref{sec:line} are unchanged in terms of $p$.
+In~\eqref{eq:gain} the angular mass of the two shrinking arcs
+still goes to zero and $4\pi$ becomes $2\pi$ in~\eqref{eq:profile}.
+The global estimate requires $p>1$, i.e. $\gamma>-1$.
+In one velocity dimension elastic collisions only exchange or
+preserve the velocities, hence $Q(f,f)=0$.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{ADVW}
+\textsc{Alexandre, R., Desvillettes, L., Villani, C., and Wennberg, B.}
+Entropy dissipation and long-range interactions.
+\href{https://doi.org/10.1007/s002050000083}{\emph{Arch. Rational
+Mech. Anal.}} \textbf{152} (2000), 327--355.
+
+\bibitem{AC}
+\textsc{Alonso, R.~J., and Carneiro, E.}
+Estimates for the Boltzmann collision operator via radial symmetry
+and Fourier transform. \href{https://doi.org/10.1016/j.aim.2009.08.017}
+{\emph{Adv. Math.}} \textbf{223} (2010), 511--528.
+
+\bibitem{ACG}
+\textsc{Alonso, R.~J., Carneiro, E., and Gamba, I.~M.}
+Convolution inequalities for the Boltzmann collision operator.
+\href{https://doi.org/10.1007/s00220-010-1065-0}{\emph{Comm. Math.
+Phys.}} \textbf{298} (2010), 293--322.
+
+\bibitem{AG}
+\textsc{Alonso, R.~J., and Gamba, I.~M.}
+Distributional and classical solutions to the Cauchy Boltzmann
+problem for soft potentials with integrable angular cross section.
+\href{https://doi.org/10.1007/s10955-009-9873-3}{\emph{J. Stat.
+Phys.}} \textbf{137} (2009), 1147--1165.
+
+\bibitem{AGr}
+\textsc{Alonso, R.~J., and Gamba, I.~M.}
+A revision on classical solutions to the Cauchy Boltzmann problem
+for soft potentials.
+\href{https://doi.org/10.1007/s10955-011-0205-z}{\emph{J. Stat.
+Phys.}} \textbf{143} (2011), 740--746.
+
+\bibitem{AMPT}
+\textsc{Ampatzoglou, I., Miller, J.~K., Pavlovi\'c, N., and
+Taskovi\'c, M.} On the global in time existence and uniqueness of
+solutions to the Boltzmann hierarchy.
+\href{https://doi.org/10.1016/j.jfa.2025.111079}{\emph{J. Funct. Anal.}} \textbf{289}, 9 (2025), 111079.
+
+\bibitem{ACI}
+\textsc{Andr\'easson, H., Calogero, S., and Illner, R.}
+On blowup for gain-term-only classical and relativistic Boltzmann
+equations. \href{https://doi.org/10.1002/mma.555}{\emph{Math. Methods Appl. Sci.}} \textbf{27} (2004),
+2231--2240.
+
+\bibitem{AS}
+\textsc{Aronszajn, N., and Smith, K.~T.}
+Theory of Bessel potentials. I.
+\href{https://www.numdam.org/item/AIF_1961__11__385_0/}
+{\emph{Ann. Inst. Fourier (Grenoble)}} \textbf{11} (1961), 385--475.
+
+\bibitem{BGGL}
+\textsc{Bardos, C., Gamba, I.~M., Golse, F., and Levermore, C.~D.}
+Global solutions of the Boltzmann equation over $\R^D$ near global
+Maxwellians with small mass. \href{https://doi.org/10.1007/s00220-016-2687-7}{\emph{Comm. Math. Phys.}} \textbf{346}
+(2016), 435--467.
+
+\bibitem{BCGJVY}
+\textsc{Bedrossian, J., Chen, J., Gualdani, M.~P., Ji, S., Vicol, V., and
+Yang, J.}
+Finite time singularities in the Landau equation with very hard
+potentials. \arxiv{2602.05981} (2026).
+
+\bibitem{BT}
+\textsc{Bellomo, N., and Toscani, G.}
+On the Cauchy problem for the nonlinear Boltzmann equation: global
+existence, uniqueness and asymptotic stability. \href{https://doi.org/10.1063/1.526664}{\emph{J. Math. Phys.}}
+\textbf{26} (1985), 334--338.
+
+\bibitem{BCPa}
+\textsc{Ben-Artzi, J., Calogero, S., and Pankavich, S.}
+Arbitrarily large solutions of the Vlasov--Poisson system. \href{https://doi.org/10.1137/17M1142715}{\emph{SIAM J. Math. Anal.}} \textbf{50} (2018), 4311--4326.
+
+\bibitem{F}
+\href{https://boltzmann-singularities.github.io/focusing.html}
+{\emph{Finite-time singularities for the Boltzmann equation in the
+whole space: a kinetic focusing mechanism}}. Boltzmann singularities
+project, 14 December 2026. Proof credited to GPT-6.3 Astra.
+
+\bibitem{Caf}
+\textsc{Caflisch, R.~E.}
+The Boltzmann equation with a soft potential. II. Nonlinear, spatially-periodic.
+\href{https://doi.org/10.1007/BF01197752}{\emph{Comm. Math. Phys.}}
+\textbf{74} (1980), 97--109.
+
+\bibitem{Cerc}
+\textsc{Cercignani, C.}
+Existence of homoenergetic affine flows for the Boltzmann equation.
+\href{https://doi.org/10.1007/BF00281497}{\emph{Arch. Rational Mech. Anal.}} \textbf{105} (1989), 377--387.
+
+\bibitem{CGJSY}
+\textsc{Chen, J., Gualdani, M.~P., Ji, S., Sun, W., and Yang, J.}
+Finite-time singularities in the non-cutoff Boltzmann equation
+with very hard potentials. \arxiv{2612.22151} (2026).
+
+\bibitem{CH}
+\textsc{Chen, X., and Holmer, J.}
+Well/ill-posedness bifurcation for the Boltzmann equation with
+constant collision kernel. \href{https://doi.org/10.1007/s40818-024-00177-w}{\emph{Ann. PDE}} \textbf{10}, 2 (2024), 14.
+
+\bibitem{CSZs}
+\textsc{Chen, X., Shen, S., and Zhang, Z.}
+Well/ill-posedness of the Boltzmann equation with soft potential.
+\href{https://doi.org/10.1007/s00220-024-05157-6}{\emph{Comm. Math. Phys.}} \textbf{405} (2024), 283.
+
+\bibitem{CSZ}
+\textsc{Chen, X., Shen, S., and Zhang, Z.}
+Sharp global well-posedness and scattering of the Boltzmann equation.
+\arxiv{2311.02008} (2023).
+
+\bibitem{DL}
+\textsc{DiPerna, R.~J., and Lions, P.-L.}
+On the Cauchy problem for Boltzmann equations: global existence and weak
+stability. \href{https://doi.org/10.2307/1971423}{\emph{Ann. of Math. (2)}} \textbf{130} (1989), 321--366.
+
+\bibitem{Ga}
+\textsc{Gagliardo, E.}
+Ulteriori propriet\`a di alcune classi di funzioni in pi\`u
+variabili. \emph{Ricerche Mat.} \textbf{8} (1959), 24--51.
+
+\bibitem{GHS}
+\textsc{Golding, W., Henderson, C., and Silvestre, L.}
+Pointwise bounds and obstructions to blowup for the Landau and
+Boltzmann equations.
+\href{https://arxiv.org/abs/2605.20426}{arXiv:2605.20426} (2026).
+
+\bibitem{Grad}
+\textsc{Grad, H.}
+Asymptotic theory of the Boltzmann equation. II.
+In \emph{Rarefied Gas Dynamics} (Paris, 1962), vol.~I.
+Academic Press, New York, 1963, pp.~26--59.
+
+\bibitem{GS}
+\textsc{Gressman, P.~T., and Strain, R.~M.}
+Global classical solutions of the Boltzmann equation without angular
+cut-off. \href{https://doi.org/10.1090/S0894-0347-2011-00697-8}{\emph{J. Amer. Math. Soc.}} \textbf{24} (2011), 771--847.
+
+\bibitem{H}
+\textsc{Hamdache, K.}
+Existence in the large and asymptotic behaviour for the Boltzmann
+equation. \href{https://doi.org/10.1007/BF03167035}{\emph{Japan J. Appl. Math.}} \textbf{2} (1985), 1--15.
+
+\bibitem{HLP}
+\textsc{Hardy, G.~H., Littlewood, J.~E., and P\'olya, G.}
+\emph{Inequalities}. Cambridge University Press, Cambridge, 1934.
+
+\bibitem{HJKLP}
+\textsc{He, L., Jiang, J.-C., Kim, J.-I., Lee, D., and Park, S.}
+A kinetic concentration criterion for large-data Boltzmann dynamics.
+\arxiv{2610.12093} (2026).
+
+\bibitem{HL}
+\textsc{Hu, X., Liu, S., Peng, H., and Zhou, Y.}
+Low-regularity global well-posedness for the Boltzmann equation near
+vacuum. \arxiv{2604.04526} (2026).
+
+\bibitem{IS}
+\textsc{Illner, R., and Shinbrot, M.}
+The Boltzmann equation: global existence for a rare gas in an
+infinite vacuum. \href{https://doi.org/10.1007/BF01468142}{\emph{Comm. Math. Phys.}} \textbf{95} (1984), 217--226.
+
+\bibitem{ISgain}
+\textsc{Illner, R., and Shinbrot, M.}
+Blow-up of solutions of the gain-term-only Boltzmann equation.
+\href{https://doi.org/10.1002/mma.1670090120}{\emph{Math. Methods Appl. Sci.}} \textbf{9} (1987), 251--259.
+
+\bibitem{JSWZZ}
+\textsc{Jiang, N., Shao, F., Wei, D., Zhang, Z., and Zhou, K.}
+On blow-up for the cut-off Boltzmann equation with very hard
+potentials.
+\href{https://arxiv.org/abs/2611.02970}{arXiv:2611.02970} (2026).
+
+\bibitem{KS}
+\textsc{Kaniel, S., and Shinbrot, M.}
+The Boltzmann equation. I. Uniqueness and local existence. \href{https://doi.org/10.1007/BF01624788}{\emph{Comm. Math. Phys.}} \textbf{58} (1978), 65--84.
+
+\bibitem{Lu}
+\textsc{Lu, X.}
+A result on uniqueness of mild solutions of Boltzmann equations.
+\href{https://doi.org/10.1080/00411459708221784}{\emph{Transport Theory Statist. Phys.}} \textbf{26} (1997), 209--220.
+
+\bibitem{Mo}
+\textsc{Morgenstern, D.}
+General existence and uniqueness proof for spatially homogeneous
+solutions of the Maxwell-Boltzmann equation in the case of
+Maxwellian molecules.
+\href{https://doi.org/10.1073/pnas.40.8.719}{\emph{Proc. Nat.
+Acad. Sci. U.S.A.}} \textbf{40} (1954), 719--721.
+
+\bibitem{MV}
+\textsc{Mouhot, C., and Villani, C.}
+Regularity theory for the spatially homogeneous Boltzmann
+equation with cut-off.
+\href{https://arxiv.org/abs/math/0607539}{\emph{Arch. Rational Mech.
+Anal.}} \textbf{173} (2004), 169--212.
+
+\bibitem{Nik}
+\textsc{Nikol'skii, A.~A.}
+\href{https://www.mathnet.ru/eng/dan28296}{The simplest exact solutions
+of Boltzmann's equation for rarefied gas motions}. \emph{Dokl. Akad. Nauk
+SSSR} \textbf{151} (1963), 299--301.
+
+\bibitem{Nik2}
+\textsc{Nikol'skii, A.~A.}
+\href{https://www.mathnet.ru/eng/dan28336}{Three-dimensional homogeneous
+expansion and compression of a rarefied gas with power functions of
+interaction}. \emph{Dokl. Akad. Nauk SSSR} \textbf{151} (1963), 522--524.
+
+\bibitem{Nir}
+\textsc{Nirenberg, L.}
+On elliptic partial differential equations.
+\href{https://www.numdam.org/item/ASNSP_1959_3_13_2_115_0/}
+{\emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.}} (3) \textbf{13}
+(1959), 115--162.
+
+\bibitem{T}
+\textsc{Toscani, G.}
+On the nonlinear Boltzmann equation in unbounded domains.
+\href{https://doi.org/10.1007/BF00280788}{\emph{Arch. Rational Mech. Anal.}} \textbf{95} (1986), 37--49.
+
+\bibitem{UA}
+\textsc{Ukai, S., and Asano, K.}
+On the Cauchy problem of the Boltzmann equation with a soft potential.
+\href{https://doi.org/10.2977/PRIMS/1195183569}{\emph{Publ. Res. Inst. Math. Sci.}}
+\textbf{18} (1982), 57--99.
+
+\bibitem{V}
+\textsc{Villani, C.}
+A review of mathematical topics in collisional kinetic theory.
+In \emph{Handbook of Mathematical Fluid Dynamics}, vol.~I.
+North-Holland, Amsterdam, 2002, pp.~71--305.
+
+\end{thebibliography}
+\end{document}

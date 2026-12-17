@@ -1,0 +1,415 @@
+\chapter{Introduction}
+
+Take particles with velocity $v$ starting close to $-v$. In free
+transport they all pass close to the origin at time one. Only a narrow
+tube around these trajectories is needed. Its thickness can be chosen
+so that the total kinetic energy is finite while the collision
+frequency at one point becomes infinite.
+
+This blueprint follows the 16 December 2026 manuscript, identified
+by the SHA-256 prefix \texttt{33554e2ce42e}. Parenthesised equation
+numbers refer to the manuscript. In the web version each statement
+links to the corresponding Lean declarations. The proof graph displays
+mathematical dependencies. The repository records changes of formulation
+in \texttt{DEVIATIONS.md}.
+
+\section{The problem at hand}
+
+\begin{definition}[The soft collision operator, (1.1)]
+  \label{def:operator}
+  \lean{BoltzmannSoft.Vel,
+    BoltzmannSoft.Kernel,
+    BoltzmannSoft.AngularKernel,
+    BoltzmannSoft.postV,
+    BoltzmannSoft.postW,
+    BoltzmannSoft.scattering,
+    BoltzmannSoft.rawGainTerm,
+    BoltzmannSoft.rawGain,
+    BoltzmannSoft.gainTerm,
+    BoltzmannSoft.gain,
+    BoltzmannSoft.loss,
+    BoltzmannSoft.collisionRhs}
+  \leanok
+  Let $x,v\in\R^3$, $-3<\gamma<0$ and let $b\geq0$ be measurable
+  with $\int_{-1}^1 b(\mu)\dd\mu=2$. For $w\in\R^3$ and
+  $\sigma\in\sphere$ write $r=|v-w|$, $e=(v-w)/r$ and
+  \[
+    v'=\frac{v+w+r\sigma}{2},\qquad
+    w'=\frac{v+w-r\sigma}{2},\qquad
+    \db=\frac{\dd\sigma}{4\pi}.
+  \]
+  Suppressing $t,x$ in the collision terms, set
+  \begin{align*}
+    \Qp(g,h)(v)&=\int_{\R^3}\int_{\sphere}
+      r^\gamma b(e\cdot\sigma)\,g(v')h(w')\db\dd w,\\
+    \nu_h(v)&=\int_{\R^3}r^\gamma h(w)\dd w,\qquad
+    Q(f,f)=\Qp(f,f)-f\nu_f .
+  \end{align*}
+  The equation is $\partial_t f+v\cdot\nabla_x f=Q(f,f)$.
+\end{definition}
+
+\textbf{Convention A2.}
+The diagonal $v=w$ has zero partner measure. In the construction,
+$b$ denotes the even part of a Borel representative. The original
+and even gains agree on equal inputs. The standalone theorem uses
+the original angular density.
+
+\begin{lemma}[Scattering and symmetrisation]
+  \label{lem:angular}
+  \lean{BoltzmannSoft.integral_scattering_inner,
+    BoltzmannSoft.integral_angularWeight,
+    BoltzmannSoft.collision_momentum,
+    BoltzmannSoft.collision_energy,
+    BoltzmannSoft.rawGain_eq_gain,
+    BoltzmannSoft.rawGainTerm_integrable_iff,
+    BoltzmannSoft.angular_representative,
+    BoltzmannSoft.gainFactor_congr}
+  \leanok
+  \uses{def:operator}
+  The angular law is a probability for each unit $e$. The collision
+  preserves $v+w$ and $|v|^2+|w|^2$. Replacing $b$ by its even part
+  preserves both the value and absolute convergence of $\Qp(g,g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection of normalised area onto the axis $e$ is
+  $\dd\mu/2$ on $[-1,1]$. Thus null changes of the cosine density
+  have no effect. Expand the two squares to see the energy identity.
+  Sending $\sigma$ to $-\sigma$ interchanges the two factors. For
+  reverse integrability, multiply the symmetrised integrand by the
+  ratio of the original and even densities. This ratio is measurable,
+  bounded by two and taken to be zero where both vanish.
+\end{proof}
+
+\begin{proposition}[Compression]
+  \label{prop:compression}
+  \lean{BoltzmannSoft.compression,
+    BoltzmannSoft.compression_smooth,
+    BoltzmannSoft.compression_infinite_mass,
+    BoltzmannSoft.compression_density,
+    BoltzmannSoft.compression_density_atTop,
+    BoltzmannSoft.compression_local_maxwellian,
+    BoltzmannSoft.compression_gain_eq_loss,
+    BoltzmannSoft.compression_pde}
+  \leanok
+  \uses{def:operator}
+  For $t<1$ the smooth profile $M=\exp(-|x+(1-t)v|^2)$ solves
+  (1.1) and has density $\pi^{3/2}(1-t)^{-3}$. Its total mass is
+  infinite. The function $M$ itself extends smoothly through time one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:angular}
+  The exponent is constant along free lines. Conservation of energy
+  and momentum gives $M(v')M(w')=M(v)M(w)$ at fixed $t,x$, hence
+  gain and loss cancel. Integrate the Gaussian after the affine
+  substitution $z=x+(1-t)v$. The resulting density is a positive
+  constant in $x$.
+\end{proof}
+
+\section{Main result}
+
+\begin{definition}[Concentrating datum, (1.2)]
+  \label{def:datum}
+  \lean{BoltzmannSoft.degree,
+    BoltzmannSoft.widthExponent,
+    BoltzmannSoft.bracket,
+    BoltzmannSoft.profile,
+    BoltzmannSoft.width,
+    BoltzmannSoft.datum,
+    BoltzmannSoft.free,
+    BoltzmannSoft.envelope,
+    BoltzmannSoft.sobolevIndex,
+    BoltzmannSoft.spatialIndex,
+    BoltzmannSoft.differenceOrder}
+  \leanok
+  \uses{def:operator}
+  Put $V=\br v=(1+|v|^2)^{1/2}$, $U=\br w$ and
+  \[
+    p=3+\gamma,\quad a=(2-\gamma)/3,\quad q=9/10,\quad
+    \beta=1/24,\quad L(R)=\log(\mathrm e+R).
+  \]
+  Write $B(R)=R^{-p}L(R)^{-q}$ and $D(R)=R^aL(R)^\beta$.
+  For $\eps>0$ use the initial density and the transported envelope
+  \begin{align*}
+    \fin(x,v)&=\eps B(V)\exp\big(-(1+D(V)^2)|x+v|^2\big),\\
+    \fr(t,x,v)&=\fin(x-tv,v),\qquad
+    W(t,x,v)=B(V)\exp(-|x+(1-t)v|^2).
+  \end{align*}
+  The relevant orders are
+  $\smax=(p+2)/(2a)$, $\ell=1+1/a$ and $m=\lfloor\ell\rfloor+1$.
+\end{definition}
+
+\begin{lemma}[Energy and the free frequency]
+  \label{lem:energy}
+  \lean{BoltzmannSoft.datum_pos,
+    BoltzmannSoft.datum_analytic,
+    BoltzmannSoft.datum_smooth,
+    BoltzmannSoft.datum_spatial_integral,
+    BoltzmannSoft.datum_spatial_integral_bounds,
+    BoltzmannSoft.critical_powers,
+    BoltzmannSoft.datum_energy_radial_limit,
+    BoltzmannSoft.free_frequency_radial_limit,
+    BoltzmannSoft.radial_model_iff,
+    BoltzmannSoft.radial_model_tests,
+    BoltzmannSoft.datum_energy_ray_integrable,
+    BoltzmannSoft.free_frequency_ray_diverges,
+    BoltzmannSoft.initial_moments_integrable,
+    BoltzmannSoft.free_nonintegrable_at_focus,
+    BoltzmannSoft.free_frequency_atTop}
+  \leanok
+  \uses{def:datum}
+  The datum is positive and real analytic, with finite mass and
+  second moments in both variables. Its free frequency at zero
+  velocity and position tends to infinity as $t\uparrow1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{prop:profile}
+  All powers in the datum have positive bases. Integrating in $x$
+  gives $\pi^{3/2}(1+D(V)^2)^{-3/2}$ times the amplitude profile.
+  The spatial moment gains at most a multiple of $V^2$.
+  Since $p+3a=5$, the energy tail is comparable to
+  $\int_2^\infty r^{-1}(\log r)^{-q-3\beta}\dd r$, which converges.
+  At the free focus the spatial Gaussian equals one. Its frequency
+  tail has the same form with exponent $q<1$. The free profile case of
+  Proposition~\ref{prop:profile} gives the divergent one-sided limit.
+\end{proof}
+
+\begin{definition}[Mild solutions and comparison]
+  \label{def:mild}
+  \lean{BoltzmannSoft.MildCharacteristic,
+    BoltzmannSoft.ConservativeMildOn,
+    BoltzmannSoft.MassMildOn,
+    BoltzmannSoft.ExtendedMassMildOn,
+    BoltzmannSoftChallenge.MildLine,
+    BoltzmannSoftChallenge.MildCompetitor}
+  \leanok
+  \uses{def:operator,def:datum}
+  On each compact slab $[0,L]$ the identity
+  \[
+    f(t,y+tv,v)=\fin(y,v)+\int_0^t Q(f,f)(u,y+uv,v)\dd u
+  \]
+  holds for almost every $(y,v)$ and every $t$ on the slab.
+  Gain and full loss are separately integrable in time.
+  Conservation means equality of the moments with weights
+  $1$, $v$ and $|v|^2$ to their initial values. A competitor need
+  only be nonnegative almost everywhere on each slice and conserve
+  mass in addition to the mild equation.
+\end{definition}
+
+\textbf{Formulation B5.}
+The real-valued version requires absolute convergence of the
+velocity integrals almost everywhere in time along good lines.
+Lemma~\ref{lem:representative} relates this to extended nonnegative
+integrals with $0\cdot\infty=0$ under the mass hypothesis.
+
+\begin{definition}[Phase and mixed Sobolev norms]
+  \label{def:sob}
+  \lean{BoltzmannSoft.IntegrablePhaseSobolev,
+    BoltzmannSoft.PhaseContinuousOn,
+    BoltzmannSoft.phaseFourier_eq_fourier,
+    BoltzmannSoft.phase_energy_iff,
+    BoltzmannSoft.phaseContinuousOn_iff_continuous,
+    BoltzmannSoft.complexSpatialEnergy,
+    BoltzmannSoftChallenge.MixedLoss}
+  \leanok
+  \uses{def:operator}
+  Use the Fourier transform with phase $-2\pi i x\cdot\xi$.
+  The phase norm has squared weight $(1+|\xi|^2+|\zeta|^2)^s$
+  in the two dual variables. For the mixed norm set
+  \[
+    \norm{g}_{L^2_vH^s_x}^2
+      =\iint (1+|\xi|^2)^s|\mathcal F_xg(\xi,v)|^2\dd\xi\dd v .
+  \]
+  Membership includes finiteness of these integrals.
+\end{definition}
+
+\textbf{Convention A4.}
+Lean proves that the iterated Fourier integral gives the same
+phase energy as the single Euclidean transform and that vanishing
+squared distances express strong continuity in weighted Fourier space.
+
+\statementbreak
+\begin{theorem}[Kinetic focusing, Theorem 1]
+  \label{thm:focusing}
+  \lean{BoltzmannSoft.FocusingStatement,
+    BoltzmannSoft.GlobalFocusingStatement,
+    BoltzmannSoft.FocusingSolution,
+    BoltzmannSoft.focused_solution,
+    BoltzmannSoft.focusingStatement_holds,
+    BoltzmannSoft.globalFocusingStatement_holds,
+    BoltzmannSoft.challenge_statement_ae,
+    BoltzmannSoftChallenge.finite_time_focusing}
+  \leanok
+  \uses{def:operator,def:datum,def:mild,def:sob}
+  Let $-3<\gamma<0$ and $1<T<\infty$. For $-2<\gamma<0$ the
+  horizon may be infinite. There is a computable $\eps_0>0$
+  depending only on $\gamma,T$ such that for every admissible $b$
+  and $0<\eps\leq\eps_0$ the datum (1.2) gives one positive
+  continuous conservative mild solution on $[0,T]$ satisfying
+  \[
+    f\leq 2\eps B(V),\qquad
+    f\in C^\infty([0,1)\times\R^6)\cap C([0,1),H^{\smax}(\R^6)).
+  \]
+  The solution satisfies (1.1) classically before the focus, has
+  finite mass, kinetic energy, spatial second moment and absolute
+  entropy at every finite time, and is unique up to null sets among
+  mass-preserving mild competitors. At the origin,
+  \[
+    \nu_f(t,0,0)\longrightarrow+\infty,\qquad
+    \partial_t f(t,0,0)\longrightarrow-\infty
+    \qquad (t\uparrow1).
+  \]
+  The density also diverges there. The derivative
+  $\partial_{x_1}^m f(t,x,0)$ is unbounded in every neighbourhood
+  of $(1,0)$. For every $\chi\in C_c^\infty(\R^6)$ equal to one
+  near the origin and every $s>\ell+3/2$,
+  \[
+    \limsup_{t\uparrow1}\norm{\chi f(t)}_{L^2_vH^s_x}=+\infty.
+  \]
+  These mixed norms are finite for $0\leq t<1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:angular,lem:energy,prop:sharp,prop:fixed,prop:continuous,prop:conservation,prop:unique,prop:smooth,prop:critical,prop:origin,prop:spatial,prop:mixed}
+  Choose the amplitude from Proposition~\ref{prop:fixed}.
+  All subsequent arguments concern this same Picard limit.
+  Propositions~\ref{prop:continuous} and~\ref{prop:conservation}
+  continue it through time one, and Proposition~\ref{prop:unique}
+  compares it with general mild solutions. Propositions~\ref{prop:smooth}
+  and~\ref{prop:critical} give pre-focus regularity. The final
+  assertions are proved in Propositions~\ref{prop:origin},
+  \ref{prop:spatial} and~\ref{prop:mixed}. Transfer from the Borel
+  representative to the given density by Lemma~\ref{lem:angular}.
+\end{proof}
+
+\textbf{Formulations B1, B3 and B9.}
+The finite construction uses $\max(2,T)$, then restricts to the
+requested interval. In the global range the threshold is independent
+of $T$. The constructed solution satisfies the mild equation on every
+line. The standalone statement only requires almost-everywhere
+nonnegativity of $b$ on $[-1,1]$ and its prescribed integral.
+
+\begin{proposition}[Sharp initial Sobolev order]
+  \label{prop:sharp}
+  \lean{BoltzmannSoft.sobolev_below_spatial,
+    BoltzmannSoft.datum_spatial_slice_scaling,
+    BoltzmannSoft.datum_spatial_slice_not_integrable,
+    BoltzmannSoft.datum_spatial_sobolev_iff,
+    BoltzmannSoft.datum_phase_sobolev,
+    BoltzmannSoft.datum_phase_sobolev_iff}
+  \leanok
+  \uses{def:datum,def:sob}
+  The threshold $\smax$ is strictly smaller than $\ell+3/2$.
+  The datum belongs to $H^s(\R^6)$ exactly when $s\leq\smax$.
+  The same criterion holds for the mixed $L^2_v H^s_x$ norm.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:energy}
+  The explicit exponents give the strict gap. Rescaling the spatial
+  Gaussian at each $v$ gives, for $s\geq0$,
+  \[
+    \norm{\fin(\cdot,v)}_{H^s_x}^2
+       \asymp_s\eps^2 B(V)^2D(V)^{2s-3}.
+  \]
+  Above $\smax$ the last weight dominates a positive multiple of
+  $V^{-3}$ at infinity. This excludes the mixed norm and hence also
+  the phase norm. The critical phase estimate for the initial
+  Gaussian gives the endpoint at every positive amplitude.
+  Decreasing the order decreases the Fourier weight.
+\end{proof}
+
+\begin{lemma}[Weighted interpolation, Remark 2]
+  \label{lem:gn}
+  \lean{BoltzmannSoft.Initial.spatial_average,
+    BoltzmannSoft.Initial.spatial_gagliardo_nirenberg,
+    BoltzmannSoft.Initial.weighted_gagliardo_nirenberg,
+    BoltzmannSoft.Initial.free_frequency_integrable,
+    BoltzmannSoft.Initial.free_frequency_bounded}
+  \leanok
+  \uses{def:datum}
+  Let $k\geq1$ be an integer. Suppose $0\leq g\in C_b^k(\R^6)$
+  has finite mass and energy, and put $F(v)=\sup_x g(x,v)$.
+  Then
+  \[
+    \int V^2 F(v)^{1+3/k}\dd v
+      \leq C_k\norm{\nabla_x^k g}_\infty^{3/k}
+            \iint V^2g(x,v)\dd x\dd v.
+  \]
+  If $k>p/a$, the free collision frequency at zero velocity stays bounded.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply spatial averaging at radius $R$ with a remainder of order
+  $R^k\norm{\nabla_x^k g}_\infty$. Balance it against the term
+  $C_k R^{-3}\int g(x,v)\dd x$ and integrate in $v$. On $|v|>1$
+  split where $F(v)$ exceeds $|v|^{-ak}$. On that set
+  $|v|^\gamma F(v)\leq V^2F(v)^{1+3/k}$ since $\gamma+3a=2$.
+  On the complement use $|v|^{\gamma-ak}$, integrable for
+  $k>p/a$. At small velocities use $\gamma>-3$ and boundedness.
+\end{proof}
+
+\textbf{Argument C1.2.}
+The pointwise split proves the conclusion for which the manuscript
+uses H\"older's inequality.
+
+\begin{proposition}[Bounded derivatives, Remark 2]
+  \label{prop:cb}
+  \lean{BoltzmannSoft.Initial.datum_directional_scaling,
+    BoltzmannSoft.Initial.datum_Cb_iff,
+    BoltzmannSoft.Initial.datum_Cb_one_iff,
+    BoltzmannSoft.bounded_derivative_powers}
+  \leanok
+  \uses{def:datum}
+  For each integer $k\geq1$, the datum belongs to $C_b^k$ if and
+  only if $k\leq p/a$. In particular its first derivatives are
+  bounded exactly for $\gamma\geq-7/4$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:energy,lem:gn,lem:weights}
+  Derivatives of order $k$ are controlled by a multiple of
+  $\eps B(V)D(V)^k$, and a first-axis derivative has supremum on
+  that scale. For $k\leq p/a$, the power of $V$ is nonpositive
+  and $k\beta<q$. Conversely, Lemma~\ref{lem:gn} above the threshold
+  would preclude the free frequency divergence of Lemma~\ref{lem:energy}.
+\end{proof}
+
+\section{Previous works and norm comparisons}
+
+\begin{proposition}[Weights and impact directions]
+  \label{prop:previous}
+  \lean{BoltzmannSoft.datum_weighted_essentially_unbounded,
+    BoltzmannSoft.GasBall.critical_velocity_bound,
+    BoltzmannSoft.datum_supercritical_velocity,
+    BoltzmannSoft.impact_direction_law,
+    BoltzmannSoft.impactAngularWeight_ae_le,
+    BoltzmannSoft.impactGain_eq_rawGain,
+    BoltzmannSoft.csz_mixed_bound,
+    BoltzmannSoft.csz_mixed_small}
+  \leanok
+  \uses{def:operator,def:datum,def:sob}
+  With normalised surface area the impact-direction coefficient is
+  $2|e\cdot\omega|b(1-2(e\cdot\omega)^2)$ for the symmetrised
+  density. The initial norm
+  $\norm{V^{3/2+\gamma}\fin}_{L^2_vH^{3/2}_x}$ is $O(\eps)$.
+  For every $\eta>0$, the weight $V^{p+\eta}$ makes the initial
+  density unbounded. A bound $f\leq2\eps W$ gives
+  $\norm{V^pf}_\infty\leq2\eps$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:angular,prop:sharp}
+  Reflect $e$ across the plane orthogonal to $\omega$ and change
+  cosine variable to $1-2(e\cdot\omega)^2$. The Jacobian includes
+  the two preimages of this projection. At $s=3/2$ the width cancels
+  from the Gaussian scaling. The remaining squared weight is
+  $V^{-3}L(V)^{-2q}$, integrable since $2q>1$. For an excessive
+  polynomial weight take $x=-v$ and use continuity.
+\end{proof}
+
+These estimates justify the comparisons of norms in the introduction.
+The results attributed to earlier papers and the open questions are
+outside the formalised claims.

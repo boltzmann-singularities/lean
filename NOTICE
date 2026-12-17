@@ -1,0 +1,10 @@
+BoltzmannSoft
+
+This distribution includes code adapted from BoltzmannBlowup by the
+Boltzmann singularities project, available under the Apache License 2.0
+at https://github.com/boltzmann-singularities/lean, focusing branch,
+commit 7d12bcbe4bec544ee412912e05c202d03a856dc3.
+
+The adapted files use the BoltzmannSoft namespace. Changes include the
+soft-potential range, general angular cutoff, associated time intervals,
+weights, analytic estimates and the statements for the new manuscript.

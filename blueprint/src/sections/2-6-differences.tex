@@ -1,0 +1,121 @@
+\section{Spatial differences}
+
+\begin{proposition}[The two endpoint times, (2.11)]
+  \label{prop:stencil}
+  \lean{BoltzmannSoft.axis_coefficient_gap,
+    BoltzmannSoft.IsMildFixedPoint.stencil_derivative_sign,
+    BoltzmannSoft.stencil_coefficient_pos,
+    BoltzmannSoft.moving_stencil_eq_forward,
+    BoltzmannSoft.IsMildFixedPoint.forward_difference_bound,
+    BoltzmannSoft.quantitative_difference_uniform}
+  \leanok
+  \uses{def:samples,prop:smallgain,prop:profile,prop:continuous}
+  Write $\Delta_h g(x)=g(x+he_1)-g(x)$. For every
+  $0<d<1/\ell$, with $h=\tau^d$, one has for small $\tau$ and
+  every $|v|\leq1$
+  \[
+    \max_{i=0,1}\left|
+       \Delta_h^m f(t_i,(t_i-t_0)v,v)\right|
+       \geq C_d\eps^2\tau\Lambda^{1-q}.
+  \]
+  Here $C_d>0$ can be chosen uniformly in the angular law.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:fixed,prop:smooth}
+  The sampled paths have velocity $v$, so their derivatives are
+  given by the collision term. By continuity the sampled densities
+  converge uniformly to $f(1,0,v)$, bounded below by a positive
+  multiple of $\eps$ on the compact velocity ball. The $m$th
+  difference of the coefficients $c_j^{1-q}$ has absolute value
+  $c_0^{1-q}-c_1^{1-q}>0$, since all the noncentral coefficients
+  agree. Thus the difference of the sampled time derivatives has
+  constant sign and absolute value at least a multiple of
+  $\eps^2\Lambda^{1-q}$. Integrate for time $\tau/2$ and use the
+  triangle inequality at the two endpoints.
+\end{proof}
+
+\begin{proposition}[Unbounded first-axis partial derivative]
+  \label{prop:spatial}
+  \lean{BoltzmannSoft.exists_derivative_mesh,
+    BoltzmannSoft.iteratedDeriv_firstAxisTrace,
+    BoltzmannSoft.spatial_breakdown_of_smooth,
+    BoltzmannSoft.IsMildFixedPoint.spatial_breakdown}
+  \leanok
+  \uses{prop:stencil}
+  At velocity zero the quantity $|\partial_{x_1}^m f(t,x,0)|$ is
+  unbounded for $t<1$ in every neighbourhood of $(1,0)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:smooth}
+  As $m>\ell$, choose $1/m<d<1/\ell$. If the derivative were
+  bounded on such a neighbourhood, all sampled points and the
+  intervening first-axis segments at $v=0$ would lie inside it for
+  sufficiently small $\tau$. The iterated mean value bound would
+  give an upper estimate $C h^m=o(\tau)$ at both endpoints. This
+  contradicts Proposition~\ref{prop:stencil}.
+\end{proof}
+
+\begin{lemma}[Fourier control of a stencil]
+  \label{lem:fourier}
+  \lean{BoltzmannSoft.exists_sobolev_mesh,
+    BoltzmannSoft.spatial_difference_fourier_bound,
+    BoltzmannSoft.spatial_stencil_bound,
+    BoltzmannSoft.integrated_stencil_estimate}
+  \leanok
+  \uses{def:datum,def:sob}
+  If $0<\eta\leq m$ and $s>\eta+3/2$, then for smooth compactly
+  supported spatial data and $h>0$,
+  \[
+    \norm{\Delta_h^m g}_\infty\leq C_{s,\eta,m}h^\eta\norm{g}_{H^s_x}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The multiplier is $(e^{2\pi i h\xi_1}-1)^m$. Its absolute value
+  is at most a constant times $(h|\xi|)^\eta$ by comparing the
+  linear and constant bounds for the first difference. Fourier
+  inversion and Cauchy--Schwarz give the result since
+  $\int_{\R^3}|\xi|^{2\eta}(1+|\xi|^2)^{-s}\dd\xi$ is finite.
+\end{proof}
+
+\begin{proposition}[Local mixed norm, (1.4)]
+  \label{prop:mixed}
+  \lean{BoltzmannSoft.cutoff_stencils,
+    BoltzmannSoft.mixed_endpoint_lower_uniform,
+    BoltzmannSoft.complex_mixed_endpoint_lower_uniform,
+    BoltzmannSoft.complex_sobolev_blowup,
+    BoltzmannSoft.IsMildFixedPoint.sobolev_breakdown,
+    BoltzmannSoft.SpatialSobolevBreakdown.integrable,
+    BoltzmannSoft.SpatialSobolevBreakdown.limsup_eq_top}
+  \leanok
+  \uses{prop:stencil,lem:fourier,prop:smooth}
+  Let $s>\ell+3/2$ and let $\chi\in C_c^\infty(\R^6)$ be equal to
+  one near zero. The local mixed norm is finite at each $0\leq t<1$,
+  and for all sufficiently small $\tau$ one has
+  \[
+    \sum_{i=0,1}\norm{\chi f(t_i)}_{L^2_vH^s_x}^2
+       \geq C_{s,\chi}\eps^4\Lambda^{2(1-q)}.
+  \]
+  In particular the upper limit of the norm at time one is infinite.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose $\ell<\eta<\min(m,s-3/2)$ and set $d=1/\eta$.
+  On a fixed small velocity ball all points of both stencils
+  eventually lie where $\chi=1$. Apply the Fourier estimate to
+  the cutoff slices. Square and integrate the lower bound from
+  Proposition~\ref{prop:stencil} over that ball, using the sum of
+  the squares to dominate the pointwise maximum squared. Since
+  $h^\eta=\tau$, this gives the displayed inequality. Both
+  endpoints tend to one. Smooth compact support gives finiteness
+  at every pre-focus time.
+\end{proof}
+
+\textbf{Formulation C2.6.}
+A complex cutoff is allowed. Apply the real bound to its real
+part and use the symmetry of the Fourier weight to compare the
+two squared norms. The constant can be chosen before the angular
+density and amplitude. The time from which the bound holds may
+depend on them.

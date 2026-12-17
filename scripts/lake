@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+cd "$root"
+if [[ -x "$root/.toolchains/elan/bin/elan" ]]; then
+  export ELAN_HOME="$root/.toolchains/elan"
+  export PATH="$ELAN_HOME/bin:$PATH"
+fi
+toolchain=$(tr -d '[:space:]' < lean-toolchain)
+if command -v elan >/dev/null 2>&1; then
+  exec elan run "$toolchain" lake "$@"
+fi
+# Also support an unpacked official release when elan is unavailable.
+if command -v lean >/dev/null 2>&1 && \
+    [[ "$(lean --version)" == "Lean (version ${toolchain##*:v},"* ]]; then
+  exec "$(lean --print-prefix)/bin/lake" "$@"
+fi
+echo "Run scripts/bootstrap-lean.sh to install $toolchain." >&2
+exit 1

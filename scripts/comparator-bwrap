@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# On minimal Linux images /run/user may not exist. Keep Lake's sandbox
+# options, additionally hiding the whole runtime directory in that case.
+set -euo pipefail
+if [[ ${1:-} != --ro-bind || ${2:-} != / || ${3:-} != / ]]; then
+  echo 'Unexpected Bubblewrap arguments from Lake.' >&2
+  exit 2
+fi
+shift 3
+exec bwrap --ro-bind / / --tmpfs /run "$@"

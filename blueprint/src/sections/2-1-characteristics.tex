@@ -1,0 +1,168 @@
+\section{Estimate along the characteristics}
+
+Write $X_u=x-(t-u)v$, $Y_z=x+(1-t)z$ and $Y=Y_v$.
+The bracket $V=\br v$ is at least one. The time horizon in
+the estimates is $H=\max(2,T)$ in the finite construction.
+
+\begin{lemma}[The time integral on a free line]
+  \label{lem:gaussian}
+  \lean{BoltzmannSoft.focus_on_line,
+    BoltzmannSoft.gaussian_invariant,
+    BoltzmannSoft.partner_on_line,
+    BoltzmannSoft.gain_on_line,
+    BoltzmannSoft.LineEstimate.gaussian_line_min,
+    BoltzmannSoft.LineEstimate.small_speed_brackets,
+    BoltzmannSoft.LineEstimate.small_speed_profiles,
+    BoltzmannSoft.Scales.small_speed_finite,
+    BoltzmannSoft.Scales.small_speed_global_iff}
+  \leanok
+  \uses{def:datum}
+  On $u\mapsto X_u$ the value of $Y$ is constant and
+  $|Y_v|^2+|Y_w|^2=|Y_{v'}|^2+|Y_{w'}|^2$ at each collision.
+  For $r=|v-w|>0$ the remaining Gaussian obeys
+  \[
+    \int_0^H e^{-|Y+(1-u)(w-v)|^2}\dd u
+       \leq\min(H,\sqrt\pi/r).
+  \]
+  The small-speed contribution is finite for $p>0$ on finite
+  intervals. The corresponding integral with the full $1/r$
+  factor is finite exactly for $p>1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:angular}
+  Expand the squares and use both collision invariants. Project
+  the remaining vector onto the direction of $w-v$ and integrate
+  the one-dimensional Gaussian on the line. The trivial bound is
+  $H$. For $r\leq1$ the four brackets are comparable and the radial
+  measure times the soft factor is proportional to $r^{p-1}\dd r$.
+\end{proof}
+
+\begin{lemma}[Directions after a collision]
+  \label{lem:direction}
+  \lean{BoltzmannSoft.Isotropy.lintegral_conditional_direction,
+    BoltzmannSoft.lintegral_angular_cosine,
+    BoltzmannSoft.lintegral_conditional_shift,
+    BoltzmannSoft.LineEstimate.shellAverage_one,
+    BoltzmannSoft.LineEstimate.shell_displacement}
+  \leanok
+  \uses{def:operator}
+  Give $e$ uniform surface law and $\sigma$ conditional law
+  $b(e\cdot\sigma)\db$. Set $\mu=e\cdot\sigma$. For either sign,
+  the joint law of $\mu$ and $(e\pm\sigma)/2$ is obtained by drawing
+  $\mu$ with density $b(\mu)/2$ and an independent uniform $\omega$,
+  then taking the vector $\sqrt{(1\pm\mu)/2}\,\omega$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:angular}
+  The joint law is invariant under simultaneous rotations.
+  Average a nonnegative test function against a fresh rotation.
+  Its angular average depends on the vector only through its
+  length. Squaring the length gives $(1\pm\mu)/2$. Apply the
+  projection law of Lemma~\ref{lem:angular}.
+\end{proof}
+
+\begin{lemma}[Translated shell bound, (2.3)]
+  \label{lem:shift}
+  \lean{BoltzmannSoft.LineEstimate.profile_ball_integral,
+    BoltzmannSoft.LineEstimate.shell_density,
+    BoltzmannSoft.LineEstimate.shell_shift,
+    BoltzmannSoft.Uniform.shell_shift_integral}
+  \leanok
+  \uses{def:datum}
+  Take $u=r\omega$ uniform by volume on $R\leq |u|<2R$.
+  Uniformly in $0\leq\lambda\leq1$,
+  \[
+    \mathbb E B(\br{v-\lambda u})\lesssim B(V+\lambda R).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $\lambda R\leq V/4$, the shifted bracket is at least $V/2$.
+  Otherwise the affine image has density at most
+  $C(\lambda R)^{-3}$ and lies in the ball of radius $6\lambda R$.
+  For $M\geq1$ the integral of $B(\br z)$ on $|z|\leq M$ is at
+  most $CM^3 B(M)$, using $p<3$ to absorb the logarithmic
+  correction in the interior. Apply this at $M=6\lambda R$.
+\end{proof}
+
+\begin{lemma}[The shell estimate, (2.2)]
+  \label{lem:shell}
+  \lean{BoltzmannSoft.LineEstimate.shell_loss,
+    BoltzmannSoft.LineEstimate.shell_gain,
+    BoltzmannSoft.LineEstimate.shell_estimate,
+    BoltzmannSoft.Scales.dyadic_split,
+    BoltzmannSoft.LineEstimate.dyadic_profile_bound}
+  \leanok
+  \uses{lem:direction,lem:shift}
+  With $v-w$ uniform on the shell and $\sigma$ drawn according
+  to the angular law, one has
+  \[
+    \mathbb E_R B(U)+
+     \frac{\mathbb E_R[B(\br{v'})B(\br{w'})]}{B(V)}
+        \lesssim B(V+R).
+  \]
+  For $0<\kappa<\min(1,p)$ the sum over $R=2^j$, $j\geq0$,
+  of $R^{p-1}B(V+R)$ is bounded by $C_\kappa V^{-\kappa}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:angular}
+  The loss follows by taking $\lambda=1$. By energy conservation
+  the larger outgoing bracket is bounded below by a fixed multiple
+  of $V+R$. The other profile is bounded by the sum of the two
+  outgoing profiles. Their averages are at most $CB(V)$ by the
+  preceding lemmas. For the dyadic sum, use $B(V+R)\leq V^{-p}$
+  below $V$ and $B(V+R)\leq R^{-p}$ above $V$. The strict
+  restriction on $\kappa$ also covers the borderline $p=1$.
+\end{proof}
+
+\begin{proposition}[Integrated envelope, (2.1)]
+  \label{prop:line}
+  \lean{BoltzmannSoft.lineBound,
+    BoltzmannSoft.LineEstimate.radial_integral,
+    BoltzmannSoft.LineEstimate.shift_integral,
+    BoltzmannSoft.LineEstimate.weighted_displacement_integral,
+    BoltzmannSoft.envelope_loss_decay_on,
+    BoltzmannSoft.envelope_gain_decay_on,
+    BoltzmannSoft.envelope_line_integral_on,
+    BoltzmannSoft.envelope_line_integral_Ici}
+  \leanok
+  \uses{def:datum,def:operator}
+  Let $0<\kappa<\min(1,p)$. Along every free line the following
+  integral is finite and satisfies
+  \[
+    \int_0^H\left(\nu_W+\frac{\Qp(W,W)}{W}\right)(u,X_u,v)\dd u
+       \leq 2C V^{-\kappa}.
+  \]
+  For $p>1$ the constant is independent of $H$ and the inequality
+  holds also on $[0,\infty)$. Each summand separately admits $C$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:gaussian,lem:shell,lem:direction}
+  Lemmas~\ref{lem:gaussian} and~\ref{lem:shell} give the stated
+  decay. For explicit constants put $\delta=1$, $A=\sqrt\pi$ if
+  $p>1$, and $\delta=\kappa$, $A=H+\sqrt\pi$ otherwise. The time
+  bound is at most $A r^{-\delta}$. Define
+  $J(a,b)=4\pi(1/a+1/b)$ for $a,b>0$. Splitting at radius $V$ gives
+  \[
+    \int_{\R^3}|u|^{a-3}
+      \left(\frac{V}{\max(V,|u|)}\right)^{a+b}\dd u=J(a,b)V^a .
+  \]
+  For the translated profile split where $\br{v-\lambda u}\geq V/2$
+  and on its complement. In the first region use $(a,b)=(p-\delta,\delta)$.
+  In the second, $\lambda|u|\geq V/2$ absorbs the Jacobian of
+  $y=v-\lambda u$, leaving $(a,b)=(3-p,\delta)$.
+  The larger outgoing factor supplies a multiple of
+  $B(V)(V/\max(V,r))^p$. These estimates give the common choice
+  \[
+    C=32A\big(8J(p-\delta,\delta)+16J(3-p,\delta)\big).
+  \]
+\end{proof}
+
+\textbf{Argument C2.1.}
+The explicit radial computation is used by the fixed point proof.
+The shell and dyadic bounds are checked separately. From here on set
+$\kappa=\min(1,p)/2$ and use the resulting $C$.

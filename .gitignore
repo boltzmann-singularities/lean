@@ -1,0 +1,15 @@
+# Lean toolchain and build outputs (see scripts/bootstrap-lean.sh).
+.lake
+.toolchains
+
+# Local blueprint builds (see scripts/build-blueprint.sh)
+blueprint/web/
+blueprint/web-build.log
+blueprint/print/
+blueprint/src/*.aux
+blueprint/src/*.log
+blueprint/src/*.out
+blueprint/src/*.fls
+blueprint/src/*.fdb_latexmk
+blueprint/src/*.paux
+docbuild/

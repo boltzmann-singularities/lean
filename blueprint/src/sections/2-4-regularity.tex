@@ -1,0 +1,265 @@
+\section{Regularity before focusing}
+
+Fix $0<S<1$. We need bounds uniform up to the initial endpoint.
+Use coordinates $(y,v)=(x-tv,v)$ on free lines. The vector
+$Y=x+(1-t)v=y+v$ is independent of time in these coordinates.
+
+\begin{lemma}[Weights for the phase derivatives]
+  \label{lem:weights}
+  \lean{BoltzmannSoft.profile_velocity_derivative,
+    BoltzmannSoft.width_velocity_derivative,
+    BoltzmannSoft.Regular.paperWeight,
+    BoltzmannSoft.Regular.diff_smooth,
+    BoltzmannSoft.Regular.free_phase_bound_uniform,
+    BoltzmannSoft.Regular.phase_bound_uniform}
+  \leanok
+  \uses{def:datum}
+  For $j\geq0$ define
+  $Z_j=B(V)D(V+|Y|)^j\exp(-|Y|^2/2)$.
+  The phase derivatives of $\fr$ of order $j$ are bounded by
+  $C_j\eps Z_j$ on the slab. The order $i$ derivatives of the
+  velocity symbols $B(V)$ and $D(V)$ are bounded by $C_i V^{-i}$
+  times the respective symbols.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the bracket, positive real powers and logarithm
+  by the chain rule. Every derivative of the narrow Gaussian costs
+  at most one factor of $D(V)$ after the powers of $D(V)|Y|$
+  are absorbed by exponential decay. Time on the slab is bounded,
+  so the linear transport change of variables preserves these bounds
+  up to order-dependent constants.
+\end{proof}
+
+\begin{lemma}[Physical product estimate, (2.8)]
+  \label{lem:product}
+  \lean{BoltzmannSoft.Regular.soft_convolution_uniform,
+    BoltzmannSoft.Regular.partner_scaling,
+    BoltzmannSoft.Regular.integrable_paper_product,
+    BoltzmannSoft.Regular.paper_product_uniform}
+  \leanok
+  \uses{lem:weights,lem:gaussian}
+  For fixed nonnegative integers $i,j$, uniformly in $b$,
+  \[
+     \Qp(Z_i,Z_j)+Z_i\nu_{Z_j}\lesssim_{S,i,j} Z_{i+j}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $z=v,w,v',w'$,
+  $|z-v|\leq r\leq (|Y|+|Y_w|)/(1-S)$.
+  One bracket in each product is at least $V/\sqrt2$.
+  Control the width factors by $D(V+|Y|)$ and a polynomial in
+  $|Y_w|$. Divide by the output Gaussian and change variable to
+  $z=Y_w$. This gives a factor $(1-t)^{-p}$ and a convolution
+  bounded uniformly in $Y$,
+  \[
+    \int_{\R^3}|Y-z|^\gamma(1+|z|)^N e^{-|z|^2/2}\dd z .
+  \]
+  On the unit ball about $Y$ use integrability of the soft kernel
+  and boundedness of the weighted Gaussian. On its complement the
+  kernel is at most one.
+\end{proof}
+
+\begin{proposition}[Signed iteration]
+  \label{prop:signed}
+  \lean{BoltzmannSoft.signed_picard_equation,
+    BoltzmannSoft.signedMap_contract,
+    BoltzmannSoft.IsMildFixedPoint.signed_picard_uniform,
+    BoltzmannSoft.Regular.signedMaximum,
+    BoltzmannSoft.Regular.signedMaximum_integrable,
+    BoltzmannSoft.Regular.signedMaximum_recurrence,
+    BoltzmannSoft.Regular.signedMaximum_iterate,
+    BoltzmannSoft.Regular.signed_physical_time_equicontinuous,
+    BoltzmannSoft.Regular.signed_physical_derivatives_converge}
+  \leanok
+  \uses{prop:fixed,lem:product}
+  The sequence $g^0=0$,
+  \[
+    g^{n+1}(t,x,v)=\fr(t,x,v)+
+       \int_0^t Q(g^n,g^n)(u,X_u,v)\dd u
+  \]
+  converges to $f$. If $M_j^n(t)$ is the supremum of the absolute
+  phase derivatives of order $j$ divided by $Z_j$, then
+  \[
+    M_j^{n+1}(t)\leq C_{S,j}
+         \left(1+\int_0^t M_j^n(u)\dd u\right).
+  \]
+  All phase derivatives converge locally uniformly on the slab.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:line,prop:continuous}
+  Estimate differences in the signed ball by bilinearity and
+  (2.1). The integrated equation identifies the limit. Differentiate
+  under the integral using the relative velocity $w-v$, so that
+  derivatives translate the two inputs without differentiating the
+  angular density. In the product rule the terms of highest order
+  are linear in that order. Apply (2.8) and induct on $j$. Iterating
+  the inequality gives the exponential bound. Uniform estimates for
+  difference quotients give convergence of every phase derivative on
+  compact cylinders. Each convergent sequence of continuous functions
+  together with its limit is compact, giving equicontinuity in time.
+\end{proof}
+
+\begin{proposition}[Smoothness and the classical equation]
+  \label{prop:smooth}
+  \lean{BoltzmannSoft.Regular.phase_frechet_smooth,
+    BoltzmannSoft.Regular.moving_frechet_smooth,
+    BoltzmannSoft.Regular.regular_solution,
+    BoltzmannSoft.Regular.joint_derivative_gaussian,
+    BoltzmannSoft.IsMildFixedPoint.pdeWithin,
+    BoltzmannSoft.IsMildFixedPoint.pde}
+  \leanok
+  \uses{prop:continuous,lem:product}
+  On $[0,1)\times\R^6$ the fixed point is smooth and obeys (1.1).
+  Each joint derivative on $[0,S]$ is bounded by
+  $C(1+|v|+|Y|)^N e^{-|Y|^2/4}$ for some $C,N$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the translated collision estimates to phase differences
+  of the fixed point. Bounds for second differences make difference
+  quotients on successive dyadic steps a Cauchy sequence, giving
+  the continuous first derivative. Iterate the estimates at higher
+  orders. The integrated equation then differentiates in time in
+  moving coordinates. Each further derivative introduces only
+  polynomial factors under a Gaussian majorant. The chain rule
+  under the inverse shear gives the gradient form and the right
+  derivative at time zero.
+\end{proof}
+
+\textbf{Argument C2.4.}
+The direct argument for the limit and the estimates for the signed
+iterates are both available. The direct proof is used in the
+standalone theorem.
+
+\begin{lemma}[Velocity shells and interpolation]
+  \label{lem:velocity}
+  \lean{BoltzmannSoft.VelocityPartition.overlap,
+    BoltzmannSoft.VelocityPartition.piece_derivative,
+    BoltzmannSoft.VelocityPartition.mass_summable,
+    BoltzmannSoft.VelocityPartition.localized_mass,
+    BoltzmannSoft.VelocityPartition.localized_derivative,
+    BoltzmannSoft.VelocityPartition.field_integer,
+    BoltzmannSoft.VelocityPartition.field_fractional,
+    BoltzmannSoft.VelocityPartition.field_critical,
+    BoltzmannSoft.VelocityPartition.field_summable,
+    BoltzmannSoft.VelocityPartition.field_integer_pairing_uniform,
+    BoltzmannSoft.VelocityPartition.field_fractional_uniform,
+    BoltzmannSoft.VelocityPartition.field_critical_uniform}
+  \leanok
+  \uses{prop:moment,prop:smooth,prop:signed}
+  Use a smooth nonnegative dyadic partition $\psi_R(V)$ with bounded
+  overlap, and write $h_R=\psi_R(V)f$. Let $A_R$ be the integral of
+  $V^2\sup_{0\leq u\leq S}f(u,y+uv,v)$ on the enlarged velocity
+  shell. Then $\sum_R A_R<\infty$. For nonnegative integers $j$,
+  and also for $j=\smax$,
+  \[
+    \norm{h_R(t)}_{H^j}^2
+       \lesssim_{S,j} A_R R^{-2}B(R)D(R)^{2j}.
+  \]
+  At the critical order the right side is summable uniformly in time.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The bounded overlap and (2.7) give the first assertion. The mass of
+  each piece is bounded by $C A_R R^{-2}$. In the Fourier convention
+  used here the integer energy is the pairing of $h_R$ with
+  $(1-(2\pi)^{-2}\Delta)^j h_R$. Estimate these factors in $L^1$
+  and $L^\infty$ using the bounds through order $2j$. For the
+  fractional order, normalise the Fourier weight by $D(R)^2$,
+  then bound its power between adjacent integer exponents by their
+  sum. The final factor becomes
+  $R^{2a\smax-p-2} L(R)^{2\beta\smax-q}$, bounded because the
+  polynomial exponent is zero and the logarithmic exponent negative.
+\end{proof}
+
+\begin{proposition}[Continuity by velocity localisation]
+  \label{prop:velocity}
+  \lean{BoltzmannSoft.PhaseDifference.sobolev_overlap,
+    BoltzmannSoft.VelocityPartition.partial_bound,
+    BoltzmannSoft.VelocityPartition.partial_bound_uniform,
+    BoltzmannSoft.VelocityPartition.partial_continuous,
+    BoltzmannSoft.VelocityPartition.partial_uniform,
+    BoltzmannSoft.IsMildFixedPoint.sobolev_before_velocity}
+  \leanok
+  \uses{lem:velocity,def:sob}
+  Finite sums of the velocity pieces are continuous in $H^{\smax}$
+  on $[0,S]$, and converge there uniformly in that space to $f$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:dyadic}
+  Gaussian majorants on fixed velocity shells give continuity
+  of each piece. An order-five forward difference samples six
+  points, so at each difference at most six times the overlap
+  number of indices can contribute. Apply Cauchy--Schwarz and the
+  difference estimates of Lemma~\ref{lem:dyadic}. The squared norm
+  of a finite tail is controlled by the sum of its squared norms.
+  The summable bound of Lemma~\ref{lem:velocity} gives the uniform
+  limit. The partition of unity identifies it with $f$.
+\end{proof}
+
+\begin{lemma}[A dyadic difference estimate]
+  \label{lem:dyadic}
+  \lean{BoltzmannSoft.PhaseDifference.dyadic_sobolev,
+    BoltzmannSoft.PhaseDifference.paired_energy,
+    BoltzmannSoft.PhaseDifference.scale_sum,
+    BoltzmannSoft.PhaseDifference.critical_weight,
+    BoltzmannSoft.PhaseDifference.DerivativeControl.dyadic_energy,
+    BoltzmannSoft.PhaseDifference.DerivativeControl.sobolev}
+  \leanok
+  \uses{def:sob,lem:weights}
+  At order $\smax$ the phase energy can be estimated using the
+  $L^2$ norm and the sum of the weighted $L^2$ energies of fifth
+  differences in the coordinate directions, with steps on dyadic
+  scales. For the derivative bounds above the pointwise weight in
+  the paired estimate satisfies
+  \[
+    B(V)D(V)^{2\smax}\leq V^2.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Plancherel to the difference multiplier. On a dyadic
+  frequency shell some coordinate has size comparable to the
+  radius, so an appropriate reciprocal step gives a lower bound
+  on its multiplier. In the opposite direction bound the multiplier
+  by the minimum of a constant and the fifth power of the scaled
+  frequency. Take the adjoint of one difference in the squared
+  integral. The resulting pairing has one undifferentiated factor
+  and a product of five forward and five reverse differences.
+  The direct and tenth-order derivative bounds give two geometric
+  sums, split at the reciprocal width. Their weight is the displayed
+  product, bounded using $2a\smax=p+2$ and $2\beta\smax<q$.
+\end{proof}
+
+\begin{proposition}[Strong continuity at the critical order]
+  \label{prop:critical}
+  \lean{BoltzmannSoft.PhaseDifference.phaseContinuous_of_energy,
+    BoltzmannSoft.phase_sobolev_slab,
+    BoltzmannSoft.phaseDrift_strong_continuity,
+    BoltzmannSoft.IsMildFixedPoint.sobolev_before,
+    BoltzmannSoft.phaseContinuousOn_iff_continuous}
+  \leanok
+  \uses{prop:moment,prop:smooth,lem:dyadic}
+  We have $f\in C([0,1),H^{\smax}(\R^6))$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In moving coordinates the undifferentiated factor in the paired
+  estimate is bounded by the time supremum from (2.7). Its weighted
+  mass is integrable. For two time slices, estimate the paired
+  energy of their difference by the same method. Continuity and
+  dominated convergence send the weighted gap to zero. The
+  volume-preserving free shear acts continuously on the weighted
+  transform. Return to physical variables and exhaust $[0,1)$ by
+  compact intervals.
+\end{proof}
+
+\textbf{Argument C2.4, endpoint.}
+The last proof goes directly through the second moment and paired
+differences. Proposition~\ref{prop:velocity} gives the alternative
+proof via a velocity partition. The overlap argument there uses
+fifth differences at every admissible critical order.
