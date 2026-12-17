@@ -1,0 +1,240 @@
+\section{Moments in the free transport variable}
+
+The formal proof first propagates even powers $b=2j+4$.
+They dominate all lower real powers since the transported brackets
+are at least one. This reduces the sign computation for the
+Povzner estimate to a polynomial inequality and proves the sign
+at each angle separately.
+
+\begin{definition}[Two transported brackets]
+  \label{5:gauge}
+  \lean{Boltzmann.Povzner.gauge, Boltzmann.Povzner.Mode,
+    Boltzmann.Povzner.Mode.weight, Boltzmann.Povzner.Mode.share,
+    Boltzmann.Povzner.Mode.test, Boltzmann.Povzner.Mode.cap,
+    Boltzmann.Povzner.Mode.weight_line, Boltzmann.Povzner.Balance}
+  \leanok
+  \uses{5:uniform}
+  Let $U_v=\langle y+\tau v\rangle$. Use $(y,\tau)=(x,1-t)$
+  for $U_v=H_v$ and $(y,\tau)=(0,1)$ for $U_v=V$.
+  Both are constant along free lines. For $b=2j+4$ define
+  \[
+    M_{n,b}(t)=\iint U_v^b f_n(t,x,v)\,\mathrm{d}x\,\mathrm{d}v .
+  \]
+  A balance for $M$ with rate $P$ means $P\in L^1(0,2)$ and
+  $M(t)=M(0)+\int_0^tP(a)\,\mathrm{d}a$ for all $t\in[0,2]$.
+\end{definition}
+
+\begin{lemma}[Testing with unbounded powers at fixed regularisation]
+  \label{5:caps}
+  \lean{Boltzmann.Povzner.Regularised.balance, Boltzmann.Regularized.for_moments,
+    Boltzmann.Povzner.balance_of_characteristic,
+    Boltzmann.Povzner.jump_capped_bound, Boltzmann.Povzner.Slice.weak_cap,
+    Boltzmann.Povzner.Regularised.balance_cap,
+    Boltzmann.Povzner.Regularised.capped_bound, Boltzmann.Povzner.bound_of_tendsto,
+    Boltzmann.Povzner.Regularised.fixed_bound,
+    Boltzmann.Povzner.Slice.tendsto_cap_rate, Boltzmann.Povzner.Balance.of_tendsto}
+  \leanok
+  \uses{5:gauge}
+  If $M_{n,b}(0)$ is finite, then $M_{n,b}$ is finite throughout
+  the slab and has the balance with rate
+  \[
+    P_{n,b}(t)=\frac12\iiint
+      a_n(|v-w|)f_n(t,x,v)f_n(t,x,w)
+      \left(\int J_{U^b}(v,w,\rho)\,\mathrm{d}\mu_n(\rho)\right)
+      \mathrm{d}x\,\mathrm{d}v\,\mathrm{d}w .
+  \]
+  Here $J_{U^b}$ is the azimuthal mean of the pair increment of $U^b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:uniform,5:gauge}
+  Use the transported test $\min(U_v^b,L)$ in the regularised
+  characteristic identity. Bounded testing and pair exchange give
+  the balance with the capped rate. Conservation of
+  $U_v^2+U_w^2$ bounds the sum of the two outgoing capped powers
+  by a multiple of the incoming sum. At fixed $n$ the frequency is
+  bounded. Gronwall gives a bound independent of $L$, though it
+  can depend on $n$. Pass to the uncapped moment by nonnegative
+  convergence. The resulting finite moment and the fixed frequency
+  dominate the pair rates, giving the uncapped balance.
+\end{proof}
+
+\begin{lemma}[Mixing of the squared brackets]
+  \label{5:mix}
+  \lean{Boltzmann.Povzner.mixed_increment_le, Boltzmann.Povzner.fraction,
+    Boltzmann.Povzner.gauge_post_sq, Boltzmann.Povzner.gauge_post_sum,
+    Boltzmann.Povzner.fluctuation_sq, Boltzmann.Povzner.integral_fluctuation,
+    Boltzmann.Povzner.power_deficit, Boltzmann.Povzner.remainder_bounds}
+  \leanok
+  \uses{5:gauge}
+  Order $h=U_v^2\ge l=U_w^2$ and write $a=\rho^2/(1+\rho^2)$.
+  The outgoing squares are $P+z$ and $S-z$, where
+  \[
+    P=(1-a)h+al,\qquad S=(1-a)l+ah,\qquad
+    \mathbb{E} z=0,\qquad z^2\le16a(1-a)hl .
+  \]
+  For some $K_j\ge1$ and coefficient $L$ independent of the azimuth,
+  \[
+    (P+z)^{j+2}+(S-z)^{j+2}-h^{j+2}-l^{j+2}
+       \le a(1-a)h^{j+1}(K_j l-h)+Lz .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:gauge}
+  Expand the two squares. The azimuthal vector is perpendicular to
+  $v-w$, so its scalar products with $y+\tau v$ and $y+\tau w$ agree.
+  The common transverse term occurs with opposite signs, has mean
+  zero, and satisfies the stated square bound by Cauchy--Schwarz.
+  This argument allows either sign of $\tau$. For the deterministic
+  mixture, induction in $j$ gives the deficit
+  \[
+    h^{j+2}+l^{j+2}-P^{j+2}-S^{j+2}
+       \ge (h-P)(h-S)h^j = a(1-a)(h-l)^2h^j .
+  \]
+  Expand the two perturbed powers to first order. Both outgoing
+  squares lie in $[0,2h]$, so the remainders are bounded by
+  $C_j h^j z^2$. Insert the fluctuation bound and collect terms.
+\end{proof}
+
+\begin{lemma}[A uniform Povzner estimate at every angle]
+  \label{5:povzner}
+  \lean{Boltzmann.Povzner.meanJump_nonpos, Boltzmann.Povzner.meanJump_bounds,
+    Boltzmann.Povzner.meanJump_abs, Boltzmann.Povzner.meanJump_le,
+    Boltzmann.Povzner.angularJump_le, Boltzmann.Povzner.angularJump_μn_le}
+  \leanok
+  \uses{5:gauge,5:mix}
+  If $K_j U_w^2\le U_v^2$ then $J_{U^b}(v,w,\rho)\le0$.
+  In general $|J_{U^b}|\lesssim_b \rho^2(U_v^b+U_w^b)$.
+  For each integer $0\le d\le b$, uniformly in $n$,
+  \[
+    \int J_{U^b}\,\mathrm{d}\mu_n
+       \le C_{b,d}\big(U_v^{b-d}U_w^d+U_w^{b-d}U_v^d\big).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:mix}
+  Average the polynomial inequality to remove $Lz$. For $h\ge l$
+  the complementary lower bound is $-(j+2)a h^{j+2}$, obtained
+  from the first-order lower estimate for the convex powers.
+  Since $a\le\rho^2$, these give the absolute bound. A positive
+  contribution requires $h<K_j l$, so $d$ factors of the larger
+  bracket may be transferred to the partner at a fixed cost.
+  Exchange the variables if $l>h$ and use
+  $\int\rho^2\,\mathrm{d}\mu_n\le\int\rho^2\,\mathrm{d}\mu$.
+  The angle-by-angle sign avoids a separate limiting argument on
+  an interval of angles bounded away from zero.
+\end{proof}
+
+\begin{lemma}[The angular sign for arbitrary real powers]
+  \label{5:real-povzner}
+  \lean{Boltzmann.Povzner.angularJump_H_nonpos, Boltzmann.Povzner.meanJump_H_abs,
+    Boltzmann.Povzner.angularJump_V_nonpos, Boltzmann.Povzner.RealMoment.separated,
+    Boltzmann.Povzner.RealMoment.mixed_bounds, Boltzmann.Povzner.RealMoment.taylor,
+    Boltzmann.Povzner.RealMoment.mean_bounds}
+  \leanok
+  \uses{5:gauge,5:mix,2:angle}
+  For every real $b>2$ and $H_w\le H_v$ the azimuthally averaged
+  increment of the sum of the $b$-th powers is bounded in absolute
+  value by $C_b\theta^2 H_v^b$. There exists $\eta_b>0$ such that
+  $H_w^2\le\eta_b H_v^2$ makes its angular integral nonpositive for
+  every regularisation index. The same sign holds for the velocity
+  bracket instead of the transported spatial bracket.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Normalise the larger square to one. Let $r$ be the ratio of
+  the smaller square to the larger and put $q=b/2>1$.
+  The strict convexity deficit
+  \[
+      1+r^q-2\big((1+r)/2\big)^q
+  \]
+  has a positive limit as $r$ decreases to zero. The transverse
+  fluctuation has mean zero. After averaging the Taylor remainder,
+  its contribution, divided by the angular mixing factor $a(1-a)$,
+  is bounded by $C_q r^{\min(q-1,1)}$ for $0<a<1$.
+  This tends to zero even when $q<2$. Thus the deficit dominates
+  for small $r$. The two-sided estimate uses the tangent lower
+  bound and $a=\sin^2(\theta/2)\le\theta^2/4$.
+\end{proof}
+
+The propagation argument below needs only the preceding even-power
+case. The real-power result also gives the intermediate sign estimate
+for the exponents used directly in the manuscript.
+
+\begin{lemma}[The partner frequency and an integrable time factor]
+  \label{5:frequency}
+  \lean{Boltzmann.Povzner.Slice.partner_frequency, Boltzmann.Povzner.Mode.partner,
+    Boltzmann.Povzner.uniform_frequency, Boltzmann.Povzner.spatial_factor,
+    Boltzmann.Povzner.velocity_factor, Boltzmann.Povzner.Mode.factor,
+    Boltzmann.Povzner.integrable_momentRate}
+  \leanok
+  \uses{5:gauge,5:uniform}
+  Set $d=3$ in the spatial case and $d=1$ in the velocity case.
+  Then
+  \[
+     \int a_n(|v-w|)U_w^d f_n(t,x,w)\,\mathrm{d}w
+       \lesssim \varepsilon(1+V/X^3).
+  \]
+  For $u>0$ and $b=2j+4$ one has
+  \[
+    U_v^{b-d}(1+V/X^3)
+       \le 2(1+u^{-1+2/b})(U_v^b+V).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:gauge,5:uniform}
+  Both partner weights $U_w^d W_w$ are bounded by
+  $\langle w\rangle^{-(p-1)}H_w^{-p}$. Use local integrability
+  at $v=w$ and the convolution estimate for this product at large
+  relative speeds. The velocity case of the second inequality follows
+  from $X\ge1$. For $U_v=H_v$ split at $u^{1/b}H_v=1$.
+  On the smaller side $H_v^{b-3}\le u^{-1+2/b}$. On the larger
+  side $uV\le H_v+X$ gives $uV/X^3\le2H_v$, and
+  $H_v^{-2}\le u^{2/b}$. This split yields a single integrable
+  coefficient in place of the two coefficients in the manuscript.
+\end{proof}
+
+\begin{proposition}[Uniform moments and their limit]
+  \label{5:moments}
+  \lean{Boltzmann.Povzner.Family.spatial_moment,
+    Boltzmann.Povzner.Slice.uniform_rate, Boltzmann.Povzner.gronwall,
+    Boltzmann.Povzner.Regularised.uniform_scaled,
+    Boltzmann.Povzner.Regularised.initial_spatial,
+    Boltzmann.Povzner.Regularised.initial_velocity,
+    Boltzmann.UniformWords.moment_estimates,
+    Boltzmann.UniformPhaseLimit.moment_families,
+    Boltzmann.Povzner.Family.even_moment, Boltzmann.Povzner.Family.moment,
+    Boltzmann.Povzner.Family.velocity_moment}
+  \leanok
+  \uses{5:gauge,5:limit}
+  For each real $b$ the approximants and their limit satisfy
+  \[
+    \sup_{0\le t\le2}\iint H_v^b f(t,x,v)\,\mathrm{d}x\,\mathrm{d}v
+       \lesssim_b\varepsilon
+  \]
+  whenever the initial data are bounded above by the prescribed
+  datum. With the additional Gaussian velocity cutoff at fixed
+  radius $R$, the corresponding $V^b$ estimate holds with a
+  constant depending also on $R$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:caps,5:povzner,5:frequency,5:integrals,5:limit}
+  Start with an even power. The two terms of the symmetric upper
+  bound have equal integrals, cancelling the factor $1/2$. Integrate
+  the partner first. The frequency estimate and the first velocity
+  moment give, for almost every time,
+  \[
+    P_{n,b}(t)\le C_b\varepsilon(1+u^{-1+2/b})
+                      (M_{n,b}(t)+C\varepsilon).
+  \]
+  The tilted Gaussian supplies the initial spatial moments and
+  the extra velocity Gaussian supplies the initial velocity moments.
+  Apply integral Gronwall to $M_{n,b}+C\varepsilon$ with
+  $\varepsilon\le1$. The resulting constant is independent of $n$.
+  Fatou's lemma passes the estimate to the limit on every time
+  slice. A larger even power controls any requested real exponent.
+\end{proof}

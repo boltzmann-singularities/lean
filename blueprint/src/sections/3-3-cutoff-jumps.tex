@@ -1,0 +1,109 @@
+\section{Large jumps under angular cutoff}
+
+\begin{definition}[Large-jump integral, (3.3)]
+  \label{3:large}
+  \lean{Boltzmann.Geometry.kinetic, Boltzmann.Geometry.large,
+    Boltzmann.Geometry.ae_jump, Boltzmann.Geometry.large_antitone}
+  \leanok
+  \uses{3:scales,3:degree,
+    2:angle}
+  Write $\kappa=r^\gamma U^{-p}A_\ell$. Define
+  \[
+    J_\delta(t,x,v)=\int_{\mathbb{R}^3} \kappa K^{-m}
+    \int_{r\rho>\delta L}\int
+      \left(1+\frac{W(v+q)}{W(v)}\right)
+      \,\mathrm{d}\nu_{z-v}(\omega)\,\mathrm{d}\mu(\rho)\,\mathrm{d}z .
+  \]
+  This is a nonnegative Lebesgue integral with values in $[0,\infty]$.
+  Its threshold decreases the integral monotonically as $\delta$ increases.
+\end{definition}
+
+\begin{lemma}[Kinetic integration]
+  \label{3:kinetic}
+  \lean{Boltzmann.Geometry.kinetic_estimate, Boltzmann.Geometry.kinetic_near,
+    Boltzmann.Geometry.kinetic_middle, Boltzmann.Geometry.kinetic_far}
+  \leanok
+  \uses{3:large}
+  Take $B\geq1$ and $C\geq0$. If a measurable function satisfies
+  \[
+    0\leq f(z)\leq C\kappa\min(1,(16B+2U)/V),
+  \]
+  then $\int f(z)\,\mathrm{d}z\lesssim CB$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{3:degree}
+  Split at $r=1$ and $r=4V$. The first region uses local
+  integrability of $r^\gamma$. On the middle region
+  $r^\gamma\lesssim V$, so the extra factor leaves a sum of
+  multiples of $BU^{-p}$ and $U^{1-p}$. Both are integrable.
+  On the last region $U$ controls $r$, and
+  $3+\gamma+\ell-p<0$ gives the required tail.
+\end{proof}
+
+\begin{lemma}[Line and fixed-angle estimates]
+  \label{3:cutoffingredients}
+  \lean{Boltzmann.Geometry.jump_tail_integral,
+    Boltzmann.Geometry.lineKernel_projection,
+    Boltzmann.Geometry.lineKernel_integral, Boltzmann.Geometry.lineControl_slab,
+    Boltzmann.Geometry.lineControl_dirac, Boltzmann.Geometry.largeLineTerm_time,
+    Boltzmann.Geometry.lintegral_jump_scale}
+  \leanok
+  \uses{3:large}
+  For $b>1$ and $h\neq0$,
+  \[
+    \int_{\mathbb{R}}\langle y+(1-t)h\rangle^{-b}\,\mathrm{d}t
+       \leq\frac{1}{|h|}\int_{\mathbb{R}}\langle a\rangle^{-b}\,\mathrm{d}a.
+  \]
+  At fixed $\rho>0$ averaging in direction and changing radius gives
+  \[
+    \int_{\mathbb{R}^3}\int \rho^3(V')^{-p}
+      \,\mathrm{d}\nu_{z-v}(\omega)\,\mathrm{d}z
+       =\int_{\mathbb{R}^3}\langle z\rangle^{-p}\,\mathrm{d}z.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Project onto $h/|h|$ and integrate the resulting affine scalar
+  majorant for the first inequality. For the second, take polar
+  coordinates in $z-v$. Exchanging the two perpendicular directions
+  preserves their joint distribution. The change of radius
+  $r\mapsto\rho r$ contributes the factor $\rho^3$.
+\end{proof}
+
+\begin{lemma}[Cutoff large jumps]
+  \label{3:cutoff}
+  \lean{Boltzmann.Geometry.large_cutoff, Boltzmann.Geometry.cutoff_power,
+    Boltzmann.Geometry.cutoffKinetic_drop, Boltzmann.Geometry.cutoff_angle,
+    Boltzmann.Geometry.jumpIntegral_time, Boltzmann.Geometry.large_cutoff_line,
+    Boltzmann.Geometry.large_soft}
+  \leanok
+  \uses{3:large}
+  In case (C), $J_0(t,x,v)\lesssim V$ and
+  \[
+    \sup_{y,v}\int_0^2 J_0(t,y+tv,v)\,\mathrm{d}t<\infty.
+  \]
+  For the auxiliary choice $\ell=0$, independently of $k$, and $-3<\gamma\leq0$ the bound is uniform in velocity
+  for any finite angular measure supported on $(0,1]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{3:drop,3:cutoffingredients,3:kinetic}
+  On the characteristic the transported position $Y=y+v$ is fixed.
+  In the spatial quotient estimate the two terms move at speeds $r$
+  and $r\rho$. The second carries $\rho^m$, which pays for the
+  factor $1/\rho$ from the line estimate. Thus the time integral costs
+  $O(\min(1,1/r))$ and the pointwise value costs $O(1)$.
+  The formal proof treats both estimates using the same integration
+  lemma for slab measure and a Dirac measure in time. Apply the kinetic
+  bound with $B=1$ or $B=V$ to the loss and the gain with $V'\geq V/2$.
+  If $V'<V/2$ then $r\rho\geq V/2$ and $r\leq3U$.
+  Since $d=p-\gamma-\ell>3$, the factor $(r/V)^{-d}$ costs at most
+  $2^d\rho^3$. The fixed-angle identity integrates $(V')^{-p}$
+  against this factor. The residual $V^\gamma$ is bounded by $V$,
+  and time integration gains $1/V$ in this region.
+  The estimates are uniform in the angle, so its finite mass suffices.
+\end{proof}

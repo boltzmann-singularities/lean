@@ -1,0 +1,215 @@
+\section{Approximation by Schwartz data}
+
+\begin{definition}[Truncated free profiles]
+  \label{6:profiles}
+  \lean{Boltzmann.truncated,
+    Boltzmann.ProfileIndex,
+    Boltzmann.ProfileIndex.reference,
+    Boltzmann.ProfileIndex.evaluate,
+    Boltzmann.ProfileIndex.evaluate_eq}
+  \leanok
+  \uses{1:data}
+  For $R\ge2$ put $F^R=e^{-V^2/R^2}F$, where $F$ is the free
+  evolution of the datum of Theorem~1, and $f^R_{\rm in}=F^R(0)$.
+  One family indexes amplitudes $0<\varepsilon\le r$ together with
+  either a radius $R\ge2$ or the original profile without truncation.
+\end{definition}
+
+\begin{lemma}[Data estimates uniform in the radius]
+  \label{6:data}
+  \lean{Boltzmann.truncatedSchwartz, Boltzmann.truncated_rapid,
+    Boltzmann.truncatedSchwartz_apply, Boltzmann.free_word_bound,
+    Boltzmann.kernelSmooth_truncated, Boltzmann.weightedData_exists}
+  \leanok
+  \uses{6:profiles}
+  Each $f^R_{\rm in}$ is a Schwartz function of $(x,v)$.
+  Every word $I$ in the fields of \S 4 satisfies
+  $|I F^R|\le C_I\varepsilon W$, uniformly in $R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiation yields polynomial factors in the scaled Gaussian
+  variables. Bound these by spending part of the Gaussian decay,
+  using the same estimates for inverse radius zero and positive
+  inverse radius. For fixed $R$ the velocity Gaussian supplies all
+  additional powers of $V$, while the tilted Gaussian supplies
+  every power of $H$. This gives the Schwartz seminorm bounds.
+\end{proof}
+
+\begin{lemma}[A common family of solutions]
+  \label{6:construct}
+  \lean{Boltzmann.AllOrders.profiles, Boltzmann.AllOrders,
+    Boltzmann.uniform_estimates, Boltzmann.allOrders_holds,
+    Boltzmann.UniformEstimates.construct, Boltzmann.Constructed.solves,
+    Boltzmann.Constructed.regularity, Boltzmann.UniformPhaseLimit.sobolev}
+  \leanok
+  \uses{6:profiles}
+  There is a common threshold $\varepsilon_0>0$ for the solutions
+  $f^R$ on $[0,2]$. The estimates of \S\S 4--5, including the
+  approximation by $F^R$ through time order $k$, have constants
+  independent of $R$ and $\varepsilon$. For every real $a\ge0$,
+  $f^R\in C([0,2];H^a(\mathbb R^6))$ and
+  $\sup_t\|f^R(t)\|_{H^a}\le C_a\varepsilon$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{6:data,
+    4:uniform,5:limit}
+  Apply the uniform estimates with the common initial word
+  constants. Compactness gives a limit for each parameter pair.
+  The phase derivative estimates, their comparison with free
+  transport and the Sobolev bounds pass to these limits with
+  the same uniform constants.
+\end{proof}
+
+\begin{lemma}[Velocity moments at fixed radius]
+  \label{6:moments}
+  \lean{Boltzmann.Povzner.Family.velocity_moment,
+    Boltzmann.Povzner.velocity_truncated, Boltzmann.Povzner.angularJump_nonpos,
+    Boltzmann.Povzner.angularJump_le, Boltzmann.Povzner.velocity_mul_W_le,
+    Boltzmann.Povzner.uniform_frequency, Boltzmann.Povzner.Slice.partner_frequency,
+    Boltzmann.Povzner.Slice.uniform_rate,
+    Boltzmann.Povzner.Regularised.uniform_bound,
+    Boltzmann.Povzner.Family.spatial_moment}
+  \leanok
+  \uses{6:construct}
+  For each $R\ge2$ and $b\ge0$, the integrals of
+  $(V^b+H^b)f^R$ over phase space are bounded uniformly in time.
+  The bounds hold uniformly through the regularisations. The
+  velocity moment constant may depend on $R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{6:data,
+    5:moments}
+  The additional Gaussian controls the initial velocity moments.
+  Use the argument for transported spatial moments in \S 5 with
+  the velocity bracket as observable. For even powers $d=2j+4$,
+  the averaged pair increment is nonpositive for sufficiently
+  disparate brackets. For comparable brackets transfer one
+  velocity power to the partner. The formal proof uses the bound
+  \[
+    \int a_n(|v-w|)\langle w\rangle f_n^R(t,x,w)\,\mathrm{d}w
+      \le C\varepsilon\bigl(1+V/\langle x\rangle^3\bigr)
+  \]
+  over the whole partner space. Multiplication by $V^{d-1}$
+  now costs at most a constant times $V^d$. This implements the
+  comparable-pair step without a separate annulus integral.
+  The capped tests justify moment balance, and the angular
+  second moment gives a uniform Gronwall bound. Fatou's lemma
+  passes the bounds to the limit. Larger even powers dominate
+  arbitrary real orders.
+\end{proof}
+
+\begin{lemma}[Smoothness through the focus]
+  \label{6:smooth}
+  \lean{Boltzmann.Solves.rapid_time, Boltzmann.Povzner.rapid_of_moments,
+    Boltzmann.Povzner.Family.rapid_H, Boltzmann.Povzner.Family.rapid_V,
+    Boltzmann.UniformPhaseLimit.rapid_truncated, Boltzmann.Fast.smooth_slab,
+    Boltzmann.Fast.classical_slab, Boltzmann.phaseRegular_of_smooth,
+    Boltzmann.SchwartzJets.time}
+  \leanok
+  \uses{6:construct}
+  For fixed $R$ the solution is jointly smooth on the closed slab,
+  including at $t=1$, with one-sided derivatives at the endpoints.
+  All time derivatives are Schwartz in phase space with seminorms
+  bounded uniformly on the slab.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{6:moments,
+    5:smooth,5:rapid}
+  Interpolate the moment bounds with bounded phase derivatives,
+  first for the density by local averaging and then successively
+  for its derivatives. The resulting decay in both $V$ and $H$
+  gives rapid phase decay since $|x|\le H+V$. The velocity decay
+  permits the differentiation argument of \S 5 on the entire
+  interval. Differentiating the collision and transport terms
+  preserves rapid decay by induction in the time order.
+\end{proof}
+
+\begin{lemma}[Uniform sign and growth at the origin]
+  \label{6:sign}
+  \lean{Boltzmann.Fast.blowup_truncated, Boltzmann.Angular.IsProfile.ratio,
+    Boltzmann.Angular.profile_slow, Boltzmann.Angular.slow_sign,
+    Boltzmann.Fast.truncation_lower, Boltzmann.Fast.iteratedDeriv_truncated_pos,
+    Boltzmann.Fast.iteratedDeriv_truncated_lower,
+    Boltzmann.Fast.collision_blowup_truncated}
+  \leanok
+  \uses{6:construct}
+  For all sufficiently large $R$ and all sufficiently small positive
+  $\varepsilon$, independently of one another,
+  \[
+    -\partial_t^{k+1}f^R(1-R^{-1},0,0)
+      \asymp \varepsilon^2\mathcal R(1/R),\qquad
+    \mathcal R(1/R)=(\log R)^\nu
+      \begin{cases} R^\alpha & \alpha>0,\\
+                     \log R & \alpha=0 .
+      \end{cases}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{2:blowup}
+  For $t\le1$, $F^R(t,0,0)=\varepsilon e^{-1/R^2}$ and
+  $F^R(t,0,z)\le F^R(t,0,0)\langle z\rangle^{-p}$.
+  The slow factor $J$ therefore retains the strict negative sign
+  of \S 2 uniformly in $R$, including the approximation error.
+  The fast factor $\partial_t^k F^R(t,0,z)$ is strictly positive for
+  $|z|\ge A^2$. Thus their product is negative on the common tail
+  $|z|\ge\max(r_0,A^2)$. The extra
+  multiplier is at least $e^{-2}$ for $1\le |z|\le R$. At
+  $u=R^{-1}$ this interval contains the entire range used for
+  the radial lower bound. For the upper bound the multiplier
+  is at most one. The bounded errors in the differentiated
+  collision integral are $O(\varepsilon^2)$ uniformly. At $v=0$
+  the spatial transport term vanishes, so the radius threshold
+  can be chosen independently of the amplitude.
+\end{proof}
+
+\begin{corollary}[Approximation by Schwartz data]
+  \label{6:schwartz}
+  \lean{Boltzmann.schwartzApproximation_holds, Boltzmann.SchwartzApproximation,
+    Boltzmann.AllOrders.schwartz}
+  \leanok
+  \uses{6:profiles}
+  For all $R\ge2$ and $0<\varepsilon\le\varepsilon_0$ the data
+  $f^R_{\rm in}$ admit smooth, rapidly decreasing solutions on
+  $[0,2]$. They satisfy the uniform $H^a$ bounds for all real
+  $a\ge0$ and the two-sided signed estimate at $1-R^{-1}$ as
+  $R\to\infty$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{6:construct,6:smooth,6:sign,
+    5:sobolev}
+  Evaluate the common family at each finite radius. Take the
+  smaller of the construction and sign thresholds. The Sobolev
+  estimate holds for every radius, and the signed estimate holds
+  eventually in $R$ for the whole amplitude range.
+\end{proof}
+
+\begin{corollary}[Divergence for vanishing Sobolev norms]
+  \label{6:diagonal}
+  \lean{Boltzmann.SchwartzApproximation.sequence, Boltzmann.diagonalAmplitude,
+    Boltzmann.diagonalAmplitude_tendsto_zero, Boltzmann.diagonalAmplitude_growth,
+    Boltzmann.schwartz_diagonal, Boltzmann.SchwartzDiagonal,
+    Boltzmann.SchwartzApproximation.diagonal, Boltzmann.schwartzDiagonal_holds}
+  \leanok
+  \uses{6:schwartz}
+  There are radii $R_n\to\infty$ and smooth solutions $f_n$ with
+  Schwartz data such that, for every fixed real $a\ge0$,
+  \[
+    \sup_{0\le t\le2}\|f_n(t)\|_{H^a}\longrightarrow0,\qquad
+    \partial_t^{k+1}f_n(1-R_n^{-1},0,0)\longrightarrow-\infty .
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{6:sign}
+  Set $\varepsilon_R=\mathcal R(1/R)^{-1/4}$. The rate diverges
+  also in the logarithmic cases, so $\varepsilon_R\to0$ while
+  $\varepsilon_R^2\mathcal R(1/R)=\sqrt{\mathcal R(1/R)}\to\infty$.
+  Take $R_n=R_0+n$ with $R_0$ large enough for both estimates.
+  The same sequence works for all Sobolev orders.
+\end{proof}

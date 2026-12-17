@@ -1,0 +1,260 @@
+\section{The noncutoff comparison}
+
+In case (N), write $f=f_n$ and consider a finite vector $G$ of
+words. The comparison uses the full Euclidean norm. This allows
+one to estimate all leading terms independently of the number of
+words, a quantity which grows with the order.
+
+\begin{definition}[Barrier and dissipative quadratic form]
+  \label{4:barrier}
+  \lean{Boltzmann.barrier, Boltzmann.comparisonStrength, Boltzmann.pack,
+    Boltzmann.smallSamples, Boltzmann.dissipation,
+    Boltzmann.dissipation_nonneg, Boltzmann.crossSamples}
+  \leanok
+  \uses{4:regular,4:fields,
+    3:geometry}
+  For $M,K>0$ with $K\varepsilon\le1$ let
+  $B=M\varepsilon W e^{K\varepsilon\Phi}$, using the primitive
+  from (3.4). Define
+  \[
+    \mathcal D=\int_{\mathbb R^3} f(z)a_n(r)
+       \int_{|q|\le L/16}\mathbb E |G(v+q)-G(v)|^2
+                      \,\mathrm{d}\mu_n(\rho)\,\mathrm{d}z .
+  \]
+  This nonnegative form retains the entire velocity ball.
+  The cross terms will use its subsets
+  $S_{\delta,d}=\{0<\rho\le d,\ |q|\le\delta L\}$,
+  for $0<\delta\le1/16$ and a fixed $d\in(0,1]$.
+\end{definition}
+
+\begin{lemma}[Barrier estimates and the uniform gap]
+  \label{4:strip}
+  \lean{Boltzmann.Development.compare_words, Boltzmann.barrier_bounds,
+    Boltzmann.barrier_gradient, Boltzmann.barrier_hessian,
+    Boltzmann.barrier_sq_transport, Boltzmann.uniform_strip_comparison,
+    Boltzmann.normalised_bootstrap, Boltzmann.squared_barrier_comparison,
+    Boltzmann.barrier_bootstrap}
+  \leanok
+  \uses{4:barrier,4:propagation}
+  On the slab $M\varepsilon W\le B\le e^9 M\varepsilon W$.
+  On $|w-v|\le L/16$ the first two velocity derivatives of $B^2$
+  are bounded by $C L^{-j}B(v)^2$ for $j=1,2$.
+  For $C_1\ge0$ take $K=2(C_1+1)/(1-\eta)$.
+  If $|G(0)|\le B(0)/2$ and, on every slice satisfying $|G|\le B$,
+  \[
+     T|G|^2\le C_1\varepsilon E B^2 + A(B^2-|G|^2)
+       \qquad(t\ne1)
+  \]
+  with $A\ge0$ fixed, then $|G|^2/B^2$ stays uniformly below one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The bounds on $\Phi$ and the local comparison of $H,V$ give
+  the value and derivative estimates. Along any free line,
+  $TB^2\ge2(C_1+1)\varepsilon E B^2$ away from the focus.
+  Thus $b=|G|^2/B^2$ satisfies $Tb\le A(1-b)-\varepsilon$
+  in $3/4\le b\le1$, as long as the entire slice is below the
+  barrier. Take a strip of width
+  $\min(1/4,\varepsilon/(A+1))$. The derivative is nonpositive
+  inside this strip. A scalar mean value argument on either side
+  of time one, together with continuity across it, keeps each line
+  below the strip. For fixed $n$ the weighted bounds on $G$ and
+  its commuted source bound $Tb$ from above uniformly because
+  $TB^2\ge0$. The gap therefore persists for a common further
+  interval, which closes the comparison.
+\end{proof}
+
+\begin{lemma}[The principal and reversed terms, (4.7)]
+  \label{4:principal}
+  \lean{Boltzmann.noncutoff_principal, Boltzmann.principal_identity,
+    Boltzmann.principal_small, Boltzmann.principal_large,
+    Boltzmann.Fixed.integral_offset_linear, Boltzmann.noncutoff_reversed,
+    Boltzmann.Noncutoff.leading}
+  \leanok
+  \uses{4:strip,4:bilinear,4:small}
+  Suppose $|G|\le B$, $f\ge0$, and every word on $f$ through order
+  two is bounded by $M_0\varepsilon W$. At $t\ne1$ one has
+  \[
+  \begin{split}
+    2G\cdot Q_n(f,G)+\mathcal D
+      &\le C M_0\varepsilon E B^2 + C_n(B^2-|G|^2),\\
+    2G\cdot Q_n(G,f)&\le C M_0\varepsilon E B^2 .
+  \end{split}
+  \]
+  The constant $C$ is independent of the dimension and of $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $G'=G(v+q)$, $a=a_n(r)$ and $\widetilde a=\widetilde a_{n,0}$.
+  Then
+  \[
+    2G\cdot(\widetilde a G'-aG)
+      =\widetilde a\bigl(|G'|^2-|G|^2-|G'-G|^2\bigr)
+                    +2(\widetilde a-a)|G|^2 .
+  \]
+  Inside the ball keep the negative square, using
+  $\widetilde a\ge a$. Replace $|G'|^2$ by $B(v+q)^2$ and add
+  and subtract $B(v)^2$. The fixed-$n$ frequency bounds the
+  term containing the gap. Reflection cancels the linear term in
+  the barrier difference, leaving the two angular moments from
+  the small-jump estimate. Outside the ball drop the loss and
+  use $G\cdot G'\le B(v)B(v+q)$ in (3.3). The reversed term follows
+  from the dimension-independent vector estimate (4.4).
+\end{proof}
+
+\begin{lemma}[Field derivatives and increments on a segment]
+  \label{4:segment}
+  \lean{Boltzmann.word_segment, Boltzmann.local_glaeser, Boltzmann.field_glaeser,
+    Boltzmann.field_segment, Boltzmann.field_increment_of_words}
+  \leanok
+  \uses{4:velocity,4:barrier}
+  Under the preceding bounds let $G$ include every word of order
+  $N\ge2$, let $h=Z^Jf$ with $|J|=N-1$ and let $g=f$ or $Zf$.
+  Then $|g(z)|^2\le C M_0\varepsilon W(z)f(z)$. For $|q|\le L/16$,
+  \[
+  \begin{split}
+    |h(v+q)-h(v)-\nabla_v h(v)\cdot q|
+       &\le C B(v)|q/L|^2\\
+       &\quad+C|q/L|\int_0^1|G(v+bq)-G(v)|\,\mathrm{d}b .
+  \end{split}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Along the flow of $Z$ for parameters of absolute value at most one,
+  the weight remains comparable. Nonnegativity and Taylor's formula
+  with the bound for $Z^2 f$ give the local Glaeser inequality,
+  including at a zero of $f$. For the segment, represent $(0,q)$
+  by field directions at $v$. Use the same coefficients chosen at $v$
+  when evaluating the fields at $v+bq$. The resulting error is a pure velocity vector of size at
+  most $C|q|^2/L$. Its derivative is controlled by the velocity
+  gradient estimate. Each remaining first derivative of $h$ is a
+  component of $G$, so its increment is bounded by the vector
+  increment. Integrate along the segment.
+\end{proof}
+
+\begin{lemma}[Control of the cross term, (4.8)]
+  \label{4:cross}
+  \lean{Boltzmann.cross_split, Boltzmann.AngularLaw.μn_plateau_bounds,
+    Boltzmann.AngularLaw.map_μn_rescaling, Boltzmann.cross_rescaling,
+    Boltzmann.Compression.integral, Boltzmann.cross_segment_weight,
+    Boltzmann.cross_taylor_absorption, Boltzmann.crossProduct_bound,
+    Boltzmann.cross_tail}
+  \leanok
+  \uses{4:principal,4:segment,4:small}
+  In the setting of the segment estimate, fix $\zeta>0$.
+  There is $d>0$, independent of $n$, such that after pairing with
+  a component of $G$ the Taylor remainder in $Q_{n,l}(g,h)$
+  on $S_{\delta,d}$ costs at most
+  \[
+      \zeta\mathcal D+
+        C_{l,\zeta} M_0\varepsilon
+            \delta^{2-2\varsigma}E B^2
+       \qquad(0<\delta\le1/16).
+  \]
+  The coefficient difference times $h(v)$ and the complementary
+  region admit absolute estimates using just the value bounds on
+  $g$ and $h$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On $(0,d]$ the density of $\mu_n$ is comparable almost everywhere
+  to $\min(n^{1+2s},\rho^{-1-2s})$. This comparison function is
+  nonincreasing. Under $\rho\mapsto b\rho$ with $0<b\le1$, the
+  image measure is bounded by $C\mu_n/b$ on that interval.
+  On the simultaneous small-jump region the rescaled sample lies
+  inside the ball of the dissipative form. Consequently the squared
+  increment at $v+bq$, integrated against $f(z)a_n(r)$, costs at
+  most $C\mathcal D/b$.
+
+  The Glaeser bound leaves the other squared factor
+  $M_0\varepsilon W(z)a_n(r)|q/L|^2$, controlled by (4.5).
+  Weighted Young's inequality with the square root of $b$ reduces
+  the integration in $b$ to
+  $\int_0^1 b^{-1/2}\,\mathrm{d}b=2$. This proves (4.8).
+  For the remaining coefficient error use (4.1) and the angular
+  second moment. Outside $S_{\delta,d}$ use (3.3) for jumps larger
+  than $\delta L$. For the other jumps use local weight comparability
+  and $1\le\rho^2/d^2$ on $\rho>d$.
+\end{proof}
+
+\begin{lemma}[Summing the commutators]
+  \label{4:remainder}
+  \lean{Boltzmann.Noncutoff.absorb, Boltzmann.exists_small_radius,
+    Boltzmann.regularQ_absorption, Boltzmann.KernelExpr.remainder_induction,
+    Boltzmann.KernelExpr.Absorbed.lower, Boltzmann.KernelExpr.Absorbed.cross,
+    Boltzmann.KernelExpr.Absorbed.remainder_bound, Boltzmann.noncutoff_remainder,
+    Boltzmann.Noncutoff.share, Boltzmann.Noncutoff.sum_share}
+  \leanok
+  \uses{4:propagation,4:bilinear,4:cross}
+  Take $G=(Z^I f)_{|I|\le N}$ with $N\ge2$. Suppose $|G|\le B$
+  and that through order $\max(2,N-1)$ the bound is
+  $L_0\varepsilon W$. There exists $R_N$ depending on this lower
+  bound and on $N$, independent of $M,K,n,\varepsilon$, such that
+  at $t\ne 1$ the sum of the paired remainders satisfies
+  \[
+    \sum_{0<|I|\le N}2Z^I f\, R_I
+       \le \mathcal D+
+         \left(R_N/M+e^{18}\right)\varepsilon E B^2.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each term write $A,J$ for the words on the two factors.
+  If $|J|\le N-2$, its Hessian is controlled by the top word
+  bounds, so (4.5) yields an arbitrarily small coefficient for
+  that contribution. If $|J|=N-1$, the total order inequality
+  forces $|A|\le1$ and (4.8) applies. The complementary costs
+  in both cases involve only lower orders.
+
+  More precisely, put $P=M e^9$. For every $\zeta>0$ and each
+  nonempty $I$, the absolute paired remainder is at most
+  \[
+     \zeta\mathcal D+
+        (C_{I,\zeta}+\zeta P)P\varepsilon^3 E W^2 .
+  \]
+  This estimate is preserved by addition and scalar multiplication
+  by decreasing the input value of $\zeta$. With $J_N$ the number
+  of words of length at most $N$, assign $1/(J_N+1)$ to each
+  word. This spends at most the available dissipation. The paper
+  keeps half in reserve. Since $B\ge M\varepsilon W$, summation
+  gives the stated bound.
+\end{proof}
+
+\begin{lemma}[The comparison at all orders, (4.9)]
+  \label{4:bootstrap}
+  \lean{Boltzmann.Noncutoff.uniform, Boltzmann.Noncutoff.active,
+    Boltzmann.Noncutoff.split_test, Boltzmann.Noncutoff.initialSize,
+    Boltzmann.Noncutoff.compare, Boltzmann.Noncutoff.higher,
+    Boltzmann.uniform_noncutoff}
+  \leanok
+  \uses{4:initial,4:strip,4:principal,4:remainder}
+  In case (N) a single positive threshold on $\varepsilon$ ensures
+  $|Z^I f|\le C_I\varepsilon W$ for all words, uniformly in $n$.
+  At $t\ne1$ the comparison at each order uses the estimate
+  \[
+    T|G|^2\le C_1\varepsilon E B^2+C_n(B^2-|G|^2)
+  \]
+  with the same $C_1$ for all orders.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Include all orders through $N$ in $G$. For the empty word omit
+  the reversed contribution, since its equation contains a single
+  collision. Zeroing the corresponding component can only decrease
+  the vector norm. Combine (4.7) with the preceding remainder
+  estimate. The coefficient multiplying $\varepsilon E B^2$ is
+  bounded by
+  $C M_0 + R_N/M + e^{18}$.
+
+  First take $N=2$ and $M=1+2\sum_{|I|\le2}|U_I|$.
+  Under the comparison, $M_0=L_0=M e^9$ is admissible, so this
+  fixes a finite coefficient. Increase it by one to give $C_1$,
+  fix $K=2(C_1+1)/(1-\eta)$, and take
+  $\varepsilon_0=1/K$. The uniform gap lemma closes the first
+  comparison. For $N\ge3$ retain $M_0$ from this first step and
+  use the preceding word estimates for $L_0$. Choose $M$ large
+  enough that $M\ge R_N$ and
+  $M\ge2\sum_{|I|\le N}|U_I|$. Then $R_N/M\le1$ and the initial
+  comparison holds. The unchanged $C_1$ and $K$ close the induction.
+\end{proof}

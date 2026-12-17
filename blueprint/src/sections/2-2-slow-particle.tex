@@ -1,0 +1,135 @@
+\section{The slow particle}
+
+\begin{definition}[The approximation and the slow factor]
+  \label{2:slow-factor}
+  \lean{Boltzmann.PhaseRegular, Boltzmann.Approximation,
+    Boltzmann.Approximation.bounds, Boltzmann.Angular.IsProfile,
+    Boltzmann.slow, Boltzmann.Angular.increment, Boltzmann.Angular.slow_eq,
+    Boltzmann.collision, Boltzmann.carleman_power}
+  \leanok
+  \uses{2:change,
+    1:data,1:bounds}
+  Let $g$ be the free profile of (1.2) or its product with
+  $\exp(-\langle v\rangle^2/S^2)$ for $S\ge2$. Assume that the mixed
+  derivatives below exist and are jointly continuous on the closed
+  slab, with one-sided derivatives at its endpoints, and that
+  \[
+    \|D^j_{x,v}\partial_t^i f\|
+       +\varepsilon^{-1}\|D^j_{x,v}\partial_t^i(f-g)\|
+       \le C_j\varepsilon\langle v\rangle^i W
+       \qquad(0\le i\le k,\ j\ge0).
+  \]
+  Here $\varepsilon>0$, $W=\langle v\rangle^{-p}
+  \langle x+(1-t)v\rangle^{-m}$ and $m=p+8$. With $r,e$ fixed write
+  \[
+    J_f(t,x,v,r,e)=
+      \int\left[c^{-3-\gamma}\mathbb{E}_e f(t,x,v+q)-f(t,x,v)\right]
+      \,\mathrm{d}\mu(\rho).
+  \]
+  For $a(r)=r^\gamma$, factoring out $r^\gamma$ in the Carleman
+  formula gives $Q(f,f)=\int r^\gamma f(t,x,z)J_f\,\mathrm{d}z$.
+\end{definition}
+
+\begin{lemma}[Averaged Taylor estimate]
+  \label{2:increment}
+  \lean{Boltzmann.Angular.norm_increment_le, Boltzmann.Angular.LocalBound,
+    Boltzmann.Angular.jacobian_bounds, Boltzmann.Angular.quadratic_remainder,
+    Boltzmann.Angular.average_sub_le, Boltzmann.Angular.norm_average_sub_le}
+  \leanok
+  \uses{2:slow-factor}
+  Suppose $F$ is $C^2$ in phase space with values in a real Banach
+  space and $\|F\|,\|D^2F\|\le M$ throughout the ball of radius $r$
+  about $(x,v)$. For $0<\rho\le1$,
+  \[
+    \bigl\|c^{-3-\gamma}\mathbb{E}_e F(x,v+q)-F(x,v)\bigr\|
+      \le 8M\bigl(\rho^2+\min(1,r^2\rho^2)\bigr).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:slow-factor}
+  The inequalities $-3<\gamma\le1$ give
+  $1\le c^{-3-\gamma}\le(1+\rho^2)^2\le4$ and
+  $c^{-3-\gamma}-1\le3\rho^2$. Subtract the centre inside the
+  average. When $r\rho\le1$ the mean of the linear term vanishes
+  by antipodal symmetry and Taylor's remainder is bounded by
+  $2M(r\rho)^2$. When $r\rho>1$ use the value bound $2M$.
+\end{proof}
+
+\begin{lemma}[Derivatives of the slow factor, (2.2)]
+  \label{2:slow}
+  \lean{Boltzmann.Angular.slow_bound, Boltzmann.Angular.phase_uniform,
+    Boltzmann.Angular.hasDerivAt_slow, Boltzmann.Angular.timeD_slow,
+    Boltzmann.Angular.gradient_bound, Boltzmann.Angular.slow_lipschitz}
+  \leanok
+  \uses{2:cost,2:increment}
+  For $0<t<2$, $|v|\le1$, $r\ge0$ and $0\le i\le k$,
+  \[
+    \partial_t^i J_f=J_{\partial_t^i f},\qquad
+    |\partial_t^i J_f|\lesssim
+       \varepsilon B(r)\langle r\rangle^{\max(i-p,0)} .
+  \]
+  On the closed slab $\|D_{x,v}J_f\|\lesssim\varepsilon B(r)$.
+  The phase derivative here holds $r,e$ fixed.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:cost,2:increment,2:slow-factor}
+  In the ball used in the Taylor estimate, $|w|\le1+r$.
+  The approximation bounds the value and Hessian of $\partial_t^i f$
+  there by $O(\varepsilon\langle r\rangle^{\max(i-p,0)})$.
+  The angular cost is integrable and independent of time, so dominated
+  differentiation applies successively through order $k$. Apply the
+  same estimate to $D_{x,v}f$, using phase derivatives through order
+  three, to differentiate under the average and the angular integral.
+  Integrating this bound along a segment controls the change from
+  $(0,0)$ by $O(\varepsilon B(r)(|x|+|v|))$.
+\end{proof}
+
+\begin{lemma}[Uniform negative sign]
+  \label{2:sign}
+  \lean{Boltzmann.Angular.slow_sign, Boltzmann.Angular.IsProfile.centre,
+    Boltzmann.Angular.IsProfile.ratio, Boltzmann.Angular.jacobian_tail_le,
+    Boltzmann.Angular.profile_increment_le, Boltzmann.Angular.profile_slow,
+    Boltzmann.Angular.jacobian_tail_exponent,
+    Boltzmann.Angular.IsProfile.centre_gap, Boltzmann.Angular.profile_increment_explicit,
+    Boltzmann.Angular.profile_slow_explicit, Boltzmann.Angular.free_slow_explicit,
+    Boltzmann.Angular.slow_error}
+  \leanok
+  \uses{2:cost,2:slow}
+  There exist $\varepsilon_0,\delta_0,c_*>0$ and $r_0\ge1$,
+  independent of the truncation radius, such that
+  \[
+    -J_f(t,x,v,r,e)\ge c_*\varepsilon B(r)
+  \]
+  for $0<\varepsilon\le\varepsilon_0$, $0\le t\le1$,
+  $|x|+|v|\le\delta_0$, $r\ge r_0$ and every axis $e$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:cost,2:increment,2:slow}
+  At the centre, $g(t,0,0)\ge\varepsilon/2$ and
+  $g(t,0,q)\le g(t,0,0)\langle q\rangle^{-p}$ for $t\le1$.
+  If $r\ge1$ then
+  \[
+    c^{-3-\gamma}\langle r\rho\rangle^{-p}
+       \le\langle r\rho\rangle^{-(p-3-\gamma)}
+       \le\langle r\rho\rangle^{-1}.
+  \]
+  Hence the increment is nonpositive. On $r\rho\ge1$ the middle
+  term is at most $2^{-(p-3-\gamma)/2}$. Integration gives
+  \[
+    -J_g(t,0,0,r,e)\ge
+      g(t,0,0)\bigl(1-2^{-(p-3-\gamma)/2}\bigr)\mu([1/r,1]).
+  \]
+  The central value is $\varepsilon$ for the original free profile.
+  For either profile the coefficient of the mass is at least
+  $\varepsilon/8$, since $p-3-\gamma>1$ and $1/\sqrt 2\le3/4$.
+  The averaged Taylor estimate for $f-g$ costs
+  $O(\varepsilon^2 B(r))$. The phase variation costs
+  $O(\delta_0\varepsilon B(r))$. Use the lower mass bound and
+  choose $\varepsilon_0$ and $\delta_0$ small enough to absorb both.
+\end{proof}

@@ -1,0 +1,131 @@
+\section{The equation in the limit}
+
+\begin{lemma}[An integrable majorant away from the focus]
+  \label{5:outside}
+  \lean{Boltzmann.Passage.Outside.hasCollision, Boltzmann.Passage.outside_weight,
+    Boltzmann.Passage.Slice.outside, Boltzmann.Passage.common_slices,
+    Boltzmann.Passage.common_radial, Boltzmann.Passage.Outside.le_majorant,
+    Boltzmann.Passage.integrable_majorant}
+  \leanok
+  \uses{5:limit,
+    3:degree}
+  Fix $y,v$ and $\delta>0$. At $x=y+tv$ and $u\ge\delta$, write
+  $r=|z-v|$ in the Carleman formula. After averaging in azimuth, the
+  integrand in $(z,\rho)$ is bounded in absolute value by
+  \[
+       C_{\delta,y,v}\,r^\gamma\langle z\rangle^{-p}\rho^2
+  \]
+  for the regularised profiles and the limit, using the common
+  measure $\mathrm{d}z\,\mathrm{d}\mu(\rho)$. The majorant is
+  integrable and the limiting collision value agrees with the
+  angular truncation limit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:limit}
+  Since $x+(1-t)z=y+v+(1-t)(z-v)$, one has
+  \[
+    (1+r^2)W_z\le
+    \left(1+\frac{(1+|y+v|)^2}{\delta^2}\right)\langle z\rangle^{-p}.
+  \]
+  The radial coefficients $a$, including the homogeneous limit,
+  satisfy $|a(r)|\le r^\gamma$ and, with $\lambda=\sqrt{1+\rho^2}$,
+  $|\lambda^3a(\lambda r)-a(r)|\lesssim r^\gamma\rho^2$.
+  The circle average cancels the first-order velocity increment.
+  The bounded Hessian therefore costs $O(r^2\rho^2)$, and the
+  regularising density relative to $\mu$ is bounded by one.
+  This argument spends just two powers of the extra spatial decay.
+  Integrability follows from $\gamma>-3$, $p>3+\gamma$, and
+  $\int\rho^2\,\mathrm{d}\mu<\infty$. The same absolute bound permits
+  removal of the angular cutoff after the collision change of variables.
+\end{proof}
+
+\begin{lemma}[Convergence of the collision terms]
+  \label{5:source}
+  \lean{Boltzmann.Constructed.sources_locallyUniformly,
+    Boltzmann.Passage.tendsto_slice, Boltzmann.Passage.tendsto_weighted,
+    Boltzmann.Passage.tendsto_regularized, Boltzmann.Passage.tendsto_collision,
+    Boltzmann.Passage.source_convergence, Boltzmann.Passage.continuous_source_line,
+    Boltzmann.Passage.source_joint_off_focus, Boltzmann.Passage.Slice.outside_view,
+    Boltzmann.PhaseConverges.tendsto_view,
+    Boltzmann.PhaseConverges.sources_locallyUniformly}
+  \leanok
+  \uses{5:limit}
+  Along the chosen subsequence, for every $t\ne1$ and $x,v$,
+  \[
+       Q_n(f_n,f_n)(t,x,v)\longrightarrow Q(f,f)(t,x,v).
+  \]
+  The convergence is locally uniform jointly in $(t,x,v)$ off the
+  focusing time. The limit is continuous on this set,
+  including one-sided continuity at zero and two.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:outside,5:ascoli}
+  For each partner and angle, use bounded convergence on the
+  azimuthal probability space and pointwise convergence of the
+  radial coefficients. The angular damping tends to one at each
+  positive angle. Apply dominated convergence in the two remaining
+  variables. With the kernel fixed, the same argument on a small
+  closed time neighbourhood of a regular time gives continuity.
+  For varying evaluation points, translate both velocity profiles
+  to move the output to zero. This fixes the azimuthal circles.
+  The translated partner bound is locally uniform away from the
+  focus. Dominated convergence now applies to moving points, giving
+  locally uniform convergence along the same subsequence.
+\end{proof}
+
+\begin{proposition}[The integral equation across time one]
+  \label{5:line}
+  \lean{Boltzmann.characteristicIdentity_of_tendsto,
+    Boltzmann.Passage.regular_source, Boltzmann.Passage.line_majorant,
+    Boltzmann.LineMajorant.limit, Boltzmann.LineMajorant.tendsto_integral,
+    Boltzmann.Passage.derivative_of_identity,
+    Boltzmann.Passage.classical_of_identity, Boltzmann.Constructed.solution}
+  \leanok
+  \uses{5:limit}
+  For every $t\in[0,2]$,
+  \[
+    f(t,y+tv,v)=G(0,y,v)+\int_0^t Q(f,f)(a,y+av,v)\,\mathrm{d}a.
+  \]
+  The integral converges absolutely and the slice $a=1$ can be omitted.
+  Off the focusing slice the material derivative equals the scattering
+  value, with one-sided derivatives at the endpoints.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:source,5:increments}
+  The order-zero transport estimate dominates the regularised
+  sources along the line by $C\varepsilon^2E(a,y+av,v)W(0,y,v)$.
+  This function is integrable in time. The exceptional time is null,
+  so convergence of the sources suffices to pass the integral
+  identity to the limit for every upper endpoint. Differentiate the
+  integral wherever the source is continuous along the line.
+\end{proof}
+
+\begin{proposition}[The distributional equation]
+  \label{5:distribution}
+  \lean{Boltzmann.UniformPhaseLimit.solves, Boltzmann.distributional_line,
+    Boltzmann.measurePreserving_slabFlight,
+    Boltzmann.distributional_of_characteristic, Boltzmann.distributional_of_tendsto,
+    Boltzmann.PhaseConverges.solves}
+  \leanok
+  \uses{5:limit,
+    1:solution}
+  The limit solves the equation in distributions. For every smooth
+  test $\varphi$ compactly supported in $(0,2)\times\mathbb R^6$,
+  \[
+    \int f\,T\varphi+\int Q(f,f)\varphi=0
+  \]
+  with both spacetime integrals absolutely convergent.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:line,5:source}
+  Integrate by parts in the characteristic identity, using the
+  absolutely continuous primitive of the source. The test vanishes
+  at both endpoints. The line integral of the absolute source is
+  bounded by a constant times $W(0,y,v)$, which is integrable in
+  $(y,v)$. Fubini and the measure-preserving shear
+  $(t,y,v)\mapsto(t,y+tv,v)$ give the asserted identity.
+\end{proof}

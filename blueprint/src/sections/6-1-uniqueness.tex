@@ -1,0 +1,206 @@
+\section{Uniqueness on initial intervals}
+
+\begin{definition}[Competitors]
+  \label{6:class}
+  \lean{Boltzmann.Competitor,
+    Boltzmann.UniqueSolution,
+    Boltzmann.ScatteringEquationAt}
+  \leanok
+  \uses{1:solution}
+  On $[0,T]$, $0\le T\le2$, let $g$ be nonnegative and continuous,
+  have the same initial data as $f$, and satisfy $g\le D W$ for some
+  finite $D$. For $0<t<T$ with $t\ne1$, require the equation along
+  every characteristic. In (N) require also that $g(t,x,\cdot)$ be
+  $C^2$ at these times for every $x$. The scattering form of the
+  equation uses the limit of the integrals over $\theta\ge b$ as
+  $b\downarrow0$ in (N) and the full integral in (C).
+  Uniqueness means equality at every point on every such interval.
+\end{definition}
+
+\begin{lemma}[Collision value of a competitor]
+  \label{6:collision}
+  \lean{Boltzmann.UniqueSolution.eq_of_scattering,
+    Boltzmann.Uniqueness.Profile.regular_at, Boltzmann.finiteCollision_of_envelope,
+    Boltzmann.collisionValue_iff_of_envelope,
+    Boltzmann.Uniqueness.Profile.integrable_at,
+    Boltzmann.Uniqueness.Profile.hasCollision,
+    Boltzmann.AngularLaw.truncatedAngle_eq, Boltzmann.HasCollision.tendsto_angle,
+    Boltzmann.ScatteringEquationAt.classical}
+  \leanok
+  \uses{6:class,
+    2:change}
+  At the required interior times the scattering equation implies the
+  equation with the azimuthally averaged Carleman integral. This
+  conversion requires no uniform estimate on derivatives of $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a fixed $(t,x,v)$ in (N), bound the Hessian on the compact
+  velocity ball of radius $L(x,v)/16$ about $v$. The small-jump
+  Taylor estimate and the envelope bound give absolute convergence
+  after averaging in azimuth by the bilinear estimate of \S 4.
+  In (C) the envelope suffices. Each positive angular truncation
+  admits the scattering change of variables. Since $\theta\ge b$
+  corresponds to $\rho\ge\tan(b/2)$, dominated convergence identifies
+  the collision value. In (C) one may also apply the change directly.
+\end{proof}
+
+\begin{lemma}[Weaker weight and uniform bilinear bound]
+  \label{6:weaker}
+  \lean{Boltzmann.collisionWeight_line, Boltzmann.Parameters.exists_margin,
+    Boltzmann.Parameters.weaken, Boltzmann.Parameters.k_weaken,
+    Boltzmann.Parameters.alpha_weaken, Boltzmann.Uniqueness.W_le_weaken,
+    Boltzmann.Uniqueness.power_bilinear}
+  \leanok
+  \uses{3:geometry}
+  Choose $0<\xi<\min(p-5,1-\alpha)$ and put $q=p-\xi$,
+  $W'=V^{-q}H^{-m+\xi}$. The geometric estimates apply at $q$
+  with the same $k$ and exponent $\alpha+\xi$. Write $E'$ for the
+  resulting collision weight. There is a uniform bound
+  $\int_0^2 E'(t,y+tv,v)\,\mathrm{d}t\le B_0$.
+  For $t\ne1$, the collision operator $Q_b$ restricted to
+  $\rho\ge b>0$ satisfies
+  \[
+    |Q_b(G,F)(v)|\le C C_G C_F E' W'
+  \]
+  for continuous profiles bounded in modulus by $C_G W'$ and
+  $C_F W'$, respectively. In (N) assume also that $F$ is $C^2$
+  with Hessian bounded on the small-jump ball by
+  $C_F W'(t,x,v)/L(x,v)^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The shift preserves $q>5$ and keeps $\alpha+\xi$ in $[0,1)$,
+  so the ceiling defining $k$ is unchanged. Recompute the auxiliary
+  exponent for (N) at $s=0$ using $q$. Apply the estimates of
+  \S\S 3--4 with the power kernel and the restricted angular
+  measure, which is dominated by the original one. In (C) the
+  large-jump term belongs to $E'$ and its line integral is uniformly
+  bounded. In (N) the explicit weight of \S 3 suffices.
+\end{proof}
+
+\begin{lemma}[First contact and restart]
+  \label{6:contact}
+  \lean{Boltzmann.Uniqueness.first_contact, Boltzmann.Uniqueness.Contact,
+    Boltzmann.Uniqueness.barrier_tail, Boltzmann.Uniqueness.contact_of_failure,
+    Boltzmann.Uniqueness.eq_zero_of_no_contact,
+    Boltzmann.Uniqueness.eq_of_no_contact}
+  \leanok
+  \uses{6:class,6:weaker}
+  Let $h=g-f$, where $|f|\le A\varepsilon W$, and set
+  \[
+    B=aW'\exp(K\varepsilon\Phi'),\qquad
+    0<a\le\varepsilon,\quad 0\le K\varepsilon\le1 .
+  \]
+  Here $\Phi'$ is the primitive at $q$, and $K=0$ in (C).
+  If $h$ is nonzero somewhere, then for some $a$ there exist
+  $0<t<T$, $t\ne1$, a point $(x,v)$ and a sign $\iota$ with
+  $\iota h(t,x,v)=B(t,x,v)$ and $|h|\le B$ everywhere up to $t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ratio $W/W'=(VH)^{-\xi}$ vanishes uniformly at phase
+  infinity since $|x|\le H+V$ on the slab. For fixed $a$ this
+  confines possible contacts to a compact phase ball, whose size
+  may depend on $D$. Choose $a$ small enough to reach a nonzero
+  interior value. The earliest contact is attained by compactness,
+  and continuity gives equality there. Apply this argument first
+  up to $\min(T,1)$, extending equality to the endpoint by
+  continuity. If $T>1$, restart at one with the whole earlier
+  interval already under control.
+\end{proof}
+
+\begin{lemma}[Signed source estimate]
+  \label{6:source}
+  \lean{Boltzmann.Uniqueness.Contact.source_le,
+    Boltzmann.Uniqueness.profiles_of_words,
+    Boltzmann.Uniqueness.barrier_regular_profile,
+    Boltzmann.Uniqueness.Contact.signed_profile,
+    Boltzmann.Uniqueness.Contact.competitor_profile,
+    Boltzmann.Uniqueness.Contact.replacement,
+    Boltzmann.Uniqueness.scattering_comparison,
+    Boltzmann.Uniqueness.collision_comparison}
+  \leanok
+  \uses{6:contact}
+  Assume $f$ has uniform word bounds through order two.
+  At a signed contact in (N), and at every ordinary positive
+  time up to contact along its characteristic in (C),
+  \[
+    \iota\bigl(Q(g,g)-Q(f,f)\bigr)
+      \le C_1\varepsilon E'\,aW'
+  \]
+  with $C_1$ independent of $a$, $\varepsilon$ and $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{6:collision,6:weaker}
+  Up to contact $|h|\le B\le C aW'$ and $g\le C\varepsilon W'$.
+  Expand the truncated difference as
+  $Q_b(g,\iota h)+Q_b(\iota h,f)$. In (N) replace $\iota h$ in
+  the second slot of the first term by $B$ at contact. The gain
+  increases by positivity of $g$, and the loss is unchanged.
+  The barrier estimates and the first two orders of the word
+  bounds supply the Hessian estimates for $B$ and $f$.
+  In (C) retain $\iota h$ itself at all earlier times.
+  Apply the bilinear estimate to both terms before removing the
+  truncation, then take the limit in the original difference.
+\end{proof}
+
+\begin{lemma}[Exclusion of contact]
+  \label{6:exclude}
+  \lean{Boltzmann.Uniqueness.exclude_noncutoff,
+    Boltzmann.Uniqueness.sub_le_integral_across_one,
+    Boltzmann.Uniqueness.signed_increment,
+    Boltzmann.Uniqueness.Contact.derivative_le,
+    Boltzmann.Uniqueness.barrier_derivative, Boltzmann.Uniqueness.barrier_dominates,
+    Boltzmann.Uniqueness.exclude_cutoff}
+  \leanok
+  \uses{6:source}
+  For sufficiently small $\varepsilon$ no signed contact can occur
+  in either angular regime.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{6:weaker}
+  In (C) integrate the signed increment along the characteristic
+  ending at contact, using continuity to join the two sides of
+  time one if necessary. As $W'$ is constant on the line, contact
+  gives $aW'\le C_1\varepsilon B_0 aW'$, impossible when
+  $C_1\varepsilon B_0<1$. This is the direct first-contact version
+  of the running-supremum argument in the paper.
+
+  In (N) let $\eta'$ be the geometric exponent at $q$ and choose
+  $K=2(C_1+1)/(1-\eta')$. For $K\varepsilon\le1$,
+  $\mathcal T\Phi'\ge(1-\eta')E'/2$ gives
+  $\mathcal T B>C_1\varepsilon E'\,aW'$.
+  The left derivative at the first contact satisfies
+  $\iota\mathcal T h\ge\mathcal T B$, contradicting the source bound.
+\end{proof}
+
+\begin{proposition}[Uniqueness in the class of \S 6]
+  \label{6:unique}
+  \lean{Boltzmann.focusingWithUniqueness_holds,
+    Boltzmann.Uniqueness.unique_of_estimates,
+    Boltzmann.eq_of_physical_characteristics, Boltzmann.InitialInterval,
+    Boltzmann.eq_on_initial_interval, Boltzmann.Uniqueness.unique_family,
+    Boltzmann.unique_of_wordEstimates, Boltzmann.unique_of_uniformWords,
+    Boltzmann.Constructed.unique, Boltzmann.FocusingWithUniqueness,
+    Boltzmann.AllOrders.focusingWithUniqueness}
+  \leanok
+  \uses{6:class}
+  For sufficiently small $\varepsilon$ the solution of Theorem~1
+  agrees on every initial subinterval with every competitor for
+  the same datum. The amplitude threshold is independent of $D$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{6:collision,6:contact,6:exclude,
+    4:uniform,5:limit}
+  The uniform word estimates of \S 4 pass to the solutions of
+  \S 5 with constants common to the family. Choose the threshold
+  from the two smallness conditions in the exclusion argument.
+  Absence of contact implies equality on $[0,T]$. For any time $T$ in an initial subinterval,
+  restrict the competitor to $[0,T]$. Every point of $(0,T)$
+  is interior to the original interval, so the equation is available
+  wherever needed. Apply the closed-interval result at $T$.
+\end{proof}

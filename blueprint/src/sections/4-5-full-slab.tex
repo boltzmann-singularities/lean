@@ -1,0 +1,77 @@
+\section{Full-slab existence and the three uniform bounds}
+
+\begin{proposition}[Proposition 3 of the paper, (4.6)]
+  \label{4:uniform}
+  \lean{Boltzmann.proposition_uniform, Boltzmann.UniformEstimates,
+    Boltzmann.uniform_estimates, Boltzmann.UniformEstimates.continuation,
+    Boltzmann.UniformEstimates.regularized, Boltzmann.UniformEstimates.sequence,
+    Boltzmann.UniformEstimates.source, Boltzmann.UniformWords.error_of_weight}
+  \leanok
+  \uses{4:picard,4:propagation,4:bilinear,4:cutoff,4:bootstrap}
+  There is $\varepsilon_0>0$ such that for
+  $0<\varepsilon\le\varepsilon_0$ and every $n\ge1$ a nonnegative
+  regularised solution $f_n$ with the prescribed initial datum
+  exists on $[0,2]$. For each ordered word $I$, a constant $C_I$
+  independent of $n,\varepsilon$ gives
+  \[
+  \begin{split}
+    |Z^I f_n|&\le C_I\varepsilon W,\\
+    |T Z^I f_n|&\le C_I\varepsilon^2 E W \qquad(t\ne1),\\
+    |Z^I(f_n-f_{\mathrm{fr}})|&\le C_I\varepsilon^2 W .
+  \end{split}
+  \]
+  At the time endpoints the derivatives are taken within the slab.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The first estimate has been proved on every attained interval
+  in both cases. Its empty-word instance supplies the a priori
+  bound for continuation. At any fixed order, apply (4.4) to the
+  finite commuted source, allowing two more derivatives on its
+  second factor. This gives the middle estimate. For the last one
+  integrate along the free line through $(t,x,v)$, using $TW=0$
+  and the uniform line integral of $E$. Continuity at time one
+  joins the estimates on the two sides. The same construction
+  gives a family indexed simultaneously by the regularisation and
+  by all data with common initial word constants.
+\end{proof}
+
+\begin{corollary}[The Gaussian alternative in case (C)]
+  \label{4:gaussian}
+  \lean{Boltzmann.Geometry.Gaussian.regularized, Boltzmann.Geometry.gaussianWeight,
+    Boltzmann.Geometry.gaussian_quotient, Boltzmann.Geometry.gaussian_cutoff_line,
+    Boltzmann.Geometry.Gaussian.model_word,
+    Boltzmann.Geometry.Gaussian.Mixed.product,
+    Boltzmann.Geometry.Gaussian.remove_error, Boltzmann.Geometry.Gaussian.uniform}
+  \leanok
+  \uses{4:initial,4:cutoff,4:uniform,
+    3:cutoff}
+  In case (C) the three bounds also hold with $W$ replaced by
+  $V^{-p}e^{-|Y|^2/2}$ and a corresponding characteristic weight.
+  They hold uniformly in the additional inverse truncation radius
+  $\xi$, with the corresponding free profile. The derivative
+  estimate here includes time one.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Orthogonality of $z-v$ and $q$ preserves the sum of the squared
+  transported coordinates. The spatial part of the gain quotient
+  is therefore $e^{-|x+(1-t)(z+q)|^2/2}$. On a free line its
+  time integral is bounded by $C/(1+r)$ because
+  $|z+q-v|=r/c$. To justify the comparison before Gaussian
+  control is known, allow an additional multiple of the polynomial
+  weight $W$. Write $J=V^{-p}e^{-|Y|^2/2}$. If the two factors
+  are bounded both by $P_iW$ and by $B_iJ+D_iW$, then their product
+  is bounded by
+  \[
+     B_1B_2 J(z)J(v+q)+(P_1D_2+D_1P_2)W(z)W(v+q).
+  \]
+  To see this, split each absolute value at its Gaussian bound.
+  Pair each excess with the full polynomial estimate on the other
+  factor. Integration now permits iteratively halving the error
+  coefficient while preserving the Gaussian bound. At fixed $n$
+  a finite starting coefficient is available. Passing to the limit
+  removes it. The same argument for the two leading terms works at each
+  word order, and integration of the resulting source gives the
+  transport and error estimates.
+\end{proof}

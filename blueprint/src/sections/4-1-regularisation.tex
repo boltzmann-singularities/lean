@@ -1,0 +1,123 @@
+\section{Regularisation and the transport fields}
+
+\begin{definition}[The regularised collision operators]
+  \label{4:regular}
+  \lean{Boltzmann.AngularLaw.damping, Boltzmann.AngularLaw.μn,
+    Boltzmann.radialApprox, Boltzmann.radialWord,
+    Boltzmann.gainFactor, Boltzmann.regularQ, Boltzmann.regularQ_zero}
+  \leanok
+  \uses{1:law,2:change}
+  For $n\ge1$, set $a_n(r)=r^\gamma(1+r/n)^{-\max(\gamma,0)}$.
+  In case (C) take $\mu_n=\mu$. In case (N) put
+  \[
+    \mathrm{d}\mu_n(\rho)
+       =\min(1,(n\rho)^{1+2s})\,\mathrm{d}\mu(\rho).
+  \]
+  Let $a_{n,j}=(3+r\partial_r)^j a_n$, $c=(1+\rho^2)^{-1/2}$,
+  and $\widetilde a_{n,j}=c^{-3}a_{n,j}(r/c)$.
+  With $r=|z-v|$, $q=r\rho\omega$, write $\mathbb E$ for the
+  probability average on the unit circle perpendicular to $z-v$.
+  Formula (2.1) gives
+  \[
+    Q_{n,j}(g,h)(v)
+       =\int_{\mathbb R^3}g(z)\int_{(0,1]}
+          \left[\widetilde a_{n,j}\mathbb E h(v+q)-a_{n,j}(r)h(v)\right]
+          \,\mathrm{d}\mu_n(\rho)\,\mathrm{d}z .
+  \]
+  The undifferentiated operator is $Q_n=Q_{n,0}$.
+  Extending the index range from $n\ge2$ to $n\ge1$ is harmless.
+\end{definition}
+
+\begin{lemma}[Radial coefficients and finite angular mass, (4.1)]
+  \label{4:coeff}
+  \lean{Boltzmann.radial_coefficients, Boltzmann.AngularLaw.μn_le,
+    Boltzmann.AngularLaw.ae_mem_n, Boltzmann.AngularLaw.densityN_bounded,
+    Boltzmann.radialApprox_le_fixed, Boltzmann.radialWord_eq_polynomial,
+    Boltzmann.radialWord_one_pos, Boltzmann.radialWord_zero,
+    Boltzmann.radialWord_control_fixed, Boltzmann.radialWord_control,
+    Boltzmann.power_control}
+  \leanok
+  \uses{4:regular}
+  The angular measure $\mu_n\le\mu$ is finite. For $0<\rho\le1$
+  one has
+  \[
+    \widetilde a_{n,0}\ge a_n,\qquad
+    |a_{n,j}|+\rho^{-2}|\widetilde a_{n,j}-a_{n,j}|
+      \le C_j a_n,\qquad
+    0\le a_n(r)\le n^{\max(\gamma,0)}r^{\min(\gamma,0)} .
+  \]
+  The constant $C_j$ is independent of $n$. Both the loss
+  bound and the quadratic variation bound with majorant $r^\gamma$
+  also hold for the limiting power kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Near zero the multiplier in $\mu_n$ cancels the angular singularity
+  at fixed $n$. For $r>0$, write $a_{n,j}=a_n P_j(r/(r+n))$.
+  These polynomials start at $P_0=1$ and satisfy
+  \[
+    P_{j+1}(u)=(3+\gamma-\max(\gamma,0)u)P_j(u)
+                      +u(1-u)P'_j(u).
+  \]
+  Their suprema on $[0,1]$ are finite and $P_1$ is positive there.
+  Differentiating $b^3a_{n,j}(br)$ gives $b^2a_{n,j+1}(br)$.
+  Apply the mean value theorem between $1$ and $1/c$, whose
+  difference is at most $\rho^2$. This uses the dilation variable
+  directly. At $r=0$ the recurrence reduces to multiplication by
+  three with Lean's convention for real powers. For $\gamma<0$ the
+  kernel is singular at zero. The diagonal has measure zero, so its
+  assigned value there has no effect on the operator.
+\end{proof}
+
+\begin{definition}[Ordered transport words, (4.2)]
+  \label{4:fields}
+  \lean{Boltzmann.TransportField, Boltzmann.TransportField.dir,
+    Boltzmann.TransportField.act, Boltzmann.word, Boltzmann.movingFrame,
+    Boltzmann.material, Boltzmann.wordsLE}
+  \leanok
+  The fields are
+  \[
+  \begin{split}
+    &\partial_{x_i},\quad \partial_{v_i}+t\partial_{x_i},
+        \quad S=x\cdot\nabla_x+v\cdot\nabla_v,\\
+    &\Omega_{ij}=x_i\partial_{x_j}-x_j\partial_{x_i}
+              +v_i\partial_{v_j}-v_j\partial_{v_i}.
+  \end{split}
+  \]
+  A word $I$ is an ordered list of fields. The empty list acts by
+  the identity and adjoining $Z$ at the front acts by $Z$ after
+  the remaining word. At each time the action uses the phase
+  Fréchet derivative evaluated on the field direction.
+\end{definition}
+
+\begin{lemma}[Transport and the initial word bounds]
+  \label{4:initial}
+  \lean{Boltzmann.weightedData_exists, Boltzmann.TransportField.movingFrame_act,
+    Boltzmann.TransportField.material_act, Boltzmann.word_free_transport,
+    Boltzmann.Initial.word_model, Boltzmann.Initial.Poly.bound,
+    Boltzmann.Initial.word_bound, Boltzmann.free_word_bound, Boltzmann.WeightedData,
+    Boltzmann.model_weightedData}
+  \leanok
+  \uses{4:fields,
+    1:tail}
+  On smooth profiles the fields commute with $T$. The free evolution
+  $f_{\mathrm{fr}}$ and every profile
+  $e^{-\xi^2 V^2}f_{\mathrm{fr}}$, $\xi\in\mathbb R$, satisfy
+  \[
+    |Z^I(e^{-\xi^2 V^2}f_{\mathrm{fr}})(t,x,v)|
+                    \le U_I\varepsilon W(t,x,v).
+  \]
+  One may use the same constants $U_I$ for all $\xi$ and $\varepsilon>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In coordinates $y=x-tv$ the transformed fields have time-independent
+  coefficients. Commutation follows by symmetry of mixed derivatives.
+  Consequently each word on a free solution is constant along the
+  line, as is $W$. Evaluate the word at time one, where $Y=x$.
+  Each resulting factor is polynomially bounded in
+  $\langle x\rangle(1+\xi^2 V^2)$, since $v/V$ and $1/V$ are bounded.
+  The spatial Gaussian absorbs the first factor, including the
+  linear tilt in the exponent. The velocity cutoff absorbs the second
+  one. The value $\xi=0$ includes the original initial datum.
+\end{proof}

@@ -1,0 +1,7 @@
+#!/bin/bash
+# On hosts lacking /run/user, put the whole of /run in a fresh tmpfs first.
+# Retain all isolation arguments that Lean passes to bwrap.
+set -eu
+test "$1" = --ro-bind && test "$2" = / && test "$3" = / || exit 2
+shift 3
+exec /usr/bin/bwrap --ro-bind / / --tmpfs /run "$@"

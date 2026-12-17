@@ -1,0 +1,1149 @@
+% AI revision. See Audit.md. Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=23mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{deep}{HTML}{15475B}
+\definecolor{pine}{HTML}{09695D}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=deep,citecolor=pine,urlcolor=deep,
+ pdfstartview=FitH,pdftitle={Finite-time blow-up of time derivatives for the Boltzmann equation by kinetic focusing}]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lesssim}
+\newcommand{\ga}{\gtrsim}
+\newcommand{\T}{\mathcal T}
+\newcommand{\avg}{\mathop{\mathrm{av}}\nolimits}
+\newcommand{\fr}{f^{\mathrm{fr}}}
+\newcommand{\fin}{f_{\mathrm{in}}}
+\newcommand{\Sf}{\mathbb S}
+\newcommand{\dmu}{\,\mathrm d\mu}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rate}{\mathcal R}
+\newcommand{\Diss}{\mathcal D}
+\newcommand{\smallq}{\mathcal S}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\title[Kinetic focusing for the long-range Boltzmann equation]{Finite-time singularities for the long-range Boltzmann equation in the whole space: a kinetic focusing mechanism}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct solutions to the Boltzmann equation in the whole space
+which lose smoothness in time on an open set of phase space.
+The initial datum is positive, real analytic and has finite mass,
+energy and entropy. For a velocity decay of order $p>5$ the first
+time derivative which blows up has order
+$1+\lceil p-3-\gamma-2s\rceil$. We give its sign and rate of blow-up
+for $-3<\gamma\le1$ and $0\le s<1$, including angular cutoff
+with the convention $s=0$. The solution
+continues through the singularity, conserves mass, momentum and
+energy and remains bounded in all unweighted Sobolev spaces in
+position and velocity. The construction relies on the interaction of
+slow particles with fast particles arriving from spatial infinity.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main result}
+
+\subsection{The problem}
+We consider the Boltzmann equation~\cite{Bol,Max} for the density
+$f=f(t,x,v)\ge0$ of a dilute gas in $\R^3_x\times\R^3_v$,
+\begin{equation}\label{eq:boltz}
+ \T f := \partial_t f+v\cdot\nabla_x f=Q(f,f).
+\end{equation}
+The collision operator acts at fixed time and position by
+\begin{equation*}
+ Q(g,h)(v):=\int_{\R^3\times\Sf^2}|v-w|^\gamma b(\cos\theta)
+ [g(w')h(v')-g(w)h(v)]\dd w\dd\sigma ,
+\end{equation*}
+where $v':=(v+w+|v-w|\sigma)/2$, $w':=v+w-v'$ and
+$\cos\theta:=(v-w)\cdot\sigma/|v-w|$. We study the time regularity
+of $f$ at $x=v=0$. Observe that $v\cdot\nabla_x f$ vanishes there.
+A particle of velocity $w$ issued from $-w$ reaches the origin at
+time one. Each differentiation in time of the incoming distribution
+can bring a factor of order $|w|$ in the collision integral. We show that this causes
+blow-up at \emph{zero velocity}, even for arbitrarily small smooth
+data with finite energy.
+
+\subsection{Assumptions}
+Exchanging $v'$ and $w'$ in $Q(f,f)$ amounts to replacing
+$b(\cos\theta)$ by $b(\cos\theta)+b(-\cos\theta)$ on
+$0<\theta\le\pi/2$ and by zero elsewhere. We denote the resulting
+density again by $b$ and use it also for $Q(g,h)$.
+Assume $-3<\gamma\le1$. The measurable function
+$\beta(\theta):=2\pi b(\cos\theta)\sin\theta\ge0$ satisfies one of
+the following assumptions.
+\begin{itemize}
+\item[\normalfont(N)] For some $0\le s<1$ and $0<\theta_0\le\pi/2$,
+$\beta(\theta)\asymp\theta^{-1-2s}$ on $(0,\theta_0)$ and
+$\beta$ is bounded on $[\theta_0,\pi/2]$, up to null sets.
+\item[\normalfont(C)] We assume Grad's angular cutoff~\cite{Grad},
+$0<\int_0^{\pi/2}\beta(\theta)\dd\theta<\infty$, and set $s:=0$.
+\end{itemize}
+In (N) we take the limit of angular truncations $\theta\ge h$ as
+$h\to0^+$, averaging first in azimuth. Put $\nu:=1$ in (N) with
+$s=0$ (logarithmically infinite angular mass) and $\nu:=0$ otherwise.
+
+For any $p>5$ define
+\begin{equation*}
+ d:=\gamma+2s,\quad k:=\lceil p-3-d\rceil,\quad
+ \alpha:=3+d+k-p,\quad A:=\sqrt{8(\lceil p\rceil+2)} .
+\end{equation*}
+Note that $0\le k\le\lceil p\rceil$ and $0\le\alpha<1$.
+Write $\br v:=(1+|v|^2)^{1/2}$, $V:=\br v$, $\tau:=1-t$,
+$Y:=x+\tau v$ and $H:=\br Y$. We prescribe the initial datum by
+giving its free evolution
+\begin{equation}\label{eq:data}
+ \fr(t,x,v):=\fin(x-tv,v)=\eps V^{-p}
+ \exp\!\left(-|Y|^2-A\,\frac{v\cdot Y}{V}\right),\quad
+ W:=V^{-p}H^{-m},\quad m:=p+8 .
+\end{equation}
+The linear term in the exponent will give the same sign for odd
+and even orders. Completing the square in $Y$ shows that
+$\sup_x\fin(x,v)\asymp\eps V^{-p}$ and that finite energy amounts
+to $p>5$. On any bounded set of positions the datum decays like
+a Gaussian in velocity.
+
+\subsection{Main result}
+For $0<u<1/2$ denote by $\rate(u)$ the rate
+\begin{equation*}
+ \rate(u):=(\log(1/u))^\nu
+ \begin{cases}
+  u^{-\alpha}&\text{if }\alpha>0,\\
+  \log(1/u)&\text{if }\alpha=0 .
+ \end{cases}
+\end{equation*}
+The constants in $\la$ and $\asymp$ are computable from the proof
+and depend only on $p$, the kernel and the indicated indices.
+In (C) the lower bound uses the mass
+of the angular measure on an interval separated from zero.
+
+\begin{theorem}\label{theo:main}
+For any $p>5$ and any kernel satisfying \textup{(N)} or \textup{(C)}
+as above, there are $\eps_0,\delta_0>0$ depending only on $p$ and
+the kernel such that, for $0<\eps\le\eps_0$, the positive real analytic
+datum~\eqref{eq:data} gives a nonnegative distributional solution
+to~\eqref{eq:boltz} on $[0,2]$ with the following properties.
+\begin{itemize}
+\item[\normalfont(i)] For $t\ne1$ the solution is positive and smooth,
+with one-sided derivatives at the endpoints. It conserves mass,
+momentum and energy. Its spatial second moment and $\iint f|\log f|$
+are uniformly bounded.
+\item[\normalfont(ii)] All derivatives $\partial_{x,v}^I\partial_t^i f$,
+$0\le i\le k$, are continuous on $[0,2]\times\R^6$ and satisfy
+\begin{equation}\label{eq:approx}
+ |\partial_{x,v}^I\partial_t^i f|+
+ \eps^{-1}|\partial_{x,v}^I\partial_t^i(f-\fr)|
+ \la_I \eps V^i W .
+\end{equation}
+In particular $f\in C([0,2],H^a(\R^6))$ for any $a\ge0$.
+\item[\normalfont(iii)] Uniformly for $|x|+|v|\le\delta_0$ we have
+\begin{equation}\label{eq:blow}
+ -\partial_t^{k+1}f(1-u,x,v)\asymp\eps^2\rate(u)
+ \qquad\text{as }u\to0^+ .
+\end{equation}
+The threshold for $u$ can depend on $\eps$.
+\end{itemize}
+\end{theorem}
+
+For $k\ge1$ the equation holds classically through $t=1$. The mass
+and energy densities stay bounded. Blow-up of $\partial_t f$ occurs
+if and only if $5<p\le3+d$, hence requires $d>2$. For inverse power
+laws $\gamma=1-4s$ in dimension three~\cite[Section~1.2.4]{GHS},
+so $d=1-2s$. For uniqueness see Section~\ref{sec:consequences}.
+
+The lowest order obtained by varying $p$ in~\eqref{eq:data} is
+$2+\lfloor2-d\rfloor\le6$. Take $k:=1+\lfloor2-d\rfloor$ and
+$p:=3+d+k\in(5,6]$, so $\alpha=0$ and $A=8$. For instance this gives
+order three for hard spheres. For Maxwell molecules ($\gamma=0$)
+it gives four if $s=0$, three if $0<s\le1/2$ and two if $s>1/2$.
+For $p=21/4$, $s=3/4$ we get the rate $u^{-1/4}$ at order two
+for $\gamma=0$ and one for $\gamma=1$. The fixed choice $p=6$
+gives order $1+\lceil3-d\rceil$, equal to seven for $-3<d<-2$.
+
+\subsection{Previous results}
+The compression $e^{-|x+(1-t)v|^2}$ is a local Maxwellian of
+infinite mass for $t\ne1$, see Nikol'skii~\cite{Nik} (1963).
+For global Maxwellians of finite mass see~\cite[Theorem~A]{BGGL}.
+The focusing mechanism of~\cite{Focus} uses a spatial width
+depending on the speed. Here we keep the width fixed and detect the
+tail by time differentiation. For related interactions between fast
+and slow particles with cutoff see the ill-posedness results of
+Chen and Holmer~\cite{CH}, Chen, Shen and Zhang~\cite{CSZ} and
+Chen, Guo, Shen and Zhang~\cite{CGSZ}.
+
+For $0\le d\le2$ the non-cutoff estimates of Imbert and
+Silvestre~\cite[Theorem~1.2 and Remark~1.4]{ImS} assume a uniform
+positive lower bound on the density, incompatible with finite mass in the whole
+space. For $-3<\gamma<0$ without cutoff, Henderson, Snelson and
+Tarfulea~\cite[Theorem~1.1, (1.6)]{HST} obtain local classical
+solutions with polynomial decay. The weight in the derivative estimate
+depends on the order. For $d<0$, He and Ji~\cite{HJ} show
+limitations of Sobolev regularisation for rough data with slow decay.
+They distinguish smoothing in $(x,v)$ and in time for a linear
+equation in the discussion following their Theorem~1.3.
+Here the datum is analytic and the loss concerns time alone.
+
+Golding, Henderson and Silvestre~\cite[Theorem~1.1]{GHS} propagate
+sufficiently high initial velocity weights under a bound on
+$\int\|V^{3+\gamma}f(t)\|_\infty\dd t$. Our datum has
+only a finite order of decay uniformly in $x$. For very hard
+potentials $\sqrt3<\gamma\le2$, Jiang, Shao, Wei, Zhang and
+Zhou~\cite[Theorem~1.1]{JSWZZ} and Chen, Gualdani, Ji, Sun and
+Yang~\cite[Theorem~1.1]{CGJSY}
+construct density blow-up from imploding Euler profiles, with and
+without cutoff respectively. Our argument leaves open
+the corresponding questions for a single Schwartz datum, for periodic
+solutions and for perturbations of a Maxwellian.
+
+\section{The singularity at time one}
+
+We first deduce~\eqref{eq:blow} from~\eqref{eq:approx}, proved in
+Sections~\ref{sec:geometry}--\ref{sec:limit}.
+
+We use the geometry of the Carleman representation~\cite{Car,Sil}
+and the cancellation of Alexandre, Desvillettes, Villani and
+Wennberg~\cite[Lemma~1]{ADVW}, keeping the angle as a variable.
+Denote by $\mu$ the image of $\beta(\theta)\dd\theta$ under
+$\rho:=\tan(\theta/2)$ and set $c:=\cos(\theta/2)$. Put
+\begin{equation*}
+ z:=w',\quad r:=|z-v|,\quad e:=(z-v)/r,\quad
+ q:=r\rho\omega,\qquad v'=v+q,\quad w=z+q ,
+\end{equation*}
+where $\omega$ runs over the unit circle in $e^\perp$.
+Denote by $\avg$ the probability average on this circle.
+For a radial factor $a$ in place of $r^\gamma$,
+\begin{equation}\label{eq:change}
+ Q_a(g,h)(v)=\int_{\R^3}g(z)\int_{(0,1]}
+ \left[c^{-3}a(r/c)\avg h(v+q)-a(r)h(v)\right]\dmu(\rho)\dd z .
+\end{equation}
+Indeed write $v-w=R n$. At fixed $\theta$ the vectors
+$z-v=-R(n+\sigma)/2$ and $q=R(\sigma-n)/2$ are orthogonal of
+lengths $Rc$ and $Rc\rho$. Their directions have the rotation-invariant
+law of the initial orthonormal pair formed by $n$ and the
+azimuthal direction. This gives the Jacobian $c^{-3}$ in the gain.
+In the loss rename $w$ as $z$. The formula follows first for angular
+truncations and then by the estimates below.
+
+\begin{proof}[Proof of Theorem~\ref{theo:main}\,\textup{(iii)} assuming
+\textup{(i)}--\textup{(ii)}]
+Let $t=1-u<1$. With $r,e$ fixed define
+\begin{equation*}
+ J(t,x,v,r,e):=\int\left[c^{-3-\gamma}\avg f(t,x,v+q)
+ -f(t,x,v)\right]\dmu(\rho),\qquad
+ B(r):=\br r^{2s}(\log(2+r))^\nu .
+\end{equation*}
+For $|x|+|v|\le1$ we have
+\begin{equation}\label{eq:slow}
+ |\partial_t^i J|\la\eps B(r)\br r^{(i-p)_+}\quad(0\le i\le k),
+ \qquad |\nabla_{x,v}J|\la\eps B(r).
+\end{equation}
+Indeed $c^{-3-\gamma}-1=O(\rho^2)$ and the linear term in $q$
+vanishes on averaging. Use~\eqref{eq:approx} through phase order
+three for $r\rho\le1$, and the bound on the functions themselves
+for $r\rho>1$, together with
+$\int\min(1,r^2\rho^2)\dmu\la B(r)$.
+
+Let us prove that $-J\ga\eps B(r)$ for $r$ large and
+$|x|+|v|\le\delta_0$. By~\eqref{eq:slow} it suffices to work at
+$x=v=0$, where replacing $f$ by $\fr$ costs $O(\eps^2B(r))$ by
+the same argument. For $t\le1$, $\fr(t,0,q)\le\eps\br q^{-p}$
+with equality at zero. Since $c^{-1}=\br\rho$, for $r\ge1$
+\begin{equation*}
+ c^{-3-\gamma}\br{r\rho}^{-p}
+ \le\br{r\rho}^{-(p-3-\gamma)}\le1 .
+\end{equation*}
+Hence the free contribution is at most
+$-\eps(1-2^{-(p-3-\gamma)/2})\mu([1/r,1])$.
+For large $r$ this mass is comparable to $B(r)$ by integration
+in (N) and by restriction to an interval of positive mass in (C).
+This proves the claim for small $\eps$.
+
+Consider now the fast particle $z=R\eta$, $|\eta|=1$. Put $y:=uR$,
+$a_R:=AR/\br R$. Differentiating the Gaussian gives
+\begin{equation}\label{eq:fast}
+ \partial_t^k\fr(t,x,z)=R^k P_k(2y+a_R+2x\cdot\eta)\fr(t,x,z),
+\end{equation}
+where $P_j(b):=(-1)^j U_j(b/2)$ in Hermite's
+notation~\cite[pp.~94--95]{Her}. We have $P_0=1$, $P_1(b)=b$,
+$P_{j+1}(b)=bP_j(b)-2jP_{j-1}(b)$. For $b>\sqrt{8k}$ we deduce
+by induction $P_{j+1}(b)\ge(b/2)P_j(b)>0$ for $j<k$, since
+$2jP_{j-1}\le(4j/b)P_j$. As $A>\sqrt{8k}$ choose $\delta_0$
+small and $R_0$ large so that $a_R-2\delta_0>\sqrt{8k}$ and the
+sign of $J$ holds for $R\ge R_0$. Hence~\eqref{eq:fast} is positive
+on the whole tail and at least $c_1\eps R^{k-p}$ when $R\le1/u$.
+
+Differentiate $\T f=\int r^\gamma f(t,x,z)J(t,x,v,r,e)\dd z$
+$k$ times. On the tail $r\asymp R$ and $\br{x+uz}\asymp\br{uR}$,
+which justifies differentiation locally for $u>0$ by
+\eqref{eq:approx} and~\eqref{eq:slow}. The bounded part costs
+$O(\eps^2)$ since $\gamma>-3$. With $i\ge1$ derivatives on $J$
+the radial integrand is bounded by
+$C\eps^2 R^{\alpha-1-\min(i,p)}(\log R)^\nu$, integrable at infinity.
+In the remaining term the power of $R$ is $2+\gamma+2s+k-p=\alpha-1$.
+Replacing $\partial_t^k f$ by~\eqref{eq:fast} costs at most
+$C\eps^3$ times
+\begin{equation}\label{eq:radial}
+ \int_{R_0}^\infty R^{\alpha-1}(\log R)^\nu\br{uR}^{-m}\dd R
+ \asymp\int_{R_0}^{1/u} R^{\alpha-1}(\log R)^\nu\dd R
+ \asymp\rate(u),
+\end{equation}
+by rescaling above $1/u$. The two signs give a negative contribution
+of size $\eps^2\rate(u)$. Choose first $\eps_0$ small to absorb the
+error and then $u$ small to absorb $O(\eps^2+\eps|v|)$, including
+the transport term. This gives~\eqref{eq:blow}.
+\end{proof}
+
+In particular the singularity persists after averaging. For any
+$\psi\ge0$ smooth of integral one supported in $|x|+|v|<\delta_0$,
+set $M(t):=\iint f(t,x,v)\psi(x,v)\dd x\dd v$. We deduce
+\begin{equation*}
+ -M^{(k+1)}(1-u)\asymp\eps^2\rate(u),\qquad
+ M^{(k)}(1-u)-M^{(k)}(1)\asymp\eps^2 u\rate(u).
+\end{equation*}
+The second estimate holds pointwise for $f$ as well, since
+$\int_0^u\rate(h)\dd h\asymp u\rate(u)$. For $1\le q<\infty$,
+$M\in W^{k+1,q}(0,1)$ if and only if $q\alpha<1$, by integration.
+Taking $k:=1+\lfloor5/2-d\rfloor$ and $p:=3+d+k-1/2$ gives
+$p\in(5,6]$, $\alpha=1/2$ and $M\notin H^{k+1}(0,1)$.
+
+\section{Estimates along characteristics}\label{sec:geometry}
+
+In the estimates below $0\le t\le2$, $u:=|1-t|$ and
+\begin{equation*}
+ X:=\br x,\quad U:=\br z,\quad K:=\br{x+\tau z},\quad
+ V':=\br{v+q},\quad H':=\br{Y+\tau q},\quad L:=\max(1,V/X).
+\end{equation*}
+We write $W(z)=U^{-p}K^{-m}$ at fixed $(t,x)$, and include the
+average in $\omega$ in $\dmu$ when the integrand depends on $q$.
+Since $uV\le H+X$ we have $uL\le2H$ and $V/L\le X$. Hence
+$V'\asymp V$ and $H'\asymp H$ on $|q|\le c_0L$, $c_0:=1/16$.
+
+Put $\ell:=\max(k-1,0)$ and $A_\ell:=(1+r/V)^\ell$.
+In (N) take $\varsigma:=s$ if $s>0$ and choose $0<2\varsigma<1-\alpha$
+otherwise. In (C) set $\varsigma:=0$. In particular
+\begin{equation}\label{eq:exponent}
+ \Delta:=3+\gamma+2\varsigma+\ell-p
+ \begin{cases}<0&\text{if }k\ge1,\\ =\alpha&\text{if }k=0 .\end{cases}
+\end{equation}
+The second case occurs only in (N) with $s>0$.
+
+The following estimates play the role of the bounds along free
+lines in the vacuum problem of Illner and Shinbrot~\cite{IS},
+see also Hamdache~\cite{Ham}. For the corresponding
+cutoff estimates with Gaussian weights see Alonso and
+Gamba~\cite[Lemma~2.2]{AG} and Bardos, Gamba, Golse and
+Levermore~\cite[Lemma~2.2]{BGGL}.
+
+\begin{lemma}\label{lem:geometry}
+There exists $E\ge1$ with
+$\sup_{y,v}\int_0^2 E(t,y+tv,v)\dd t\la1$, and $E\la V$ if $k\ge1$,
+such that for $0<\delta\le c_0$
+\begin{align}
+ \int r^\gamma W(z)A_\ell[1+(r/L)^{2\varsigma}]\dd z
+ &\la E ,\label{eq:ordinary}\\
+ \int r^\gamma W(z)A_\ell\int_{|q|>\delta L}
+ \left(1+\frac{W(v+q)}{W(v)}\right)\dmu\dd z
+ &\la_\delta E .\label{eq:large}
+\end{align}
+For $k=0$ we omit $t=1$. In \textup{(C)} we can take $\delta=0$.
+In \textup{(N)} there is a bounded nonnegative $\Phi$, absolutely
+continuous along free lines, with $\T\Phi\ga E$ for $t\ne1$ and
+$|\nabla_v^j\Phi|\la V^{-j}$ for $j=1,2$.
+\end{lemma}
+
+\begin{proof}
+We use twice the following geometry. If $H'<H/2$, then
+$u|q|\asymp H$ and $K\ga ur$. Indeed the component of $Y$ along
+$z-v$ is unchanged by adding $\tau q$, so its perpendicular
+component, common to $Y$ and $x+\tau z$, has length at least
+$\sqrt3 H/2$. For $ur>2H$ use also $|x+\tau z|\ge ur-|Y|$.
+Similarly if $V'<V/2$, then $|q|\asymp V$ and $U\ga r$.
+
+\emph{Integrable angular kernels.}
+In (C) take $E$ equal to one plus the two left hand sides with
+$\delta=0$. The spatial quotient in the gain satisfies
+\begin{equation*}
+ K^{-m}(H/H')^m\la K^{-m}+\rho^m(H')^{-m}
+\end{equation*}
+by the preceding observation. On $x=y+tv$, $Y=y+v$ is fixed.
+Integrating the right hand side in $t$ gives at most
+$C\min(1,1/r)$ since $K=\br{Y+\tau(z-v)}$, $H'=\br{Y+\tau q}$
+and $m>1$. Pointwise it is bounded. For~\eqref{eq:ordinary}, the
+loss and the gain with $V'\ge V/2$, it remains to integrate
+$r^\gamma U^{-p}A_\ell$ in $z$. For $r<1$ use $\gamma>-3$,
+for $1\le r\le4V$ use $p>3$ and $\gamma\le1$, and beyond $4V$
+use $U\asymp r$ and $\Delta<0$. This gives $O(V^{\gamma_+})$
+pointwise and $O(1)$ after time integration. For $V'<V/2$,
+$r\rho\asymp V$. At fixed $\rho$ the direction of $q$ is uniform
+after integration in $e$ and $\omega$. Changing radius from $r$ to
+$r\rho$ bounds the velocity integral by
+\begin{equation*}
+ C V^\gamma\rho^{p-3-\gamma-\ell}
+ \int_{V'<V/2}(V')^{-p}\dd q\la V^\gamma ,
+\end{equation*}
+with an extra factor $C\rho/V$ after time integration. These bounds
+are uniform in the angle, as required.
+
+\emph{Choice of the weight in (N).}
+Put $\eta:=0$ for $k\ge1$, $\eta:=(1+\alpha)/2$ for $k=0$,
+$\lambda:=1-\eta$ and define
+\begin{equation*}
+ P(a):=\frac{a^{-\eta}}{(1+a^\lambda)^2},\qquad
+ F(a):=\frac{\operatorname{sgn}(a)|a|^\lambda}{1+|a|^\lambda},
+ \qquad E:=1+VX^{-2+\eta}+P(u)+VP(uV)
+\end{equation*}
+with $P$ defined for $a>0$ and $P(0):=1$ if $\eta=0$. A bounded primitive is given by
+\begin{equation}\label{eq:phi}
+ \Phi:=4+t+\frac{x\cdot v}{XV}(1-X^{-\lambda}/2)
+              +F(t-1)+F((t-1)V).
+\end{equation}
+Indeed $F'(a)=\lambda P(|a|)$ for $a\ne0$,
+$|aF'(a)|+|a^2 F''(a)|\la1$, and the differential of
+$x\mapsto(x/X)(1-X^{-\lambda}/2)$ is bounded below by
+$c_\lambda X^{-1-\lambda}\mathrm{Id}$, as is seen in the radial
+and tangential directions. Hence $\T\Phi\ga E$ and
+$|\nabla_v^j\Phi|\la V^{-j}$ for $j=1,2$. Integrating along
+the free lines gives the bound on the integral of $E$.
+
+\emph{Proof of~\eqref{eq:ordinary} in (N).}
+We first note that
+\begin{equation}\label{eq:conv}
+ \int U^{-p}K^{-m}\dd z\la X^{-p}.
+\end{equation}
+For $|x|>1$, $u>0$, use $K\ga X$ on $|z|\le |x|/(2u)$,
+and $U^{-p}\la(u/X)^p$, $\int K^{-m}\dd z\la u^{-3}$ outside.
+For $u=0$ use $K=X$, and for bounded $x$ use $p>3$.
+In~\eqref{eq:ordinary} the part $r<1$ is
+bounded. For $1\le r\le4V$ the multiplier of $W(z)$ is bounded
+by $CV^{\gamma_+}X^{2\varsigma}$, giving $O(VX^{-2})$.
+On dyadic shells $r\asymp R$ beyond $4V$, integration of $K^{-m}$
+costs at most $C\min(R^3,u^{-3})$. The sum of
+$R^\Delta\min(1,(uR)^{-3})$ is bounded for $\Delta<0$, and is
+$O(u^{-\eta})$ for $\Delta=\alpha<\eta$. This gives~\eqref{eq:ordinary}.
+
+\emph{Proof of~\eqref{eq:large} in (N).}
+Since $\dmu\la\rho^{-1-2\varsigma}\dd\rho$,
+$\mu\{r\rho>\delta L\}\la_\delta(r/L)^{2\varsigma}$.
+By~\eqref{eq:ordinary} it remains to estimate the quotient when
+either bracket decreases by a factor two. We drop the jump restriction.
+
+For $H'<H/2$ and $V'\ge V/2$ use the angular measure bound
+$C r^{2\varsigma}|q|^{-2-2\varsigma}\dd^2q$ on the plane $q\perp e$.
+Since $u|q|\asymp H$ and $K\ga ur$,
+\begin{align*}
+ \int_{H'<H/2} K^{-m}(H/H')^m\dmu
+ &\la r^{2\varsigma}(H/u)^{-2-2\varsigma}(H/(ur))^m
+       \int_{q\perp e}\br{Y+\tau q}^{-m}\dd^2q\\
+ &\la (ur)^{-2}(H/(ur))^{m-2-2\varsigma}\la(ur)^{-2}\la1 .
+\end{align*}
+If $U<V/2$, $r\asymp V$ and $X\la H+uV\la uV$, giving
+$O(V^\gamma X^{-2})$ after integration against $r^\gamma U^{-p}A_\ell$.
+For $U\ge V/2$, $r\le4V$ we get $O(V^{3+\gamma-p})$.
+Beyond $4V$ the shell exponent $3+\gamma+\ell-p$ is negative
+by~\eqref{eq:exponent} or, for $k=0$, by $p>5$.
+
+For $V'<V/2$ write $h:=z-v$. Exchange the perpendicular variables
+as in~\cite[Section~2.1, (2.4)]{IMS}, i.e.
+$\dd^3h\,\dd^2q|_{q\perp h}=(r/|q|)\dd^3q\,\dd^2h|_{h\perp q}$
+by polar coordinates. Since $|q|\asymp V$, $r\ge V/2$ and
+$U\ga r$, the same angular bound gives at most
+\begin{equation*}
+ C V^\gamma\int_{V'<V/2}(V')^{-p}
+ \int_{\substack{h\perp q\\r=|h|\ge V/2}}
+ (r/V)^\Delta (H/H')^m K^{-m}\frac{\dd^2 h}{r^2}\dd q .
+\end{equation*}
+When $H'<H/2$, $H\asymp uV$ and $K\ga ur$. The inner integral
+is bounded by $C(H')^{-m}$ since $m>\Delta$, and we conclude by
+\eqref{eq:conv} in $v+q$. Otherwise drop $(H/H')^m$ up to a constant.
+For $r<X/(8u)$ use $K\ga X$ since $|z|\le3r$.
+For $r\ge X/(8u)$ use $\int_{h\perp q} K^{-m}\dd^2h\la u^{-2}$.
+If $\Delta<0$ the first integral costs $O(X^{-m})$ and the second
+$O(X^{-2})$, including $u=0$ by direct integration. If $k=0$
+majorise $(r/V)^\Delta$ by $C(r/V)^\eta$. Integration on the two
+regions gives at most
+$C X^{-2}(X/(uV))^\eta\la X^{-2+\eta}+P(uV)$.
+Multiply by $V^\gamma\le V$ and integrate $(V')^{-p}$ in $q$,
+which concludes the proof.
+\end{proof}
+
+\section{Construction and estimates uniform in the regularisation}
+\label{sec:construction}
+
+\subsection{Approximation and differentiation}
+For $n\ge2$ replace the radial factor and angle measure by
+\begin{equation*}
+ a_n(r):=r^\gamma(1+r/n)^{-\gamma_+},\qquad
+ \dmu_n:=\begin{cases}
+ \min(1,(n\rho)^{1+2s})\dmu&\text{in (N)},\\
+ \dmu&\text{in (C)}.
+ \end{cases}
+\end{equation*}
+Denote by $Q_{n,j}$ the operator~\eqref{eq:change} with this measure
+and $a_{n,j}:=(3+r\partial_r)^j a_n$, and set $Q_n:=Q_{n,0}$.
+Writing $\widetilde a_{n,j}:=c^{-3}a_{n,j}(r/c)$ we have
+\begin{equation}\label{eq:coeff}
+ \widetilde a_{n,0}\ge a_n,\qquad
+ |a_{n,j}|+\rho^{-2}|\widetilde a_{n,j}-a_{n,j}|\la_j a_n .
+\end{equation}
+Indeed $a_{n,j}/a_n$ is a polynomial in $r/(r+n)$, positive for
+$j=1$. Integrate the next logarithmic derivative over an interval
+of length $\log(1/c)\la\rho^2$ to get the difference estimate.
+
+We use the commuting fields of Smulevici~\cite[Section~2.2]{Smu}
+in the spirit of the vector field method of Klainerman~\cite{Kl}.
+For applications near vacuum with moderately soft potentials see
+Luk~\cite{Luk} for the Landau equation and Chaturvedi~\cite{Cha}
+for the Boltzmann equation. The latter uses Gaussian velocity weights.
+Denote by $Z^I$ an ordered product, including the empty product, of
+\begin{equation}\label{eq:fields}
+ \partial_{x_i},\qquad \partial_{v_i}+t\partial_{x_i},\qquad
+ S:=x\cdot\nabla_x+v\cdot\nabla_v,\qquad
+ \Omega_{ij}:=x_i\partial_{x_j}-x_j\partial_{x_i}
+               +v_i\partial_{v_j}-v_j\partial_{v_i}.
+\end{equation}
+Each field $Z$ commutes with $\T$ and satisfies
+\begin{equation}\label{eq:commute}
+ ZQ_{n,j}(g,h)=Q_{n,j}(Zg,h)+Q_{n,j}(g,Zh)
+                  +{\bf1}_{Z=S}Q_{n,j+1}(g,h).
+\end{equation}
+Indeed translate, rotate or dilate the integration variables together
+with $v$. A dilation differentiates $e^{3a}a_{n,j}(e^a r)$ at $a=0$.
+In $(Y,v)$ the fields act by translations, simultaneous rotations
+and dilations, so that $|Z^I\fr|\la_I\eps W$ by~\eqref{eq:data}.
+Indeed all words on $v/V$ are bounded and the Gaussian absorbs
+all powers of $Y$.
+
+We will need one more property of these fields. On the whole ball
+$|w-v|\le c_0 L$ write $\nabla_w h=\mathsf M(w)(Zh)_Z$ with
+$|\mathsf M|+L|\nabla_w\mathsf M|\la L^{-1}$. For $V\le2X$ use the translations.
+Otherwise $|w|\asymp V$ and we use
+\begin{equation*}
+ \partial_{w_i}=\frac{w_i}{|w|^2}(S-x\cdot\nabla_x)
+   +\sum_j\frac{w_j}{|w|^2}
+    (\Omega_{ji}-x_j\partial_{x_i}+x_i\partial_{x_j}) .
+\end{equation*}
+Iterating once controls the velocity Hessian by $CL^{-2}$ times
+the sum of the absolute values of the first two orders of words.
+
+\subsection{Bilinear bounds}
+For fixed $n$ we have
+$\|Q_{n,j}(g,h)/W\|_\infty\le C_{n,j}\|g/W\|_\infty\|h/W\|_\infty$
+even taking absolute values inside the integrals. Indeed
+$a_n\le C_n r^{\min(\gamma,0)}$ and the pointwise proof of (C)
+in Lemma~\ref{lem:geometry} applies with this exponent, $\ell=0$
+and the finite measure $\mu_n$. In the coordinates $(x-tv,v)$,
+$W$ and the fields are independent of time and the fields include
+all translations. The characteristic integral equation for
+$\T f_n=Q_n(f_n,f_n)$, $f_n(0)=\fin$, is therefore a contraction
+on a ball on short time intervals in the supremum norm of the
+continuous words divided by $W$ through any fixed order,
+by~\eqref{eq:commute}. These spaces are complete by local uniform
+convergence of derivatives. Differentiation follows by the preceding
+changes of variables and dominated convergence, using $\gamma>-3$
+locally and $U^{-p}$ at infinity in~\eqref{eq:change}.
+At order zero one can equivalently iterate with the preceding
+gain as source and the preceding loss frequency as damping,
+cf.~\cite{KS}. This preserves nonnegativity. The difference of two
+outputs solves the damped equation with source equal to the gain
+difference minus the frequency difference times the second output.
+The fixed $n$ bound again gives contraction on short intervals.
+Uniqueness identifies the solutions. The highest
+words enter linearly, hence by induction and Gronwall's inequality
+all orders continue as long as $\|f_n/W\|_\infty$ stays bounded.
+
+We now claim, uniformly in $n$, that for $i,j\ge0$, $i+j\le\ell$,
+\begin{equation}\label{eq:bilin}
+ |g|\le C_g V^iW,\quad |Z^I h|\le C_h V^jW\ \ (|I|\le2)
+ \quad\Longrightarrow\quad
+ |Q_{n,l}(g,h)|\la_l C_g C_h E V^{i+j}W .
+\end{equation}
+This holds for vector-valued $g$ with the Euclidean norm independently
+of the number of components, and in (C) only $|I|=0$ is needed.
+Indeed $U^i\max(V,V')^j\la V^{i+j}A_\ell$.
+In (C) apply~\eqref{eq:large}. In (N) put $\rho_0:=\tan(\theta_0/2)$,
+$\smallq_\delta:=\{\rho<\rho_0,\ |q|\le\delta L\}$ for
+$0<\delta\le c_0$. Outside $\smallq_\delta$ use~\eqref{eq:large}
+and, for $\rho\ge\rho_0$ and $|q|\le\delta L$, comparability
+of the weights and~\eqref{eq:ordinary}. Inside use~\eqref{eq:coeff}
+and Taylor's formula averaging in azimuth. The Hessian estimate
+above gives the factor $|q/L|^2$, and
+\begin{equation}\label{eq:small}
+ \int_{\smallq_\delta}|q/L|^2\dmu_n
+ \la\delta^{2-2\varsigma}(r/L)^{2\varsigma}
+\end{equation}
+by integrating $\rho^{1-2\varsigma}$ up to $\delta L/r$.
+This proves~\eqref{eq:bilin} by~\eqref{eq:ordinary}, also for
+the limiting operator.
+
+We can now prove the main estimate. The difficulty is to avoid
+decreasing $\eps_0$ as the order of differentiation increases.
+
+\begin{proposition}\label{prop:uniform}
+For $\eps$ sufficiently small independently of $n$ and $I$, the
+solutions $f_n$ exist on $[0,2]$ and satisfy
+\begin{equation}\label{eq:uniform}
+ |Z^I f_n|\la_I\eps W,\qquad
+ |\T Z^I f_n|\la_I\eps^2 E W,\qquad
+ |Z^I(f_n-\fr)|\la_I\eps^2 W ,
+\end{equation}
+where the middle estimate is only required for $t\ne1$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the first inequality. Indeed the second
+follows from~\eqref{eq:commute} and~\eqref{eq:bilin} using two more
+derivatives, and the third by integration since $\T W=0$.
+In (C) integration of~\eqref{eq:bilin} at order zero gives
+$D_0\le C\eps+CD_0^2$ for the supremum of $f_n/W$ up to time $t$.
+The fixed $n$ estimate gives continuity of $D_0$ since $\T W=0$,
+hence $D_0\le2C\eps$. For the maximum $D_N$ of the
+corresponding norms at order $N\ge1$, induction gives
+$D_N\le C_N\eps+C D_0 D_N$. Only the two terms with all fields
+on one factor contribute to the last term, each with coefficient
+one. Choosing $\eps$ small once proves the result in (C).
+In fact we can replace $W$ here by $V^{-p}\exp(-|Y|^2/2)$.
+By energy conservation the spatial quotient in the gain is then
+$\exp(-|x+\tau w|^2/2)$, whose integral on a free line is
+$O(\min(1,1/r))$ since $w=z+q$ and $|w-v|=r/c$.
+
+\emph{Comparison in (N).}
+Write $f:=f_n$ during this proof. Following the comparison
+method in~\cite{GPV,IMS,Sil} we use the barriers
+\begin{equation*}
+ W_M:=M\eps W e^{C_*\eps\Phi},\qquad C_*\eps\le1 ,
+\end{equation*}
+with $\Phi$ given by~\eqref{eq:phi}. Then
+$\T\log W_M\ga C_*\eps E$ and
+$|\nabla_v^j(W_M^2)(v+q)|\la L^{-j}W_M(v)^2$ for $j=1,2$,
+$|q|\le c_0L$, since $uL\le2H$.
+Let $G$ be a vector of words on $f$. While $|G|\le W_M$ and all
+words through order two are bounded by $M_0\eps W$, put
+\begin{equation*}
+ b_*:=|G|^2/W_M^2,\qquad
+ \Diss:=\int f(z)a_n(r)\int_{\smallq_{c_0}}
+                   |G(v+q)-G(v)|^2\dmu_n\dd z .
+\end{equation*}
+Keeping the square in the pointwise identity for the nonlocal
+operator, as for the fractional Laplacian in~\cite{CC}
+and~\cite[(2.10)--(2.11)]{CV}, gives
+\begin{equation}\label{eq:principal}
+ 2G\cdot Q_n(f,G)\le C M_0\eps E W_M^2-\Diss
+                         +C_n(1-b_*)W_M^2 .
+\end{equation}
+Indeed, with $G':=G(v+q)$ and $\widetilde a:=\widetilde a_{n,0}$,
+\begin{equation*}
+ 2G\cdot(\widetilde a G'-a_nG)=
+ \widetilde a(|G'|^2-|G|^2-|G'-G|^2)+2(\widetilde a-a_n)|G|^2 .
+\end{equation*}
+On $\smallq_{c_0}$ use~\eqref{eq:coeff}, replace $|G'|^2$ by
+$W_M(v+q)^2$ from above and subtract $W_M^2$ at cost
+$C_n(1-b_*)W_M^2$ by the bounded frequency for fixed $n$.
+Apply~\eqref{eq:small} to the averaged Taylor difference of the
+squared weights. Outside, discard the loss and bound
+$G\cdot G'$ by $W_M(v)W_M(v+q)$ as in~\eqref{eq:bilin}.
+This uses just the first power of the quotient in~\eqref{eq:large}.
+
+\emph{Terms with one derivative on the first factor.}
+Suppose $G$ contains all words of length $N\ge2$ and $h$ is a
+word of length $N-1$. In $Q_{n,l}(g,h)$ we have $g=Zf$ or $g=f$.
+We use along the flow of $Z$ a local version of Glaeser's inequality
+\cite[Lemme~I]{Gla}, communicated to him by Malgrange,
+\begin{equation*}
+ |g(z)|^2\la M_0\eps W(z) f(z).
+\end{equation*}
+Indeed the weight is comparable along this flow for parameters of
+modulus at most one, by its action on $(Y,z)$. For $f(z)>0$ apply
+Taylor's formula in the direction opposite to the derivative at
+distance $(f(z)/(M_0\eps W(z)))^{1/2}$, using $f\ge0$ and the
+bound on $Z^2f$. At a zero $Zf=0$.
+
+With $\nabla_v h$ expressed by the matrix above in terms of $G$,
+integration on the segment yields on $\smallq_\delta$
+\begin{equation*}
+ |h(v+q)-h(v)-q\cdot\nabla_v h(v)|
+ \la W_M(v)|q/L|^2+
+ \frac{|q|}{L}\int_0^1|G(v+a q)-G(v)|\dd a .
+\end{equation*}
+For the second term apply Cauchy--Schwarz in $(z,\rho,\omega)$
+using the bound on $g$. The two squared factors are bounded by
+\begin{align*}
+ M_0\eps\int W(z)a_n\int_{\smallq_\delta}|q/L|^2\dmu_n\dd z
+ &\la M_0\eps\delta^{2-2\varsigma}E ,\\
+ \int f(z)a_n\int_{\smallq_\delta}|G(v+a q)-G(v)|^2\dmu_n\dd z
+ &\la a^{-1}\Diss .
+\end{align*}
+Indeed the density $m_n$ of $\mu_n$ is comparable to
+$(\rho+1/n)^{-1-2s}$ for $0<\rho<\rho_0$. Changing $\rho$ to
+$\rho'=a\rho$ gives $m_n(\rho'/a)\la m_n(\rho')$ almost everywhere
+on the image, contained in $\smallq_{c_0}$. This is the reason for
+our choice of angular regularisation. Since $\int_0^1a^{-1/2}\dd a=2$,
+after pairing with a component of $G$ the two Taylor remainders
+together cost, for any $\zeta>0$,
+\begin{equation}\label{eq:cross}
+ \zeta\Diss+C_{l,\zeta}M_0\eps\delta^{2-2\varsigma} E W_M^2 .
+\end{equation}
+The coefficient difference multiplying $h(v)$ is estimated separately
+by~\eqref{eq:coeff}.
+
+\emph{Choice of constants.}
+Take first for $G$ all words of lengths zero to two and fix $M$
+so that $|G(0)|\le W_M(0)/2$. We can take $M_0:=M e^{\sup\Phi}$.
+Apart from $Q_n(f,G)$, the terms in~\eqref{eq:commute} have order zero
+or one on the second factor. Use~\eqref{eq:bilin} for order zero,
+and~\eqref{eq:cross} with $\delta=c_0$ for order one, estimating
+the complementary terms as in~\eqref{eq:bilin}. Taking the sum of
+the coefficients of $\Diss$ at most $1/2$, counting multiplicities,
+we deduce from~\eqref{eq:principal}
+\begin{equation}\label{eq:bootstrap}
+ \T |G|^2\le C_1\eps E W_M^2+C_n(1-b_*)W_M^2 .
+\end{equation}
+
+For $N\ge3$ assume the lower orders bounded and take all words of
+length $N$ for $G$, with $M:=M_N$ larger than the preceding constants.
+The two terms $Q_n(f,G)$ and $Q_n(G,f)$ have coefficient one.
+By~\eqref{eq:principal} and the vector estimate~\eqref{eq:bilin}
+their constants depend only on $M_0$. All remaining terms have
+both orders below $N$. If the order on the second factor is at most $N-3$,
+use~\eqref{eq:bilin}. Otherwise split at $\smallq_\delta$.
+Outside, and for the coefficient difference inside, we use only
+lower orders. Inside, for order $N-2$ the Hessian is bounded by
+$C_N W_M/L^2$ and we gain $\delta^{2-2\varsigma}$ by~\eqref{eq:small}.
+For order $N-1$ apply~\eqref{eq:cross}. After pairing, the total
+cost of the remaining terms is at most
+\begin{equation*}
+ \tfrac12\Diss+C_N\eps\delta^{2-2\varsigma}E W_M^2
+                   +C_{N,\delta}\eps^2 E W W_M .
+\end{equation*}
+Choose first $\delta$ so that $C_N\delta^{2-2\varsigma}\le1$ and
+then $M_N\ge C_{N,\delta}$ so that the initial ratio is at most
+$1/2$ in norm. This proves~\eqref{eq:bootstrap} with $C_1$
+independent of $N,M_N,C_*$.
+
+Finally fix $C_*$ large in terms of $C_1$ and take $\eps\le1/C_*$.
+Dividing~\eqref{eq:bootstrap} by $W_M^2$ gives, where
+$3/4\le b_*\le1$,
+$\T b_*\le C_n(1-b_*)-c_2\eps E$.
+For fixed $n,N$ this is strictly negative in a uniform strip below
+one. Along any free line $b_*$ is absolutely continuous even at
+$t=1$, hence stays below the strip as long as the comparison holds.
+This uniform gap suffices on the unbounded domain. Indeed on compact
+time intervals of existence the fixed $n$ estimate bounds $\T b_*$
+from above uniformly since $\T W_M\ge0$. The gap therefore persists
+for a further time interval. This gives the comparison first through
+order two, continuing the solution to $t=2$, and then at all orders,
+which concludes the proof.
+\end{proof}
+
+\section{Passage to the limit and time regularity}\label{sec:limit}
+
+\subsection{Compactness and conservation}
+Apply Proposition~\ref{prop:uniform}. In the coordinates
+$(y,v)=(x-tv,v)$, the bounds~\eqref{eq:uniform}
+give local equicontinuity of all phase derivatives. Indeed on
+bounded velocity sets $E$ has an integrable time majorant, bounded
+by $C(1+u^{-\eta})$ in (N), and we have one further phase derivative.
+By the Arzel\`a--Ascoli theorem extract a diagonal subsequence
+converging locally uniformly with these
+derivatives to $f\ge0$ on the closed slab. For $t\ne1$ the collision
+terms converge locally by~\eqref{eq:change}. For bounded $x,v$
+use local integrability at $r=0$ and, at infinity, $W(z)\la_{t,x}
+U^{-p-m}$ and angular cost $O(1+r^{2\varsigma})$ by Taylor's formula.
+Using~\eqref{eq:uniform} in time gives
+\begin{equation*}
+ f(t,y+tv,v)=\fin(y,v)+\int_0^t Q(f,f)(a,y+av,v)\dd a ,
+\end{equation*}
+where $a=1$ can be omitted. This proves the distributional equation.
+It agrees with the symmetric weak form. Indeed for a smooth compactly
+supported test the averaged collision increment is
+$O(\br{v-w}^{2\varsigma})$, splitting at $|v-w|\theta=1$.
+For bounded $x$, $\int_0^2H^{-m}\dd t\la_x V^{-1}$.
+Apply this to the faster particle and discard the other spatial
+weight. This gives integrability against $|v-w|^\gamma W(v)W(w)$
+since $p>2+\gamma+2\varsigma$ and $\gamma>-3$. Hence we can pass to the limit after the
+pre-postcollisional exchange on truncated integrals.
+
+At fixed $n$ this exchange and pair symmetry give conservation of
+mass, momentum and energy by the absolute bound of
+Section~\ref{sec:construction}. Since $|x|\le H+V$, for
+$0<\xi<p-5$ we have
+$\sup_{n,t}\iint(1+|x|+|v|)^{2+\xi}f_n\dd x\dd v\la_\xi\eps$.
+This passes the conservation laws to the limit. The entropy bound
+follows from boundedness and
+$(-f\log f)_+\le (|x|^2+|v|^2)f+e^{-1-|x|^2-|v|^2}$.
+The same uniform control of the tails for the squares of all phase
+derivatives, by~\eqref{eq:uniform}, gives continuity in $H^a$.
+
+\subsection{Moments in the free transport variable}
+We need arbitrary orders of decay in velocity locally away from
+$t=1$. The quantity $H^2$ is transported and its sum over a pair
+is a collision invariant, cf.~\cite[Theorem~B]{BGGL}.
+We claim for any $b>2$ that
+\begin{equation}\label{eq:mom}
+ M_b(t):=\iint H^b f_n(t,x,v)\dd x\dd v\la_b\eps .
+\end{equation}
+At fixed $n$ one can first test with $\min(H^b,M)$.
+The sum of the outgoing truncated weights is bounded by $C_b$ times
+the incoming sum by conservation of the squares. The bounded
+frequency, Gronwall's inequality and monotone convergence then
+justify testing with $H^b$.
+
+For the uniform estimate we use a Povzner argument~\cite{Pov,Wenn}.
+Order the pair by $H_v\ge H_w$, where $H_z:=\br{x+\tau z}$.
+The jump of $Y$ is $O(H_v\theta)$ with average $O(H_v\theta^2)$,
+so the averaged increment of the sum of the powers $b$ is
+$O_b(H_v^b\theta^2)$. Its angular integral is nonpositive if
+$H_w/H_v$ is small enough, uniformly in $n$. Indeed as this ratio
+tends to zero the increment divided by $H_v^b$ tends uniformly
+away from zero angle to
+$\cos^b(\theta/2)+\sin^b(\theta/2)-1<0$, since the $Y$ variables
+undergo the same elastic collision (reverse both relative directions
+if $\tau<0$). The measures $\mu_n$ have uniformly positive mass on
+some fixed interval away from zero and the small angles contribute
+uniformly little by the Taylor bound.
+
+Only $H_w\ge c_b H_v$ remains. Extract $C_b H_v^{-3}$ from
+$H_w^{-m}$ and use~\eqref{eq:conv} with $m-3\ge p$, to obtain
+\begin{equation*}
+ \int_{H_w\ge c_b H_v}a_n(|v-w|)f_n(t,x,w)\dd w
+ \la_b\eps H_v^{-3}(1+VX^{-3}).
+\end{equation*}
+Here for $\gamma<0$ use local integrability and for $\gamma\ge0$
+use $|v-w|^\gamma\la V+\br w$. Where $H\le u^{-1/(2b)}$ bound
+$H^b$ by $u^{-1/2}$ and use the first velocity moment. Elsewhere
+$H^{-3}VX^{-3}\la u^{-1}H^{-2}\le u^{-1+1/b}$ by $uV\le H+X$.
+We deduce
+\begin{equation*}
+ M_b'(t)\la_b\eps^2 u^{-1/2}
+            +\eps(1+u^{-1+1/b})M_b(t).
+\end{equation*}
+Both coefficients are integrable and $M_b(0)\la_b\eps$, proving
+\eqref{eq:mom} and the same estimate for $f$ by Fatou's lemma.
+
+\subsection{Regularity and positivity}
+At a point where $f=a>0$ the gradient bound gives $f\ge a/2$ on
+a six-dimensional ball of radius $c a$ with comparable $H$.
+Hence $a^7H^b\la_b1$ for any $b>2$. For each phase derivative $g$ we have
+$|\nabla_{x,v}g|\la_g\|g\|_{L^\infty(B_1(x,v))}^{1/2}$
+by Taylor's formula and the uniform second derivative bound on $g$.
+Iteration gives the same rapid decay in $H$ at all phase orders.
+For $x$ bounded and $|t-1|$ bounded away from zero this gives
+rapid decay in $v$.
+The collision operator preserves this class. For $|q|\le1$
+use the averaged Taylor bound in~\eqref{eq:change}. For $|q|>1$
+use the angular cost $O(1+r^{2\varsigma})$ and
+$\max(V',U)\ge V/\sqrt2$, retaining enough decay in $U$ to integrate.
+Translations differentiate the factors alone. The equation and
+induction therefore give smoothness, including at the outer endpoints.
+
+For $t>0$, $t\ne1$, estimate~\eqref{eq:uniform} gives $f(t,x,-x/\tau)>0$ for
+small $\eps$. We use Carleman's spreading argument~\cite{Car},
+see for instance~\cite[Lemma~3.4]{IMSpos}.
+Given a velocity ball of positivity, take the partner at its centre.
+The outgoing distances to the centre are the incoming distance
+multiplied by $\cos(\theta/2)$ and $\sin(\theta/2)$. On an angular
+interval of positive mass away from zero both factors are uniformly
+less than one. A slightly smaller expansion than the reciprocal of
+their maximum therefore gives positive gain from an open set of
+partners at any putative zero in the enlarged ball. This contradicts
+$\T f\le0$ at such a zero, also at $t=2$ by the left derivative.
+Iteration proves positivity for $t\ne1$.
+
+It remains to prove~\eqref{eq:approx}. Order zero follows from
+\eqref{eq:uniform}. For $1\le i\le k$ we have $E\la V$ and
+\begin{equation*}
+ \partial_t^i f=-v\cdot\nabla_x\partial_t^{i-1}f+
+ \sum_{j=0}^{i-1}\binom{i-1}{j}
+ Q(\partial_t^j f,\partial_t^{i-1-j}f).
+\end{equation*}
+For $f-\fr$ only the transport term changes on the right.
+Induct on $i$ with $Z^I$ in place of $\partial_{x,v}^I$.
+Each word on $v$ costs at most $C_I V$. By~\eqref{eq:commute}
+and~\eqref{eq:bilin} the commuted sum is bounded by
+$C_I\eps^2 E V^{i-1}W$. This gives both estimates away from $t=1$.
+Let us check continuity at $t=1$. By induction all factors on the
+right hand side and their phase derivatives extend continuously.
+For bounded $v$ and large $r$, the partner contributes $O(r^{-p})$,
+the time derivatives at most $O(r^{i-1})$ and the angular integral
+$O(r^{2\varsigma})$ after the averaged Taylor estimate. Including
+the radial measure gives the integrable majorant
+$C_I r^{\Delta-1}$ by~\eqref{eq:exponent}. For bounded $r$ use
+$\gamma>-3$. Dominated convergence and integration on either side
+of one identify the extensions as time derivatives there. This concludes the proof of
+Theorem~\ref{theo:main}.
+
+\section{Uniqueness and approximation by Schwartz data}
+\label{sec:consequences}
+
+The constant in the decay bound on the competing solution can
+be arbitrarily large.
+
+\begin{proposition}
+Let $g\ge0$ be a continuous solution to~\eqref{eq:boltz} with
+datum~\eqref{eq:data} on an initial subinterval of $[0,2]$,
+classical away from $t=1$ and,
+in \textup{(N)}, locally $C^2$ in velocity there. If $g/W$ is
+bounded then $g=f$ for $\eps$ small enough independently of this
+bound.
+\end{proposition}
+
+\begin{proof}
+Choose $0<\xi<\min(p-5,1-\alpha)$ and set
+$W':=V^{-p+\xi}H^{-m+\xi}$. The estimates of
+Lemma~\ref{lem:geometry} apply with $p-\xi$, the same $k$ and
+$\alpha+\xi$, decreasing $\varsigma$ if necessary when $s=0$ in (N).
+Write $E'$ and, in (N), $\Phi'$ for the resulting functions.
+For $h:=g-f$, $|h|/W'$ tends to zero uniformly at phase infinity,
+so its maximum is continuous in time. In (C) the characteristic
+identity extends across time one by continuity and~\eqref{eq:bilin}.
+The supremum $D(t)$ of $|h|/W'$ up to time $t$ satisfies
+$D(t)\le C(\eps+D(t))D(t)$ by the line estimate applied to
+$Q(g,h)+Q(h,f)$. Since $D(0)=0$ this proves uniqueness.
+
+In (N) compare $|h|$ with $B:=aW'e^{C_2\eps\Phi'}$,
+$0<a\le\eps$, $C_2\eps\le1$. At a first contact before time one
+$g\la\eps W'$ everywhere. With $\iota$ the sign of $h$ at contact,
+positivity in~\eqref{eq:change} gives
+$\iota Q(g,h)\le Q(g,B)\la\eps E' B$, first by truncation,
+then by the averaged Taylor estimate for $B$ as in the proof of
+\eqref{eq:principal}. Also $|Q(h,f)|\la\eps E' B$ by~\eqref{eq:bilin}
+and the first two orders of~\eqref{eq:uniform}. Choosing $C_2$ large
+contradicts $\iota\T h\ge\T B$. Let $a$ tend to zero and use
+continuity at one. Restarting there proves the assertion.
+\end{proof}
+
+Finally the same estimates give a sequence of smooth solutions
+exhibiting arbitrarily large time derivatives.
+
+\begin{corollary}
+For $R\ge2$ let $\fin^R:=e^{-V^2/R^2}\fin$. For $\eps$ small enough
+independently of $R$ the corresponding solutions $f^R$ are smooth
+on $[0,2]$ and rapidly decreasing with all derivatives in phase
+space for fixed $R$. For any $a\ge0$,
+\begin{equation*}
+ \sup_{0\le t\le2}\|f^R(t)\|_{H^a(\R^6)}\la_a\eps,\qquad
+ -\partial_t^{k+1}f^R(1-R^{-1},0,0)
+       \asymp\eps^2\rate(1/R)\qquad(R\to\infty).
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Each word in~\eqref{eq:fields} on the multiplier gives a polynomial
+in $v/R$ with uniformly bounded coefficients times the same Gaussian. Hence
+\eqref{eq:uniform} and~\eqref{eq:approx} hold with the corresponding
+free evolution. For fixed $R$ repeat the proof of~\eqref{eq:mom} for $V^b$,
+initially integrable. On comparable pairs the envelope gives
+\begin{equation*}
+ \int_{\br w\asymp V} a_n(|v-w|)f_n^R(w)\dd w
+ \la_b\eps V^{3+\gamma-p}\la_b\eps .
+\end{equation*}
+The angular
+sign on disparate pairs is unchanged. Gronwall's inequality gives
+all velocity moments uniformly in $n$. Together with~\eqref{eq:mom}
+this gives all phase moments, hence rapid decay and smoothness even
+at $t=1$ by the argument of Section~\ref{sec:limit}.
+
+At the origin the free value is now $\eps e^{-1/R^2}$ and the
+ratio of the free profile at $q$ to this value is still at most
+$\br q^{-p}$. The sign of $J$ is therefore uniform in $R$.
+The extra factor in~\eqref{eq:fast} is bounded below on $|z|\le R$,
+which retains the full lower bound in~\eqref{eq:radial} for $u=1/R$.
+The transport term vanishes, so all bounded errors are $O(\eps^2)$
+uniformly. Taking $\eps=\rate(1/R)^{-1/4}$ for large $R$ gives
+divergence while all fixed phase Sobolev norms tend to zero.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{ADVW}
+R.~Alexandre, L.~Desvillettes, C.~Villani and B.~Wennberg,
+\doi{10.1007/s002050000083}{Entropy dissipation and long-range
+interactions}, Arch. Ration. Mech. Anal. \textbf{152} (2000), 327--355.
+
+\bibitem{AG}
+R.~J.~Alonso and I.~M.~Gamba, \doi{10.1007/s10955-009-9873-3}{Distributional
+and classical solutions to the Cauchy Boltzmann problem for soft
+potentials with integrable angular cross section},
+J. Stat. Phys. \textbf{137} (2009), 1147--1165.
+
+\bibitem{BGGL}
+C.~Bardos, I.~M.~Gamba, F.~Golse and C.~D.~Levermore,
+\doi{10.1007/s00220-016-2687-7}{Global solutions of the Boltzmann
+equation over $\R^D$ near global Maxwellians with small mass},
+Comm. Math. Phys. \textbf{346} (2016), 435--467.
+
+\bibitem{Bol}
+L.~Boltzmann, \emph{Weitere Studien \"uber das W\"armegleichgewicht
+unter Gasmolek\"ulen}, Sitzungsber. Akad. Wiss. Wien,
+Math.-Naturwiss. Cl. \textbf{66} (1872), 275--370.
+\href{https://doi.org/10.1007/978-3-322-84986-1_3}{Reprinted in
+\emph{Kinetische Theorie II} (1970), 115--225.}
+
+\bibitem{Car}
+T.~Carleman, \doi{10.1007/BF02398270}{Sur la th\'eorie de
+l'\'equation int\'egrodiff\'erentielle de Boltzmann},
+Acta Math. \textbf{60} (1933), 91--146.
+
+\bibitem{Cha}
+S.~Chaturvedi, \doi{10.1007/s40818-021-00103-4}{Stability of vacuum
+for the Boltzmann equation with moderately soft potentials},
+Ann. PDE \textbf{7} (2021), 15.
+
+\bibitem{CGJSY}
+J.~Chen, M.~P.~Gualdani, S.~Ji, W.~Sun and J.~Yang,
+\emph{Finite-time singularities in the non-cutoff Boltzmann equation
+with very hard potentials}, \arxiv{2612.22151} (2026).
+
+\bibitem{CGSZ}
+X.~Chen, Y.~Guo, S.~Shen and Z.~Zhang, \emph{Sharp $H^s_x$
+ill-posedness of the hard-sphere Boltzmann equation},
+\arxiv{2606.01331} (2026).
+
+\bibitem{CH}
+X.~Chen and J.~Holmer, \doi{10.1007/s40818-024-00177-w}{Well/ill-posedness
+bifurcation for the Boltzmann equation with constant collision kernel},
+Ann. PDE \textbf{10} (2024), 14.
+
+\bibitem{CSZ}
+X.~Chen, S.~Shen and Z.~Zhang, \doi{10.1007/s00220-024-05157-6}{Well/ill-posedness
+of the Boltzmann equation with soft potential},
+Comm. Math. Phys. \textbf{405} (2024), 283.
+
+\bibitem{CV}
+P.~Constantin and V.~Vicol, \doi{10.1007/s00039-012-0172-9}{Nonlinear
+maximum principles for dissipative linear nonlocal operators and
+applications}, Geom. Funct. Anal. \textbf{22} (2012), 1289--1321.
+
+\bibitem{CC}
+A.~C\'ordoba and D.~C\'ordoba,
+\doi{10.1007/s00220-004-1055-1}{A maximum principle applied to
+quasi-geostrophic equations}, Comm. Math. Phys. \textbf{249} (2004),
+511--528.
+
+\bibitem{Focus}
+\emph{Finite-time singularities for the Boltzmann equation in the
+whole space: a kinetic focusing mechanism}, unpublished manuscript,
+14 December 2026.
+
+\bibitem{GPV}
+I.~M.~Gamba, V.~Panferov and C.~Villani,
+\doi{10.1007/s00205-009-0250-9}{Upper Maxwellian bounds for the
+spatially homogeneous Boltzmann equation}, Arch. Ration. Mech. Anal.
+\textbf{194} (2009), 253--282.
+
+\bibitem{Gla}
+G.~Glaeser, \doi{10.5802/aif.146}{Racine carr\'ee d'une fonction
+diff\'erentiable}, Ann. Inst. Fourier \textbf{13} (1963), no.~2, 203--210.
+
+\bibitem{GHS}
+W.~Golding, C.~Henderson and L.~Silvestre, \emph{Pointwise bounds
+and obstructions to blowup for the Landau and Boltzmann equations},
+\arxiv{2605.20426} (2026).
+
+\bibitem{Grad}
+H.~Grad, \doi{10.1007/978-3-642-45892-7_3}{Principles of the kinetic
+theory of gases}, Handbuch der Physik, vol.~XII, Springer, 1958,
+205--294.
+
+\bibitem{Ham}
+K.~Hamdache, \doi{10.1007/BF03167035}{Existence in the large and
+asymptotic behaviour for the Boltzmann equation}, Japan J. Appl.
+Math. \textbf{2} (1985), 1--15.
+
+\bibitem{HJ}
+L.-B.~He and J.~Ji, \doi{10.1007/s11425-024-2518-4}{Regularity
+estimates for the non-cutoff soft potential Boltzmann equation with
+typical rough and slowly decaying data}, Sci. China Math. (2026),
+published online 9 April.
+
+\bibitem{HST}
+C.~Henderson, S.~Snelson and A.~Tarfulea,
+\doi{10.24033/asens.2603}{Classical solutions of the Boltzmann
+equation with irregular initial data}, Ann. Sci. \'Ec. Norm.
+Sup\'er. (4) \textbf{58} (2025), 107--201.
+
+\bibitem{Her}
+C.~Hermite, \href{https://archive.org/details/comptesrendusheb58acad/page/94/mode/2up}
+{\emph{Sur un nouveau d\'eveloppement en s\'erie des fonctions}},
+C. R. Acad. Sci. Paris \textbf{58} (1864), 93--100.
+
+\bibitem{IS}
+R.~Illner and M.~Shinbrot, \doi{10.1007/BF01468142}{The Boltzmann
+equation: global existence for a rare gas in an infinite vacuum},
+Comm. Math. Phys. \textbf{95} (1984), 217--226.
+
+\bibitem{IMS}
+C.~Imbert, C.~Mouhot and L.~Silvestre, \doi{10.5802/jep.113}{Decay
+estimates for large velocities in the Boltzmann equation without
+cutoff}, J. \'Ec. polytech. Math. \textbf{7} (2020), 143--184.
+
+\bibitem{IMSpos}
+C.~Imbert, C.~Mouhot and L.~Silvestre,
+\doi{10.1137/19M1252375}{Gaussian lower bounds for the Boltzmann
+equation without cutoff}, SIAM J. Math. Anal. \textbf{52} (2020),
+2930--2944.
+
+\bibitem{ImS}
+C.~Imbert and L.~Silvestre, \doi{10.1090/jams/986}{Global regularity
+estimates for the Boltzmann equation without cut-off},
+J. Amer. Math. Soc. \textbf{35} (2022), 625--703.
+
+\bibitem{JSWZZ}
+N.~Jiang, F.~Shao, D.~Wei, Z.~Zhang and K.~Zhou, \emph{On blow-up
+for the cut-off Boltzmann equation with very hard potentials},
+\arxiv{2611.02970} (2026).
+
+\bibitem{KS}
+S.~Kaniel and M.~Shinbrot, \doi{10.1007/BF01624788}{The Boltzmann
+equation. I. Uniqueness and local existence}, Comm. Math. Phys.
+\textbf{58} (1978), 65--84.
+
+\bibitem{Kl}
+S.~Klainerman, \doi{10.1002/cpa.3160380305}{Uniform decay estimates
+and the Lorentz invariance of the classical wave equation},
+Comm. Pure Appl. Math. \textbf{38} (1985), 321--332.
+
+\bibitem{Luk}
+J.~Luk, \doi{10.1007/s40818-019-0067-2}{Stability of vacuum for the
+Landau equation with moderately soft potentials},
+Ann. PDE \textbf{5} (2019), 11.
+
+\bibitem{Max}
+J.~C.~Maxwell, \doi{10.1098/rstl.1867.0004}{On the dynamical theory
+of gases}, Philos. Trans. R. Soc. Lond. \textbf{157} (1867), 49--88.
+
+\bibitem{Nik}
+A.~A.~Nikol'skii,
+\href{https://zbmath.org/0154.23603}{\emph{The simplest exact solutions
+of the Boltzmann equation for the motion of a rarefied gas}},
+Dokl. Akad. Nauk SSSR \textbf{151} (1963), 299--301,
+Sov. Phys. Dokl. \textbf{8} (1964), 633--635.
+
+\bibitem{Pov}
+A.~Ya.~Povzner, \href{https://mathscinet.ams.org/mathscinet-getitem?mr=142362}{\emph{On
+the Boltzmann equation in the kinetic theory of gases}}, Mat. Sb. (N.S.) \textbf{58} (100) (1962), 65--86.
+
+\bibitem{Sil}
+L.~Silvestre, \doi{10.1007/s00220-016-2757-x}{A new regularization
+mechanism for the Boltzmann equation without cut-off},
+Comm. Math. Phys. \textbf{348} (2016), 69--100.
+
+\bibitem{Smu}
+J.~Smulevici, \doi{10.1007/s40818-016-0016-2}{Small data solutions
+of the Vlasov-Poisson system and the vector field method},
+Ann. PDE \textbf{2} (2016), 11.
+
+\bibitem{Wenn}
+B.~Wennberg, \href{https://mathscinet.ams.org/mathscinet-getitem?mr=1461113}{\emph{The
+Povzner inequality and moments in the Boltzmann equation}}, Rend. Circ. Mat. Palermo (2) Suppl.
+\textbf{45} (1996), 673--681.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,119 @@
+\section{A common subsequence for all phase derivatives}
+
+\begin{definition}[Uniform estimates along characteristics]
+  \label{5:uniform}
+  \lean{Boltzmann.UniformWords, Boltzmann.TransportWeight,
+    Boltzmann.PhaseBounds, Boltzmann.TransportBounds,
+    Boltzmann.phaseAlong, Boltzmann.PhaseConverges}
+  \leanok
+  \uses{4:uniform,3:geometry}
+  Let $G$ be the smooth free evolution, and let $f_n$ be the
+  nonnegative regularised solutions on $[0,2]$ with datum $G(0)$.
+  We take $0<\varepsilon\le 1$. The estimates from the construction give
+  phase smoothness, continuity of the words along free lines, and
+  \[
+    |Z^I f_n|\le C_I\varepsilon W_v,\qquad
+    |T Z^I f_n|\le C_I\varepsilon^2 E(t,x,v)W_v
+    \quad(0<t<2,\ t\ne1)
+  \]
+  with the first inequality on the whole slab. Here $E\ge0$ has
+  bounded integrals along all free lines and an integrable time
+  majorant for each bounded velocity set. The constants are uniform
+  in $n$ and may be shared by a family of data. Phase convergence means
+  locally uniform convergence of $D^j f_n$ to $D^j f$ on the closed
+  slab for every $j\ge0$.
+\end{definition}
+
+\begin{lemma}[Transport increments and the order-zero error]
+  \label{5:increments}
+  \lean{Boltzmann.PhaseIncrements.modulus, Boltzmann.transportWeight_E,
+    Boltzmann.transportWeight_collisionWeight,
+    Boltzmann.norm_sub_le_integral_across_focus,
+    Boltzmann.UniformWords.error_of_weight,
+    Boltzmann.UniformWords.phase_error_of_weight,
+    Boltzmann.UniformWords.transportBounds_of_weight,
+    Boltzmann.TransportBounds.increments}
+  \leanok
+  \uses{5:uniform}
+  The collision weight in either angular regime satisfies the two
+  integrability conditions on $E$. For every $j$ and $R>0$ there is a
+  continuous $A$ on $[0,2]$ such that, for $|v|\le R$,
+  \[
+    \|D^j f_n(t,y+tv,v)-D^j f_n(r,y+rv,v)\|
+       \le |A(t)-A(r)|.
+  \]
+  Moreover $|Z^I(f_n-G)|\lesssim_I\varepsilon^2 W_v$ everywhere,
+  with the corresponding bound for $D^j(f_n-G)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:uniform}
+  In (N) the primitive estimate gives a line integral at most
+  $16/(1-\eta)$ and the local singularity has exponent $\eta<1$.
+  In (C) the full collision weight includes the contribution from
+  large jumps. Its line integral is bounded and it is $O(V)$.
+  Express ordinary phase derivatives using spatial translations and
+  boosts, with coefficients polynomial in time. Differentiation along
+  a line then gives a common integrable majorant, including the terms
+  where the coefficients are differentiated. Take its primitive for
+  $A$, splitting intervals at one and using continuity there.
+  To estimate the error, integrate the word itself from zero,
+  observing that both $Z^I G$ and $W_v$ are constant along the line.
+\end{proof}
+
+\begin{lemma}[Compactness and identification of the tensors]
+  \label{5:ascoli}
+  \lean{Boltzmann.PhaseBounds.subsequence,
+    Boltzmann.UniformWords.phaseBounds_general,
+    Boltzmann.PhaseBounds.phase_lipschitz, Boltzmann.PhaseBounds.equicontinuous,
+    Boltzmann.PhaseBounds.tensor_subsequence}
+  \leanok
+  \uses{5:uniform}
+  There is a strictly increasing sequence of indices along which
+  $f_n$ converges in phase to a function $f$. Every phase slice of $f$ is smooth, and its phase
+  derivatives of every order are jointly continuous up to both
+  endpoints and through time one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:increments}
+  The next tensor bound gives a uniform Lipschitz estimate at fixed
+  time. Compare nearby points by following one free line and then
+  changing the phase point at fixed time. The increment estimate
+  gives equicontinuity. For each order the tensor space is finite
+  dimensional, so pointwise boundedness gives pointwise relative
+  compactness. Apply Arzel\`a--Ascoli in the compact-open topology
+  on the entire slab. Lean takes the countable product of the compact
+  closures before extracting a subsequence. On each fixed-time slice,
+  locally uniform convergence of successive tensors identifies the
+  limit of order $j+1$ with the derivative of the limit of order $j$,
+  viewing its first argument as the differentiation direction.
+\end{proof}
+
+\begin{proposition}[Weighted limit of the regularised family]
+  \label{5:limit}
+  \lean{Boltzmann.UniformWords.compactness, Boltzmann.PhaseConverges.initial,
+    Boltzmann.PhaseConverges.nonneg, Boltzmann.PhaseConverges.phase_word_at,
+    Boltzmann.PhaseConverges.word_at, Boltzmann.UniformPhaseLimit,
+    Boltzmann.UniformEstimates.construct, Boltzmann.Constructed}
+  \leanok
+  \uses{5:uniform}
+  For each member of the free family one may choose a phase limit $f$
+  with $f(0)=G(0)$ and $f\ge0$. On the whole slab,
+  \[
+    |Z^I f|+\varepsilon^{-1}|Z^I(f-G)|
+       \lesssim_I \varepsilon W_v .
+  \]
+  The same holds for every phase tensor. The subsequence can depend
+  on the member of the family. The constants work for all members.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:ascoli,5:increments}
+  Initial values and nonnegativity pass pointwise. At a fixed point,
+  applying a field differentiates a smooth linear combination of
+  lower tensors. Induction on words gives convergence also for the
+  phase derivatives of each word. Pass the two bounds to the limit
+  without changing their constants. In the construction the sequence
+  uses positive regularisation indices $n+1$.
+\end{proof}

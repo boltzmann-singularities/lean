@@ -1,0 +1,142 @@
+\section{Bounds independent of the regularisation}
+
+\begin{lemma}[Velocity derivatives on the local ball]
+  \label{4:velocity}
+  \lean{Boltzmann.velocity_hessian_bound,
+    Boltzmann.exists_velocity_representation_near,
+    Boltzmann.velocity_gradient_of_words, Boltzmann.velocity_hessian_of_words,
+    Boltzmann.W_small_jump, Boltzmann.velocity_gradient_bound}
+  \leanok
+  \uses{4:fields}
+  Fix $t,x,v$ and let $|w-v|\le L/16$. For a phase-smooth profile
+  $h$, if the first and second orders of transport fields at $w$
+  are bounded in absolute value by $A$, then
+  \[
+     |\nabla_w h(t,x,w)|\le 96 A/L,\qquad
+     |\nabla_w^2 h(t,x,w)|\le 27648 A/L^2 .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  A pure velocity vector $(0,a)$ is a combination of the field
+  directions at $(x,w)$ with sum of absolute coefficients at most
+  $96|a|/L$. Use translations for $\langle w\rangle\le X$.
+  Otherwise combine a translation, the scaling field and rotations
+  to represent $(0,(1+|w|^2)a)$, cancelling their spatial parts by
+  translations. Divide by $1+|w|^2$ and use
+  $L(x,w)\ge L(x,v)/2$ on the ball. Apply this representation to the
+  phase differential.
+  Differentiating a field along a velocity line adds a pure velocity
+  vector of length at most twice the speed of the line. Apply the
+  gradient estimate to this error and to the first-order words,
+  then use the representation once more for the second derivative.
+  This gives both inverse powers of $L$ without differentiating
+  a matrix of representation coefficients.
+\end{proof}
+
+\begin{lemma}[Small angular moments, (4.5)]
+  \label{4:small}
+  \lean{Boltzmann.smallSamples_bound, Boltzmann.AngularLaw.small,
+    Boltzmann.smallAngles, Boltzmann.smallAngles_moments, Boltzmann.s_le_sigma,
+    Boltzmann.crossPower_pos, Boltzmann.cross_moment}
+  \leanok
+  \uses{4:coeff,
+    2:cost}
+  In case (N), use the exponent $s\le\varsigma<1$ from the
+  characteristic estimates. For $\delta>0$ one has
+  \[
+    \int_{r\rho\le\delta L}(r\rho/L)^2\,\mathrm{d}\mu_n(\rho)
+        \le C\delta^{2-2\varsigma}(r/L)^{2\varsigma}.
+  \]
+  Multiplying by $a_n(r)W(z)$ and integrating in $z$ gives
+  $C\delta^{2-2\varsigma}E$. Replacing the integrand by
+  $\rho^2$ on the fixed ball $r\rho\le L/16$ gives $CE$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  It suffices to use the dominating law $\mu$. Its second moment
+  up to angular scale $b$ is bounded by $Cb^{2-2\varsigma}$,
+  by the density estimate at zero and finiteness away from zero.
+  For $r>0$ take $b=\delta L/r$. At $r=0$ the jump vanishes.
+  Now use $a_n(r)\le r^\gamma$ and the ordinary integral (3.2),
+  with $A_\ell=(1+r/V)^\ell\ge1$.
+\end{proof}
+
+\begin{lemma}[The bilinear estimate, (4.4)]
+  \label{4:bilinear}
+  \lean{Boltzmann.bilinear_words_integrable, Boltzmann.bilinear_words_integrable_vector,
+    Boltzmann.CompensatedIntegral, Boltzmann.CompensatedVector,
+    Boltzmann.bilinear_integrable, Boltzmann.bilinear_integrable_vector,
+    Boltzmann.velocity_hessian_c2, Boltzmann.angularDifference_small,
+    Boltzmann.carlemanCost_split,
+    Boltzmann.carlemanCost_bound, Boltzmann.bilinear_radial,
+    Boltzmann.bilinear_bound, Boltzmann.regularQ_bilinear,
+    Boltzmann.paired_brackets_real, Boltzmann.PowerBound.cost,
+    Boltzmann.bilinear_real, Boltzmann.bilinear_real_vector}
+  \leanok
+  \uses{4:coeff,4:velocity,4:small,
+    3:geometry}
+  Omit $t=1$ when $k=0$. Let $i,j\ge0$ and $i+j\le\ell$.
+  Suppose $g$ is Lebesgue measurable and $h$ Borel measurable in
+  velocity. In (N) assume also that the phase slice of $h$ is $C^2$. If
+  \[
+    |g(z)|\le C_g\langle z\rangle^i W(z),\qquad
+    |Z^I h(w)|\le C_h\langle w\rangle^j W(w),\quad |I|\le2,
+  \]
+  then
+  \[
+    |Q_{n,l}(g,h)(v)|\le C_l C_g C_h E V^{i+j}W(v) .
+  \]
+  The estimate holds for the limiting operator and for vector
+  $g$ with its Euclidean norm independently of the dimension.
+  In case (C) only the empty word is needed. The absolute integral
+  after averaging over the azimuth satisfies the same bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both partner brackets are at most $V+r$, whence
+  $\langle z\rangle^i\langle v+q\rangle^j\le V^{i+j}A_\ell$,
+  even for real exponents. In case (C) use the absolute estimate
+  (3.3) with $\delta=0$. In case (N) use (3.3) outside the ball
+  $|q|\le L/16$. Inside the ball, opposite azimuths cancel the
+  linear term. The velocity lemma and (4.1) bound the remaining
+  expression by a constant times the weighted integrand with the
+  factor $\rho^2+|q/L|^2$. Apply (4.5) and (3.2). This bounds the
+  integral of the absolute value after azimuthal averaging.
+  For vector data apply the scalar bound to $\|g(z)\|$. Since
+  $\|a g(z)\|=|a|\|g(z)\|$ for the scalar angular difference $a$,
+  this controls the integral of the norm, hence also the norm of the
+  integral, with the same constant in every finite dimension.
+\end{proof}
+
+\begin{lemma}[The cutoff induction]
+  \label{4:cutoff}
+  \lean{Boltzmann.Cutoff.uniform, Boltzmann.line_collisionWeight,
+    Boltzmann.Development.step, Boltzmann.Development.bootstrap,
+    Boltzmann.Development.advance, Boltzmann.Cutoff.order_zero,
+    Boltzmann.Cutoff.order_step}
+  \leanok
+  \uses{4:propagation,4:bilinear}
+  In case (C) there is $\varepsilon_0>0$, independent of $n$ and
+  the word, such that on each interval of existence and for all
+  $0<\varepsilon\le\varepsilon_0$ one has
+  $|Z^I f|\le C_I\varepsilon W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $B$ bound the integral of $E$ along every free line,
+  $C$ be the constant in (4.4) for $Q_n$, and $M>0$ bound
+  $U_{\varnothing}$. Take $\varepsilon\le1$ and
+  $16CMB\varepsilon\le1$. As long as $|f|\le4M\varepsilon W$,
+  integration of the equation improves this to $2M\varepsilon W$.
+  For a nonempty word the strictly lower terms are bounded by
+  $D_I\varepsilon^2 EW$. Choose $P>0$ with $P\ge U_I+D_IB$.
+  Under $|Z^I f|\le4P\varepsilon W$, the two leading terms
+  cost at most $16CPM\varepsilon^2 EW$. The same smallness condition
+  therefore gives $|Z^I f|\le2P\varepsilon W$.
+
+  In both steps the fixed-$n$ estimate bounds the increase of
+  $|Z^I f|/W$ uniformly in the initial phase point. The strict
+  improvement thus extends by a common time step. No maximum over
+  the unbounded phase space needs to be attained.
+\end{proof}

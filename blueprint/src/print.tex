@@ -1,0 +1,107 @@
+% Build with scripts/build-blueprint.sh or leanblueprint pdf.
+\documentclass[11pt,a4paper]{report}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=23pt]{geometry}
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\usepackage{titlesec,fancyhdr,needspace,etoolbox,enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{152F3E}
+\definecolor{Teal}{HTML}{08655C}
+\definecolor{Slate}{HTML}{49616D}
+\definecolor{Mist}{HTML}{B9CEC9}
+\usepackage[unicode,colorlinks=true,linkcolor=Teal,urlcolor=Teal,citecolor=Teal,
+   pdftitle={Finite-time blow-up of time derivatives for the Boltzmann equation by kinetic focusing},
+   pdfsubject={A guide to the Lean 4 formalisation}]{hyperref}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.87]}{}
+\IfFontExistsTF{Noto Sans}{\setsansfont{Noto Sans}[Scale=0.90]}{}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1em}
+\setlist{nosep,topsep=.35em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\allowdisplaybreaks[1]
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{Ink}\raggedright}
+  {\small\color{Teal}CHAPTER \thechapter}{4pt}{\huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\Large}{\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\newcommand{\runningfooter}{%
+  \fancyfoot[L]{\sffamily\footnotesize\color{Slate}Kinetic focusing\quad\textbar\quad Lean 4 formalisation}%
+  \fancyfoot[R]{\sffamily\bfseries\color{Teal}\thepage}}
+\pagestyle{fancy}\fancyhf{}\runningfooter
+\fancyhead[L]{\sffamily\footnotesize\color{Teal}CHAPTER \thechapter}
+\fancyhead[R]{\sffamily\footnotesize\color{Slate}\nouppercase{\leftmark}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Mist}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\runningfooter\renewcommand{\headrule}{}}
+
+\input{macros/common}
+\input{macros/print}
+\BeforeBeginEnvironment{lemma}{\Needspace{7\baselineskip}}
+\BeforeBeginEnvironment{theorem}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{definition}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{7\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\Needspace{7\baselineskip}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\noindent{\color{Teal}\sffamily\bfseries LEAN 4\quad / \quad PROOF GUIDE}
+\par\vspace{23mm}
+\noindent{\color{Teal}\rule{22mm}{2.3pt}}\par\vspace{6mm}
+{\sffamily\bfseries\color{Ink}\raggedright\fontsize{26}{32}\selectfont
+Finite-time blow-up of time derivatives for the Boltzmann equation by kinetic focusing\par}
+\vspace{10mm}
+{\large\raggedright
+A guide to the formal proof of Theorem~1, the characteristic estimates,
+the uniform construction and the two consequences in Section~6.\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, font=\small\sffamily, color=Slate]
+  \draw[Mist] (0,-2.6) -- (0,2.6) (12,-2.6) -- (12,2.6);
+  \draw[Mist,dashed] (6,-2.6) -- (6,2.6);
+  \draw[Mist] (0,0) -- (12,0);
+  \foreach \y in {-2.4,-1.8,-1.2,-0.6,0.6,1.2,1.8,2.4}{
+    \draw[Teal!88!white, line width=.72pt] (0,\y) -- (6,0);
+    \draw[Slate!68!white, line width=.72pt] (6,0) -- (12,-\y);
+    \fill[Teal] (0,\y) circle (1.3pt);
+  }
+  \fill[Ink] (6,0) circle (2.5pt);
+  \node[anchor=north] at (0,-2.72) {$t=0$};
+  \node[anchor=north] at (6,-2.72) {$t=1$};
+  \node[anchor=north] at (12,-2.72) {$t=2$};
+  \node[anchor=south, color=Teal] at (0,2.75) {$x=-w$};
+  \node[anchor=south, color=Ink] at (6,2.75) {Focus at $x=0$};
+  \node[anchor=south] at (12,2.75) {$x=w$};
+\end{tikzpicture}
+
+\smallskip
+{\small\color{Slate}Free trajectories $x(t)=(t-1)w$ along one spatial axis.}
+\end{center}
+\vfill
+\noindent{\color{Mist}\rule{\linewidth}{.6pt}}\par
+\noindent{\sffamily\bfseries\color{Ink}Reading the proof}\par\smallskip
+\noindent The six chapters follow the \href{https://github.com/boltzmann-singularities/lean/blob/noncutoff/manuscript/Boltzmann-singularity-focusing-noncutoff.tex}{manuscript}. Each statement gives
+one Lean declaration to start from. The web version includes the
+other declarations and an interactive graph of their dependencies.
+\par\bigskip
+\noindent\href{https://github.com/boltzmann-singularities/lean/blob/noncutoff/Solution.lean}{\textsf{Standalone proof}}
+\quad\textbar\quad
+\href{https://github.com/boltzmann-singularities/lean/blob/noncutoff/CORRESPONDENCE.md}{\textsf{Manuscript correspondence}}
+\quad\textbar\quad
+\href{https://github.com/boltzmann-singularities/lean/blob/noncutoff/DEVIATIONS.md}{\textsf{Proof choices}}
+\par\smallskip
+\noindent{\small\color{Slate}\texttt{boltzmann-singularities/lean, branch noncutoff}
+   \hfill Lean and Mathlib 4.36.0}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{content}
+\end{document}

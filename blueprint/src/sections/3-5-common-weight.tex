@@ -1,0 +1,36 @@
+\section{A common weight}
+
+\begin{theorem}[Estimates along characteristics, manuscript Lemma 2]
+  \label{3:geometry}
+  \lean{Boltzmann.Geometry.geometryEstimates_holds, Boltzmann.collisionWeight,
+    Boltzmann.Geometry.CharacteristicBounds, Boltzmann.Geometry.TransportEstimate,
+    Boltzmann.Geometry.GeometryEstimates,
+    Boltzmann.Geometry.characteristicBounds_holds}
+  \leanok
+  \uses{3:large,3:ordinary,3:primitive}
+  There is a single weight $E\geq1$ such that
+  \[
+    \sup_{y,v}\int_0^2 E(t,y+tv,v)\,\mathrm{d}t<\infty,
+    \qquad E\lesssim V\quad\text{if }k\geq1.
+  \]
+  The integral in~(3.2) is $O(E)$ and $J_\delta=O_\delta(E)$
+  for each $\delta>0$. In (C) the last estimate also holds at
+  $\delta=0$. Both pointwise estimates hold throughout the slab,
+  omitting $t=1$ only if $k=0$. In (N) there is a bounded,
+  nonnegative primitive, absolutely continuous on free lines, with
+  transport derivative at least a positive multiple of $E$ off
+  $t=1$ and velocity derivatives of orders $j=1,2$ bounded by
+  constants times $V^{-j}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{3:degree,3:transport,3:ordinary,3:cutoff,3:noncutoff}
+  In case (N) choose $E=E_\eta$ and the primitive of~(3.4).
+  In case (C) the formalisation chooses $E=E_0+J_0$, so the
+  same proof of~(3.2) serves both laws. The cutoff estimates show
+  that $J_0$ is finite pointwise and line integrable. Monotonicity
+  yields $J_\delta\leq J_0$ for all $\delta\geq0$.
+  Both choices supply explicit witnesses before taking the existential
+  conclusion.
+\end{proof}

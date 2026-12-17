@@ -1,0 +1,66 @@
+:root {
+  --ink: #142f3e;
+  --muted: #46616c;
+  --teal: #056358;
+  --line: #bdd1cd;
+  --soft: #edf5f2;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; padding: 0 clamp(1.15rem, 5vw, 4.5rem); max-width: 75rem;
+  color: var(--ink); background: #fdfefa; font: 1rem/1.6 system-ui, sans-serif }
+header, footer, nav, .links { display: flex; align-items: center; gap: 1.1rem 1.6rem; flex-wrap: wrap }
+header, footer { justify-content: space-between; padding: 1.55rem 0 }
+header { border-bottom: 1px solid var(--line) }
+footer { font-size: .9rem; color: var(--muted) }
+nav { font-size: .93rem }
+a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: .24em }
+a:hover { color: var(--ink); text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid #bb5a20; outline-offset: .35rem }
+.brand, .brand:hover { color: var(--ink); font-weight: 750; font-size: 1.2rem; text-decoration: none }
+.brand span { font-weight: 400; color: var(--muted) }
+article, section { padding: clamp(2.3rem, 5vw, 4.3rem) 0; border-bottom: 1px solid var(--line) }
+.eyebrow { color: var(--teal); letter-spacing: .115em; font-weight: 720; font-size: .77rem }
+h1, h2 { font-family: var(--serif); font-weight: 400; text-wrap: balance; margin: .25em 0 .36em }
+h1 { font-size: clamp(2.25rem, 5.15vw, 4rem); line-height: 1.07; letter-spacing: -.036em }
+h2 { font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -.024em }
+p { color: var(--muted); max-width: 80ch; margin: .6em 0 1.3em }
+.hero p { max-width: 70ch; font-size: 1.17rem }
+.links { font-weight: 590; margin-top: 1.6rem }
+.action { background: var(--teal); color: #fff; text-decoration: none; padding: .74em 1.1em; border-radius: .32rem }
+.action:hover { background: var(--ink); color: #fff }
+.calculator { border: 1px solid var(--line); border-radius: .65rem; display: grid;
+  grid-template-columns: 1.16fr 1fr; overflow: hidden; margin: 1.7rem 0 1rem }
+form, .result { padding: clamp(1.2rem, 3.2vw, 2.4rem) }
+form { background: white; min-width: 0 }
+.result { background: var(--soft); display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: center; gap: 1rem }
+form[hidden] + .result { grid-column: 1 / -1 }
+.formula { font: clamp(2.15rem, 4.2vw, 3rem)/1.22 var(--serif) }
+.formula sup { font-size: .62em }
+.choice, .variable { display: grid; gap: .75rem; align-items: center; margin-bottom: 1rem }
+.choice { grid-template-columns: 6.6rem minmax(0, 1fr) }
+.variable { grid-template-columns: 6.6rem minmax(0, 1fr) 3.25rem }
+.variable:last-child { margin-bottom: 0 }
+output { font-variant-numeric: tabular-nums; text-align: right }
+select { font: inherit; padding: .45rem .55rem; color: var(--ink); background: white;
+  border: 1px solid #789693; border-radius: .25rem; min-width: 0; font-size: .96rem }
+input { accent-color: var(--teal); min-width: 0; width: 100%; cursor: pointer }
+input:disabled { cursor: default }
+.fine { font-size: .92rem; max-width: 100ch; margin-bottom: 0 }
+.chapters { list-style: decimal-leading-zero; margin: 2rem 0 0; padding-left: 2rem }
+.chapters li { padding: 0 .65rem }
+.chapters li + li { margin-top: 1.48rem }
+.chapters li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
+.chapters li > a { font-size: 1.18rem; font-weight: 630 }
+.chapters p { margin: .2rem 0 0 }
+@media (max-width: 46rem) {
+  nav, header, footer { gap: .6rem 1rem }
+  .calculator, .choice { grid-template-columns: 1fr }
+  .choice { gap: .3rem }
+  .hero p { font-size: 1.02rem }
+  .variable { grid-template-columns: 4.9rem minmax(0,1fr) 3rem }
+  .variable label, output { font-size: .92rem }
+  .chapters li { padding-right: 0 }
+  footer a { overflow-wrap: anywhere }
+}

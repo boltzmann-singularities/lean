@@ -1,0 +1,176 @@
+\section{Large jumps under angular singularity}
+
+\begin{lemma}[Separating the three contributions]
+  \label{3:split}
+  \lean{Boltzmann.Geometry.large_split, Boltzmann.Geometry.gain_no_drop,
+    Boltzmann.Geometry.tail_bound_noncutoff, Boltzmann.Geometry.broad_estimate,
+    Boltzmann.Geometry.spatial_drop_support}
+  \leanok
+  \uses{3:large}
+  For (N) and $\delta>0$, omitting $t=1$ when $k=0$, the loss and the gain where
+  $H'\geq H/2$ and $V'\geq V/2$ are bounded by a constant depending
+  on $\delta$ times $E_\eta$. The two remaining contributions are
+  bounded by the gain on $H'<H/2$, $V'\geq V/2$ and on $V'<V/2$,
+  with the threshold removed.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{3:ordinary,3:drop}
+  The angular bound $\mathrm{d}\mu\lesssim
+  \rho^{-1-2\sigma}\,\mathrm{d}\rho$ implies
+  $\mu\{r\rho>\delta L\}\lesssim_\delta (r/L)^{2\sigma}$
+  because $\sigma>0$. The ratio is bounded wherever both brackets
+  retain at least half their size, so (3.2) applies. On the other
+  two regions positivity allows removal of the threshold. The
+  formalised majorant for a spatial decrease retains only the weaker
+  restriction $X\leq4ur$ or $V\leq2U$.
+\end{proof}
+
+\begin{lemma}[Translated plane estimates]
+  \label{3:plane}
+  \lean{Boltzmann.Geometry.disk_le_one, Boltzmann.Geometry.planeEquiv,
+    Boltzmann.Geometry.map_circleLaw, Boltzmann.Geometry.lintegral_azimuth_plane,
+    Boltzmann.Geometry.integrable_planeTail,
+    Boltzmann.Geometry.embedded_plane_bound,
+    Boltzmann.Geometry.lintegral_plane_tail, Boltzmann.Geometry.disk_estimate}
+  \leanok
+  \uses{3:scales}
+  Let $e\neq0$, $b>2$ and $a\neq0$. Then
+  \[
+    \int_0^\infty R\int \langle y+aR\omega\rangle^{-b}
+       \,\mathrm{d}\nu_e(\omega)\,\mathrm{d}R
+       \leq\frac{1}{2\pi a^2}\int_{\mathbb{R}^2}\langle z\rangle^{-b}
+                      \,\mathrm{d}z.
+  \]
+  Restriction to $0<R\leq1$ gives the additional upper bound $1$,
+  valid even when $a=0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Choose a linear isometry from the Euclidean plane onto $e^\perp$.
+  The image of normalised circle measure is the azimuthal law by
+  invariance under isometries fixing the axis. Polar coordinates give
+  the factor $1/(2\pi)$. Project $y$ onto this plane, increasing the
+  integrand, then apply translation and dilation. The restricted
+  integral also admits the direct bound by integrating $R$ on $(0,1]$.
+\end{proof}
+
+\begin{lemma}[Spatial decrease without velocity decrease]
+  \label{3:spatial}
+  \lean{Boltzmann.Geometry.spatial_estimate, Boltzmann.Geometry.gain_spatial_drop,
+    Boltzmann.Geometry.density_absorbed, Boltzmann.Geometry.spatialIntegral_le_disk,
+    Boltzmann.Geometry.disk_spatial}
+  \leanok
+  \uses{3:split}
+  The contribution with $H'<H/2$ and $V'\geq V/2$ is $O(E_\eta)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{3:drop,3:plane,3:kinetic}
+  Use $H\leq6\rho K$ and the bound $(V/V')^p\leq2^p$.
+  After multiplication by the angular density, the spatial
+  quotient is bounded by a constant times
+  $\rho^{m-1-2\sigma}(H')^{-m}\leq\rho(H')^{-m}$.
+  The remaining power of $\rho$ is precisely the area Jacobian
+  in the plane. Its integral is bounded by a constant and, when
+  $ur>0$, by $O((ur)^{-2})$ as well. If $V>2U$, the retained
+  restriction $X\leq4ur$ therefore gives $O(X^{-2})$,
+  which is $O(E_\eta/V)$. When $V\leq2U$ the constant bound
+  suffices for the kinetic integration lemma with $B=E_\eta$.
+\end{proof}
+
+\begin{lemma}[Perpendicular exchange and velocity decrease]
+  \label{3:exchange}
+  \lean{Boltzmann.lintegral_exchange, Boltzmann.Geometry.velocity_exchange,
+    Boltzmann.Geometry.kinetic_velocity_drop, Boltzmann.Geometry.velocity_exchanged,
+    Boltzmann.Geometry.velocityPolar_le}
+  \leanok
+  \uses{3:split}
+  On $V'<V/2$, change the outer variable from $h=z-v$ to $q$.
+  In the new variables $h=re$, $e\perp q$, $r\geq V/2$ and
+  $|q|\leq r$. The integrand in $\mathrm{d}q\,\mathrm{d}r\,
+  \mathrm{d}\nu_q(e)$ is bounded by a constant times
+  \[
+    V^\gamma (V')^{-p}\frac{(r/V)^\Delta}{r}
+                (H/H')^m K^{-m}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{3:drop,3:degree}
+  Apply the angular density upper bound. With Lebesgue measure in
+  $\rho$ and $r$, the exchange formula for nonnegative measurable $G$ is
+  \begin{align*}
+    &\int\int_0^\infty\int G(h,|h|\rho\omega)
+      \,\mathrm{d}\nu_h(\omega)\,\mathrm{d}\rho\,\mathrm{d}h\\
+    &\qquad=\int\int_0^\infty\int \frac{r}{|q|^2}G(re,q)
+      \,\mathrm{d}\nu_q(e)\,\mathrm{d}r\,\mathrm{d}q .
+  \end{align*}
+  The factor is the manuscript's $r/|q|$ expressed after both
+  plane area elements have been converted to polar variables.
+  The original support $\rho\leq1$ is retained by $|q|\leq r$.
+  Use $V/2\leq |q|\leq2V$ and $r\leq3U$ in the density,
+  the Jacobian and the kinetic factors. Collecting powers gives the
+  displayed estimate. The zero axes are discarded on null sets.
+\end{proof}
+
+\begin{lemma}[Radial and planar integration after exchange]
+  \label{3:velocity}
+  \lean{Boltzmann.Geometry.velocity_estimate,
+    Boltzmann.Geometry.radialTail_integral, Boltzmann.Geometry.radial_interpolation,
+    Boltzmann.Geometry.planeEnvelope_bound, Boltzmann.Geometry.velocity_inner,
+    Boltzmann.Geometry.radialGain_le_E, Boltzmann.Geometry.velocity_outer}
+  \leanok
+  \uses{3:exchange}
+  The contribution where $V'<V/2$ is $O(E_\eta)$, with $t=1$
+  omitted when $k=0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{3:drop,3:degree,3:convolution,3:plane,3:primitive}
+  When $H'<H/2$, we have $H\lesssim uV$ and $ur\leq3K$.
+  This leaves the integrable radial degree $\Delta-m$ and a factor
+  $(H')^{-m}$. For the other region discard the bounded quotient.
+  Write $Z=X^{\eta-2}(uV)^{-\eta}$, with $Z=X^{-2}$ if $\eta=0$.
+  The formal proof gives a single majorant
+  \[
+    \frac{(r/V)^\Delta}{r}K^{-m}
+    \lesssim Z\left(\frac{(r/V)^{\Delta-\eta}}{r}
+                         +ru^2K^{-m}\right).
+  \]
+  For $8ur\leq X$ use $X\leq K+3ur$ to obtain the first term.
+  For $X\leq8ur$ use $r\geq V/2$ and $\Delta<\eta$ to get the
+  second. The radial integrals are bounded by
+  $\int_{V/4}^\infty (r/V)^d\,\mathrm{d}r/r=4^{-d}/(-d)$
+  for $d=\Delta-m$ or $d=\Delta-\eta$.
+  In the last planar term $u^2$ cancels the area scaling.
+  Thus the inner integral costs at most a constant times
+  $V^\gamma(V')^{-p}((H')^{-m}+Z)$.
+  Apply~(3.5) in $v+q$ to the first summand. For the second,
+  $V^\gamma Z\leq4E_\eta$ follows by splitting at $uV=1$.
+  Integrability of $(V')^{-p}$ completes the bound.
+\end{proof}
+
+\begin{lemma}[Noncutoff large jumps]
+  \label{3:noncutoff}
+  \lean{Boltzmann.Geometry.large_noncutoff, Boltzmann.Geometry.combine_large,
+    Boltzmann.Geometry.large_noncutoff_bound}
+  \leanok
+  \uses{3:large,3:primitive}
+  In case (N), for every $\delta>0$ and all permitted times,
+  $J_\delta(t,x,v)\lesssim_\delta E_\eta(t,x,v)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{3:split,3:spatial,3:velocity}
+  Add the estimates for the three pieces. Only the first piece
+  retains a dependence on the jump threshold. The general Lean
+  estimate keeps $\sigma,\eta,\ell$ as parameters subject to the
+  strict degree conditions, which also permits small changes of $p$.
+\end{proof}

@@ -1,0 +1,246 @@
+\section{Differentiation in time}
+
+\begin{lemma}[Recovering the fixed-phase derivative]
+  \label{5:slide}
+  \lean{Boltzmann.Fast.TimeOn.drift, Boltzmann.Fast.TimeOn,
+    Boltzmann.Fast.derivative_of_increments, Boltzmann.Fast.derivative_across_one,
+    Boltzmann.Fast.timeOn_across_one, Boltzmann.Fast.Jets.slide,
+    Boltzmann.Fast.Along.time, Boltzmann.Fast.Along.sub_free,
+    Boltzmann.Fast.TimeOn.chain}
+  \leanok
+  \uses{5:line,5:jets}
+  Suppose $g$ has smooth phase slices and jointly continuous phase
+  derivatives on a nondegenerate closed time interval. If $Tg=P$ along free lines
+  in its interior except possibly at one, and $P$ is jointly continuous
+  throughout, then
+  \[
+     \partial_t g=P-v\cdot\nabla_x g
+  \]
+  everywhere on the interval, with one-sided derivatives at its ends.
+  If $P$ also has jointly continuous phase derivatives of every
+  order, the formula can be differentiated in phase. The same source
+  $P$ works after subtracting $G$ from $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:line,5:jets}
+  The derivative at $a=t$ of
+  $g(a,x+(a-t)v,v)-g(a,x,v)$ is $v\cdot\nabla_x g(t,x,v)$,
+  by integrating the spatial increment on the short segment.
+  Subtract this derivative from the material derivative. For a
+  fixed phase point integrate the resulting continuous right side
+  on each side of one. The two identities join by continuity, so
+  differentiating the single primitive supplies the derivative at
+  one and at both endpoints. Phase differentiation under this
+  compact time integral is justified by local continuity of the
+  next derivative. Finally $G$ is constant along free lines.
+\end{proof}
+
+\begin{lemma}[The recurrence for time derivatives]
+  \label{5:recurrence}
+  \lean{Boltzmann.Fast.Evolution.phaseRegular, Boltzmann.Fast.withinD,
+    Boltzmann.Fast.nonlinear, Boltzmann.Fast.Evolution, Boltzmann.Fast.time_pair,
+    Boltzmann.Fast.jets_nonlinear, Boltzmann.Fast.time_nonlinear,
+    Boltzmann.Fast.Evolution.next, Boltzmann.Fast.Evolution.succ}
+  \leanok
+  \uses{5:jets,5:kernel,5:line}
+  Write $F_i=\partial_t^i f$ and let $g$ be either $f$ or $f-G$,
+  with $g_i=\partial_t^i g$. Suppose both evolutions have been
+  established through order $n$ on a nondegenerate closed interval,
+  and $F_i\in\mathcal J_{q_*}$ there for $0\le i\le n$. Then
+  $g_{n+1}$ exists with jointly continuous phase derivatives and
+  \[
+     g_{n+1}=-v\cdot\nabla_x g_n+
+       \sum_{i=0}^{n}\binom{n}{i} Q(F_{n-i},F_i).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:slide,5:pairderiv}
+  The first derivative follows from the characteristic equation
+  and continuity of $Q(f,f)$. In the induction step differentiate
+  each pair of the preceding sum, combine the coefficients by
+  Pascal's identity, and commute the time derivative with the
+  drift. The product rule uses only the derivatives through order
+  $n$. The new right side has jointly continuous phase derivatives
+  by the pair estimate. Uniqueness of the derivative within the
+  interval identifies it with the iterated time derivative, including
+  both boundaries.
+\end{proof}
+
+\begin{proposition}[Joint smoothness away from one]
+  \label{5:smooth}
+  \lean{Boltzmann.Fast.smooth_off_focus, Boltzmann.Fast.rapid_nonlinear,
+    Boltzmann.Fast.rapid_evolution, Boltzmann.Fast.joint_from_phase,
+    Boltzmann.Fast.TimeOn.jointDerivative, Boltzmann.Fast.smooth_of_evolution,
+    Boltzmann.Fast.smooth_interval, Boltzmann.Fast.smooth_slab}
+  \leanok
+  \uses{5:line,5:rapid}
+  The limit is jointly smooth in $(t,x,v)$ on the part of the closed
+  slab with $t\ne1$, including one-sided derivatives at $0$ and $2$.
+  When all phase derivatives decay rapidly in velocity uniformly
+  throughout the slab, the same conclusion includes time one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:rapid,5:rapidpair,5:recurrence}
+  On any closed time interval separated from one, the known phase
+  derivatives have rapid local velocity decay. The recurrence and
+  preservation of this decay imply the same property at each new
+  time order. Combine the continuous time derivative and the six
+  continuous phase derivatives to obtain a joint Fr\'echet derivative
+  within the slab. Iterating this argument gives joint smoothness.
+  Taking neighbourhoods in the relative topology includes the two
+  outer endpoints. With rapid velocity decay at every time, the
+  identical argument applies directly on $[0,2]$.
+\end{proof}
+
+\begin{lemma}[Commutation by the transport fields in the limit]
+  \label{5:flow}
+  \lean{Boltzmann.Fast.pair_commutes, Boltzmann.Fast.flow,
+    Boltzmann.Fast.hasDerivAt_flow, Boltzmann.Fast.carleman_flow,
+    Boltzmann.Fast.pull_pair, Boltzmann.Fast.Control.path,
+    Boltzmann.Fast.pair_smooth}
+  \leanok
+  \uses{5:uniform,5:kernel}
+  Suppose every word on $g,h$ is bounded respectively by
+  $C_I\varepsilon V^i W_v$ and $C_I\varepsilon V^j W_v$
+  with $i,j<k$, and the phase slices are smooth. For each field $Z$,
+  \[
+    ZQ(g,h)=Q(Zg,h)+Q(g,Zh)+(3+\gamma)d_Z Q(g,h),
+  \]
+  where $d_Z=1$ for simultaneous dilation and $d_Z=0$ for
+  translations, boosts and rotations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:pairderiv,5:kernel}
+  Pull back by the flow of $Z$ at fixed time. In the translated
+  Carleman integral the relative velocity undergoes a rotation and
+  a scaling by $e^{d_Z a}$ at flow parameter $a$. The azimuthal
+  probability law is covariant, the Jacobian contributes
+  $e^{3d_Za}$, and the homogeneous radial factor contributes
+  $e^{\gamma d_Za}$. The bounds through the next word give decay
+  at power $q_*$ locally along the flow, so the integral may be
+  differentiated at $a=0$. This proves the commutator directly
+  for the limiting kernel.
+\end{proof}
+
+\begin{lemma}[A weighted estimate for the commuted source]
+  \label{5:control}
+  \lean{Boltzmann.Fast.controlled_nonlinear, Boltzmann.Fast.word_velocity,
+    Boltzmann.Fast.Control.drift, Boltzmann.Fast.timeWeight_le,
+    Boltzmann.Fast.Control.jetDecay, Boltzmann.Fast.pair_envelope,
+    Boltzmann.Fast.pair_control}
+  \leanok
+  \uses{5:flow}
+  Under the preceding word bounds, if $i+j<k$ then
+  \[
+    |Z^I Q(g,h)|\lesssim_I\varepsilon^2 V^{i+j+1}W_v .
+  \]
+  Applying $v\cdot\nabla_x$ to a profile satisfying a word bound
+  of order $i$ costs at most one more power of $V$, with the
+  amplitude factor unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:flow,5:kernel}
+  Apply the bilinear estimate of the construction with total
+  velocity cost $i+j\le k-1$. The geometric coefficient is
+  $O(V)$ in this range. The commutator expresses each differentiated
+  pair as a sum of pairs at the same two velocity costs, so induction
+  over the word gives the claim. A word applied to a component
+  of $v$ is affine in $v$. The product rule therefore gives the
+  asserted drift estimate. Summing with the binomial coefficients
+  bounds the entire nonlinear term in the recurrence.
+\end{proof}
+
+\begin{theorem}[The closed-slab approximation estimate]
+  \label{5:approx}
+  \lean{Boltzmann.Fast.regularity, Boltzmann.Fast.ControlledEvolution,
+    Boltzmann.Fast.controlled_zero, Boltzmann.Fast.ControlledEvolution.succ,
+    Boltzmann.Fast.ControlledEvolution.tensor, Boltzmann.Fast.controlled_evolution,
+    Boltzmann.Fast.approximation_of_control, Boltzmann.Constructed.regularity}
+  \leanok
+  \uses{5:limit,5:line}
+  For every $0\le i\le k$ and every $j\ge0$, the mixed derivatives
+  in (1.3) exist and are jointly continuous on the closed slab. They
+  satisfy
+  \[
+    \|D^j\partial_t^i f\|
+      +\varepsilon^{-1}\|D^j\partial_t^i(f-G)\|
+       \le C_j\varepsilon V^i W_v
+  \]
+  with positive constants chosen uniformly over the free family.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{5:limit,5:recurrence,5:control}
+  The weighted limit supplies the two bounds at order zero.
+  If $n<k$, the previous bounds give the decay
+  $V^{n-p}\le V^{-q_*}$ required for the recurrence. At the next
+  order both nonlinear terms are $O_I(\varepsilon^2 V^{n+1}W_v)$.
+  The drift costs one power of $V$ and carries the separate
+  amplitude factors $\varepsilon$ and $\varepsilon^2$.
+  Use $\varepsilon\le1$ to close the induction simultaneously for
+  $f$ and $f-G$. Reconstruct the phase tensors from the words
+  and sum their nonnegative constants over the finite range of time orders.
+  For $k=0$ the initial step already proves the assertion.
+\end{proof}
+
+\begin{corollary}[Classical validity at the focus]
+  \label{5:through}
+  \lean{Boltzmann.UniformPhaseLimit.classical_through,
+    Boltzmann.UniformPhaseLimit.source_joint, Boltzmann.Constructed.through,
+    Boltzmann.PhaseRegular.differentiableOn, Boltzmann.ClassicalAt.iff_pointwise,
+    Boltzmann.ClassicalAt.scatteringValue, Boltzmann.FocusingSolution.eulerian,
+    Boltzmann.FocusingSolution.eulerian_focus}
+  \leanok
+  \uses{5:line,5:approx,
+    2:change}
+  If $k\ge1$, the equation
+  $\partial_t f+v\cdot\nabla_x f=Q(f,f)$ holds classically also at
+  time one. At every classical point the collision term is the full
+  scattering integral in (C), and the limit of integrals restricted
+  to physical angles $\theta\ge h$ as $h\downarrow0$ in (N).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{5:line,5:kernel,5:approx,5:smooth}
+  Now $q_*\le p$, so the bounds at time order zero for all phase tensors give
+  joint continuity of the source through one. At that time the
+  velocity profile has the decay and second derivatives needed
+  for angular convergence. Differentiate the characteristic identity
+  on the line through the specified point. The joint derivative
+  identifies its value with the sum of the time derivative and
+  the spatial derivative in direction $v$. The positive angular
+  truncations agree with the scattering formula under the half-angle
+  change of variables.
+\end{proof}
+
+\begin{theorem}[The common solution of Theorem~1]
+  \label{5:assembly}
+  \lean{Boltzmann.AllOrders.focusing_strong, Boltzmann.AllOrders.profiles,
+    Boltzmann.AllOrders.focusingWithUniqueness, Boltzmann.focusingTheorem_holds}
+  \leanok
+  \uses{5:distribution,5:symmetric,5:integrals,5:conservation,5:sobolev,
+    5:rapid,5:positive,5:smooth,5:approx,5:through}
+  For sufficiently small positive amplitude, all conclusions of
+  Theorem~1 hold for one and the same limit. This solution also
+  satisfies the symmetric weak equation and has rapid phase decay
+  in the transported bracket $H$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{5:limit,5:positive,5:smooth,5:approx,
+    2:blowup,6:unique}
+  Use the uniform construction for the free family and specialise
+  to the untruncated member. The estimates above supply the
+  hypotheses of the signed blow-up argument of Section~2.
+  Choose the amplitude threshold as the minimum of the construction,
+  blow-up and positivity thresholds, including the uniqueness
+  threshold of Section~6 for the strengthened assertion. All
+  constants in (1.3) and (1.4) are fixed before selecting the
+  amplitude. Only the final neighbourhood in time in (1.4) may
+  depend on it.
+\end{proof}

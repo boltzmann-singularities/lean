@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-time blow-up of time derivatives for the Boltzmann equation by kinetic focusing"
+  description: >-
+    Lean 4 proofs of the focusing theorem for folded angular cutoff and
+    noncutoff kernels, uniqueness in the weighted class, and a smooth
+    approximation with arbitrarily large time derivatives.
+  authors: ["OpenAI Codex agents (GPT-6.3 Astra)"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.AP", "math-ph"]
+  msc2020: ["35Q20", "35B44", "76P05"]
+
+sources:
+  - title: "Finite-time singularities for the long-range Boltzmann equation in the whole space: a kinetic focusing mechanism"
+    type: "paper"
+    relationship: "formalizes"
+    id: "sha256:12dae119e98f5fbf5086b88f1044c4767a08b8ba66828679755f1e99b402a98d"
+    location: "manuscript/Boltzmann-singularity-focusing-noncutoff.tex"
+    note: >-
+      The digest identifies the TeX file used for the statement comparison.
+      The original development recorded a different digest for boltzmann_focusing.tex
+      (SHA-256 63805168eb6d34a2c16caca279ede9bb7c210d2eb668db447c6da02ce5671f08).
+      The two files differ only in the TeX title.
+
+status:
+  scope: >-
+    Theorem 1, all three clauses, with the same solution on the full
+    closed slab. The standalone statement also includes the bounded
+    densities, the classical equation through time one when k is positive,
+    the uniqueness proposition and the Schwartz corollary of Section 6.
+    The library separately proves the averaged estimates, sharp time
+    Sobolev threshold, estimates along characteristics, uniform construction
+    and diagonal sequence. Existence of the constants and their indicated
+    parameter dependence are proved. No general algorithm to compute
+    them from an arbitrary measurable density is supplied.
+    Historical commentary and results attributed to earlier papers
+    are outside this proof.
+  # The independent Challenge.lean input is excluded from the proof count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BoltzmannChallenge.finite_time_focusing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        One coordinating agent and six parallel agents used the Lean
+        compiler, Mathlib and Lake. They wrote the project sources,
+        checked the statements and prepared the documentation.
+  notes: >-
+    The proof targets Lean and Mathlib v4.36.0. Some collision geometry,
+    Fourier conventions and project tooling were adapted from the
+    focusing branch of boltzmann-singularities/lean at
+    7d12bcbe4bec544ee412912e05c202d03a856dc3. See NOTICE.
+
+fidelity:
+  divergences: >-
+    The comparator statement takes a folded density in the original
+    scattering angle, specified up to null sets. Internally the proofs
+    use a Borel representative, the tangent of the half-angle and a
+    transformed partner velocity. Transport derivatives are derivatives
+    along free lines within the time interval. Full phase derivative
+    tensors give the component estimates. The Fourier transform uses
+    the character with factor 2π. The comparison constants are uniform
+    in the amplitude, with the time threshold allowed to depend on it.
+    CORRESPONDENCE.md and DEVIATIONS.md give the mathematical details.
+
+review:
+  status: "human-and-agent-reviewed"
+  reviewers:
+    - "Lukas Niebel"
+    - "Codex"
+    - "Claude"
+  notes: >-
+    Lukas Niebel reviewed the Lean statements and compared them with their
+    TeX source. Independent Codex and Claude agents also reviewed them.
+    The library was audited for axioms.
+    Comparator replayed the standalone result with Lean, NanoDa and con-ron.
+    The supplemental full sphere results in Boltzmann/Spherical were
+    added after this review.
+
+alignment:
+  statements:
+    - source: "Theorem 1 and Section 6 in the original polar angle"
+      lean: "BoltzmannChallenge.finite_time_focusing"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1 (theo:main)"
+      lean: "Boltzmann.focusingTheorem_holds"
+      module: "Boltzmann.MainTheorem"
+      status: "proved"
+    - source: "Section 2, sharp time Sobolev regularity of averages"
+      lean: "Boltzmann.FocusingSolution.mean_threshold"
+      module: "Boltzmann.Radial.Consequences"
+      status: "proved"
+    - source: "Lemma 2 (lem:geometry)"
+      lean: "Boltzmann.Geometry.geometryEstimates_holds"
+      module: "Boltzmann.Geometry.Estimates"
+      status: "proved"
+    - source: "Proposition 3 (prop:uniform)"
+      lean: "Boltzmann.proposition_uniform"
+      module: "Boltzmann.Construction.Proposition"
+      status: "proved"
+    - source: "Section 4, absolute convergence of differentiated collision integrals"
+      lean: "Boltzmann.bilinear_words_integrable_vector"
+      module: "Boltzmann.Construction.IntegrableWords"
+      status: "proved"
+    - source: "Section 5, passage to the nonlinear equation"
+      lean: "Boltzmann.UniformPhaseLimit.solves"
+      module: "Boltzmann.Passage.Solves"
+      status: "proved"
+    - source: "Section 5, locally uniform convergence of the collision sources"
+      lean: "Boltzmann.Constructed.sources_locallyUniformly"
+      module: "Boltzmann.Passage.Local"
+      status: "proved"
+    - source: "Section 5, angular sign at every real exponent above two"
+      lean: "Boltzmann.Povzner.angularJump_H_nonpos"
+      module: "Boltzmann.Data.Povzner.RealEstimate"
+      status: "proved"
+    - source: "Proposition 4 (sec:consequences)"
+      lean: "Boltzmann.focusingWithUniqueness_holds"
+      module: "Boltzmann.MainTheorem"
+      status: "proved"
+    - source: "Section 6, uniqueness on initial intervals"
+      lean: "Boltzmann.eq_on_initial_interval"
+      module: "Boltzmann.ChallengeStatement.Intervals"
+      status: "proved"
+    - source: "Corollary 5 (sec:consequences)"
+      lean: "Boltzmann.schwartzApproximation_holds"
+      module: "Boltzmann.MainTheorem"
+      status: "proved"
+    - source: "Section 6, diagonal sequence"
+      lean: "Boltzmann.SchwartzApproximation.sequence"
+      module: "Boltzmann.Data.SchwartzCorollary"
+      status: "proved"
+    - source: "Section 1, the hard sphere example"
+      lean: "Boltzmann.HardSpheres.focusing"
+      module: "Boltzmann.Applications.HardSpheres"
+      status: "proved"
+    - source: "Section 1, equivalence of the polar and signed sphere integrals"
+      lean: "Boltzmann.Spherical.agreement"
+      module: "Boltzmann.Spherical.Main"
+      status: "proved"
+    - source: "Theorem 1 and Section 6 on the full sphere"
+      lean: "Boltzmann.Spherical.finite_time_focusing"
+      module: "Boltzmann.Spherical.Main"
+      status: "proved"
+    - source: "Section 1, realisation of the folded angular density"
+      lean: "Boltzmann.Spherical.exists_full_sphere"
+      module: "Boltzmann.Spherical.Realisation"
+      status: "proved"
+    - source: "Section 1, the hard sphere equation through the focus"
+      lean: "Boltzmann.HardSpheres.classical_focusing"
+      module: "Boltzmann.Spherical.Example"
+      status: "proved"

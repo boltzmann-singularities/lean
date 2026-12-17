@@ -1,0 +1,21 @@
+% Give one direct source reference per node in print. The website also
+% shows the other Lean declarations and the graph of dependencies.
+\newcommand{\proofsource}[3]{%
+  \expandafter\def\csname source:\detokenize{#1}\endcsname{%
+    \href{#2\#L#3}{\texttt{\detokenize{#1}}}}}
+\InputIfFileExists{print-links.tex}{}{}
+\newcommand{\lean}[1]{\leanfirst#1,\relax}
+\def\leanfirst#1,#2\relax{%
+  \leavevmode\par\nopagebreak
+  {\noindent\footnotesize\upshape\color{Teal}%
+  \ifcsname source:\detokenize{#1}\endcsname
+    \csname source:\detokenize{#1}\endcsname
+  \else\texttt{\detokenize{#1}}\fi\par}%
+  \nopagebreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\discussion}[1]{}
+\newcommand{\leanok}{\ignorespaces}
+\newcommand{\mathlibok}{\ignorespaces}
+\newcommand{\notready}{}
+% scripts/blueprint-decls.py checks every edge and rejects cycles.
+\newcommand{\uses}[1]{\ignorespaces}
+\newcommand{\proves}[1]{\ignorespaces}

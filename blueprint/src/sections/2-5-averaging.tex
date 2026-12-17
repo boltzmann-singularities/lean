@@ -1,0 +1,206 @@
+\section{Averaging and sharp time regularity}
+
+\begin{lemma}[Time integral and integrability threshold]
+  \label{2:time}
+  \lean{Boltzmann.integral_rate_comparison, Boltzmann.rate_antitoneOn,
+    Boltzmann.exists_rate_ratio_bound, Boltzmann.exists_rate_le_rpow,
+    Boltzmann.memLp_rate_iff_Ioo, Boltzmann.integrableOn_rate}
+  \leanok
+  \uses{2:rate}
+  For $0\le a<1$ and $n\in\mathbb{N}$, as $u\to0^+$,
+  \[
+    u\mathcal{R}_{a,n}(u)\le
+    \int_0^u\mathcal{R}_{a,n}(h)\,\mathrm{d}h
+      \lesssim u\mathcal{R}_{a,n}(u).
+  \]
+  For $0<q<\infty$ and $0<T\le1$,
+  $\mathcal{R}_{a,n}\in L^q(0,T)$ if and only if $qa<1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:rate}
+  Monotonicity gives the lower integral bound. For $a<b<1$ and
+  $0<h\le u\le e^{-1}$, write $\log(1/h)=\log(1/u)+\log(u/h)$.
+  A fixed power of $1+\log(u/h)$ is bounded by a constant times
+  $(u/h)^{b-a}$. Hence $\mathcal{R}_{a,n}(h)\lesssim
+  \mathcal{R}_{a,n}(u)(u/h)^b$, which integrates to the upper bound.
+  If $qa<1$, choose $a<b<1/q$ and use
+  $\mathcal{R}_{a,n}(h)\lesssim h^{-b}$. Conversely the rate is
+  at least $h^{-a}$ near zero, which excludes $qa\ge1$.
+\end{proof}
+
+For the remaining conclusions use the untruncated profile and
+the smoothness of the solution away from the focus. A bound at one
+time for each member of a truncated family would not suffice here.
+
+\begin{definition}[Local phase mean]
+  \label{2:test}
+  \lean{Boltzmann.PhaseTest, Boltzmann.phaseMean}
+  \leanok
+  \uses{2:blowup}
+  Let $\psi$ be continuous, nonnegative, of integral one and supported
+  in $|x|+|v|\le\delta_0$. Write
+  \[
+    M(t)=\iint f(t,x,v)\psi(x,v)\,\mathrm{d}x\,\mathrm{d}v .
+  \]
+\end{definition}
+
+\begin{lemma}[Differentiation of the mean]
+  \label{2:average}
+  \lean{Boltzmann.PhaseTest.iteratedDeriv_through, Boltzmann.exists_phaseTest,
+    Boltzmann.PhaseTest.compact, Boltzmann.PhaseTest.continuousOn_phaseMean,
+    Boltzmann.PhaseTest.hasDerivAt_phaseMean,
+    Boltzmann.PhaseTest.iteratedDeriv_before}
+  \leanok
+  \uses{2:test,2:slow-factor}
+  Smooth tests with support strictly inside the ball exist. For every
+  test above, $M^{(i)}$ equals the mean of $\partial_t^i f$ for all
+  $i$ on $(0,1)$ and for $i\le k$ on $(0,2)$, including at $t=1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:test,2:slow-factor}
+  Normalise a smooth bump of outer radius $\delta_0/3$ in the maximum
+  norm on the product of the two Euclidean spaces. The sum of the
+  component norms is then at most $2\delta_0/3$ on its support.
+  For arbitrary tests, joint continuity on a compact time interval
+  times the support gives local domination by a constant times $\psi$.
+  Differentiate under the integral successively, using smoothness
+  away from the focus and the closed-slab regularity through order $k$.
+\end{proof}
+
+\begin{proposition}[Persistence after averaging and signed modulus]
+  \label{2:mean}
+  \lean{Boltzmann.Blowup.phaseMean_estimate, Boltzmann.PhaseTest.bounds,
+    Boltzmann.trace_modulus, Boltzmann.Blowup.phaseMean_modulus,
+    Boltzmann.Blowup.pointwise_modulus}
+  \leanok
+  \uses{2:blowup,2:time,2:average}
+  For $F=M$ or $F(t)=f(t,x,v)$ with $|x|+|v|\le\delta_0$,
+  \[
+    -F^{(k+1)}(1-u)\asymp\varepsilon^2\mathcal{R}(u),\qquad
+    F^{(k)}(1-u)-F^{(k)}(1)\asymp\varepsilon^2 u\mathcal{R}(u).
+  \]
+  The bounds are uniform over both the phase points and the tests.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{2:blowup,2:time,2:average}
+  Positivity and normalisation of $\psi$ preserve both constants in
+  the first estimate. The last continuous derivative has trace
+  $F^{(k)}(1)$, and its derivative on $(0,1)$ is integrable near one.
+  The fundamental theorem of calculus therefore gives
+  \[
+    F^{(k)}(1-u)-F^{(k)}(1)
+       =\int_0^u -F^{(k+1)}(1-h)\,\mathrm{d}h .
+  \]
+  Apply the two-sided time integral bound.
+\end{proof}
+
+\begin{corollary}[Exact order at the focus]
+  \label{2:sharp}
+  \lean{Boltzmann.FocusingSolution.sharp_order, Boltzmann.Blowup.uniform_atBot,
+    Boltzmann.Blowup.uniform_phaseMean_atBot, Boltzmann.Blowup.slope_atBot,
+    Boltzmann.Blowup.phaseMean_slope_atBot,
+    Boltzmann.no_left_derivative_of_slope_atBot,
+    Boltzmann.FocusingSolution.first_derivative_iff,
+    Boltzmann.PhaseRegular.slabD_chain, Boltzmann.PhaseRegular.mixed_contDiffOn,
+    Boltzmann.PhaseRegular.contDiffOn, Boltzmann.FocusingSolution.exact_joint_order}
+  \leanok
+  \uses{2:mean,2:radial}
+  For either $F$ above, $F^{(k+1)}(t)\to-\infty$ as $t\to1^-$
+  and $F^{(k)}$ has infinite negative left slope at one.
+  In the phase ball $\partial_t f\to-\infty$ precisely when
+  $5<p\le3+d$. The solution is jointly $C^k$ on the slab and fails
+  to be jointly $C^{k+1}$ at every point of the ball at time one,
+  even on restriction to $t\le1$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{2:mean,2:radial,2:slow-factor}
+  The rate tends to infinity. Divide the signed modulus by $-u$
+  for the slope. The first derivative is continuous if $k\ge1$,
+  while $k=0$ is equivalent to $p\le3+d$ in the admissible range.
+  Lean obtains joint $C^k$ by commuting time differentiation with
+  Cartesian phase derivatives and inducting on total order, using
+  derivatives within the slab at the endpoints. Joint $C^{k+1}$
+  from the left would give a finite left limit of the derivative
+  of order $k+1$ along the line of constant $(x,v)$.
+\end{proof}
+
+\begin{definition}[Weak time regularity]
+  \label{2:weak}
+  \lean{Boltzmann.WeakTimeDerivative, Boltzmann.MemTimeSobolev}
+  \leanok
+  For $1\le q<\infty$, membership of $F$ in $W^{j,q}(0,1)$ means
+  that there exist $D_0=F,D_1,\ldots,D_j$ in $L^q(0,1)$ with
+  \[
+    \int_0^1\varphi'(t)D_i(t)\,\mathrm{d}t
+       =-\int_0^1\varphi(t)D_{i+1}(t)\,\mathrm{d}t
+    \qquad(0\le i<j,\ \varphi\in C_c^\infty(0,1)).
+  \]
+\end{definition}
+
+\begin{proposition}[Sharp Sobolev threshold]
+  \label{2:sobolev}
+  \lean{Boltzmann.FocusingSolution.mean_threshold,
+    Boltzmann.weakTimeDerivative_of_hasDerivAt, Boltzmann.WeakTimeDerivative.unique,
+    Boltzmann.memTimeSobolev_iff_memLp, Boltzmann.memLp_trace_iff_of_rate,
+    Boltzmann.memTimeSobolev_iff_of_rate,
+    Boltzmann.Blowup.memTimeSobolev_phaseMean_iff}
+  \leanok
+  \uses{2:weak,2:mean,2:time}
+  For every test above and $1\le q<\infty$,
+  \[
+    M\in W^{k+1,q}(0,1)\quad\Longleftrightarrow\quad q\alpha<1 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{2:weak,2:mean,2:time}
+  On the open interval, integration by parts against compactly
+  supported tests identifies classical derivatives as weak derivatives.
+  The fundamental lemma of the calculus of variations gives uniqueness
+  almost everywhere, successively at each order. Through order $k$
+  the derivatives are bounded by continuity on the closed interval,
+  using one-sided values at zero. The derivative of order $k+1$
+  is bounded away from the focus on each $[0,1-h]$, $0<h<1$.
+  Reflect $t=1-u$ near the focus and apply the rate criterion.
+  In particular equality $q\alpha=1$ already gives divergence.
+\end{proof}
+
+\begin{corollary}[Half-power example]
+  \label{2:half}
+  \lean{Boltzmann.FocusingTheorem.halfPower, Boltzmann.targetOrder,
+    Boltzmann.targetPower, Boltzmann.targetOrder_eq, Boltzmann.targetPower_mem,
+    Boltzmann.k_targetPower, Boltzmann.alpha_targetPower,
+    Boltzmann.halfPower_example, Boltzmann.halfPower_not_memTimeSobolev}
+  \leanok
+  \uses{2:average,2:sobolev}
+  For any admissible kernel take
+  \[
+    k=1+\lfloor 5/2-d\rfloor,\qquad p=3+d+k-1/2 .
+  \]
+  Then $5<p\le6$ and $\alpha=1/2$. The family in Theorem~1 admits
+  a single smooth test supported strictly inside the phase ball for
+  which $M\notin H^{k+1}(0,1)$ at every sufficiently small positive
+  amplitude.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{2:average,2:sobolev,
+    5:assembly}
+  Lean takes the natural floor of $7/2-d>0$. In the integers it is
+  $1+\lfloor 5/2-d\rfloor$, including when $5/2-d<0$.
+  Thus $5/2-d<k\le7/2-d$ and $5<p\le6$.
+  Since $p-3-d=k-1/2$, the ceiling returns $k$ and
+  $3+d+k-p=1/2$. Choose the smooth test in the common ball of
+  Theorem~1. Integer-order $H^{k+1}$ is $W^{k+1,2}$, so the
+  conclusion follows from failure at the critical exponent.
+\end{proof}

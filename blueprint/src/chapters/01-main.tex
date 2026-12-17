@@ -1,0 +1,583 @@
+\chapter{Introduction and main result}
+
+A particle starting at $-w$ with velocity $w$ arrives at the origin
+at time one, whatever its speed. A time derivative of its density can
+therefore bring a factor of $|w|$ into a collision observed at
+\emph{zero} velocity. The key question is whether the leading
+contribution survives angular integration and the nonlinear evolution.
+Theorem~1 says that it does, with a definite sign on a fixed
+neighbourhood in phase space.
+
+This guide follows the six sections of the manuscript. Numbers in
+parentheses refer to its displayed equations. The dependency graph
+distinguishes the conditional estimate of Chapter~2 from the
+construction of a solution satisfying its hypotheses in Chapters~3--5.
+Chapter~6 addresses uniqueness and Schwartz approximation.
+
+\section{Parameters and collisions}
+
+\begin{definition}[Numerical hypotheses]
+  \label{1:parameters}
+  \lean{Boltzmann.Parameters, Boltzmann.Vel, Boltzmann.Gas,
+    Boltzmann.d, Boltzmann.k, Boltzmann.alpha, Boltzmann.nu, Boltzmann.tilt}
+  \leanok
+  Time ranges over $[0,2]$ and $x,v$ belong to $\R^3$.
+  Fix $p>5$, $-3<\gamma\le1$ and $0\le s<1$.
+  A Boolean flag selects the noncutoff case (N) or the cutoff case (C).
+  In (C), $s=0$. Put
+  \[
+    d=\gamma+2s,\qquad k=\lceil p-3-d\rceil,\qquad
+    \alpha=3+d+k-p,\qquad A=\sqrt{8(\lceil p\rceil+2)} .
+  \]
+  Set $\nu=1$ in (N) with $s=0$, and $\nu=0$ in every other case.
+\end{definition}
+
+\begin{lemma}[Range of the exponents]
+  \label{1:range}
+  \lean{Boltzmann.Parameters.alpha_lt_one, Boltzmann.Parameters.d_gt,
+    Boltzmann.Parameters.d_lt, Boltzmann.Parameters.k_eq_intCeil,
+    Boltzmann.k_le_ceil, Boltzmann.Parameters.alpha_nonneg,
+    Boltzmann.Parameters.k_eq_zero_iff, Boltzmann.Parameters.k_zero_forces_noncutoff}
+  \leanok
+  \uses{1:parameters}
+  We have $-3<d<3$, $0\le k\le\lceil p\rceil$ and $0\le\alpha<1$.
+  Moreover $k=0$ precisely when $5<p\le 3+d$, which requires $d>2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Since $p-3-d>-1$, its ceiling is nonnegative and agrees with
+  Lean's natural-number ceiling. The upper bound follows from
+  $d>-3$. Subtracting the argument from the ceiling gives $\alpha$.
+\end{proof}
+
+\begin{definition}[Folded angular law]
+  \label{1:law}
+  \lean{Boltzmann.AngularLaw, Boltzmann.AngularCutoff,
+    Boltzmann.AngularNoncutoff, BoltzmannChallenge.angular,
+    BoltzmannChallenge.AngularNoncutoff, BoltzmannChallenge.AngularCutoff}
+  \leanok
+  \uses{1:parameters}
+  The nonnegative polar density $\beta$ on $(0,\pi/2]$ includes
+  the factor $2\pi\sin\theta$. In (C) its integral is positive and
+  finite. In (N) one has $\beta(\theta)\asymp\theta^{-1-2s}$ on
+  $(0,\theta_0)$ and an upper bound on $[\theta_0,\pi/2]$ for
+  some $0<\theta_0\le\pi/2$. The physical statement takes a
+  measurable density up to null sets, with these bounds almost everywhere.
+\end{definition}
+
+\begin{lemma}[Choice of representative and nonvacuity]
+  \label{1:representative}
+  \lean{Boltzmann.AngularLaw.exists_representative,
+    Boltzmann.foldedMeasure_congr, Boltzmann.AngularLaw.nonempty,
+    Boltzmann.AngularLaw.unitCutoff, Boltzmann.AngularLaw.power,
+    Boltzmann.AngularLaw.cutoff_positive_interval}
+  \leanok
+  \uses{1:law}
+  A Borel representative satisfying the bounds pointwise can be used
+  without changing the measure. Both classes have examples for every
+  permitted exponent. In (C) there is positive mass at angles
+  separated from zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a measurable version and replace exceptional values by
+  admissible ones on the two subintervals. Measure equality follows
+  from almost everywhere equality of the densities. For examples
+  use $1$ in (C) and $\theta^{-1-2s}$ in (N).
+  Positive cutoff mass cannot vanish on every interval
+  $[1/n,\pi/2]$ with $n\ge1$.
+\end{proof}
+
+\begin{definition}[Physical collision integral]
+  \label{1:collision}
+  \lean{BoltzmannChallenge.azimuth, BoltzmannChallenge.direction,
+    BoltzmannChallenge.postV, BoltzmannChallenge.postW, BoltzmannChallenge.Q,
+    BoltzmannChallenge.FiniteCollision, BoltzmannChallenge.CollisionValue,
+    Boltzmann.FiniteScattering, Boltzmann.HasCollision}
+  \leanok
+  \uses{1:law}
+  For $w\ne v$ write $e=(v-w)/|v-w|$.
+  Sample $\omega$ uniformly on the unit circle perpendicular to $e$ and put
+  \[
+    \sigma=\cos\theta\,e+\sin\theta\,\omega,\qquad
+    v'=\frac{v+w+|v-w|\sigma}{2},\qquad w'=v+w-v'.
+  \]
+  Integrate $|v-w|^\gamma [g(w')g(v')-g(w)g(v)]$ first in
+  azimuth, then against $\beta(\theta)\dd\theta$ and Lebesgue measure
+  in $w$. In (C) the gain and loss are absolutely integrable at the
+  points in question. In (N) impose absolute integrability at each
+  positive angular cutoff $\theta\ge h$, and take the limit as
+  $h\downarrow0$ after integration.
+\end{definition}
+
+\begin{lemma}[Spherical normalisation and folding]
+  \label{1:area}
+  \lean{Boltzmann.AngularLaw.lintegral_original_jump, Boltzmann.ae_azimuth,
+    Boltzmann.map_azimuth, Boltzmann.Area.map_latitude,
+    Boltzmann.Area.lintegral_sphere, Boltzmann.Area.lintegral_symmetrised,
+    Boltzmann.AngularLaw.folded_eq}
+  \leanok
+  \uses{1:representative,1:collision}
+  The polar formula uses ordinary surface measure on the unit sphere.
+  For the diagonal collision operator a measurable nonnegative full
+  density $b$ gives the folded polar density
+  \[
+    \beta(\theta)=2\pi\sin\theta
+      \bigl(b(\cos\theta)+b(-\cos\theta)\bigr).
+  \]
+  The equality for nonnegative tests of the collision jump includes
+  tests restricted by symmetric angular cutoffs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project a uniform point of the unit ball onto $e^\perp$ and
+  normalise. Orthogonal invariance gives the azimuthal law. The
+  coordinate of a uniform spherical point along $e$ is uniform on
+  $[-1,1]$, as seen by its moments. Integrate over the transverse
+  circle and substitute $\cos\theta$ for this coordinate. Reflection
+  $\sigma\mapsto-\sigma$ exchanges $v'$ and $w'$ and preserves the
+  diagonal jump. The equator and the two poles are null sets.
+\end{proof}
+
+\section{Initial data and solution class}
+
+\begin{definition}[The transported profile, equation (1.2)]
+  \label{1:data}
+  \lean{Boltzmann.datum, Boltzmann.free, Boltzmann.Y, Boltzmann.H,
+    Boltzmann.bracket, Boltzmann.W, Boltzmann.m, Boltzmann.truncated}
+  \leanok
+  \uses{1:parameters}
+  Put $\langle y\rangle=(1+|y|^2)^{1/2}$, $V=\langle v\rangle$,
+  $Y=x+(1-t)v$, $H=\langle Y\rangle$, $m=p+8$, and $W=V^{-p}H^{-m}$.
+  The datum is the time-zero slice of
+  \[
+    F(t,x,v)=\eps V^{-p}\exp\!\left(-|Y|^2-A\,v\cdot Y/V\right).
+  \]
+  For the final corollary multiply this profile by $\exp(-V^2/R^2)$.
+\end{definition}
+
+\begin{lemma}[Tail, positivity and energy]
+  \label{1:tail}
+  \lean{Boltzmann.datum_energy_iff, Boltzmann.datum_pos, Boltzmann.datum_analytic,
+    Boltzmann.free_eq_datum, Boltzmann.free_completed_square,
+    Boltzmann.free_spatial_max, Boltzmann.peak_bounds,
+    Boltzmann.datum_local_gaussian, Boltzmann.integrable_free_moment_iff,
+    Boltzmann.datum_mass_iff, Boltzmann.datum_integrals}
+  \leanok
+  \uses{1:data}
+  For $\eps>0$ the initial datum is positive and real analytic.
+  On bounded sets of positions it has Gaussian velocity decay, whereas
+  its spatial maximum is comparable to $\eps V^{-p}$. For the same
+  formula with arbitrary tail exponent, finite energy is equivalent
+  to $p>5$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The positive bracket keeps all real powers and divisions analytic.
+  Put $a=Av/(2V)$. Completing the square gives
+  $F=\eps V^{-p}\exp(|a|^2)\exp(-|Y+a|^2)$, where $|a|\le A/2$.
+  Translation in $x$ removes the last shift from the spatial
+  integral. The energy tail is comparable to the radial integral
+  of $r^{4-p}$ over $r\ge1$, including divergence at the endpoint.
+\end{proof}
+
+\begin{definition}[Solutions of equation (1.1)]
+  \label{1:solution}
+  \lean{Boltzmann.Solves, Boltzmann.ClassicalAt, Boltzmann.source,
+    Boltzmann.Distributional, Boltzmann.SmoothOffFocus,
+    BoltzmannChallenge.Solution, BoltzmannChallenge.Distributional}
+  \leanok
+  \uses{1:collision,1:data}
+  Let $T=\partial_t+v\cdot\nabla_x$. We require a continuous
+  nonnegative gas on the closed slab with the given initial values.
+  For smooth tests $\phi$ of compact support inside the open slab,
+  both terms in
+  \[
+    \int f\,T\phi+\int Q(f,f)\,\phi=0
+  \]
+  must be integrable. At a classical point the derivative of
+  $a\mapsto f(a,x+(a-t)v,v)$ at $a=t$ equals the collision value.
+  Derivatives at $0$ and $2$ are taken from within the interval.
+  A value assigned to the source on the time slice $t=1$ does not
+  affect the distributional equation.
+\end{definition}
+
+\begin{definition}[Mixed derivatives and conservation]
+  \label{1:bounds}
+  \lean{Boltzmann.phaseD, Boltzmann.slabD, Boltzmann.timeD,
+    Boltzmann.PhaseRegular, Boltzmann.Approximation,
+    Boltzmann.Conserves, Boltzmann.Conservative,
+    Boltzmann.IntegralEstimates, Boltzmann.DensityEstimates}
+  \leanok
+  \uses{1:solution}
+  Write $D$ for the full phase derivative in $(x,v)$.
+  The regularity assertion includes existence of the time derivatives
+  through order $k$ on the slab and joint continuity of every
+  $D^j\partial_t^i f$ with $i\le k$. The estimate uses the operator
+  norm of these multilinear maps. Conservation of a velocity
+  observable means absolute integrability on each time slice and
+  equality of its integral with the initial value. Use $1$, each
+  component of $v$ and $|v|^2$ for mass, momentum and twice the energy.
+\end{definition}
+
+\begin{lemma}[Fourier interpretation]
+  \label{1:space}
+  \lean{Boltzmann.continuousSobolev_iff_plancherel, Boltzmann.MemSobolev,
+    Boltzmann.ContinuousSobolev, Boltzmann.phaseNorm, Boltzmann.normWeight,
+    Boltzmann.phaseTransform, Boltzmann.phaseTransform_eq_L2_fourier,
+    Boltzmann.memSobolev_iff_plancherel, Boltzmann.RepresentsSobolev.norm_eq}
+  \leanok
+  \uses{1:parameters}
+  For $g\in L^1\cap L^2$ use the squared norm
+  \[
+    \int_{\R^6}(1+|\xi|^2+|\zeta|^2)^a
+         |\widehat g(\xi,\zeta)|^2\dd\xi\dd\zeta.
+  \]
+  The integral definitions of membership and continuity agree with
+  membership and norm continuity in $L^2$ after applying the Fourier
+  isometry and multiplying by the square root of this weight.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use Fubini with the Fourier character of frequency $2\pi$.
+  Testing against smooth compactly supported functions identifies the
+  iterated transform almost everywhere with the six-dimensional
+  Plancherel transform. Passing to $L^2$ equivalence classes identifies
+  the distance integrals with squared norms of differences.
+\end{proof}
+
+\section{The first singular derivative}
+
+\begin{definition}[Rate and sign, equation (1.4)]
+  \label{1:rates}
+  \lean{Boltzmann.rate, Boltzmann.Blowup, Boltzmann.rate_tendsto_atTop}
+  \leanok
+  \uses{1:range,1:bounds}
+  Write $u=1-t$ and, for $0<u<1/2$, put
+  \[
+    \mathcal R(u)=\bigl(\log(1/u)\bigr)^\nu
+      \begin{cases}
+        u^{-\alpha} & \alpha>0,\\
+        \log(1/u) & \alpha=0 .
+      \end{cases}
+  \]
+  The comparison is two-sided for the \emph{negative} of the next
+  derivative and holds simultaneously throughout the phase ball.
+  In the borderline case $\alpha=0$ with (N) and $s=0$ the rate is
+  the square of a logarithm.
+\end{definition}
+
+\begin{theorem}[Kinetic focusing, Theorem 1]
+  \label{1:main}
+  \lean{Boltzmann.focusingTheorem_holds, Boltzmann.FocusingTheorem,
+    Boltzmann.Focusing, Boltzmann.FocusingSolution, Boltzmann.focusing_holds,
+    Boltzmann.focusing_nonempty, Boltzmann.Additional,
+    Boltzmann.FocusingSolution.eulerian, Boltzmann.FocusingSolution.eulerian_focus}
+  \leanok
+  \uses{1:tail,1:rates,1:space}
+  Fix the parameters and either angular law. There are positive
+  $\eps_0,\delta,c,C$ and positive constants $C_j$ for every phase
+  order $j$. For every $0<\eps\le\eps_0$ a single solution $f$ from
+  the datum (1.2) has all the following properties.
+  \begin{itemize}
+    \item[(i)] Away from time one it is smooth, positive and classical.
+    Mass, momentum and energy are conserved on the whole slab.
+    The spatial second moment and $\iint f|\log f|$ are uniformly bounded.
+    \item[(ii)] The stated derivatives are continuous. For $0\le i\le k$
+    and $j\ge0$, equation (1.3) takes the form
+    \[
+       \|D^j\partial_t^i f\|+
+       \eps^{-1}\|D^j\partial_t^i(f-F)\|
+       \le C_j\eps V^i W.
+    \]
+    In particular $f\in C([0,2],H^a(\R^6))$ for every real $a\ge0$.
+    \item[(iii)] For all sufficiently small $u>0$ and $|x|+|v|\le\delta$,
+    \[
+       c\eps^2\mathcal R(u)\le
+       -\partial_t^{k+1}f(1-u,x,v)\le C\eps^2\mathcal R(u).
+    \]
+    The threshold in $u$ may depend on $\eps$.
+  \end{itemize}
+  The constructed solution has uniformly bounded local mass and
+  energy densities. For $k\ge1$ it is classical also at time one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{5:assembly,2:blowup,5:through}
+  Chapter~5 constructs the common solution by compactness from the
+  bounds of Chapter~4 and supplies the hypotheses of Chapter~2.
+  The signed estimate there gives (iii). At classical points the
+  chain rule along free lines gives (1.1) in Eulerian coordinates.
+  A finite minimum of positive smallness thresholds works for the
+  simultaneous conclusions.
+\end{proof}
+
+\begin{corollary}[Optimal order]
+  \label{1:orders}
+  \lean{Boltzmann.FocusingSolution.first_derivative_iff,
+    Boltzmann.FocusingSolution.sharp_order, Boltzmann.FocusingSolution.exact_joint_order,
+    Boltzmann.Parameters.firstOrder, Boltzmann.firstOrder_isLeast,
+    Boltzmann.Parameters.inverse_power_order,
+    Boltzmann.hard_sphere_order, Boltzmann.maxwell_zero_order,
+    Boltzmann.maxwell_low_order, Boltzmann.maxwell_high_order,
+    Boltzmann.order_seven}
+  \leanok
+  \uses{1:main,1:range}
+  The first derivative diverges precisely when $5<p\le 3+d$.
+  The solution is jointly $C^k$ on the closed slab and fails to be
+  $C^{k+1}$ even from the left at every point of the indicated ball
+  at time one. The least singular order obtainable by varying $p>5$
+  is $2+\lfloor 2-d\rfloor\le6$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{2:sharp,5:approx}
+  The rate tends to infinity. Apply the mean value theorem to the
+  last continuous derivative. For lower orders use joint continuity.
+  The smallest possible $k$ is $1+\lfloor2-d\rfloor$, attained by
+  $p=3+d+k\in(5,6]$ with $\alpha=0$ and $A=8$.
+\end{proof}
+
+\begin{corollary}[Concrete kernels]
+  \label{1:examples}
+  \lean{Boltzmann.HardSpheres.focusing, Boltzmann.HardSpheres.mass,
+    Boltzmann.HardSpheres.folded_eq_one, Boltzmann.HardSpheres.no_left_third,
+    Boltzmann.first_derivative_example, Boltzmann.maxwell_example,
+    Boltzmann.double_log_example, Boltzmann.seventh_order_example}
+  \leanok
+  \uses{1:orders,1:representative}
+  For hard spheres, $p=6$ and folded cross section one give a
+  logarithmically divergent third derivative. At $p=21/4$ and $s=3/4$,
+  the density $\beta(\theta)=\theta^{-5/2}$ gives rate $u^{-1/4}$
+  at order one for $\gamma=1$ and order two for $\gamma=0$.
+  With $p=6$, $\gamma=1$ and $\beta(\theta)=1/\theta$ the third
+  derivative has rate $\log^2(1/u)$. The choice $\gamma=-5/2$,
+  $p=6$ and $\beta=1$ gives order seven with rate $u^{-1/2}$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Integrating $2\pi\sin\theta$ over the folded hemisphere gives
+  mass $2\pi$. For each law substitute the specified numbers into
+  $d,k,\alpha,\nu$ and specialise Theorem~1.
+\end{proof}
+
+\begin{theorem}[The standalone statement in physical angles]
+  \label{1:challenge}
+  \lean{BoltzmannChallenge.finite_time_focusing,
+    Boltzmann.challenge_statement, BoltzmannChallenge.Focusing,
+    BoltzmannChallenge.SchwartzApproximation,
+    Boltzmann.FocusingWithUniqueness.physical, Boltzmann.SchwartzApproximation.physical,
+    Boltzmann.UniqueSolution.physical}
+  \leanok
+  \uses{1:main,1:area,6:unique,6:schwartz}
+  For every admissible polar density, the physical-angle formulation of
+  Theorem~1 holds together with uniqueness in the class of Proposition~4
+  and the approximation by Schwartz data in Corollary~5.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{2:change,1:representative}
+  Replace the density on a null set, apply the two family theorems,
+  and return to the physical angle. The changes of variables transport
+  absolute integrability as well as the integral. For the uniqueness
+  assertion apply the change of variables to a competitor in the
+  reverse direction. Equality of the original and modified angular
+  measures transfers each statement back to the supplied density.
+\end{proof}
+
+\section{Two comparisons from the introduction}
+
+\begin{lemma}[The compression without the algebraic factor]
+  \label{1:compression}
+  \lean{Boltzmann.KineticCompression.classical,
+    Boltzmann.KineticCompression.local_maxwellian,
+    Boltzmann.KineticCompression.transport, Boltzmann.KineticCompression.local_mass,
+    Boltzmann.KineticCompression.local_mass_at_one,
+    Boltzmann.KineticCompression.total_mass,
+    Boltzmann.KineticCompression.elastic_balance,
+    Boltzmann.KineticCompression.no_uniform_density}
+  \leanok
+  \uses{1:collision,1:data}
+  The profile $\exp(-|Y|^2)$ is transported freely. At $t\ne1$
+  it is a local Maxwellian with zero collision term and density
+  $\pi^{3/2}/|1-t|^3$. Its total mass is infinite. Conversely a
+  nonnegative integrable gas on the whole space cannot have local mass
+  density uniformly bounded below by a positive constant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Complete the square in velocity about $-x/(1-t)$ and integrate
+  the Gaussian. Conservation of momentum and energy preserves
+  $|Y|^2+|x+(1-t)w|^2$ under elastic scattering, so every diagonal
+  collision jump vanishes. The integral in $x$ at each velocity is
+  a fixed positive number. For the converse, integrate the proposed
+  lower bound over space.
+\end{proof}
+
+\begin{corollary}[The exact velocity weight]
+  \label{1:weighted}
+  \lean{Boltzmann.focusing_velocity_weights, Boltzmann.datum_velocitySup_lt_top_iff,
+    Boltzmann.free_velocitySup_lt_top_iff, Boltzmann.velocitySup_eq_eLpNorm,
+    Boltzmann.FocusingSolution.velocitySup_lt_top_iff,
+    Boltzmann.FocusingSolution.velocity_weight}
+  \leanok
+  \uses{1:tail,1:main}
+  For $\eps>0$ the initial supremum of $V^q f$ is finite precisely
+  for $q\le p$. With a possibly smaller amplitude threshold this
+  equivalence holds on every solution slice. In particular the
+  supremum with $q=3+\gamma$ is integrable in time.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Equation (1.3) controls $f$ from above. At the maximising spatial
+  point for the free profile, its lower bound is $\eps V^{-p}$ and
+  the error is at most $C_0\eps^2 V^{-p}$. Choosing
+  $C_0\eps<1$ proves sharpness. Finally $3+\gamma\le4<p$.
+\end{proof}
+
+\section{The collision operator on the full sphere}
+
+\begin{definition}[A symmetric angular truncation]
+  \label{1:sphere}
+  \lean{Boltzmann.Spherical.Q, Boltzmann.Spherical.Value,
+    Boltzmann.Spherical.Nonnegative, Boltzmann.Spherical.density,
+    Boltzmann.Spherical.polarMeasure, Boltzmann.Spherical.cut,
+    Boltzmann.Spherical.measurable_cut, Boltzmann.Spherical.cut_nonneg,
+    Boltzmann.Spherical.Direction, Boltzmann.Spherical.events,
+    Boltzmann.Spherical.weight, Boltzmann.Spherical.jump,
+    Boltzmann.Spherical.size, Boltzmann.Spherical.Finite}
+  \leanok
+  \uses{1:collision}
+  Let $b$ be measurable and nonnegative on $(-1,1)$.
+  Put $b_h(c)=b(c)$ when $|c|<1$ and $|c|\le\cos h$, and zero
+  elsewhere. With $e=(v-w)/|v-w|$, set
+  \[
+    Q_h(g)(v)=\int_{\R^3\times S^2}|v-w|^\gamma
+      b_h(e\cdot\sigma)\bigl[g(w')g(v')-g(w)g(v)\bigr]
+      \dd(w,\sigma).
+  \]
+  The measure is the product of Lebesgue measure and surface area.
+  Require the gain and loss to be separately integrable at $h=0$
+  in (C), and at every $0<h\le\pi/2$ in (N).
+  The collision value is $Q_0(g)(v)$ in (C) and the limit of
+  $Q_h(g)(v)$ as $h\downarrow0$ in (N).
+\end{definition}
+
+\begin{lemma}[Signed angular integration]
+  \label{1:sphere-angle}
+  \lean{Boltzmann.Spherical.signedIdentity, Boltzmann.Spherical.SignedIdentity,
+    Boltzmann.Spherical.AngularIdentity, Boltzmann.Spherical.angularIdentity,
+    Boltzmann.Spherical.measurable_density, Boltzmann.Spherical.density_nonneg,
+    Boltzmann.Spherical.polarMeasure_zero, Boltzmann.Spherical.polarMeasure_cutoff,
+    Boltzmann.Spherical.polarMeasure_noncutoff}
+  \leanok
+  \uses{1:sphere,1:area,1:law}
+  Suppose the folded density $\beta$ satisfies (C) or (N).
+  At each permitted truncation, integrating a continuous even
+  function of $\sigma$ against $b_h(e\cdot\sigma)\dd\sigma$
+  agrees with its azimuthal average integrated against
+  $\beta(\theta)\dd\theta$ on $[h,\pi/2]$. The same identity holds
+  for nonnegative measurable even functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two deleted caps correspond under reflection. On the forward
+  hemisphere the surviving angles satisfy $\theta\ge h$ apart from
+  the null pole. Apply spherical normalisation to nonnegative tests.
+  The angular mass is finite by (C) or by integrability away from
+  zero in (N). A continuous test is bounded on the sphere, so we
+  can subtract the integrals of its positive and negative parts.
+\end{proof}
+
+\begin{proposition}[Agreement of collision values]
+  \label{1:sphere-value}
+  \lean{Boltzmann.Spherical.agreement, Boltzmann.Spherical.Agreement,
+    Boltzmann.Spherical.Finite.integrable, Boltzmann.Spherical.finite_iff,
+    Boltzmann.Spherical.Q_eq, Boltzmann.Spherical.agreement_of_identities}
+  \leanok
+  \uses{1:sphere-angle}
+  For every continuous velocity profile and every $v$, the spherical
+  and polar formulas have the same absolute integrability requirements
+  and give precisely the same collision values.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For each $w\ne v$, reversing $\sigma$ exchanges $v'$ and $w'$.
+  Apply the nonnegative identity to the sum of the absolute values
+  of gain and loss, then use Tonelli's theorem. This sum dominates
+  the absolute jump. Fubini's theorem and the signed identity now give
+  equality of the two truncated integrals. In (N) pass to the limit
+  using their equality at every sufficiently small positive $h$.
+\end{proof}
+
+\begin{theorem}[Theorem 1 in the full sphere variables of (1.1)]
+  \label{1:sphere-main}
+  \lean{Boltzmann.Spherical.finite_time_focusing, Boltzmann.Spherical.Solution,
+    Boltzmann.Spherical.UniqueSolution, Boltzmann.Spherical.Focusing,
+    Boltzmann.Spherical.SchwartzApproximation,
+    Boltzmann.Spherical.Agreement.solution_iff,
+    Boltzmann.Spherical.Agreement.unique_iff,
+    Boltzmann.Spherical.Agreement.focusing_iff,
+    Boltzmann.Spherical.Agreement.schwartz_iff}
+  \leanok
+  \uses{1:sphere-value,1:challenge}
+  For each measurable cross section as above with admissible folded
+  density, Theorem~1, Proposition~4 and Corollary~5 hold for the
+  collision integral over $\R^3\times S^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The velocity slices are continuous. Transfer the collision value
+  at every required point, keeping the same source in the
+  distributional equation. Transfer competing solutions on each
+  initial interval in the reverse direction. The approximating
+  family and all its uniform bounds are unchanged.
+\end{proof}
+
+\begin{corollary}[Realising a polar law on the sphere]
+  \label{1:sphere-lift}
+  \lean{Boltzmann.Spherical.exists_full_sphere, Boltzmann.Spherical.lift,
+    Boltzmann.Spherical.measurable_lift, Boltzmann.Spherical.lift_nonnegative,
+    Boltzmann.Spherical.even_lift, Boltzmann.Spherical.density_lift,
+    Boltzmann.Spherical.exists_lift, Boltzmann.Spherical.Agreement.congr}
+  \leanok
+  \uses{1:sphere-main,1:representative}
+  Every admissible $\beta$ specified up to null sets admits a
+  measurable even $b$ with this folded density almost everywhere,
+  the same collision values on continuous profiles, and all three
+  conclusions for this one $b$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  For a measurable representative $\tilde\beta$ satisfying the
+  angular bounds, split its mass equally between the hemispheres by setting
+  $b(\pm\cos\theta)=\tilde\beta(\theta)/(4\pi\sin\theta)$ for
+  $0<\theta\le\pi/2$. Folding recovers $\tilde\beta$ pointwise there.
+  Almost everywhere equality identifies the angular measures.
+\end{proof}
+
+\begin{corollary}[Hard spheres through the focus]
+  \label{1:sphere-hard}
+  \lean{Boltzmann.HardSpheres.classical_focusing, Boltzmann.HardSpheres.Classical,
+    Boltzmann.HardSpheres.crossSection, Boltzmann.HardSpheres.measurable_crossSection,
+    Boltzmann.HardSpheres.crossSection_nonnegative,
+    Boltzmann.HardSpheres.density_crossSection, Boltzmann.HardSpheres.angularCutoff,
+    Boltzmann.HardSpheres.ae_cosine_open, Boltzmann.HardSpheres.ae_weight,
+    Boltzmann.HardSpheres.finite_iff, Boltzmann.HardSpheres.Q_eq_integral,
+    Boltzmann.HardSpheres.value_iff, Boltzmann.HardSpheres.full_sphere_focusing,
+    Boltzmann.HardSpheres.classical_of_solution}
+  \leanok
+  \uses{1:sphere-main,1:examples}
+  For $p=6$ the hard sphere solution satisfies the characteristic
+  equation with kernel $|v-w|/2$ on the entire slab, including $t=1$.
+  Its third time derivative has negative logarithmic divergence
+  of size $\eps^2\log(1/u)$ at $t=1-u$, uniformly near $(x,v)=(0,0)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Take $\gamma=1$ and $b=1/2$. The two poles have zero surface
+  area for each $w\ne v$, so the untruncated integral has exactly
+  the stated kernel. The folded density is $2\pi\sin\theta$.
+  The order is $k=2$, so the characteristic equation also holds
+  at the focus and the singular derivative has order three.
+\end{proof}

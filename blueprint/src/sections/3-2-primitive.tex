@@ -1,0 +1,128 @@
+\section{The primitive and ordinary integral}
+
+\begin{definition}[The explicit weight and primitive, (3.4)]
+  \label{3:primitive}
+  \lean{Boltzmann.Geometry.P, Boltzmann.Geometry.F,
+    Boltzmann.Geometry.E, Boltzmann.Geometry.phiSpace, Boltzmann.Geometry.phi}
+  \leanok
+  \uses{3:scales,3:degree}
+  For $0\leq\eta<1$, put $\lambda=1-\eta$ and define
+  \[
+    P(a)=\frac{a^{-\eta}}{(1+a^\lambda)^2}\quad(a>0),\qquad
+    F(a)=\frac{\operatorname{sgn}(a)|a|^\lambda}{1+|a|^\lambda}.
+  \]
+  The value $P(0)$ is $1$ when $\eta=0$ and $0$ when $\eta>0$.
+  Define
+  \begin{align*}
+    E_\eta &=1+VX^{\eta-2}+P(u)+VP(uV),\\
+    \Phi &=4+t+\frac{x\cdot v}{XV}(1-X^{-\lambda}/2)
+                   +F(t-1)+F((t-1)V).
+  \end{align*}
+  When $\eta>0$, the value at $u=0$ fills in a single time omitted
+  from the pointwise estimates.
+\end{definition}
+
+\begin{lemma}[Bounds for the primitive and the free-line integral]
+  \label{3:transport}
+  \lean{Boltzmann.Geometry.transportEstimate_holds, Boltzmann.Geometry.hasDerivAt_F,
+    Boltzmann.Geometry.ac_F_scaled, Boltzmann.Geometry.abs_mul_deriv_F_le_one,
+    Boltzmann.Geometry.abs_sq_mul_deriv_deriv_F_le,
+    Boltzmann.Geometry.phiSpaceSlope_lower, Boltzmann.Geometry.phi_bounds,
+    Boltzmann.Geometry.phi_ac, Boltzmann.Geometry.phi_transport,
+    Boltzmann.Geometry.phi_velocity_contDiff,
+    Boltzmann.Geometry.phi_velocity_gradient,
+    Boltzmann.Geometry.phi_velocity_hessian, Boltzmann.Geometry.E_line_integral_le,
+    Boltzmann.Geometry.E_zero_le}
+  \leanok
+  \uses{3:primitive}
+  The primitive lies in $[1,9]$ and is absolutely continuous along
+  $x=y+tv$. Along such a line, for $t\neq1$,
+  \[
+    \frac{\mathrm{d}}{\mathrm{d}t}\Phi(t,y+tv,v)
+       \geq\frac{1-\eta}{2}E_\eta(t,y+tv,v).
+  \]
+  At fixed $(t,x)$ it is analytic in $v$ and its first two
+  Fr\'echet derivatives have norms at most $3/V$ and $10/V^2$.
+  In particular $1\leq E_\eta$,
+  $\int_0^2 E_\eta(t,y+tv,v)\,\mathrm{d}t\leq16/(1-\eta)$,
+  and $E_0\leq4V$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Differentiate the two branches to obtain $F'(a)=\lambda P(|a|)$
+  for $a\neq0$, $|aF'(a)|\leq1$ and $|a^2F''(a)|\leq2$.
+  The scaled function $F((t-1)V)$ is continuous and monotone.
+  Its derivative is integrable, and integration from $1$ to either
+  side recovers the function. This proves absolute continuity
+  across the focus. The spatial term has derivative at least
+  $\lambda |v|^2 X^{\eta-2}/(2V)$ along the line, by resolving
+  the quadratic form into the projected and complementary components.
+  Together with the derivative of $t$ this proves the lower bound.
+  For the velocity derivatives, apply the bounds on $F$ and its
+  derivatives to $(t-1)V$ and differentiate $v/V$ in two arbitrary
+  directions. At $t=1$ the last summand is constant in $v$.
+  The free-line estimate follows by integrating the lower bound
+  and using $1\leq\Phi\leq9$.
+\end{proof}
+
+\begin{lemma}[Convolution, (3.5)]
+  \label{3:convolution}
+  \lean{Boltzmann.Geometry.convolution_le, Boltzmann.Geometry.convolution_majorant,
+    Boltzmann.Geometry.integral_scaled_tail_le, Boltzmann.Geometry.integral_W_le}
+  \leanok
+  \uses{3:scales}
+  For $b\geq p>3$ one has
+  \[
+    \int_{\mathbb{R}^3} U^{-p}K^{-b}\,\mathrm{d}z
+       \leq 2^{p+1}X^{-p}
+        \int_{\mathbb{R}^3}\langle z\rangle^{-p}\,\mathrm{d}z.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Since $X\leq K+uU$, at least one term on the right is at least
+  $X/2$. Hence
+  $X^p U^{-p}K^{-b}\leq2^p(U^{-p}+u^3K^{-p})$,
+  using $u^p\leq u^3$. The second term has the same mass as the
+  first for $u>0$ by an affine change of variables and vanishes
+  identically when $u=0$. This pointwise majorant gives a single
+  proof at every position, including bounded $x$.
+\end{proof}
+
+\begin{lemma}[Ordinary integral, (3.2)]
+  \label{3:ordinary}
+  \lean{Boltzmann.Geometry.ordinary_estimate, Boltzmann.Geometry.ordinary,
+    Boltzmann.Geometry.ordinary_near, Boltzmann.Geometry.ordinary_middle,
+    Boltzmann.Geometry.far_interpolation, Boltzmann.Geometry.ordinary_far}
+  \leanok
+  \uses{3:scales,3:degree,3:primitive}
+  Write $A_\ell=(1+r/V)^\ell$. In either angular regime,
+  omitting $t=1$ only for $k=0$, the integral converges absolutely and
+  \[
+    \int_{\mathbb{R}^3}r^\gamma W(z) A_\ell
+          \bigl(1+(r/L)^{2\sigma}\bigr)\,\mathrm{d}z
+        \lesssim E_\eta(t,x,v).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{3:drop,3:convolution,3:transport}
+  For $r<1$ the singularity is integrable since $\gamma>-3$.
+  For $1\leq r\leq4V$, use $V/L\leq X$ and $\gamma\leq1$ to
+  bound the multiplier of $W(z)$ by a constant times $VX^2$.
+  The convolution estimate gives $O(VX^{2-p})$.
+  For $r>4V$ take $a=3+\eta-\Delta>3$.
+  The formal proof replaces the dyadic summation by
+  \[
+    r^{\eta-a}K^{-m}\leq
+       u^{-\eta}\bigl(r^{-a}+u^3 K^{-m}\bigr).
+  \]
+  Indeed $(ur)^\eta\leq1+(ur)^3$ and $r^{3-a}\leq1$.
+  The two terms in parentheses have bounded integrals on this region,
+  the second by the same change of variables as in~(3.5).
+  For $0<u\leq1$ the remaining factor is at most $4P(u)$.
+  At $u=0$ only $\eta=0$ is needed, and $u^{-\eta}=1$.
+\end{proof}

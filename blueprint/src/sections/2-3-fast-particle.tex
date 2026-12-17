@@ -1,0 +1,130 @@
+\section{The fast particle and the radial integral}
+
+\begin{lemma}[Hermite recurrence and the Gaussian derivative, (2.3)]
+  \label{2:hermite}
+  \lean{Boltzmann.Fast.iteratedDeriv_free_ray, Boltzmann.Fast.hermite,
+    Boltzmann.Fast.hermite_succ, Boltzmann.Fast.hasDerivAt_hermite,
+    Boltzmann.Fast.hermite_step, Boltzmann.Fast.pow_le_hermite,
+    Boltzmann.Fast.one_le_hermite, Boltzmann.Fast.iteratedDeriv_free,
+    Boltzmann.Fast.iteratedDeriv_truncated, Boltzmann.Fast.abs_hermite_argument_le,
+    Boltzmann.Fast.exp_weighted_le, Boltzmann.Fast.iteratedDeriv_free_upper,
+    Boltzmann.Fast.iteratedDeriv_truncated_upper}
+  \leanok
+  \uses{2:slow-factor}
+  Let $z=R\eta$, $R>0$, $|\eta|=1$, $A=\sqrt{8(\lceil p\rceil+2)}$
+  and $b=2uR+AR/\langle R\rangle+2x\cdot\eta$. For either profile,
+  \[
+    \partial_t^j g(1-u,x,z)=R^jP_j(b)g(1-u,x,z),
+  \]
+  where $P_0=1$, $P_1(b)=b$ and $P_{j+1}=bP_j-2jP_{j-1}$ for $j\ge1$.
+  If $b>0$ and $8j\le b^2$, then
+  $P_{j+1}(b)\ge(b/2)P_j(b)>0$ and $P_j(b)\ge(b/2)^j$.
+  Globally, $|\partial_t^j g(t,x,z)|\lesssim_j
+  \varepsilon |z|^j W(t,x,z)$ independently of the truncation.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:slow-factor}
+  The recurrence gives $P'_j=jP_{j-1}$ by induction for $j\ge1$.
+  The logarithmic derivative of $g$ is $Rb$ and $\partial_t b=-2R$.
+  The product rule now gives the formula at every order. For the sign,
+  the induction hypothesis bounds $2jP_{j-1}$ by $(4j/b)P_j$,
+  which is at most $(b/2)P_j$. The induction starts with $P_0=1$.
+  For the upper bound, $|b|\le2|x+uz|+A$ and the polynomial costs at
+  most a constant times $\langle x+uz\rangle^j$. Completing the square
+  in the exponential absorbs this power and the weight of order $m$.
+  Lean also gives the formula at $z=0$ by multiplying the normalised
+  projection by $|z|$ before simplifying it.
+\end{proof}
+
+\begin{lemma}[Positive fast tail]
+  \label{2:fast}
+  \lean{Boltzmann.Fast.iteratedDeriv_free_lower, Boltzmann.Fast.radial_tilt_lower,
+    Boltzmann.Fast.argument_lower, Boltzmann.Fast.hermite_argument_ge,
+    Boltzmann.Fast.exp_lower, Boltzmann.Fast.iteratedDeriv_free_pos,
+    Boltzmann.Fast.iteratedDeriv_truncated_lower, Boltzmann.Fast.Reference.pos,
+    Boltzmann.Fast.Reference.lower}
+  \leanok
+  \uses{2:hermite}
+  For $u>0$, $|x|\le1/A$, $R\ge A^2$ and $j\le\lceil p\rceil$
+  the derivative $\partial_t^j g(1-u,x,z)$ is positive. For the free
+  profile and $R\le1/u$,
+  \[
+    \partial_t^j g(1-u,x,z)
+      \ge 2^{-p}\exp(-4-2A)\,\varepsilon R^{j-p}.
+  \]
+  For the truncated profile the same bound holds with the extra
+  factor $\exp(-2)$ if also $R\le S$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:hermite}
+  Since $\langle R\rangle\le R+1$, the radial tilt gives
+  $A^2R/\langle R\rangle\ge A^2-1$. Hence $Ab\ge A^2-3$,
+  so $b\ge2$ and $b^2\ge 2Ab-A^2\ge8\lceil p\rceil$.
+  Thus $P_j(b)\ge1$. On $uR\le1$ we have $|x+uz|\le2$,
+  so the Gaussian with tilt is at least $\exp(-4-2A)$.
+  Use $\langle R\rangle\le2R$ and, for $1\le R\le S$,
+  $\langle R\rangle^2/S^2\le2$.
+\end{proof}
+
+\begin{definition}[Power and logarithmic rates]
+  \label{2:rate}
+  \lean{Boltzmann.rate, Boltzmann.logOrder, Boltzmann.rate_eq_log_pow_mul,
+    Boltzmann.radialWeight, Boltzmann.radialKernel}
+  \leanok
+  \uses{1:rates}
+  For $0\le a<1$, $n\in\mathbb{N}$ and $0<u<1$ set $L=\log(1/u)$ and
+  \[
+    \mathcal{R}_{a,n}(u)=
+       \begin{cases}u^{-a}L^n & a>0,\\ L^{n+1} & a=0.\end{cases}
+    \qquad
+    w_{a,n}(R)=R^{a-1}(\log R)^n .
+  \]
+  The formula for $w_{a,n}$ is used for all real $a$.
+  Write $\mathcal{R}=\mathcal{R}_{\alpha,\nu}$ for the rate in
+  Theorem~1. The two sources of logarithms coincide when
+  $\alpha=0$ and $\nu=1$, giving $L^2$.
+\end{definition}
+
+\begin{lemma}[Radial comparison, (2.4)]
+  \label{2:radial}
+  \lean{Boltzmann.radial_comparison, Boltzmann.rate_tendsto_atTop,
+    Boltzmann.radialWeight_comparison, Boltzmann.integrableOn_radialKernel_Ioi,
+    Boltzmann.integral_radialKernel_core, Boltzmann.integral_radialKernel_tail,
+    Boltzmann.radial_reduction, Boltzmann.radialWeight_comparison_space,
+    Boltzmann.radialKernel_comparison_space, Boltzmann.Fast.integrated_comparison}
+  \leanok
+  \uses{2:rate}
+  For $R_0\ge1$ and $b>1$, as $u\to0^+$,
+  \[
+    \int_{R_0}^{\infty}w_{a,n}(R)\langle uR\rangle^{-b}\,\mathrm{d}R
+     \asymp\int_{R_0}^{1/u}w_{a,n}(R)\,\mathrm{d}R
+     \asymp\mathcal{R}_{a,n}(u)\longrightarrow\infty .
+  \]
+  The corresponding integrals on velocity space use $w_{a-2,n}(|z|)$
+  and are exactly $4\pi$ times the respective radial integrals.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:rate}
+  Set $T=1/u$. The logarithmic weight is at most $L^n$ below $T$
+  and at least $(L/2)^n$ on $[\sqrt T,T]$, which eventually lies
+  above $R_0$. On this shorter interval the integral of $R^{a-1}$
+  is $(T^a-T^{a/2})/a$ for $a>0$ and $L/2$ for $a=0$.
+  Integrating from $R_0$ to $T$ gives the matching upper bounds.
+  The damping is between $2^{-b/2}$ and one up to $T$.
+
+  For $R\ge T$ and $L\ge1$, use
+  $(\log R)^n=(L+\log(uR))^n\lesssim L^n(uR)^{b-1}$.
+  Thus the tail is at most a constant times
+  \[
+    L^n u^{-1}\int_T^\infty R^{a-2}\,\mathrm{d}R
+      =\frac{L^n u^{-a}}{1-a}.
+  \]
+  This direct power bound implements the rescaling in the paper,
+  including the case $a=0$. Polar integration contributes $4\pi R^2$.
+\end{proof}

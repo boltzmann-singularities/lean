@@ -1,0 +1,97 @@
+\section{The angular representation}
+
+\begin{definition}[Half-angle variables]
+  \label{2:angle}
+  \lean{Boltzmann.rho, Boltzmann.angle, Boltzmann.AngularLaw.μ,
+    Boltzmann.azimuth, Boltzmann.frameLaw, Boltzmann.stretch,
+    Boltzmann.scatteringIntegral, Boltzmann.carleman, Boltzmann.carlemanSlice}
+  \leanok
+  \uses{1:collision,1:representative}
+  Let $\mu$ be the image of $\beta(\theta)\,\mathrm{d}\theta$ on
+  $(0,\pi/2]$ under $\rho=\tan(\theta/2)$, and let
+  $c=\cos(\theta/2)=\langle\rho\rangle^{-1}$. In the gain set
+  \[
+    z=w',\qquad r=|z-v|,\qquad e=(z-v)/r,\qquad q=r\rho\omega .
+  \]
+  Write $\mathbb{E}_e$ for probability average over the unit circle
+  in $e^\perp$. The Carleman integrand at $(z,\rho)$ is
+  \[
+    g(z)\left[c^{-3}a(r/c)\mathbb{E}_e h(v+q)-a(r)h(v)\right]
+  \]
+  for a radial collision factor $a$. The null set $z=v$ has no
+  effect on the integral.
+\end{definition}
+
+\begin{lemma}[Carleman formula, (2.1)]
+  \label{2:change}
+  \lean{Boltzmann.scatteringIntegral_eq_carleman, Boltzmann.FiniteScattering,
+    Boltzmann.preserve_gainFrame, Boltzmann.incoming_eq_outgoing,
+    Boltzmann.polar_dilate, Boltzmann.lintegral_gain,
+    Boltzmann.tendsto_scatteringIntegral, Boltzmann.AngularLaw.truncatedAngle_eq,
+    Boltzmann.HasCollision.tendsto_angle}
+  \leanok
+  \uses{2:angle}
+  For measurable $a,g,h$ with absolutely integrable gain and loss,
+  \[
+    Q_a(g,h)(v)=\int_{\mathbb{R}^3}g(z)\int_{(0,1]}
+       \left[c^{-3}a(r/c)\mathbb{E}_e h(v+q)-a(r)h(v)\right]
+       \,\mathrm{d}\mu(\rho)\,\mathrm{d}z .
+  \]
+  The same expression gives the angular limit if gain and loss
+  are integrable on each positive angular truncation and the
+  displayed integrand after averaging is integrable in $(z,\rho)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:angle}
+  Write $v-w=R n$ and $\sigma=\cos\theta\, n+\sin\theta\,\xi$.
+  At fixed angle,
+  \[
+    z-v=-R(n+\sigma)/2,\qquad q=R(\sigma-n)/2 .
+  \]
+  These vectors have lengths $Rc$ and $Rc\rho$. Their directions are
+  $-cn-c\rho\xi$ and $-c\rho n+c\xi$. This orthogonal mixing of
+  the two columns preserves the invariant law of the frame $(n,\xi)$.
+  Thus $v'=v+q$, $w=z+q$ and $R^2\,\mathrm{d}R=c^{-3}r^2\,\mathrm{d}r$.
+  In the loss simply rename $w$ as $z$. Lean first changes variables
+  for nonnegative measurable integrands, then uses absolute
+  integrability for the signed identity. Dominated convergence applies
+  to the averaged difference. The physical truncation $\theta\ge b$
+  is the restriction $\rho\ge\tan(b/2)$ for $0<b\le\pi/2$.
+\end{proof}
+
+\begin{lemma}[Angular mass and cancellation cost]
+  \label{2:cost}
+  \lean{Boltzmann.AngularLaw.cost_bound, Boltzmann.slowWeight,
+    Boltzmann.slowWeight_bounds, Boltzmann.angularCost, Boltzmann.AngularLaw.μ_eq,
+    Boltzmann.AngularLaw.density_bounds, Boltzmann.AngularLaw.integrable_sq,
+    Boltzmann.AngularLaw.cutoff_positive_interval, Boltzmann.AngularLaw.tail_upper,
+    Boltzmann.AngularLaw.tail_lower, Boltzmann.AngularLaw.min_bound}
+  \leanok
+  \uses{2:angle,
+    1:law,1:range}
+  Put $B(r)=\langle r\rangle^{2s}(\log(2+r))^\nu$. Then
+  \[
+    \int\bigl(\rho^2+\min(1,r^2\rho^2)\bigr)\,\mathrm{d}\mu(\rho)
+       \lesssim B(r)\qquad(r\ge0),
+    \qquad
+    \mu([1/r,1])\asymp B(r)\quad(r\to\infty).
+  \]
+  For $r\ge2$, $B(r)$ lies between $r^{2s}(\log r)^\nu$ and
+  eight times this quantity.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:angle}
+  In (C) use finite total mass for the upper bounds. Some
+  $[a,1]$ with $a>0$ has positive mass by continuity from below.
+  In (N) the density is $2\beta(2\arctan\rho)/(1+\rho^2)$, comparable
+  to $\rho^{-1-2s}$ near zero. Its second moment is finite since
+  $s<1$. For large $r$ the integral up to $1/r$ with weight $r^2\rho^2$
+  costs $O(r^{2s})$. Above $1/r$ integration gives a quantity
+  comparable to $r^{2s}$ if $s>0$ and to $\log r$ if $s=0$.
+  The second moment controls bounded $r$. For $r\ge2$ use
+  $\langle r\rangle\le2r$ and $\log(2+r)\le2\log r$.
+\end{proof}

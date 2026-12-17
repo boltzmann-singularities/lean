@@ -1,0 +1,192 @@
+\section{Regularity and strict positivity}
+
+\begin{lemma}[From moments to rapid phase decay]
+  \label{5:rapid}
+  \lean{Boltzmann.UniformPhaseLimit.rapid_H, Boltzmann.Rapid,
+    Boltzmann.Povzner.Mode.comparable, Boltzmann.Povzner.volume_ball,
+    Boltzmann.Povzner.pointwise_decay, Boltzmann.Povzner.scaled_gradient,
+    Boltzmann.Povzner.next_decay, Boltzmann.Povzner.rapid_of_moments,
+    Boltzmann.Fast.localRapid_of_H}
+  \leanok
+  \uses{5:moments,5:limit}
+  For every pair of integers $j,N\ge0$,
+  \[
+       \sup_{t,x,v} H_v^N\|D^j f(t,x,v)\|<\infty .
+  \]
+  Hence every phase derivative decays faster than any inverse
+  velocity power, locally uniformly in $(t,x)$ away from $t=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:moments,5:integrals,5:limit}
+  Set $K=H_v^N$. Lean averages on the phase ball of radius $K^{-1}$
+  about $(x,v)$. Its volume is $cK^{-6}$ and the transported bracket
+  there is at least $H_v/3$. If $B$ bounds the gradient and $C$
+  bounds the moment of order $7N$, the Lipschitz estimate gives
+  $Kf(t,x,v)\le B+3^{7N}C/c$. This fixes the ball radius through
+  the weight even when $f$ vanishes. For a phase tensor $g$, take
+  a Taylor step of length $K^{-1}$. If $K^2\|g\|\le C'$ on the unit
+  ball and $\|D^2g\|\le B'$, then $K\|Dg\|\le2C'+B'$ at its centre.
+  Iterate with twice the desired exponent at the preceding order.
+  Finally $uV\le H_v+X$ converts the bound to velocity decay on
+  bounded position sets with $u$ separated from zero.
+\end{proof}
+
+\begin{proposition}[Strict positivity off the focusing time]
+  \label{5:positive}
+  \lean{Boltzmann.Solves.positive_off_focus,
+    Boltzmann.Approximation.exists_positive_velocity,
+    Boltzmann.AngularLaw.positive_interval, Boltzmann.post_distances,
+    Boltzmann.partners_near_centre, Boltzmann.positive_gain,
+    Boltzmann.HasCollision.positive_at_zero, Boltzmann.ClassicalAt.nonpos_at_zero,
+    Boltzmann.positive_of_positive_velocity}
+  \leanok
+  \uses{5:limit,5:line}
+  For the untruncated datum, take $\varepsilon$ small enough that
+  $C_0\varepsilon<1$ in the order-zero error bound. Then
+  $f(t,x,v)>0$ whenever $0\le t\le2$ and $t\ne1$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:line,5:limit}
+  At $t=0$ use the datum. Otherwise fix $t,x$ and set
+  $b=-x/(1-t)$. At that velocity the free profile is
+  $\varepsilon\langle b\rangle^{-p}$, strictly larger than the
+  error. By continuity $f$ is positive in some open ball $B(b,R)$.
+  Choose $a>0$ with $\mu([a,1])>0$. For
+  $|v-b|<\sqrt{1+a^2}\,R$, setting the partner to $b$ sends both
+  outgoing velocities inside the original ball. Their distances
+  from $b$ are $|v-b|/\sqrt{1+\rho^2}$ and
+  $\rho|v-b|/\sqrt{1+\rho^2}$. The inequalities persist for a
+  neighbourhood of partners, uniformly for $\rho\in[a,1]$.
+  At a putative zero the loss vanishes and this set gives strictly
+  positive gain already at a positive cutoff. Smaller cutoffs
+  preserve this lower bound. The left material derivative there
+  is nonpositive by nonnegativity, also at $t=2$. This contradiction
+  proves positivity on the larger open ball. Iterate since the
+  expansion factor is greater than one.
+\end{proof}
+
+\begin{definition}[Regularity of the inputs to the collision operator]
+  \label{5:jets}
+  \lean{Boltzmann.Fast.Jets, Boltzmann.Fast.Decay, Boltzmann.Fast.JetDecay,
+    Boltzmann.Fast.LocalRapid, Boltzmann.Fast.view, Boltzmann.Fast.Jets.tensor,
+    Boltzmann.Fast.JetDecay.tensor_bound, Boltzmann.Fast.JetDecay.shifted}
+  \leanok
+  \uses{5:limit}
+  On a time interval $S$, write $\mathcal J_q(S)$ for profiles with
+  smooth phase slices, all phase derivatives jointly continuous on
+  $S\times\mathbb R^6$, and
+  \[
+    \|D^j g(t,x,v)\|\le C_j V^{-q}
+  \]
+  locally uniformly in $(t,x)$, for each $j$. Rapid local decay
+  means membership for every $q\ge0$. Lean records the scalar
+  derivatives along the six coordinate axes and reconstructs the
+  tensors by a finite-dimensional linear map. Translation of the
+  profiles to $w\mapsto g(t,x,v+w)$ preserves these bounds locally
+  in $(t,x,v)$.
+\end{definition}
+
+\begin{lemma}[An integrable kernel through the focus]
+  \label{5:kernel}
+  \lean{Boltzmann.Fast.joint_pair, Boltzmann.Fast.residue,
+    Boltzmann.Fast.residue_pos, Boltzmann.Fast.kernel,
+    Boltzmann.Fast.integrable_kernel, Boltzmann.Fast.collision_shift,
+    Boltzmann.Fast.integrand_le_kernel, Boltzmann.Fast.integrable_pair,
+    Boltzmann.Fast.tendsto_average, Boltzmann.Fast.tendsto_slow,
+    Boltzmann.Fast.tendsto_pair}
+  \leanok
+  \uses{5:jets,
+    2:cost,2:increment}
+  Put $q_*=p+1-k>0$, where $k=\lceil p-3-\gamma-2s\rceil$.
+  If $g,h\in\mathcal J_{q_*}(S)$ then $Q(g,h)$ is jointly continuous.
+  In translated velocity coordinates a locally uniform integrable
+  majorant after angular integration is a constant times
+  \[
+     |w|^\gamma B(|w|)\langle w\rangle^{-q_*},
+     \qquad B(r)=\langle r\rangle^{2s}(\log(2+r))^\nu.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:jets}
+  Translate the partner to $z=v+w$ and evaluate the collision
+  of the translated profiles at zero. The angular plane now
+  depends on $w$ alone. The Hessian bound at small jumps, the
+  value bound at large jumps and the azimuthal cancellation give
+  the slow factor $B$. Apply dominated convergence successively
+  to the circle, the angular law and the partner velocity.
+  Near zero use $\gamma>-3$. At infinity the radial exponent,
+  including the Jacobian, is
+  \[
+     2+\gamma+2s-q_*=\alpha-2<-1 .
+  \]
+  This retains the exact logarithm even in (N) with $s=0$ and
+  avoids an auxiliary power in the continuity argument.
+\end{proof}
+
+\begin{lemma}[Phase differentiation of a collision pair]
+  \label{5:pairderiv}
+  \lean{Boltzmann.Fast.jets_pair, Boltzmann.Fast.Path.hasDerivAt_average,
+    Boltzmann.Fast.Path.hasDerivAt_slow, Boltzmann.Fast.hasDerivAt_pair,
+    Boltzmann.Fast.hasDerivAt_pair_path, Boltzmann.Fast.hasDerivAt_pair_axis,
+    Boltzmann.Fast.phase_from_lines, Boltzmann.Fast.jets_from_lines,
+    Boltzmann.Fast.Pairs.jets}
+  \leanok
+  \uses{5:jets,5:kernel}
+  For $g,h\in\mathcal J_{q_*}(S)$ the collision has smooth phase
+  slices with all phase derivatives jointly continuous. Each
+  Cartesian phase derivative $\partial$ satisfies
+  \[
+       \partial Q(g,h)=Q(\partial g,h)+Q(g,\partial h).
+  \]
+  The same product rule holds along a smooth parameter path when
+  the translated inputs and their path derivatives obey the same
+  local bounds.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:kernel}
+  Differentiate in the translated variables, starting with the
+  circle average. The derivative of the angular increment has the
+  same second-order cancellation. The kernel bound now dominates
+  both terms of the differentiated product. Coordinate lines give
+  the six partial derivatives. A telescoping mean value argument
+  assembles their joint differential. Reapply the calculation to
+  the finite sums obtained at each successive order.
+\end{proof}
+
+\begin{lemma}[Preservation of rapid velocity decay]
+  \label{5:rapidpair}
+  \lean{Boltzmann.Fast.LocalRapid.drift, Boltzmann.Fast.bracket_jump,
+    Boltzmann.Fast.bracket_unit, Boltzmann.Fast.average_sub_decay,
+    Boltzmann.Fast.slow_decay, Boltzmann.Fast.radial_rapid,
+    Boltzmann.Fast.rapidKernel_integral, Boltzmann.Fast.integrand_decay,
+    Boltzmann.Fast.collision_decay, Boltzmann.Fast.rapid_pair}
+  \leanok
+  \uses{5:jets}
+  Rapid local decay is preserved by $Q(g,h)$ and $v\cdot\nabla_x g$.
+  For the collision estimate at output power $q\ge0$, the powers
+  $q+11$ on the first factor and $q+3$ on the second suffice,
+  including their phase derivatives.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:pairderiv,5:kernel}
+  In the Carleman formula let $z$ be the first input velocity and
+  let $d$ be the jump, perpendicular to $z-v$. The collision geometry
+  gives $V\le4\langle z\rangle\langle v+d\rangle$.
+  A corresponding bound holds all along a jump of length at most
+  one. Use Taylor cancellation there and the value bound for
+  longer jumps. Transferring $q+3$ powers to the output leaves
+  the radial factor
+  \[
+    |z-v|^\gamma(1+|z-v|^2)\langle z\rangle^{-8}
+    \le V^3\left(2|z-v|^\gamma\mathbf{1}_{|z-v|<2}
+                      +16\langle z\rangle^{-5}\right).
+  \]
+  Its parenthesised integral is independent of $v$. Apply the same
+  estimate to every differentiated pair. A single extra velocity
+  power suffices for the drift.
+\end{proof}

@@ -1,0 +1,84 @@
+\section{Scales and exponents}
+
+\begin{definition}[Velocity, space and jump variables]
+  \label{3:scales}
+  \lean{Boltzmann.bracket, Boltzmann.Y, Boltzmann.H, Boltzmann.m,
+    Boltzmann.W, Boltzmann.Geometry.L, Boltzmann.Geometry.jump,
+    Boltzmann.Geometry.jumpIntegral}
+  \leanok
+  \uses{1:data,2:angle}
+  Put $\tau=1-t$, $u=|\tau|$, $X=\langle x\rangle$,
+  $V=\langle v\rangle$, $Y=x+\tau v$, $H=\langle Y\rangle$,
+  $m=p+8$ and $L=\max(1,V/X)$. For the partner velocity $z$ put
+  $U=\langle z\rangle$, $K=\langle x+\tau z\rangle$ and $r=|z-v|$.
+  In particular $W(v)=V^{-p}H^{-m}$ and $W(z)=U^{-p}K^{-m}$.
+  In the Carleman variables $0<\rho\leq 1$, let $q=r\rho\omega$
+  with $\omega$ a unit vector perpendicular to $z-v$. Write
+  $V'=\langle v+q\rangle$ and $H'=\langle Y+\tau q\rangle$.
+  The angular integral includes the azimuthal average with respect to
+  the probability law $\nu_{z-v}$ of $\omega$.
+\end{definition}
+
+\begin{lemma}[Choice of exponents, (3.1)]
+  \label{3:degree}
+  \lean{Boltzmann.Parameters.delta_lt_eta, Boltzmann.k, Boltzmann.alpha,
+    Boltzmann.ell, Boltzmann.eta, Boltzmann.sigma, Boltzmann.delta,
+    Boltzmann.Parameters.k_zero_forces_noncutoff, Boltzmann.Parameters.sigma_lt_one,
+    Boltzmann.Parameters.eta_lt_one, Boltzmann.Parameters.delta_neg,
+    Boltzmann.Parameters.delta_eq_alpha, Boltzmann.Parameters.far_degree_neg}
+  \leanok
+  \uses{1:range}
+  Put $k=\lceil p-3-\gamma-2s\rceil$, $\alpha=3+\gamma+2s+k-p$
+  and $\ell=\max(k-1,0)$. Let $\sigma=s$ except for the noncutoff
+  law with $s=0$, where $\sigma=(1-\alpha)/4$. Set $\eta=0$ if
+  $k\geq1$ and $\eta=(1+\alpha)/2$ otherwise. Then
+  \[
+    \Delta=3+\gamma+2\sigma+\ell-p<\eta<1,\qquad
+    3+\gamma+\ell-p<0.
+  \]
+  More precisely $\Delta<0$ for $k\geq1$, and $\Delta=\alpha$ for $k=0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The ceiling identity gives $0\leq\alpha<1$. When $k\geq1$ we have
+  $\Delta=\alpha-1+2(\sigma-s)$, which is negative also for the
+  explicit choice at the logarithmic endpoint. If $k=0$, then
+  $5<p\leq3+\gamma+2s$ forces $s>0$ and the law is noncutoff.
+  Here $\ell=0$, so the last strict inequality follows from $p>5$.
+\end{proof}
+
+\begin{lemma}[Small jumps and large decreases of a bracket]
+  \label{3:drop}
+  \lean{Boltzmann.Geometry.spatial_quotient, Boltzmann.Geometry.u_mul_L_le,
+    Boltzmann.Geometry.V_div_L_le_X, Boltzmann.Geometry.small_jump,
+    Boltzmann.Geometry.orthogonal_drop, Boltzmann.Geometry.spatial_drop,
+    Boltzmann.Geometry.velocity_drop}
+  \leanok
+  \uses{3:scales}
+  We have $uL\leq2H$ and $V/L\leq X$. If $|q|\leq L/16$, then
+  $15V/16\leq V'\leq17V/16$ and $7H/8\leq H'\leq9H/8$.
+  If $H'<H/2$, then $H/2\leq u|q|\leq2H$ and $ur\leq3K$.
+  If $V'<V/2$, then $V/2\leq|q|\leq2V$ and $r\leq3U$.
+  Consequently
+  \[
+    K^{-m}(H/H')^m \leq 2^m K^{-m}+6^m\rho^m(H')^{-m}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The bracket is $1$-Lipschitz, and $uV\leq H+X$.
+  These bounds give both scale estimates and the small-jump bounds.
+  For the large decreases, take $h\perp q$ and suppose
+  $\langle a+q\rangle<\langle a\rangle/2$. The triangle inequality
+  controls $|q|$ from above and below. Pythagoras gives
+  \[
+    |h|\leq|h-q|\leq\langle a+h\rangle+\langle a+q\rangle.
+  \]
+  Combining with $\langle a\rangle\leq\langle a+h\rangle+|h|$
+  yields $|h|\leq3\langle a+h\rangle$. Apply this argument first
+  to $a=v$, $h=z-v$, then to $a=Y$ with both increments scaled
+  by $\tau$. In the latter case $H\leq 6\rho K$, giving the quotient
+  estimate. On $H'\geq H/2$ the first summand suffices.
+\end{proof}

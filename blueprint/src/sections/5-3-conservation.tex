@@ -1,0 +1,210 @@
+\section{Symmetric testing, conservation and Sobolev bounds}
+
+\begin{lemma}[The averaged test increment]
+  \label{5:test}
+  \lean{Boltzmann.Symmetric.Bounds.tendsto_angularJump,
+    Boltzmann.Symmetric.exists_bounds, Boltzmann.Symmetric.Bounds.meanJump_bound,
+    Boltzmann.Symmetric.Bounds.meanJump_cost,
+    Boltzmann.Symmetric.Bounds.integrable_mean,
+    Boltzmann.Symmetric.Bounds.integral_meanJump_power}
+  \leanok
+  \uses{5:distribution,
+    2:cost,2:increment}
+  At fixed $(t,x)$ let $J_\varphi(v,w,\rho)$ denote the azimuthal
+  average of
+  $\varphi(v')+\varphi(w')-\varphi(v)-\varphi(w)$ for a smooth
+  compactly supported spacetime test. Write $r=|v-w|$. Then
+  \[
+    |J_\varphi|\lesssim_\varphi \rho^2+\min(1,r^2\rho^2),
+    \qquad
+    \int |J_\varphi|\,\mathrm{d}\mu\lesssim_\varphi
+      \langle v-w\rangle^{2\varsigma}.
+  \]
+  Here $\varsigma=s$ except in (N) with $s=0$, where Lean takes
+  $\varsigma=(1-\alpha)/4$. The angular integrals over $[b,1]$
+  converge to the full integral as $b\downarrow0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:uniform}
+  The transverse part of the linear increment has zero mean.
+  The longitudinal shift has length at most $r\rho^2$ and the
+  quadratic Taylor remainders cost $O_\varphi(r^2\rho^2)$.
+  This gives the bound $C_\varphi(1+r^2)\rho^2$. Also use
+  $4\|\varphi\|_\infty$ when $r\rho>1$. Integrating the resulting
+  minimum yields the angular cost from the slow factor, with its
+  possible logarithm absorbed by the positive auxiliary power.
+  Dominated convergence uses the finite second angular moment.
+\end{proof}
+
+\begin{lemma}[Integrability of the pair on the whole slab]
+  \label{5:pair}
+  \lean{Boltzmann.Geometry.integrable_pairCost, Boltzmann.Geometry.pairSpatial_eq,
+    Boltzmann.Geometry.pairSpatial_bound, Boltzmann.Symmetric.integrable_cost,
+    Boltzmann.Symmetric.Bounds.integrable_density,
+    Boltzmann.Symmetric.Bounds.tendsto_density}
+  \leanok
+  \uses{5:test,5:limit}
+  The function $r^\gamma(1+r^2)W_v W_w$, $r=|v-w|$, is integrable in
+  $(t,x,v,w)$ on $[0,2]\times\mathbb R^9$. In particular the
+  azimuthally averaged weak pair integral of $f$ is absolutely
+  convergent, uniformly dominated through angular truncation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:limit,5:test}
+  Translate $x$ by $(1-t)v$ so that one spatial weight is fixed,
+  while the other travels at relative speed $r$. The line estimate
+  and the integrability of $\langle x\rangle^{-m}$ give
+  \[
+    \int_0^2\!\int_{\mathbb R^3}H_v^{-m}H_w^{-m}\,\mathrm{d}x\,\mathrm{d}t
+       \lesssim (1+r)^{-1}.
+  \]
+  Near the diagonal use $\gamma>-3$. At $r\ge1$ the remaining
+  kinetic factor grows at most quadratically, so $p>5$ suffices.
+  This argument retains both spatial weights and works on the whole
+  space even with the coarser quadratic Taylor bound for the test.
+  Apply dominated convergence to remove the angular restriction.
+\end{proof}
+
+\begin{proposition}[Agreement with the symmetric weak equation]
+  \label{5:symmetric}
+  \lean{Boltzmann.Solves.symmetric, Boltzmann.Symmetric.Bounds.exchange_restricted,
+    Boltzmann.Symmetric.Bounds.tendsto_scattering,
+    Boltzmann.Symmetric.Bounds.exchange, Boltzmann.Symmetric.Bounds.integral_source,
+    Boltzmann.SymmetricDistributional, Boltzmann.Solves.tendsto_symmetric,
+    Boltzmann.Constructed.symmetric}
+  \leanok
+  \uses{5:test,5:distribution}
+  With the same tests, writing $f_v=f(t,x,v)$, the solution satisfies
+  \[
+    \int f\,T\varphi+
+    \frac12\int |v-w|^\gamma f_v f_w
+       \left(\int J_\varphi\,\mathrm{d}\mu\right)
+       \mathrm{d}t\,\mathrm{d}x\,\mathrm{d}v\,\mathrm{d}w=0.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:pair,5:source,5:distribution}
+  At a positive angular cutoff use pre-postcollisional exchange
+  and symmetry of the two incoming velocities. This produces the
+  sum of the two increments with coefficient $1/2$. For almost
+  every $(t,x)$ pass to the limit both in the tested scattering
+  integral and in the pair integral. Fubini and the integrable
+  spacetime bound identify the collision pairing in the
+  distributional equation with the displayed pair term.
+\end{proof}
+
+\begin{lemma}[Uniform moments, local densities and absolute entropy]
+  \label{5:integrals}
+  \lean{Boltzmann.phase_moments_of_W, Boltzmann.mass_energy_density_of_W,
+    Boltzmann.neg_entropy_le, Boltzmann.absolute_entropy_of_W,
+    Boltzmann.UniformPhaseLimit.integral_bounds,
+    Boltzmann.UniformPhaseLimit.density_bounds}
+  \leanok
+  \uses{5:limit}
+  For $0\le b<p-3$ the integrals of
+  $(1+|x|+|v|)^b f$ and $(1+|x|+|v|)^b f_n$ over phase space
+  are $O_b(\varepsilon)$ uniformly in time and regularisation.
+  The limit has bounded spatial second moment and absolute entropy
+  $\iint f|\log f|$. Its mass and energy densities are bounded
+  uniformly in $(t,x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{5:limit}
+  Use $1+|x|+|v|\le4 H_v V$ and change variables from $x$ to
+  $x+(1-t)v$. Both resulting powers are integrable. For the local
+  densities discard the spatial weight and integrate $V^{2-p}$.
+  For the negative entropy use
+  \[
+    (-r\log r)_+\le Ar+e^{-1-A},
+    \quad r\ge0,\quad A=|x|^2+|v|^2.
+  \]
+  The uniform upper bound for $f$ controls the positive part by a
+  multiple of $f$. The entropy integrand is zero at a zero of $f$.
+\end{proof}
+
+\begin{proposition}[Conservation on the closed slab]
+  \label{5:conservation}
+  \lean{Boltzmann.Constructed.conservative,
+    Boltzmann.Povzner.Invariant.angularJump_clip_eventually,
+    Boltzmann.Povzner.Regularised.balance_clip,
+    Boltzmann.Povzner.Regularised.conserve, Boltzmann.Regularized.conservative,
+    Boltzmann.tendsto_moment_of_W, Boltzmann.Povzner.Family.conservation,
+    Boltzmann.UniformPhaseLimit.conservation}
+  \leanok
+  \uses{5:limit}
+  For $\psi(v)=1$, each $v_i$, and $|v|^2$, the moment
+  $\iint\psi(v)f(t,x,v)\,\mathrm{d}x\,\mathrm{d}v$
+  is absolutely convergent and equal to its initial value for
+  every $0\le t\le2$. The same holds at each fixed regularisation.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:integrals,5:limit}
+  For a fixed regularisation, test against $\psi$ clipped to
+  $[-M,M]$. The pair exchange for bounded tests gives its integral
+  balance. Once $M\ge V^2+\langle w\rangle^2$, conservation of the
+  pair energy makes the clipping inactive at all four velocities
+  and the jump vanishes. The fixed collision frequency and the
+  second moment dominate the clipped balances uniformly in $M$.
+  Remove the clipping by dominated convergence. For the limit at
+  each time, a direct integrable majorant is $C\varepsilon V^2W_v$,
+  so the small surplus moment above order two is dispensable here.
+\end{proof}
+
+\begin{proposition}[Continuity in every phase Sobolev space]
+  \label{5:sobolev}
+  \lean{Boltzmann.UniformPhaseLimit.sobolev,
+    Boltzmann.phaseTransform_eq_fourierIntegral,
+    Boltzmann.pow_mul_phaseTransform_le, Boltzmann.weighted_phaseTransform_of_W,
+    Boltzmann.integrable_frequencyTail, Boltzmann.continuousOn_phaseTransform_of_W,
+    Boltzmann.continuousSobolev_of_W, Boltzmann.phaseNorm_le_of_W}
+  \leanok
+  \uses{5:limit,
+    1:space}
+  For every real $a\ge0$,
+  \[
+      f\in C([0,2],H^a(\mathbb R^6)),\qquad
+      \sup_{0\le t\le2}\|f(t)\|_{H^a}\lesssim_a\varepsilon .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{5:limit,5:integrals}
+  Lean uses the Fourier transform with character $e^{-2\pi i z\cdot\xi}$.
+  The envelope bounds every phase derivative in $L^1$ uniformly
+  in time. Transforming an integer derivative of order $j\ge2a+4$
+  and using the order-zero bound gives
+  \[
+    (1+|\xi_x|^2+|\xi_v|^2)^a|\widehat f(t,\xi)|^2
+      \lesssim_a\varepsilon^2(1+\|\xi\|)^{-8}.
+  \]
+  The right side is integrable in dimension six. At fixed frequency
+  the shear $x=y+(t-1)v$ makes the majorant for the Fourier integral
+  independent of time. Dominated convergence first in phase and
+  then in frequency proves continuity of the squared Sobolev distance.
+\end{proof}
+
+\begin{corollary}[Strong convergence of the subsequence]
+  \label{5:strong}
+  \lean{Boltzmann.UniformPhaseLimit.strong_sobolev,
+    Boltzmann.PhaseConverges.weighted, Boltzmann.PhaseConverges.strong_sobolev}
+  \leanok
+  \uses{5:ascoli,5:sobolev}
+  For each fixed member of the family and every $a\ge0$,
+  $\|f_n(t)-f(t)\|_{H^a}$ tends to zero uniformly on $[0,2]$
+  along the selected subsequence.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{5:limit,5:sobolev}
+  The ratio of $W$ to the weight with parameter $p-2>3$
+  is $(V H_v)^{-2}$, which tends to zero uniformly at
+  phase infinity. Locally uniform convergence therefore gives
+  convergence in the weaker weighted supremum norm at each phase
+  order. Apply the Fourier estimate to the difference using the
+  finitely many orders needed for the chosen $a$.
+\end{proof}

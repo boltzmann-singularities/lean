@@ -1,0 +1,157 @@
+\section{Differentiating the collision integral}
+
+\begin{lemma}[Leibniz expansion before the focus]
+  \label{2:differentiate}
+  \lean{Boltzmann.Fast.collision_time_derivatives, Boltzmann.Fast.part,
+    Boltzmann.Fast.term, Boltzmann.Fast.expansion, Boltzmann.Fast.joint_near,
+    Boltzmann.Fast.joint_tail, Boltzmann.Fast.integrable_localPower,
+    Boltzmann.Fast.joint_le_damped, Boltzmann.Fast.integrableOn_damped,
+    Boltzmann.Fast.Bounds.integrable_part, Boltzmann.Angular.integrable_increment,
+    Boltzmann.Fast.Bounds.hasDerivAt_part, Boltzmann.Fast.Bounds.hasDerivAt_term,
+    Boltzmann.Fast.Bounds.hasDerivAt_expansion}
+  \leanok
+  \uses{2:change,2:slow,2:radial}
+  For $0<t<1$, $|x|,|v|\le1$ and $\ell\le k$,
+  \[
+    \partial_t^\ell Q(f,f)
+      =\sum_{i=0}^\ell\binom{\ell}{i} I_{i,\ell-i},\qquad
+    I_{i,j}=\int_{\mathbb{R}^3} r^\gamma\partial_t^j f(t,x,z)
+                   \,\partial_t^i J_f(t,x,v,r,e)\,\mathrm{d}z .
+  \]
+  The integrals converge absolutely and each step of differentiation
+  through order $k$ is justified.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:change,2:slow,2:radial}
+  For fixed $z,v$ the radius and axis are independent of time.
+  On $R=|z|\le R_0$ with $R_0\ge4$, a constant times
+  $\varepsilon^2|z-v|^\gamma$ suffices for every product.
+  Its integral is $O(\varepsilon^2)$ uniformly in $v$ since
+  $\gamma>-3$. For $R>R_0$ we have $r\asymp R$ and
+  $\langle x+uz\rangle\asymp\langle uR\rangle$.
+  After including the polar factor $R^2$, the bound for $i+j\le k$
+  is a constant times
+  \[
+    \varepsilon^2 R^{2+d+j-p+\max(i-p,0)}
+       (\log R)^\nu\langle uR\rangle^{-m}.
+  \]
+  The exponent is at most $\alpha-1$. Near a fixed $t<1$, replace
+  the remaining time in the damping by $(1-t)/2$ to obtain a common
+  integrable majorant. The product rule under the integral gives
+  $I'_{i,j}=I_{i+1,j}+I_{i,j+1}$ when $i+j<k$. Pascal's identity
+  yields the expansion.
+\end{proof}
+
+\begin{lemma}[Terms with derivatives on the slow particle]
+  \label{2:errors}
+  \lean{Boltzmann.Fast.Bounds.lower_orders, Boltzmann.Fast.tail_exponent_le,
+    Boltzmann.integrableOn_slow_error_space, Boltzmann.Fast.joint_le_remainder,
+    Boltzmann.Fast.integrableOn_remainder,
+    Boltzmann.Fast.Bounds.abs_term_le_remainder}
+  \leanok
+  \uses{2:differentiate}
+  Uniformly for $0<t<1$ and $|x|,|v|\le1$,
+  \[
+    \bigl|\partial_t^k Q(f,f)-I_{0,k}\bigr|\lesssim\varepsilon^2 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{2:differentiate}
+  With $j=k-i$ and $i\ge1$, the radial bound on the tail becomes
+  $O(\varepsilon^2 R^{\alpha-1-\min(i,p)}(\log R)^\nu)$ even after
+  dropping the damping. The exponent is at most $\alpha-2<-1$.
+  Sum the resulting estimates with their binomial coefficients.
+  For $k=0$ the sum of errors is empty.
+\end{proof}
+
+\begin{proposition}[Signed collision estimate]
+  \label{2:principal}
+  \lean{Boltzmann.Fast.collision_blowup, Boltzmann.Fast.Reference,
+    Boltzmann.Fast.Reference.error_bound, Boltzmann.Fast.exists_principal,
+    Boltzmann.Fast.principal_power, Boltzmann.Fast.Principal.reference_lower,
+    Boltzmann.Fast.Principal.error_le, Boltzmann.Fast.Principal.pointwise_lower,
+    Boltzmann.Fast.Principal.integral_lower,
+    Boltzmann.Fast.Principal.before_absorption, Boltzmann.Fast.absorb_errors,
+    Boltzmann.Fast.Principal.comparison, Boltzmann.Fast.collision_blowup_reference,
+    Boltzmann.Fast.collision_blowup_truncated}
+  \leanok
+  \uses{2:sign,2:fast,2:radial,2:errors}
+  Fix the parameters, the angular law and the constants $C_j$.
+  There are $\varepsilon_0,\delta_0>0$ such that, for all sufficiently
+  small $u>0$ and every $0<\varepsilon\le\varepsilon_0$,
+  \[
+    -\partial_t^k Q(f,f)(1-u,x,v)\asymp\varepsilon^2\mathcal{R}(u)
+    \qquad (|x|+|v|\le\delta_0).
+  \]
+  This holds both for the free comparison profile and for the
+  truncation $S=1/u$, with the same threshold for $u$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{2:sign,2:fast,2:radial,2:errors}
+  Shrink the phase ball to lie in $|x|\le1/A$ and choose
+  $R_0\ge\max(4,A^2,r_0+1)$. Replace only the fast derivative
+  $\partial_t^k f$ by $\partial_t^k g$ on $R>R_0$. The resulting
+  integrand of $-I_{0,k}$ is nonnegative throughout this tail.
+  On $R_0<R\le1/u$ it is bounded below, after polar integration,
+  by a positive constant times
+  \[
+    \varepsilon^2 R^{2+\gamma+2s+k-p}(\log R)^\nu
+       =\varepsilon^2 w_{\alpha,\nu}(R).
+  \]
+  The replacement costs at most
+  $O(\varepsilon^3\mathcal{R}(u))$ by the approximation and the
+  damped radial integral. The original fast derivative satisfies
+  the corresponding upper bound with $\varepsilon^2$ in the product.
+  Including bounded velocities and the other Leibniz terms, for
+  constants $a_0,b_0>0$ and $E\ge0$ we get
+  \[
+    a_0\varepsilon^2\mathcal{R}-E\varepsilon^2-b_0\varepsilon^3\mathcal{R}
+      \le-\partial_t^k Q(f,f)
+      \le b_0\varepsilon^2\mathcal{R}+E\varepsilon^2 .
+  \]
+  Take $\varepsilon_0\le a_0/(4b_0)$ and then
+  $\mathcal{R}(u)\ge\max(1,4E/a_0)$.
+\end{proof}
+
+\begin{theorem}[Theorem 1(iii) from the approximation, (1.4)]
+  \label{2:blowup}
+  \lean{Boltzmann.Fast.blowup, Boltzmann.Blowup, Boltzmann.Fast.drift_bound,
+    Boltzmann.Fast.timeD_transport, Boltzmann.Fast.transport_error,
+    Boltzmann.Fast.timeD_transport_zero, Boltzmann.Fast.blowup_truncated}
+  \leanok
+  \uses{2:principal,
+    1:solution}
+  Suppose also that $f$ solves the equation and is smooth away from
+  the focus. For the free comparison profile, uniformly on a fixed
+  ball $|x|+|v|\le\delta_0$,
+  \[
+    -\partial_t^{k+1}f(1-u,x,v)\asymp\varepsilon^2\mathcal{R}(u)
+    \qquad(u\to0^+).
+  \]
+  The threshold for $u$ may depend on $\varepsilon$. At $x=v=0$
+  for the truncation $S=1/u$ the estimate holds with a threshold
+  independent of $\varepsilon$. In this last case the equation and
+  the approximation with mixed regularity suffice.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{2:principal,2:slow-factor,2:radial}
+  Differentiating the equation at a fixed phase point gives
+  \[
+    \partial_t^k Q(f,f)
+      =\partial_t^{k+1}f+v\cdot\nabla_x\partial_t^k f .
+  \]
+  On $|v|\le1$ the drift costs at most
+  $|C_1|\varepsilon 2^k|v|$. Lean absorbs the uniform upper
+  bound $|C_1|\varepsilon 2^k$ into half the collision lower bound
+  by taking $u$ sufficiently small at fixed $\varepsilon$.
+  At zero velocity the characteristic is stationary, so the drift
+  vanishes exactly and no further restriction on $u$ is needed.
+\end{proof}

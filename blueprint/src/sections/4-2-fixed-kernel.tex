@@ -1,0 +1,115 @@
+\section{The fixed regularisation}
+
+\begin{lemma}[The fixed-kernel bound and commutation, (4.3)]
+  \label{4:commute}
+  \lean{Boltzmann.Fixed.regularQ_commutes, Boltzmann.Fixed.sampleLaw,
+    Boltzmann.Fixed.integrable_majorant, Boltzmann.Fixed.integrable_term,
+    Boltzmann.Fixed.integral_term, Boltzmann.Fixed.continuousOn,
+    Boltzmann.Fixed.differentiable, Boltzmann.Fixed.hasDerivAt_dilation,
+    Boltzmann.Fixed.dominated_flowSlope, Boltzmann.fixed_carleman_bound,
+    Boltzmann.SmoothKernel, Boltzmann.regularQ_smooth}
+  \leanok
+  \uses{4:regular,4:coeff,4:fields}
+  For continuous inputs and fixed $n,j$, the phase-slice norm
+  $\|g\|_W=\sup_{x,v}|g(x,v)|/W(t,x,v)$ satisfies
+  \[
+    \|Q_{n,j}(g,h)\|_W\le C_{n,j}\|g\|_W\|h\|_W.
+  \]
+  The estimate holds with absolute values inside the gain and loss
+  integrals. Continuous profiles with uniform weighted bounds give
+  a jointly continuous output. If the inputs are phase smooth with
+  finite weighted norms of all words, then
+  \[
+    Z Q_{n,j}(g,h)=Q_{n,j}(Zg,h)+Q_{n,j}(g,Zh)
+                    +\mathbf{1}_{Z=S}Q_{n,j+1}(g,h).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the finite-mass estimate of Lemma~2 with kinetic power
+  $\min(\gamma,0)$ and no extra velocity weight. To justify continuity
+  and differentiation, integrate over $w=z-v$, $\rho$, and an
+  auxiliary ball sample for the azimuth. This product measure is
+  independent of the phase point. On bounded velocity sets a constant
+  times $|w|^{\min(\gamma,0)}\langle w\rangle^{-p}$ dominates the
+  needed integrands. The phase derivatives act on the translated
+  profiles. Simultaneously moving all velocities by a translation,
+  rotation or dilation identifies the derivative along each field.
+  The derivative of $e^{3a}a_{n,j}(e^a r)$ gives the additional
+  radial word precisely for $S$.
+\end{proof}
+
+\begin{lemma}[Nonnegative solutions and continuation at order zero]
+  \label{4:picard}
+  \lean{Boltzmann.exists_regularized, Boltzmann.Regularized,
+    Boltzmann.RegularizedBound, Boltzmann.Picard.clip, Boltzmann.Picard.recover,
+    Boltzmann.Picard.forcing_estimates, Boltzmann.Picard.exists_state,
+    Boltzmann.Picard.exists_localized, Boltzmann.Picard.Localized.nonneg,
+    Boltzmann.Picard.Localized.regularized}
+  \leanok
+  \uses{4:commute}
+  Let the continuous datum $g$ satisfy $0\le g\le BW(0)$ for $B>0$.
+  Suppose every nonnegative regularised solution with this datum on
+  any $[0,b]\subseteq[0,2]$ and with a finite weighted bound satisfies
+  $|f|\le BW$ there. Then a nonnegative solution to $Tf=Q_n(f,f)$
+  with this datum exists on the entire slab.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First replace both arguments of $Q_n$ by
+  $P_M f=\min(\max(f,0),MW)$ with $M=2B$.
+  Write $f(t,y+tv,v)=e^{ct}W(0,y,v)u(t,y,v)$.
+  If $C$ is the positive fixed-kernel constant at order zero, take
+  $c=4CM$. By the bilinear bound and the Lipschitz property of
+  $P_M$, the time integral defining the Picard map in $u$ has
+  Lipschitz constant at most $2CM/c=1/2$ in the supremum norm.
+  The fixed point in bounded continuous functions gives a solution
+  of the clipped equation. Wherever $f<0$ the clipped loss vanishes
+  and the gain is nonnegative. Comparison on a line gives $f\ge0$.
+
+  The clipped source is bounded by $DW$ for fixed $n,M$.
+  Starting from a slice bounded by $BW$, the solution stays below
+  $2BW$ for time $B/(D+1)$. Clipping is then inactive, so the
+  assumed a priori estimate restores the bound $BW$. Finitely many
+  such steps reach time two. This route uses a global contraction
+  for the auxiliary equation and scalar positivity in place of the
+  damped iteration mentioned in the paper.
+\end{proof}
+
+\begin{lemma}[Smoothness on attained intervals]
+  \label{4:propagation}
+  \lean{Boltzmann.Regularized.smoothSlab, Boltzmann.KernelExpr.expand,
+    Boltzmann.KernelExpr.depth_remainder, Boltzmann.KernelExpr.order_remainder,
+    Boltzmann.SmoothKernel.word_eq, Boltzmann.SmoothIteration.words,
+    Boltzmann.SmoothIteration.solution, Boltzmann.Regularized.word_transport,
+    Boltzmann.commutedSource, Boltzmann.Regularized.development,
+    Boltzmann.Development.source}
+  \leanok
+  \uses{4:initial,4:commute,4:picard}
+  A weighted continuous regularised solution on $[0,b]$ with
+  smooth datum and finite initial word bounds has smooth phase
+  slices and finite weighted bounds at every order. Its transport
+  equation may be commuted by every word, including at the endpoints
+  in the one-sided sense. For nonempty $I$ its source is
+  \[
+    Q_n(f,Z^I f)+Q_n(Z^I f,f)+R_I .
+  \]
+  Each term of $R_I$ is a scalar multiple of
+  $Q_{n,j}(Z^A f,Z^B f)$ with $|A|,|B|<|I|$ and
+  $j+|A|+|B|\le |I|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The expansion follows by adjoining one field and using (4.3).
+  On an interval starting at a smooth time slice, iterate the
+  unmodified integral equation from free transport. An order-zero
+  bound $B$ permits taking $M=2(B+1)$ and step length at most
+  $1/(4CM)$. The two leading terms have coefficient one, so the
+  same step bounds the iterates at any given order after the lower
+  orders are bounded. The iterates converge in value to the given
+  solution. Uniform derivative bounds on compact phase sets identify
+  the derivatives of this limit, and the word bounds pass to it.
+  The integral equation then gives the asserted derivatives on
+  lines. Joining these intervals proves the claim. In particular the
+  step length uses the order-zero bound alone.
+\end{proof}

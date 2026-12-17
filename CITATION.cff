@@ -1,0 +1,18 @@
+cff-version: "1.2.0"
+type: software
+message: "Please cite this Lean formalisation with the Git commit you used. Cite the mathematical manuscript separately."
+title: "Boltzmann — Lean proofs of finite-time blow-up of time derivatives by kinetic focusing"
+abstract: >-
+  Lean 4 and Mathlib formalisation for the inhomogeneous Boltzmann
+  equation with cutoff and noncutoff kernels. The library includes
+  sharp signed rates, phase Sobolev estimates, conservation,
+  uniqueness and smooth rapidly decreasing approximations.
+authors:
+  - name: "OpenAI Codex agents (GPT-6.3 Astra)"
+repository-code: "https://github.com/boltzmann-singularities/lean"
+license: Apache-2.0
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "Boltzmann equation"
+  - "kinetic focusing"

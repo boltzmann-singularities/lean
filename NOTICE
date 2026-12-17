@@ -1,0 +1,7 @@
+Boltzmann
+
+This project includes adapted material from boltzmann-singularities/lean,
+branch focusing, revision 7d12bcbe4bec544ee412912e05c202d03a856dc3,
+including project tooling, Sobolev definitions and elastic collision geometry.
+The original code was released under the Apache License, Version 2.0.
+The present project studies a different family of data and angular kernels.

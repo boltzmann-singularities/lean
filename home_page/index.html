@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic focusing for the Boltzmann equation · Lean 4 proof guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Boltzmann <span>/ Lean 4</span></a>
+  <nav aria-label="Documentation">
+    <a href="blueprint/index.html">Blueprint</a>
+    <a href="blueprint/dep_graph_document.html">Proof graph</a>
+    <a href="docs/find/index.html">Declaration index</a>
+    <a href="blueprint.pdf">PDF</a>
+  </nav>
+</header>
+<main>
+  <article class="hero">
+    <div class="eyebrow">KINETIC THEORY &nbsp; / &nbsp; FORMAL PROOF</div>
+    <h1>Finite-time blow-up of time derivatives for the Boltzmann equation by kinetic focusing</h1>
+    <p>Particles of any velocity <i>w</i> starting at <i>−w</i> arrive at the origin at time one. Collisions transfer their combined effect to a whole neighbourhood of zero velocity. Even for small analytic data of finite energy, a time derivative tends to minus infinity while all phase Sobolev norms stay bounded.</p>
+    <div class="links"><a class="action" href="blueprint/sect0001.html#1:main">Read Theorem 1</a>
+      <a href="blueprint/dep_graph_document.html?focus=1:main">Trace its dependencies</a>
+      <a href="https://github.com/boltzmann-singularities/lean/blob/noncutoff/Solution.lean">Open the Lean proof</a>
+    </div>
+  </article>
+  <section id="orders" aria-labelledby="order-title">
+    <div class="eyebrow">EQUATIONS (1.3)–(1.4)</div>
+    <h2 id="order-title">Which derivative diverges?</h2>
+    <p>Let <i>u</i> = 1 − <i>t</i>. The last continuous order is <i>k</i> = ⌈<i>p</i> − 3 − <i>γ</i> − 2<i>s</i>⌉.
+      The negative of the next derivative is comparable to ε² times the rate below as <i>u</i> decreases to zero.</p>
+    <div class="calculator">
+      <form id="parameters" hidden>
+        <div class="choice"><label for="preset">Example</label>
+        <select id="preset">
+          <option value="hard">Hard spheres</option>
+          <option value="first">Noncutoff, hard potential</option>
+          <option value="maxwell">Maxwell molecules</option>
+          <option value="log">Logarithmic angular mass</option>
+          <option value="seventh">Seventh-order divergence</option>
+          <option value="custom">Custom parameters</option>
+        </select></div>
+        <div class="choice"><label for="angular">Angular law</label>
+        <select id="angular"><option value="C">Cutoff (C)</option>
+        <option value="N">Noncutoff (N)</option></select></div>
+        <div class="variable">
+          <label for="p">Tail <i>p</i></label>
+          <input type="range" id="p" min="501" max="1000" value="600"><output for="p" id="pOut">6</output>
+        </div>
+        <div class="variable">
+          <label for="g">Kinetic <i>γ</i></label>
+          <input type="range" id="g" min="-299" max="100" value="100"><output for="g" id="gOut">1</output>
+        </div>
+        <div class="variable">
+          <label for="s">Angular <i>s</i></label>
+          <input type="range" id="s" min="0" max="99" value="0" disabled><output for="s" id="sOut">0</output>
+        </div>
+      </form>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <noscript>Hard spheres with p = 6, γ = 1, s = 0</noscript>
+        <div class="eyebrow" id="order">DERIVATIVE OF ORDER 3</div>
+        <div class="formula" id="rate">log(1/<i>u</i>)</div>
+        <div id="exponents">k = 2 &nbsp; · &nbsp; α = 0 &nbsp; · &nbsp; ν = 0</div>
+        <a id="example" href="docs/find/index.html#doc/Boltzmann.HardSpheres.focusing">See this example in Lean</a>
+      </div>
+    </div>
+    <p class="fine">The controls illustrate the exponent formulas on a grid of hundredths. The theorem ranges over all real <i>p</i> &gt; 5, −3 &lt; <i>γ</i> ≤ 1 and 0 ≤ <i>s</i> &lt; 1. In (C) the angular exponent is fixed at zero. In (N) the case <i>s</i> = 0 adds one logarithm.</p>
+  </section>
+  <section aria-labelledby="chapters-title">
+    <div class="eyebrow">SIX CHAPTERS</div>
+    <h2 id="chapters-title">Follow the proof</h2>
+    <ol class="chapters">
+      <li><a href="blueprint/sect0001.html">Introduction and main result</a>
+        <p>Angular laws and analytic data. The theorem in <a href="blueprint/sect0001.html#1:challenge">polar angles</a> and <a href="blueprint/sect0001.html#1:sphere-main">on the full sphere</a>.</p></li>
+      <li><a href="blueprint/sect0002.html">The singularity at time one</a>
+        <p>Signed growth, radial integration and the <a href="blueprint/sect0002.html#2:sobolev">sharp time Sobolev threshold</a> for local averages.</p></li>
+      <li><a href="blueprint/sect0003.html">Estimates along characteristics</a>
+        <p>One weight for ordinary and large jumps. <a href="blueprint/sect0003.html#3:geometry">Lemma 2</a></p></li>
+      <li><a href="blueprint/sect0004.html">Uniform construction</a>
+        <p>Regularised existence and estimates with one amplitude threshold for all derivative orders. <a href="blueprint/sect0004.html#4:uniform">Proposition 3</a></p></li>
+      <li><a href="blueprint/sect0005.html">Passage to the limit and time regularity</a>
+        <p>Compactness, conservation, moments and the <a href="blueprint/sect0005.html#5:assembly">joint conclusions for one solution</a>.</p></li>
+      <li><a href="blueprint/6-chapter.html">Uniqueness and approximation by Schwartz data</a>
+        <p><a href="blueprint/6-chapter.html#6:unique">Proposition 4</a> and <a href="blueprint/6-chapter.html#6:schwartz">Corollary 5</a>, including a sequence whose fixed phase Sobolev norms tend to zero.</p></li>
+    </ol>
+  </section>
+  <section aria-labelledby="verify-title">
+    <div class="eyebrow">VERIFICATION</div>
+    <h2 id="verify-title">Inspect the formal statement</h2>
+    <p>Lukas Niebel and independent Codex and Claude agents reviewed the original Lean statements and compared them with their <a href="https://github.com/boltzmann-singularities/lean/blob/noncutoff/manuscript/Boltzmann-singularity-focusing-noncutoff.tex">TeX source</a>. The <a href="blueprint/sect0001.html#1:sphere-main">full sphere results</a> were added after this review.</p>
+    <p>The <a href="https://github.com/boltzmann-singularities/lean/blob/noncutoff/Challenge.lean">standalone problem</a> uses the original scattering angle. Its single exercise hole is isolated from the <a href="https://github.com/boltzmann-singularities/lean/blob/noncutoff/Solution.lean">proved theorem</a> and the library.</p>
+    <div class="links">
+      <a href="https://github.com/boltzmann-singularities/lean/blob/noncutoff/CORRESPONDENCE.md">Paper to Lean</a>
+      <a href="https://github.com/boltzmann-singularities/lean/blob/noncutoff/DEVIATIONS.md">Scope and proof choices</a>
+      <a href="https://github.com/boltzmann-singularities/lean/blob/noncutoff/README.md">Reproduce the checks</a>
+    </div>
+  </section>
+</main>
+<footer>Lean and Mathlib 4.36.0 <a href="https://github.com/boltzmann-singularities/lean/tree/noncutoff">boltzmann-singularities/lean, branch noncutoff</a></footer>
+<script src="orders.js"></script>
+</body>
+</html>
